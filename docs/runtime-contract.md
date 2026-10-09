@@ -30,3 +30,17 @@ Python 包位于 backend/choice，Godot 项目位于 game。服务默认只监�
 独立 choice.ai 包提供类型化 ModelResult（payload、usage、provider、model 等）以及 JevDecisionProvider.choose(state, question, options) 与 LLMProvider.complete(role, state, instructions, schema) 异步入口。具体响应类型由适配器维护并向调用方同步。模型适配器不写世界、不假造未配置的模型结果，异常应结构化返回给会话层。
 
 后端与客户端实现必须通过此真实契约联调；不能只各自对着不同形状的 fixture 运行。
+
+## 首段实际接入细节
+
+- 应用工厂：`choice.app.create_app`；服务命令：`python -m choice`；正常桌面入口：`tools/run_game.py`。
+- 后端环境：`CHOICE_HOST`（仅回环）、`CHOICE_PORT`、`CHOICE_DB_PATH`、`CHOICE_SESSION_TOKEN`，可选 `CHOICE_TEMPLATE_PATH`。
+- Godot 只接收 `CHOICE_API_URL` 和本次 `CHOICE_SESSION_TOKEN`，模型连接配置不传入客户端。
+- 启动器使用空闲回环端口避免误连其他服务；同一 SQLite 存档由 OS 锁保护，只允许一个运行中的权威会话。
+- 当前目录的 `template_id` 同时标识一个稳定候选；首次入场实例化，再次入场即使请求 ID 不同也返回绑定事件。新候选必须有新身份，不能靠复制请求创建重试分支。
+- 快照另含 `session_revision` 与 `focus_event_id`；WS `/v1/stream` 使用相同 Bearer 凭证，默认 limited，可通过 `?view=full` 请求完整显式字段。消息的 `sequence` 随持久提交递增，连接恢复后以完整快照为准。
+- CLI 在关闭命令保存完成后优雅退出 HTTP 服务；测试工厂仍可独立验证关闭后的响应，不受 CLI 进程策略影响。
+
+供应商工厂为 `choice.ai.create_providers(AIConfig.from_env())`；应在服务生命周期内创建并关闭，不能按 NPC 每帧重建。只有显式 live 且两边配置完整时才建立真实适配器；fixture 明确独立。结果类型及接入示例见 `tests/providers/README.md`。
+
+以上是本段实际实施选择；不把接口存在解释为后续 NPC、管理员或裁判玩法已经完成。

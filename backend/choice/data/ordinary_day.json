@@ -1,0 +1,70 @@
+{
+  "events": [
+    {
+      "template_id": "ordinary-afternoon",
+      "title": "庭院里的普通下午",
+      "description": "初秋的社区庭院里，邻居们有各自要做的事情。一张公共长椅、花坛和一壶茶让他们有机会相遇。",
+      "region": "梧桐社区庭院",
+      "width": 900.0,
+      "height": 600.0,
+      "initial_m": 50.0,
+      "win_threshold": 80.0,
+      "loss_threshold": 20.0,
+      "npcs": [
+        {
+          "id": "lin",
+          "name": "林阿姨",
+          "role": "照料花坛的退休邻居",
+          "x": 220.0,
+          "y": 200.0,
+          "activity": "在花坛边等候",
+          "color": "#B97452",
+          "observable": {"mood": "平静", "detail": "手里拿着空的浇水壶。"},
+          "memories": [
+            {"id": "lin-memory-1", "kind": "experience", "text": "昨天自己独自给公共花坛浇了水。", "source": "lin", "simulation_time_ms": 0}
+          ],
+          "goals": ["照顾公共花坛，也希望有人分担"],
+          "relations": {"chen": {"trust": 45.0, "description": "认识，但还不熟悉彼此的安排。"}},
+          "suspicion": {"level": 0.0, "evidence_ids": []}
+        },
+        {
+          "id": "chen",
+          "name": "陈立",
+          "role": "刚搬来的上班族",
+          "x": 450.0,
+          "y": 360.0,
+          "activity": "在长椅旁等候",
+          "color": "#517DA6",
+          "observable": {"mood": "有些拘谨", "detail": "看着手机，偶尔抬头看看周围。"},
+          "memories": [
+            {"id": "chen-memory-1", "kind": "experience", "text": "搬来时林阿姨帮忙介绍了垃圾分类的位置。", "source": "chen", "simulation_time_ms": 0}
+          ],
+          "goals": ["在忙碌的工作之余认识邻居"],
+          "relations": {"lin": {"trust": 55.0, "description": "记得她曾经帮忙，愿意进一步了解。"}},
+          "suspicion": {"level": 0.0, "evidence_ids": []}
+        },
+        {
+          "id": "zhou",
+          "name": "周悦",
+          "role": "在家办公的自由职业者",
+          "x": 675.0,
+          "y": 240.0,
+          "activity": "在茶桌附近等候",
+          "color": "#619376",
+          "observable": {"mood": "专注", "detail": "带着一本笔记本。"},
+          "memories": [
+            {"id": "zhou-memory-1", "kind": "experience", "text": "午间在家开了很久的会议，想出来透透气。", "source": "zhou", "simulation_time_ms": 0}
+          ],
+          "goals": ["安静休息，同时愿意参加合适的邻里活动"],
+          "relations": {},
+          "suspicion": {"level": 0.0, "evidence_ids": []}
+        }
+      ],
+      "props": [
+        {"id": "flowerbed", "kind": "garden", "name": "公共花坛", "x": 200.0, "y": 180.0, "capacity": 3},
+        {"id": "bench", "kind": "bench", "name": "公共长椅", "x": 430.0, "y": 380.0, "capacity": 3},
+        {"id": "tea", "kind": "table", "name": "庭院茶桌", "x": 700.0, "y": 260.0, "capacity": 4}
+      ]
+    }
+  ]
+}

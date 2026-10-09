@@ -1,0 +1,27 @@
+# Godot 客户端
+
+Windows 2D 客户端；世界、NPC 决策、M 和存储由本地 Python 服务拥有。客户端仅展示经过类型校验的快照与发送公开操作，轮询间隔为 0.65 秒，存活心跳约 1.95 秒。这些间隔是当前实现参数。
+
+使用仓库启动器 `tools/run_game.py` 启动配套服务与客户端。客户端读取 `CHOICE_API_URL`（默认 `http://127.0.0.1:8765`）和 `CHOICE_SESSION_TOKEN`。环境变量优先于 Godot 用户数据目录中的 `connection.cfg`；可选配置如下，凭证须为本次服务的实际值：
+
+```ini
+[service]
+endpoint="http://127.0.0.1:8765"
+token=""
+```
+
+主场景是 `res://scenes/main.tscn`。首段功能包括事件目录与已有事件、庭院人物点击、M/阈值/时钟/结果、会话暂停、有限/完整信息、管理员真实响应和保存退出。模型未配置时保留后端已有 M 并展示待评估，不产生客户端 NPC 决策。失败结果显示为只读且关闭管理员入口。
+
+网络组件只在 Godot 主线程发起请求并处理信号。连接、事件选择和信息模式分别有请求代次；事件身份、会话版本、epoch 与 revision 防止旧快照覆盖当前视图。切回有限信息会立即移除私有详情。请求未确认时管理员重试使用相同 request_id。
+
+使用 Godot 4.x 稳定 API，最低目标 4.3；当前实际验证引擎为官方 Godot 4.7.2。
+
+```powershell
+# 从仓库根目录运行，先启动真实服务并配置客户端环境变量。
+& .tools/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path game --editor --import --quit
+& .tools/godot/Godot_v4.7.2-stable_win64_console.exe --headless --path game --script res://tests/ui_smoke.gd
+```
+
+公开场景冒烟覆盖 HTTP 入场、人物面板、心理字段清理、暂停时钟、真实管理员状态、重连与正常保存。它不能代替真实模型质量评估。设置 `CHOICE_CAPTURE_PATH` 为绝对 PNG 路径并以非 headless 模式执行同一脚本，可保存实际渲染的入场画面。
+
+HTTP 与 JSON 接口参考 [Godot 官方 HTTPRequest 文档](https://docs.godotengine.org/en/4.3/classes/class_httprequest.html)和 [Godot 官方 JSON 文档](https://docs.godotengine.org/en/4.3/classes/class_json.html)。

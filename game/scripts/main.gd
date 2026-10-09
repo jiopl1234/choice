@@ -1,0 +1,547 @@
+extends Control
+## Application entry. Public actions below are shared by controls and UI smoke.
+const Config = preload("res://scripts/client_config.gd")
+const Transport = preload("res://scripts/transport.gd")
+const Snapshot = preload("res://scripts/event_snapshot.gd")
+const Browser = preload("res://scripts/event_browser.gd")
+const Courtyard = preload("res://scripts/courtyard_view.gd")
+const Inspector = preload("res://scripts/npc_inspector.gd")
+const Style = preload("res://scripts/ui_style.gd")
+
+var _transport: Transport
+var _browser: Browser
+var _courtyard: Courtyard
+var _inspector: Inspector
+var _connection_label: Label
+var _title_label: Label
+var _description_label: Label
+var _score_label: Label
+var _time_label: Label
+var _reason_label: Label
+var _dialogue_label: RichTextLabel
+var _admin_label: Label
+var _admin_input: TextEdit
+var _admin_button: Button
+var _pause_button: Button
+var _mode_button: CheckButton
+var _quit_button: Button
+var _meter: ProgressBar
+var _timer: Timer
+var _snapshot: Snapshot
+var _catalogue: Array = []
+var _selected_npc_id: String = ""
+var _connected: bool = false
+var _catalog_ready: bool = false
+var _loading: bool = false
+var _poll_inflight: bool = false
+var _heartbeat_inflight: bool = false
+var _full_mode: bool = false
+var _view_ready: bool = false
+var _session_paused: bool = false
+var _pause_pending: bool = false
+var _admin_pending: bool = false
+var _admin_answered: bool = false
+var _admin_status: String = ""
+var _admin_request_id: String = ""
+var _last_admin_text: String = ""
+var _admin_retry: bool = false
+var _shutdown_pending: bool = false
+var _shutdown_saved: bool = false
+var _quit_after_save: bool = false
+var _generation: int = 0
+var _selection_generation: int = 0
+var _view_generation: int = 0
+var _session_revision: int = 0
+var _create_ids: Dictionary = {}
+var _tick: int = 0
+
+func _ready() -> void:
+	get_tree().auto_accept_quit = false
+	theme = Style.build_theme()
+	_build_ui()
+	_transport = Transport.new()
+	add_child(_transport)
+	_transport.completed.connect(_on_completed)
+	_transport.failed.connect(_on_failed)
+	_timer = Timer.new()
+	_timer.wait_time = 0.65
+	_timer.timeout.connect(_on_tick)
+	add_child(_timer)
+	_timer.start()
+	reconnect_service()
+
+func _build_ui() -> void:
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right", "top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 20)
+	add_child(margin)
+	var column := VBoxContainer.new()
+	margin.add_child(column)
+	var header := HBoxContainer.new()
+	column.add_child(header)
+	var brand := Style.label("庭院  /  日常之间", 27)
+	brand.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(brand)
+	_mode_button = CheckButton.new()
+	_mode_button.text = "有限观察"
+	_mode_button.tooltip_text = "查看游戏明确记录的心理信息；查看不会改变人物知识。"
+	_mode_button.toggled.connect(set_information_mode)
+	header.add_child(_mode_button)
+	_pause_button = Button.new()
+	_pause_button.text = "暂停全部事件"
+	_pause_button.disabled = true
+	_pause_button.pressed.connect(func() -> void: pause_session(not _session_paused))
+	header.add_child(_pause_button)
+	var reconnect := Button.new()
+	reconnect.text = "重新连接"
+	reconnect.pressed.connect(reconnect_service)
+	header.add_child(reconnect)
+	_quit_button = Button.new()
+	_quit_button.text = "保存并退出"
+	_quit_button.pressed.connect(func() -> void: shutdown_session(true))
+	header.add_child(_quit_button)
+	_connection_label = Style.label("连接本地世界…", 14, true)
+	column.add_child(_connection_label)
+	var body := HBoxContainer.new()
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(body)
+	_browser = Browser.new()
+	_browser.template_selected.connect(enter_catalog_event)
+	_browser.event_selected.connect(enter_saved_event)
+	body.add_child(Style.panel(_browser))
+	var center := VBoxContainer.new()
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_child(center)
+	_title_label = Style.label("留一点时间，看看生活", 25)
+	center.add_child(_title_label)
+	_description_label = Style.label("进入日常事件后，这里会显示当前人物、共同设施与发生的对话。", 15, true)
+	_description_label.max_lines_visible = 3
+	center.add_child(_description_label)
+	var metrics := VBoxContainer.new()
+	var metrics_row := HBoxContainer.new()
+	metrics.add_child(metrics_row)
+	_score_label = Style.label("M —  ·  入场后显示锁定阈值", 18)
+	_score_label.max_lines_visible = 2
+	_score_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	metrics_row.add_child(_score_label)
+	_time_label = Style.label("模拟时间 —", 14, true)
+	_time_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_time_label.custom_minimum_size.x = 175
+	_time_label.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_time_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	metrics_row.add_child(_time_label)
+	_meter = ProgressBar.new()
+	_meter.show_percentage = false
+	_meter.custom_minimum_size.y = 10
+	metrics.add_child(_meter)
+	_reason_label = Style.label("M 由 AI 根据事件证据评估。", 14, true)
+	_reason_label.max_lines_visible = 3
+	metrics.add_child(_reason_label)
+	center.add_child(Style.panel(metrics))
+	_courtyard = Courtyard.new()
+	_courtyard.npc_selected.connect(select_npc)
+	var world_panel := Style.panel(_courtyard)
+	world_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	center.add_child(world_panel)
+	var conversations := VBoxContainer.new()
+	conversations.add_child(Style.label("眼前的声音", 16))
+	_dialogue_label = RichTextLabel.new()
+	_dialogue_label.bbcode_enabled = false
+	_dialogue_label.text = "还没有新的对话。"
+	_dialogue_label.add_theme_font_size_override("normal_font_size", 14)
+	_dialogue_label.add_theme_color_override("default_color", Style.MUTED)
+	_dialogue_label.custom_minimum_size.y = 76
+	conversations.add_child(_dialogue_label)
+	center.add_child(Style.panel(conversations))
+	var admin := VBoxContainer.new()
+	admin.add_child(Style.label("向管理员表达一个意图", 17))
+	var input_row := HBoxContainer.new()
+	admin.add_child(input_row)
+	_admin_input = TextEdit.new()
+	_admin_input.placeholder_text = "例如：让想聊天和想安静的人都有地方坐。"
+	_admin_input.custom_minimum_size.y = 66
+	_admin_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_admin_input.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	input_row.add_child(_admin_input)
+	_admin_button = Button.new()
+	_admin_button.text = "提交意图"
+	_admin_button.disabled = true
+	_admin_button.pressed.connect(func() -> void: submit_intervention(_admin_input.text))
+	input_row.add_child(_admin_button)
+	_admin_label = Style.label("进入事件后可提交；管理员会说明可用能力与真实执行状态。", 14, true)
+	admin.add_child(_admin_label)
+	var right := VBoxContainer.new()
+	right.custom_minimum_size.x = 313
+	body.add_child(right)
+	_inspector = Inspector.new()
+	var inspector_panel := Style.panel(_inspector)
+	inspector_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	right.add_child(inspector_panel)
+	right.add_child(Style.panel(admin))
+
+func reconnect_service() -> void:
+	if _shutdown_pending:
+		return
+	_generation += 1
+	_session_revision = 0
+	_connected = false
+	_catalog_ready = false
+	_poll_inflight = false
+	_heartbeat_inflight = false
+	_loading = false
+	_pause_pending = false
+	_admin_pending = false
+	_view_ready = false
+	if _snapshot != null:
+		_inspector.show_npc(_snapshot.find_npc(_selected_npc_id), false)
+	if not _admin_request_id.is_empty() and not _admin_answered:
+		_admin_retry = true
+		_admin_label.text = "上次请求尚未确认，可重新提交同一意图；不会创建第二个请求。"
+	var config := Config.new()
+	config.load_settings()
+	_transport.configure(config.endpoint, config.token)
+	_update_controls()
+	if not config.error.is_empty():
+		_connection_label.text = config.error
+		return
+	_connection_label.text = "正在连接本地世界…"
+	_send("health", "/health")
+
+func enter_catalog_event(index: int) -> void:
+	if not _connected or _loading or index < 0 or index >= _catalogue.size():
+		return
+	var template_id: String = _catalogue[index]["template_id"]
+	_prepare_selection()
+	if not _create_ids.has(template_id):
+		_create_ids[template_id] = _request_id()
+	_send("create", "/v1/events", HTTPClient.METHOD_POST, {"template_id": template_id, "request_id": _create_ids[template_id]}, {"template_id": template_id})
+
+func enter_saved_event(event_id: String) -> void:
+	if not _connected or _loading or event_id.is_empty():
+		return
+	_prepare_selection()
+	_send("focus", "/v1/focus", HTTPClient.METHOD_POST, {"event_id": event_id, "request_id": _request_id()}, {"event_id": event_id})
+
+func _prepare_selection() -> void:
+	_selection_generation += 1
+	_loading = true
+	_view_ready = false
+	_selected_npc_id = ""
+	_inspector.clear("正在进入事件…")
+	_admin_label.text = "正在读取本次事件。"
+	_admin_status = ""
+	_admin_answered = false
+	_admin_request_id = ""
+	_admin_retry = false
+	_update_controls()
+
+func select_npc(npc_id: String) -> void:
+	if _snapshot == null or _loading:
+		return
+	_selected_npc_id = npc_id
+	_courtyard.select_npc(npc_id)
+	_inspector.show_npc(_snapshot.find_npc(npc_id), _full_mode and _view_ready and _snapshot.full_view, _npc_names())
+
+func set_information_mode(full: bool) -> void:
+	_full_mode = full
+	_mode_button.set_pressed_no_signal(full)
+	_mode_button.text = "完整信息" if full else "有限观察"
+	_view_generation += 1
+	_view_ready = false
+	# Removing private text is synchronous; old full responses fail the view guard.
+	if _snapshot != null:
+		_inspector.show_npc(_snapshot.find_npc(_selected_npc_id), false)
+		_fetch_snapshot()
+
+func pause_session(paused: bool) -> void:
+	if not _connected or _pause_pending or _loading or _shutdown_pending:
+		return
+	_pause_pending = true
+	# Reject snapshots already in flight before the control acknowledgement.
+	_view_generation += 1
+	_update_controls()
+	_send("pause", "/v1/session/pause", HTTPClient.METHOD_POST, {"paused": paused, "request_id": _request_id()})
+
+func submit_intervention(text: String) -> void:
+	if _snapshot == null or not _connected or _loading or _admin_pending or _shutdown_pending or _snapshot.outcome == "failure":
+		return
+	text = text.strip_edges()
+	if text.is_empty() or text.length() > 4000:
+		_admin_label.text = "请输入 1–4000 字的意图。"
+		return
+	if not _admin_retry or text != _last_admin_text:
+		_admin_request_id = _request_id()
+	_last_admin_text = text
+	_admin_retry = false
+	_admin_pending = true
+	_admin_answered = false
+	_admin_status = "pending"
+	_admin_label.text = "请求已发出，正在等待管理员确认…"
+	_update_controls()
+	_send("admin", "/v1/events/%s/interventions" % _snapshot.event_id.uri_encode(), HTTPClient.METHOD_POST, {"text": text, "request_id": _admin_request_id}, {"event_id": _snapshot.event_id, "admin_id": _admin_request_id})
+
+func shutdown_session(quit_after_save: bool = false) -> void:
+	if _shutdown_pending:
+		return
+	_quit_after_save = quit_after_save
+	if not _connected:
+		# If a session was active, preserve the explicit failed-save state for retry.
+		if _snapshot != null:
+			_connection_label.text = "连接已中断，尚未确认保存。请重新连接后保存并退出。"
+			return
+		if quit_after_save:
+			get_tree().quit()
+		return
+	_shutdown_pending = true
+	_shutdown_saved = false
+	# A close starts a new request generation; responses from the old scene session
+	# must not repaint it after the backend has committed the saved state.
+	_generation += 1
+	_transport.cancel_all()
+	_poll_inflight = false
+	_heartbeat_inflight = false
+	_pause_pending = false
+	_admin_pending = false
+	_timer.stop()
+	_update_controls()
+	_connection_label.text = "正在暂停全部事件并保存…"
+	_send("shutdown", "/v1/session/shutdown", HTTPClient.METHOD_POST)
+
+func get_ui_state() -> Dictionary:
+	return {
+		"connected": _connected, "catalog_ready": _catalog_ready,
+		"event_ready": _snapshot != null and not _loading and _view_ready,
+		"event_id": _snapshot.event_id if _snapshot != null else "",
+		"npc_count": _snapshot.npcs.size() if _snapshot != null else 0,
+		"first_npc_id": _snapshot.npcs[0].id if _snapshot != null and not _snapshot.npcs.is_empty() else "",
+		"simulation_time_ms": _snapshot.simulation_time_ms if _snapshot != null else 0,
+		"paused": _session_paused and not _pause_pending and _snapshot != null and _snapshot.paused,
+		"running": not _session_paused and not _pause_pending and _snapshot != null and not _snapshot.paused,
+		"full_ready": _full_mode and _view_ready,
+		"limited_ready": not _full_mode and _view_ready,
+		"score_text": _score_label.text, "inspector_text": _inspector.display_text(),
+		"layout_fits": _layout_fits(), "clock_one_line": _time_label.get_line_count() == 1,
+		"admin_status": _admin_status, "admin_answered": _admin_answered,
+		"shutdown_saved": _shutdown_saved, "connection_text": _connection_label.text
+	}
+
+func _send(kind: String, path: String, method: int = HTTPClient.METHOD_GET, payload: Dictionary = {}, extra: Dictionary = {}) -> void:
+	var context: Dictionary = {"generation": _generation, "selection": _selection_generation, "view": _view_generation, "full": _full_mode}
+	context.merge(extra, true)
+	_transport.send(kind, path, method, payload, context)
+
+func _fetch_snapshot() -> void:
+	if _snapshot == null or not _connected or _loading or _poll_inflight or _shutdown_pending or _pause_pending:
+		return
+	_poll_inflight = true
+	_send("snapshot", "/v1/events/%s/snapshot?view=%s" % [_snapshot.event_id.uri_encode(), "full" if _full_mode else "limited"], HTTPClient.METHOD_GET, {}, {"event_id": _snapshot.event_id})
+
+func _on_tick() -> void:
+	if not _connected or _shutdown_pending:
+		return
+	_tick += 1
+	_fetch_snapshot()
+	if _tick % 3 == 0 and not _heartbeat_inflight:
+		_heartbeat_inflight = true
+		_send("heartbeat", "/v1/session/heartbeat", HTTPClient.METHOD_POST)
+
+func _on_completed(kind: String, context: Dictionary, body: Dictionary) -> void:
+	if int(context["generation"]) != _generation:
+		return
+	if kind == "snapshot":
+		_poll_inflight = false
+	if kind == "heartbeat":
+		_heartbeat_inflight = false
+	if kind in ["create", "focus", "snapshot", "admin"] and int(context["selection"]) != _selection_generation:
+		return
+	match kind:
+		"health":
+			if body.get("status") != "ok" or body.get("protocol_version") != 1 or not body.get("ai_mode") in ["unconfigured", "live", "fixture"]:
+				_on_failed(kind, context, "服务协议不兼容，请使用与客户端配套的本地服务。")
+				return
+			_connected = true
+			_connection_label.text = "本地世界已连接 · %s" % {"unconfigured": "模型尚未配置，人物等待 AI", "live": "真实模型", "fixture": "开发验证模式 · 固定模型替身"}[body["ai_mode"]]
+			_send("catalog", "/v1/catalog")
+			_send("events", "/v1/events")
+			_fetch_snapshot()
+		"catalog":
+			if not _valid_list(body, ["template_id", "title", "description"], true):
+				_on_failed(kind, context, "事件目录格式不兼容。")
+				return
+			_catalogue = body["events"]
+			_catalog_ready = true
+			_browser.set_catalogue(_catalogue)
+		"events":
+			if not _valid_list(body, ["event_id", "title"], false):
+				_on_failed(kind, context, "已保存事件列表格式不兼容。")
+				return
+			_browser.set_saved(body["events"])
+		"create", "focus", "snapshot":
+			if kind == "snapshot" and int(context["view"]) != _view_generation:
+				_fetch_snapshot()
+				return
+			var requested_full: bool = bool(context["full"]) if kind == "snapshot" else false
+			var parsed: Dictionary = Snapshot.parse(body, requested_full)
+			if not parsed["ok"]:
+				_on_failed(kind, context, parsed["error"])
+				return
+			var next: Snapshot = parsed["snapshot"]
+			if context.has("event_id") and next.event_id != context["event_id"]:
+				_on_failed(kind, context, "快照的事件身份不匹配，当前事件未被覆盖。")
+				return
+			if next.session_revision < _session_revision:
+				# Even a later HTTP completion can describe an older session transition.
+				return
+			if not next.focus_event_id.is_empty() and next.focus_event_id != next.event_id:
+				_on_failed(kind, context, "聚焦事件已发生变化，请重新进入需要观察的事件。")
+				return
+			if kind == "snapshot" and _snapshot != null and (next.epoch < _snapshot.epoch or (next.epoch == _snapshot.epoch and next.revision < _snapshot.revision)):
+				return
+			if kind != "snapshot":
+				_loading = false
+				_send("events", "/v1/events")
+			_snapshot = next
+			_session_revision = next.session_revision
+			_view_ready = requested_full == _full_mode
+			_session_paused = next.paused
+			_render_snapshot()
+			if not _view_ready:
+				_fetch_snapshot()
+		"pause":
+			_pause_pending = false
+			if not body.get("paused") is bool:
+				_on_failed(kind, context, "暂停请求未得到有效确认。")
+				return
+			_session_paused = body["paused"]
+			_fetch_snapshot()
+		"admin":
+			_admin_pending = false
+			if body.get("request_id") != context["admin_id"] or not body.get("status") is String or not body.get("message") is String:
+				_on_failed(kind, context, "管理员请求未得到有效确认。")
+				return
+			_admin_answered = true
+			_admin_status = body["status"]
+			var label: String = {"unavailable": "暂不可用", "pending": "待处理", "queued": "排队中", "planning": "规划中", "executing": "执行中", "completed": "已完成", "rejected": "未执行"}.get(_admin_status, _admin_status)
+			_admin_label.text = "%s：%s" % [label, body["message"]]
+		"shutdown":
+			_shutdown_pending = false
+			if body.get("saved") != true:
+				_on_failed(kind, context, "服务尚未确认保存，请重试保存并退出。")
+				return
+			_shutdown_saved = true
+			_connected = false
+			_connection_label.text = "全部事件已保存并暂停。"
+			if _quit_after_save:
+				get_tree().quit()
+	_update_controls()
+
+func _on_failed(kind: String, context: Dictionary, message: String) -> void:
+	if int(context["generation"]) != _generation:
+		return
+	if kind == "snapshot":
+		_poll_inflight = false
+		if int(context["selection"]) != _selection_generation:
+			return
+		if int(context["view"]) != _view_generation:
+			_fetch_snapshot()
+			return
+	if kind in ["create", "focus", "snapshot", "admin"] and int(context["selection"]) != _selection_generation:
+		return
+	match kind:
+		"admin":
+			_admin_pending = false
+			_admin_retry = true
+			_admin_status = "unconfirmed"
+			_admin_label.text = message + " 可重新提交同一意图。"
+		"pause":
+			_pause_pending = false
+			_connection_label.text = message
+		"shutdown":
+			_shutdown_pending = false
+			_connection_label.text = message
+			_timer.start()
+		_:
+			_poll_inflight = false
+			_heartbeat_inflight = false
+			_loading = false
+			_connected = false
+			_connection_label.text = message
+			if _snapshot == null:
+				_inspector.clear("事件还未载入。")
+	_update_controls()
+
+func _render_snapshot() -> void:
+	_title_label.text = _snapshot.title
+	_description_label.text = _snapshot.description
+	_description_label.tooltip_text = _snapshot.description
+	var result: String = {"challenge": "观察中", "success": "成功已锁定", "failure": "失败归档 · 只读"}[_snapshot.outcome]
+	_score_label.text = "M %.1f  ·  成功 ≥ %.1f / 失败 ≤ %.1f  ·  %s" % [_snapshot.m_value, _snapshot.win_threshold, _snapshot.loss_threshold, result]
+	_meter.value = _snapshot.m_value
+	var seconds := int(_snapshot.simulation_time_ms / 1000)
+	var clock_status: String = "已归档" if _snapshot.simulation_mode == "stopped" else ("已暂停" if _snapshot.paused else "模拟中")
+	_time_label.text = "%02d:%02d:%02d · %s" % [int(seconds / 3600), int(seconds / 60) % 60, seconds % 60, clock_status]
+	var ai_message: String = str(_snapshot.ai_status.get("message", ""))
+	var ai_mode: String = str(_snapshot.ai_status.get("mode", "unconfigured"))
+	_reason_label.text = "%s%s\n%s" % ["待评估 · 保留上次有效 M。 " if _snapshot.m_pending else "", _snapshot.m_reason, ai_message]
+	if ai_mode == "fixture":
+		_reason_label.text += "\n开发验证模式：固定模型替身。"
+	_reason_label.tooltip_text = _reason_label.text
+	_courtyard.show_snapshot(_snapshot)
+	_courtyard.select_npc(_selected_npc_id)
+	_inspector.show_npc(_snapshot.find_npc(_selected_npc_id), _full_mode and _view_ready and _snapshot.full_view, _npc_names())
+	var lines := PackedStringArray()
+	for entry in _snapshot.dialogue.slice(max(0, _snapshot.dialogue.size() - 3)):
+		if entry is Dictionary:
+			lines.append("%s：%s" % [entry.get("speaker_name", entry.get("speaker", "人物")), entry.get("text", "")])
+		elif entry is String:
+			lines.append(entry)
+	_dialogue_label.text = "\n".join(lines) if not lines.is_empty() else "还没有新的对话。"
+	if _admin_status.is_empty():
+		_admin_label.text = "事件已归档，不能再干预。" if _snapshot.outcome == "failure" else "管理员会按真实能力说明当前状态。"
+
+func _update_controls() -> void:
+	var can_act: bool = _connected and not _loading and not _shutdown_pending
+	_browser.set_busy(not can_act)
+	_pause_button.disabled = not can_act or _pause_pending
+	_pause_button.text = "等待确认…" if _pause_pending else ("继续全部事件" if _session_paused else "暂停全部事件")
+	_admin_button.disabled = not can_act or _snapshot == null or _admin_pending or (_snapshot != null and _snapshot.outcome == "failure")
+	_admin_button.text = "等待确认…" if _admin_pending else ("重试同一意图" if _admin_retry else "提交意图")
+	_quit_button.disabled = _shutdown_pending
+	_quit_button.text = "正在保存…" if _shutdown_pending else "保存并退出"
+
+func _valid_list(body: Dictionary, fields: Array, catalogue: bool) -> bool:
+	if not body.get("events") is Array or body["events"].size() > 1000:
+		return false
+	for row in body["events"]:
+		if not row is Dictionary:
+			return false
+		for field in fields:
+			if not row.get(field) is String:
+				return false
+		if catalogue:
+			var count_value: Variant = row.get("npc_count")
+			if (not count_value is float and not count_value is int) or not is_finite(float(count_value)) or float(count_value) != floor(float(count_value)) or float(count_value) < 1 or float(count_value) > 200:
+				return false
+	return true
+
+func _request_id() -> String:
+	return Crypto.new().generate_random_bytes(16).hex_encode()
+
+func _npc_names() -> Dictionary:
+	var names: Dictionary = {}
+	if _snapshot != null:
+		for npc in _snapshot.npcs:
+			names[npc.id] = npc.name
+	return names
+
+func _layout_fits() -> bool:
+	var visible_rect: Rect2 = get_viewport().get_visible_rect().grow(1.0)
+	for control in [_courtyard, _admin_input, _admin_button, _pause_button, _quit_button, _time_label]:
+		if not visible_rect.encloses((control as Control).get_global_rect()):
+			return false
+	return true
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		shutdown_session(true)

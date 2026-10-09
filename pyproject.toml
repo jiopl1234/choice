@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "choice-event-world"
+version = "0.1.0"
+description = "Local authoritative runtime for a persistent AI event world"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.143,<1",
+  "pydantic>=2.14,<3",
+  "uvicorn>=0.54,<1",
+  "websockets>=17.2,<18",
+  "httpx>=0.28,<1",
+  "typesafe-sdk>=0.7.3,<0.8",
+  "jsonschema>=4.26,<5",
+  "python-dotenv>=1.2,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=9.1,<10",
+  "pytest-asyncio>=1.4,<2",
+  "mypy>=2.4,<3",
+  "ruff>=0.16,<1",
+  "types-jsonschema>=4.26,<5",
+]
+
+[project.scripts]
+choice = "choice.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.setuptools.package-data]
+choice = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["backend"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "backend"
+strict = true
+files = ["backend"]

@@ -1,0 +1,49 @@
+# 庭院 · 日常之间
+
+一个用 Godot 展示、由本地 Python 服务维护权威状态的 2D 事件世界。玩家观察日常生活，通过自然语言请求改变现实条件；NPC 高层决定与 M 的语义评价由 Jev 和通用 LLM 负责。
+
+当前处于分段实施与验收中，完整范围见 [产品规格](.scratch/ai-godot-event-world/spec.md) 和 [23 张工单](.scratch/ai-godot-event-world/tickets-proposal.md)。已完成的程序验证与尚未完成的真实模型验证分别记录在 [验收记录](docs/acceptance.md) 中。
+
+## 在 Windows 启动
+
+需要 Python 3.12、[uv](https://docs.astral.sh/uv/) 和 Godot 4。当前开发环境使用官方 Godot 4.7.2 Windows x64，执行文件放在不入库的 `.tools/godot/`。也可自行安装引擎，并在启动时指定路径。
+
+```powershell
+.\scripts\setup.ps1
+.\scripts\start.ps1 -Check
+.\scripts\start.ps1
+# 使用其他位置的引擎：
+.\scripts\start.ps1 -Godot 'C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe'
+```
+
+启动器创建只在本机监听的会话服务和临时访问凭证，再启动 Godot。保存默认位于 `data/choice.sqlite3`，日志位于 `artifacts/runtime/backend.log`。这些文件不进入 Git。正常使用“保存并退出”；客户端异常退出时由服务的存活检测暂停世界。重新启动不补算现实中经过的时间。
+
+## 稍后配置 AI
+
+复制 `.env.example` 为项目根目录的 `.env`，填写 Jev 密钥、通用 LLM API 地址、模型名称与密钥，再将 `CHOICE_AI_MODE` 改为 `live`。`.env` 已被 Git 忽略。LLM 地址须包含服务的 API 前缀（常见为 `/v1`），适配器会追加 `/chat/completions`，并要求支持严格 JSON schema 输出。具体服务必须通过结构化输出和错误处理联调后才算验收。
+
+默认 `unconfigured` 不请求外部模型，人物等待有效 AI 决定，M 保留已有值并显示待评估；不能把这一模式当作完整游戏体验。固定响应只用于明确标识的开发验证，不代表真实模型质量。Jev 与 LLM 凭证仅交给后端，不传入 Godot、NPC 知识或存档中的游戏内容。
+
+## 验证入口
+
+```powershell
+# 真正启动本地后端及 Godot，使用临时存档，不产生模型调用
+.\scripts\start.ps1 -Smoke
+# 可选：实际渲染窗口并保存本次界面截图（同样使用临时存档）
+.venv\Scripts\python.exe tools\run_game.py --capture artifacts/runtime/game.png
+# 公开行为回归与静态检查
+.venv\Scripts\python.exe -m pytest tests\runtime\test_session.py
+.venv\Scripts\python.exe -m mypy
+.venv\Scripts\python.exe -m ruff check backend tests tools
+```
+
+主要回归通过公开游戏会话验证，不查询内部数据库表来代替玩家可见结果。真实中文判断质量、真实 API 费用与多事件长时间容量需要另行运行并记录，模拟响应通过不等于这些验证通过。
+
+## 规则与设计
+
+- [玩法设计](docs/game-design.md)
+- [技术设计及待验证选择](docs/technical-design.md)
+- [运行契约](docs/runtime-contract.md)
+- [实施与验收范围](docs/implementation-plan.md)
+
+成功永久保留且世界继续低频生活；失败归档整个事件、人物与记忆，不能重试。管理员只能提出已有能力内的世界变化，不能直接修改认知、M 或结局。档案触发跨事件后果属于后期玩法。

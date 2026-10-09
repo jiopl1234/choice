@@ -1,0 +1,267 @@
+"""Own the lifetime of the local backend and Godot client.
+
+Use --check for prerequisites, or --smoke for a headless UI check on a disposable save.
+The client receives a local session token, never the model provider configuration.
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import os
+import secrets
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+from collections.abc import Iterator
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
+def find_godot(explicit: str | None) -> Path | None:
+    configured = explicit or os.environ.get("CHOICE_GODOT")
+    if configured:
+        candidate = Path(configured).expanduser().resolve()
+        return candidate if candidate.is_file() else None
+    bundled = sorted((ROOT / ".tools" / "godot").glob("Godot*_console.exe"))
+    if bundled:
+        return bundled[-1]
+    found = shutil.which("godot") or shutil.which("godot4")
+    return Path(found) if found else None
+
+
+def free_port() -> int:
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        return int(sock.getsockname()[1])
+
+
+def client_environment(base_url: str, token: str) -> dict[str, str]:
+    # An allowlist also keeps unrelated API credentials inherited from the shell
+    # out of the game process. Godot only needs ordinary operating-system context.
+    allowed = {
+        "SYSTEMROOT", "WINDIR", "SYSTEMDRIVE", "COMSPEC", "PATH", "PATHEXT",
+        "USERPROFILE", "USERNAME", "APPDATA", "LOCALAPPDATA", "TEMP", "TMP",
+        "HOME", "DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR", "LANG", "LC_ALL",
+    }
+    result = {key: value for key, value in os.environ.items() if key.upper() in allowed}
+    result.update(CHOICE_API_URL=base_url, CHOICE_SESSION_TOKEN=token)
+    return result
+
+
+def wait_ready(process: subprocess.Popen[Any], client: Any, timeout: float = 15) -> bool:
+    import httpx
+
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        if process.poll() is not None:
+            return False
+        try:
+            response = client.get("/v1/catalog")
+            if response.status_code == 200 and isinstance(response.json().get("events"), list):
+                return process.poll() is None
+        except (httpx.HTTPError, ValueError):
+            pass
+        time.sleep(0.1)
+    return False
+
+
+def terminate_owned_process(process: subprocess.Popen[Any]) -> None:
+    if process.poll() is not None:
+        return
+    if os.name == "nt":
+        # Windows venv executables can forward to a child Python process.
+        # Scope termination to this live Popen process and its own descendants.
+        subprocess.run(
+            ["taskkill", "/PID", str(process.pid), "/T", "/F"],
+            capture_output=True, timeout=10, check=False, creationflags=NO_WINDOW,
+        )
+    else:
+        process.terminate()
+    try:
+        process.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        process.wait(timeout=5)
+
+
+@contextmanager
+def temporary_save(enabled: bool) -> Iterator[str | None]:
+    if not enabled:
+        yield None
+        return
+    temporary = tempfile.TemporaryDirectory(prefix="choice-smoke-")
+    try:
+        yield temporary.name
+    finally:
+        # Process handles and virus scanners can release file locks shortly
+        # after a Windows child exits. Retry this one owned directory, bounded.
+        for attempt in range(20):
+            try:
+                temporary.cleanup()
+                break
+            except PermissionError:
+                if attempt == 19:
+                    raise
+                time.sleep(0.1)
+
+
+def stop_backend(process: subprocess.Popen[Any], client: Any) -> None:
+    import httpx
+
+    if process.poll() is not None:
+        return
+    try:
+        client.post("/v1/session/shutdown")
+    except httpx.HTTPError:
+        pass
+    # The CLI exits its server only after saving and completing its lifespan.
+    try:
+        process.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        terminate_owned_process(process)
+
+
+def launch(godot: Path, *, smoke: bool, port: int | None, capture: Path | None = None) -> int:
+    import httpx
+
+    token = secrets.token_urlsafe(32)
+    selected_port = port if port is not None else free_port()
+    base_url = f"http://127.0.0.1:{selected_port}"
+    with temporary_save(smoke) as temporary:
+        environment = dict(os.environ)
+        environment.update(
+            CHOICE_HOST="127.0.0.1",
+            CHOICE_PORT=str(selected_port),
+            CHOICE_SESSION_TOKEN=token,
+            PYTHONPATH=str(ROOT / "backend"),
+            PYTHONUTF8="1",
+        )
+        if smoke:
+            environment["CHOICE_DB_PATH"] = str(Path(str(temporary)) / "smoke.sqlite3")
+            environment["CHOICE_AI_MODE"] = "unconfigured"
+            # A smoke test must never spend money even when the user's .env is live.
+            for key in tuple(environment):
+                if key.startswith(("CHOICE_JEV_", "CHOICE_LLM_")):
+                    environment.pop(key)
+        else:
+            environment.setdefault("CHOICE_DB_PATH", str(ROOT / "data" / "choice.sqlite3"))
+            environment.setdefault("CHOICE_AI_MODE", "unconfigured")
+        logs = ROOT / "artifacts" / "runtime"
+        logs.mkdir(parents=True, exist_ok=True)
+        log_path = logs / "backend.log"
+        game_log_path = logs / "godot.log"
+        with log_path.open("w", encoding="utf-8") as log, game_log_path.open(
+            "w", encoding="utf-8"
+        ) as game_log, httpx.Client(
+            base_url=base_url,
+            headers={"Authorization": f"Bearer {token}"},
+            timeout=2,
+            trust_env=False,
+        ) as client:
+            backend = subprocess.Popen(
+                [sys.executable, "-m", "choice"],
+                cwd=ROOT, env=environment, stdout=log, stderr=subprocess.STDOUT,
+                creationflags=NO_WINDOW,
+            )
+            game: subprocess.Popen[Any] | None = None
+            try:
+                if not wait_ready(backend, client):
+                    print(f"Backend did not start. See {log_path}", file=sys.stderr)
+                    return 2
+                command = [str(godot), "--path", str(ROOT / "game")]
+                if smoke:
+                    command += ["--script", "res://tests/ui_smoke.gd"]
+                    if capture is None:
+                        command.append("--headless")
+                game_environment = client_environment(base_url, token)
+                if capture is not None:
+                    game_environment["CHOICE_CAPTURE_PATH"] = str(capture.resolve())
+                game = subprocess.Popen(
+                    command, cwd=ROOT, env=game_environment,
+                    stdout=game_log, stderr=subprocess.STDOUT,
+                    creationflags=NO_WINDOW if smoke else 0,
+                )
+                label = "Rendered UI check" if capture is not None else "Headless UI check"
+                print(f"{label} running." if smoke else "Game started.", flush=True)
+                deadline = time.monotonic() + 90 if smoke else float("inf")
+                while game.poll() is None:
+                    if backend.poll() is not None:
+                        # Godot may still be displaying its saved confirmation.
+                        # Give it a bounded chance to finish the requested close.
+                        try:
+                            game.wait(timeout=3)
+                        except subprocess.TimeoutExpired:
+                            print(f"Backend stopped. See {log_path}", file=sys.stderr)
+                            return 2
+                        break
+                    if time.monotonic() > deadline:
+                        print("Godot UI smoke test timed out.", file=sys.stderr)
+                        return 2
+                    time.sleep(0.1)
+                game_log.flush()
+                output = game_log_path.read_text(encoding="utf-8", errors="replace")
+                if smoke:
+                    print(output[-12000:], flush=True)
+                    if "UI_SMOKE_PASS:" not in output:
+                        print(f"UI check did not pass. See {game_log_path}", file=sys.stderr)
+                        return 1
+                elif game.returncode:
+                    print(f"Godot exited with an error. See {game_log_path}", file=sys.stderr)
+                return int(game.returncode or 0)
+            except KeyboardInterrupt:
+                return 130
+            finally:
+                if game is not None and game.poll() is None:
+                    terminate_owned_process(game)
+                stop_backend(backend, client)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Start the local Godot event world")
+    parser.add_argument("--godot", help="Path to a Godot 4 executable")
+    parser.add_argument("--check", action="store_true", help="Check prerequisites without starting")
+    parser.add_argument("--smoke", action="store_true", help="Headless check with a temporary save")
+    parser.add_argument(
+        "--capture", type=Path,
+        help="Run the UI smoke in a rendered window and save a viewport PNG",
+    )
+    parser.add_argument("--port", type=int, help="Local service port (default: an available port)")
+    args = parser.parse_args()
+    if importlib.util.find_spec("dotenv") is not None:
+        from dotenv import load_dotenv
+
+        load_dotenv(ROOT / ".env", override=False)
+    godot = find_godot(args.godot)
+    if godot is None:
+        print("Godot executable not found. Set CHOICE_GODOT or use --godot.", file=sys.stderr)
+        return 2
+    missing = [
+        name for name in ("fastapi", "uvicorn", "httpx", "typesafe_sdk", "dotenv")
+        if importlib.util.find_spec(name) is None
+    ]
+    if missing:
+        print("Missing dependencies: " + ", ".join(missing), file=sys.stderr)
+        print("Run scripts/setup.ps1 first.", file=sys.stderr)
+        return 2
+    if args.port is not None and not 1024 <= args.port <= 65535:
+        parser.error("--port must be between 1024 and 65535")
+    if args.check:
+        version = f"{sys.version_info.major}.{sys.version_info.minor}"
+        print(f"Ready: Python {version}, Godot {godot.name}")
+        print("AI configuration values are not displayed. Use .env to configure providers.")
+        return 0
+    return launch(
+        godot, smoke=args.smoke or args.capture is not None, port=args.port, capture=args.capture,
+    )
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
