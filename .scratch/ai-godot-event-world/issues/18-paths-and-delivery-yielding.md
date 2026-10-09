@@ -5,6 +5,7 @@
 **Blocked by:** 06 — 用自然语言完成一次安全且有来源的配送
 
 **Status:** ready-for-agent
+**State:** in-progress
 
 **来源：** AI 驱动的 Godot 2D 事件世界规格；US07、US08、US42、US48；V07、V09、V15；ADR-02、ADR-04、ADR-08。
 

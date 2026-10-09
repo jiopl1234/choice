@@ -25,6 +25,7 @@ from choice.ai import (
 )
 from choice.ai.types import State
 from choice.app import create_app
+from ui_social_content import social_choice, social_plan
 
 PRIVATE_REASON = "私有评价标记：人物的记忆与真实意愿已由固定响应引用。"
 
@@ -33,11 +34,23 @@ class ScenarioModels:
     """Finite authored choices, explicitly different from real AI quality."""
 
     def __init__(self, scenario: str) -> None:
-        if scenario not in {"success", "failure", "generated", "generation-retry"}:
+        if scenario not in {
+            "success",
+            "failure",
+            "generated",
+            "generation-retry",
+            "traffic",
+            "weather",
+            "social",
+            "social-cancel",
+            "life",
+        }:
             raise ValueError("Unknown offline UI scenario.")
         self.scenario = scenario
         self.choices: Counter[str] = Counter()
         self.generations = 0
+        self.weather_requests = 0
+        self.social_requests = 0
 
     async def choose(self, state: State, question: str, options: Sequence[str]) -> ModelResult[str]:
         await asyncio.sleep(0.03)
@@ -49,6 +62,46 @@ class ScenarioModels:
                 failure=ModelFailure(FailureCode.INVALID_REQUEST, "Expected an authored NPC view."),
             )
         npc_id = str(state.get("npc_id", ""))
+        if self.scenario == "life":
+            prefixes = (
+                ["continue_rest:", "rest:"]
+                if npc_id.endswith(":lin")
+                else ["continue_care:", "water_plant:"]
+            )
+            choice = "wait"
+            for prefix in prefixes:
+                candidate = next((item for item in options if item.startswith(prefix)), None)
+                if candidate is not None:
+                    choice = candidate
+                    break
+            return await ScriptedDecisionProvider([choice]).choose(state, question, options)
+        if self.scenario in {"social", "social-cancel"}:
+            return await ScriptedDecisionProvider([social_choice(state, options)]).choose(
+                state, question, options
+            )
+        if self.scenario == "weather":
+            weather = state.get("life", {}).get("weather")
+            choice = "wait"
+            target = f"move:{state['event_id']}:right-seat"
+            if (
+                npc_id.endswith(":lin")
+                and weather
+                and weather["cloud"] > 0.11
+                and target in options
+            ):
+                choice = target
+            return await ScriptedDecisionProvider([choice]).choose(state, question, options)
+        if self.scenario == "traffic":
+            target = "right-seat" if npc_id.endswith(":lin") else "left-seat"
+            choice = next(
+                (
+                    option
+                    for option in options
+                    if option.startswith("move:") and option.endswith(":" + target)
+                ),
+                "wait",
+            )
+            return await ScriptedDecisionProvider([choice]).choose(state, question, options)
         choice = "wait"
         replies = [option for option in options if option.startswith("reply:")]
         talks = [option for option in options if option.startswith("talk:")]
@@ -104,21 +157,70 @@ class ScenarioModels:
                     "npcs": people,
                 }
         elif role == "administrator":
+            if self.scenario == "life":
+                identity = str(state["request"]["event_id"])
+                output = {
+                    "status": "accepted",
+                    "reason": "送来现有水与可重复使用的浇水工具，人物自行决定是否照料。",
+                    "alternative": "",
+                    "steps": [
+                        {
+                            "kind": "delivery",
+                            "source_id": identity + ":supply",
+                            "destination_id": identity + ":flowerbed",
+                            "item_kind": item,
+                            "quantity": 1,
+                        }
+                        for item in ["water", "watering_can"]
+                    ],
+                }
+                return await ScriptedLLMProvider([output]).complete(
+                    role, state, instructions, schema
+                )
+            if self.scenario in {"social", "social-cancel"}:
+                output = social_plan(
+                    str(state["request"]["event_id"]), discussion=self.social_requests > 0
+                )
+                self.social_requests += 1
+                return await ScriptedLLMProvider([output]).complete(
+                    role, state, instructions, schema
+                )
+            if self.scenario == "weather":
+                identity = str(state["request"]["event_id"])
+                profile = "clouds" if self.weather_requests == 0 else "rain"
+                self.weather_requests += 1
+                output = {
+                    "status": "accepted",
+                    "reason": "安排本地云层带来的普通渐变，人物自行安排去处。",
+                    "alternative": "",
+                    "steps": [
+                        {
+                            "kind": "transition_weather",
+                            "source_id": identity + ":local-weather",
+                            "profile_id": identity + ":" + profile,
+                        }
+                    ],
+                }
+                return await ScriptedLLMProvider([output]).complete(
+                    role, state, instructions, schema
+                )
             world = state["world"]
-            stocks = [item for item in world["stocks"] if item["item_kind"] == "bench"]
-            destinations = [item for item in world["locations"] if item["id"].endswith(":bench")]
+            item_kind = "tea" if self.scenario == "traffic" else "bench"
+            destination = ":right-seat" if self.scenario == "traffic" else ":bench"
+            stocks = [item for item in world["stocks"] if item["item_kind"] == item_kind]
+            destinations = [item for item in world["locations"] if item["id"].endswith(destination)]
             if not stocks or not destinations:
                 return self.unavailable()
             output = {
                 "status": "accepted",
-                "reason": "从庭院物资点送来一张长椅，增加大家可以自愿使用的休息位置。",
+                "reason": "从社区服务点配送现有物资，到达后人物自行决定是否使用。",
                 "alternative": "人物仍可选择不使用长椅。",
                 "steps": [
                     {
                         "kind": "delivery",
                         "source_id": stocks[0]["source_id"],
                         "destination_id": destinations[0]["id"],
-                        "item_kind": "bench",
+                        "item_kind": item_kind,
                         "quantity": 1,
                     }
                 ],
@@ -151,6 +253,8 @@ class ScenarioModels:
             # Authored boundary output for the test, never a production M formula.
             arrived = any("送达" in str(item["text"]) for item in evidence)
             score = (80.0 if self.scenario == "success" else 20.0) if arrived else 50.0
+            if self.scenario in {"traffic", "weather", "social", "social-cancel", "life"}:
+                score = 50.0
             output = {
                 "value": score,
                 "reason": PRIVATE_REASON,

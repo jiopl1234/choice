@@ -1,6 +1,6 @@
 # 公开邀约、承诺与共享座位协商合同
 
-2026-10-09。对应工单 [14](../.scratch/ai-godot-event-world/issues/14-voluntary-invitations.md)、[15](../.scratch/ai-godot-event-world/issues/15-shared-rules-and-negotiation.md)，沿用 [第三段边界](phase3-contract.md)、[内容合同](content-contract.md) 与 ADR-03、04、05、06、08。本页是下一实施片的设计合同；下面的新类型、模块与动作尚未接入生产。本段只交付文档，不把设计写成已完成能力或用户已测得的偏好。
+2026-10-09。对应工单 [14](../.scratch/ai-godot-event-world/issues/14-voluntary-invitations.md)、[15](../.scratch/ai-godot-event-world/issues/15-shared-rules-and-negotiation.md)，沿用 [第三段边界](phase3-contract.md)、[内容合同](content-contract.md) 与 ADR-03、04、05、06、08。纯类型、预检、执行候选与中央会话已接通；本模块的 13 条公开 HTTP 定向测试通过。默认两模板与 Godot 演示由整体集成另行验证，不把固定响应的演示配置写成真实中文质量或用户已测得的偏好。
 
 ## 第一条可演示路径
 
@@ -108,6 +108,7 @@ OpenResourceDiscussionStep(
 | `authorize_rule:<proposal_id>` / `refuse_authorization:<proposal_id>` | 只有指定授权人，且已知实际候选和投票结果、人在资源交互范围内、授权窗口开。记录本人的独立批准/拒绝 |
 | `request_seat:<rule_id>` | 本人具有使用权限、已知生效办法、人在交互范围内、没有其他活跃申请。申请现在或下一可用位置，有位时按该申请自动入座 |
 | `continue_queue:<claim_id>` / `cancel_queue:<claim_id>` | 只处理本人真实队列项。继续等待保持当前位置与等候意图；取消只撤销本人尚未获得的位置 |
+| `continue_seat:<claim_id>` | 本人仍实际占位并持有使用权。继续当前物理活动，不延长租用期限、不重新申请 |
 | `release_seat:<claim_id>` | 本人实际持有租用权并占位。真实提前释放；可以成为别人观察到的让座经历 |
 | `object_rule:<rule_id>` | 本人已知生效办法。记录公开异议；不自动撤销规则、修改容量、投票或取消本人排队 |
 
@@ -145,17 +146,17 @@ OpenResourceDiscussionStep(
 
 ## 时间、生命周期和提交接口
 
-社会模块只持有不可变模板政策，不持有会话、存储、模型客户端或可变世界。推荐的公开纯接口如下；具体生产文件所有权由下一片分工确定。
+社会模块只持有不可变模板政策，不持有会话、存储、模型客户端或可变世界。实际公开纯接口返回下文的 `SocialDelta`，由核心统一应用和提交。
 
 ```python
 SocialSystem(policy)
-social.admit(event, plan) -> EventState
+social.admit(event, plan) -> SocialDelta
 social.choices(event, npc_id) -> SocialChoiceView
-social.execute(event, npc_id, code) -> EventState
-social.advance(event) -> EventState
-social.reconcile(before_event, after_event) -> EventState
-social.hold(event, elapsed_ms) -> EventState
-social.cancel(event, intervention_id) -> EventState
+social.execute(event, npc_id, code) -> SocialDelta
+social.advance(event) -> SocialDelta
+social.reconcile(event) -> SocialDelta
+social.hold(event, elapsed_ms) -> SocialDelta
+social.cancel(event, intervention_id) -> SocialDelta
 ```
 
 `SocialChoiceView` 只包含该人物已知的社会观察和合法选项，不包含其他 NPC 的私有字段。`admit` 对整个管理员计划再次预检，然后开始过程；非法返回安全领域失败或 `ValueError`，不得产生部分候选。`execute` 只执行程序当前菜单里的一个社会动作。`reconcile` 在真实设施使用/移动/资源失效等世界变换前后核对占位变化，先结算旧真实区间再改变承诺/排队状态。`advance` 处理实际到达、阅读、阶段截止、履约及位置释放，不调用模型，也不虚构缺少的高层选择。
@@ -183,9 +184,9 @@ social.cancel(event, intervention_id) -> EventState
 
 公开进展和已发布声明足以在有限模式说明“公告在路上、林承诺了、陈拒绝了、有人排队、时段结束”；不暴露他人的私有原因、需要、信任、系统提示或供应商诊断。模型等待只显示可解释的等待/不可用；不把未回应伪装成拒绝。
 
-## 下一实施片的公开 HTTP 红绿清单
+## 公开 HTTP 验证范围
 
-测试入口为实际 `create_app` 会话、管理员 HTTP、焦点/暂停/快照/存档接口。只控制外部时钟与真实 Jev/LLM SDK/HTTP transport；默认外网守卫保留。可用受控模板配置位置、权限和时段，不能直接改运行世界、调用私有 helper 成功后声称公开验收。每次先一个真实公开反例 red，再最小实现 green，不在本段提前写测试。
+测试入口为实际 `create_app` 会话和 HTTP 接口。只控制外部时钟与真实 Jev/LLM SDK/HTTP transport；默认外网守卫保留。可用受控模板配置位置、权限和时段，不能直接改运行世界、调用私有 helper 成功后声称公开验收。下表保留整体合同的验证范围；本模块已完成的定向覆盖见文末，未列为已完成的范围仍须整体集成验证。
 
 | 场景 | 公开可观察断言 |
 |---|---|
@@ -207,3 +208,33 @@ social.cancel(event, intervention_id) -> EventState
 | 两模板与有限模式 | 同一 HTTP 流在庭院和阅读室复用机制，身份/记忆不串；有限快照能解释来源、期限、履行、异议和分配，不暴露私有原因 |
 
 随后由根代理做真实 Godot → 本地 HTTP 过程演示与有限模式图像检查。固定供应商响应证明状态、来源、隔离与分配机制；真实中文选择质量、真实延迟、负载和费用须用户后续配置凭证后另行测量，不混入 pytest，也不拿 fixture 结果替代。
+
+## 实施接线接口
+
+`choice.social_types` 从 `choice.values` 导入严格值与共用 `FactProposal`，不导入世界模型。`SocialPolicy.bind(event_id)` 只给真实人物、供给点和设施引用加事件命名空间；活动配置的 `profile_id` 保留配置 ID。实际能力代码为 `publish_invitation/open_resource_discussion/social_choice/timed_seat`，社会即时菜单项的 `kind="social"` 由核心映射到 `social_choice`，不能被普通 `supports("social")` 过滤掉。
+
+`choice.social_admin.step_definitions()` 返回两个步骤的本地 `$defs`；核心把它们加入管理员严格判别联合、根级本地 `$ref` 和完整批次预检。`validate_step(step, SocialAdminView)` 只读取公开权限与本事件身份。供给点库存检查继续由实际配送能力负责；社会执行候选不修改库存。
+
+`SocialSystem(policy, courier=...)` 返回 `SocialDelta(state, occupancies, intents, facts, courier_requests)`。它不持有会话、存储或模型客户，也不提交世界。核心先按顺序应用事实，再安装完整候选状态与物理补丁，最后统一校验和保存；同一 Delta 的后续事实可以引用先前刚建立的真实事实。`SocialState.validate_references(...)` 校验事件命名空间、权限绑定、实际声明作者与事实类型、议题内候选、选票、授权和座位来源。
+
+| 公开入口 | 中央调用时点 |
+|---|---|
+| `initialize(event)` | 入场时创建已有设施治理告示；按实际范围观察 |
+| `preflight(event, steps)` / `admit(event, plan)` | 整个混合计划的所有能力预检成功后才组合候选 |
+| `advance(event)` | 统一时钟与通路推进后，结算公告、真实承诺区间、协商期限、座位到期与 FIFO |
+| `choices(event, npc_id)` / `execute(event, npc_id, option)` | 只一名人物的已知信息与精确合法菜单；即时社会分支保留物理动作 |
+| `request_seat(event, npc_id, resource_id, purpose=...)` | 自愿使用、社会停留、休息和照料共用唯一实际占位账 |
+| `release_seat(..., at_ms=None, reason=None, voluntary=True)` | 自主提前释放用默认；生活完成/中断使用实际结束时间与 `voluntary=False`，不假称让座 |
+| `reconcile(event)` | 普通物理行为后结束已经离开的申请；离开前先结算旧占位区间 |
+| `cancel(event, request_id)` | 未出发部分取消；已出发或已张贴机会由同来源真实派送撤回公告；不倒改授权 |
+| `hold(event, elapsed_ms)` | 移动未来期限和累计冻结时长，保留旧承诺、原声明时间和真实开始时间 |
+| `blocks_use(event, resource_id)` | 已启用轮换的设施禁止普通 `use` 绕过分配器 |
+| `public_view(event)` | `notices/invitations/responses/commitments/discussions/proposals/ballots/rules/resource_use` 列表；不包含人物私有字段 |
+
+通路适配器实现 `CourierPort.preflight(event, source_id, destination_id)` 与 `progress(event, notice)`。`CourierRequest.notice_id` 同时是统一通路的 actor ID；所有未来出发请求必须先登记，再与人物和配送进行同一次推进。张贴时间取实际 `arrived_at_ms`，缺行程必须失败。无历史运动投影时，只把可证明在张贴时静止的人计为旧时间目击者；其他人通过当前时间的实际阅读获得知识，不补改旧公告。
+
+## 本模块实施验证
+
+`tests/runtime/test_social.py` 的 13 个用例通过实际 HTTP 会话覆盖：来源等待与旅行；独立接受、拒绝和承诺；真实连续占位履约；有反对票的多数选择、独立授权与 FIFO；三种混合计划末步非法时零部分效果；已张贴机会真实运输撤回；迟到阅读与人物知识隔离；自主撤回保留已发生进度；授权人拒绝和未回应；容量不足导致实际未履行；启用通路时未拾取公告取消清除待发行程。重复命令不产生第二次规划或世界效果，响应仍返回原 intervention ID 和当前状态，不固定重放旧的执行中状态。
+
+测试显式提高供应商时间窗预约上限，以容纳受控时钟下密集的离线请求；这些数值不改变生产默认，也不代表测得容量或费用。固定供应商响应验证程序语义，未验证真实模型的中文表达、选择质量、真实延迟或账单。本段不调用真实模型，也不运行全仓测试；两默认模板、跨模块恢复及实际 Godot 展示由整体交付的测试和图像证据覆盖。

@@ -5,6 +5,7 @@
 **Blocked by:** 12 — 通过通用配置选择不同日常事件；14 — 公开邀约与 NPC 自愿承诺
 
 **Status:** ready-for-agent
+**State:** in-progress
 
 **来源：** AI 驱动的 Godot 2D 事件世界规格；US07、US11、US18、US19、US42、US46；V07、V09、V15；ADR-04、ADR-08。
 

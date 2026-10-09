@@ -117,6 +117,21 @@ Godot 使用实际 `create_app` 和同一世界执行路径。验证模型只在
 
 ## 后续阶段
 
+### 第三段后半的当前证据（尚待整段审查）
+
+基线 `b5dc1cf`。纯通路、社会和生活模块通过类型化增量接入同一权威会话；模块不直接存储、修改心理或给 M 加分。
+
+- 通路公开 HTTP 10 项通过，含两个独立 NPC 双向共用容量、真实配送排队与库存一次入库、暂停与保存重开、五种非法模板，以及出货前/后取消的不同因果结果。实际 GPU/HTTP `--scenario traffic --capture artifacts/runtime/phase3-traffic.png` exit 0 / `UI_SMOKE_PASS`；主代理查看等候截图，确认通路中 1、入口等候 2，随后真实送达。共址标签重叠修复后以同一入口复验通过。
+- 天气首条 HTTP tracer 完成 red→green，验证前兆、云温渐变、实际遮蔽和无窗室内的知识隔离。实际 `--scenario weather --capture artifacts/runtime/phase3-weather.png` exit 0 / `UI_SMOKE_PASS`：晴→多云→小雨、暂停冻结、重新连接同一状态。主代理查看真实截图。
+- 社会首两条 HTTP tracer 验证公告真实送达前无法回应，以及三人独立承诺/拒绝/接受，承诺须实际占用设施并停留规定时间才算履行。规则 tracer 验证两票支持、一票反对、权限人物独立授权、容量 1 的 FIFO 轮换和不能由普通 use 绕过。首轮实际 Godot 复现“合法授权不生效”；原因是授权事实重复引用同一证据，修复生产端保序去重并保留严格校验。再次 `--scenario social --capture artifacts/runtime/phase3-social.png` exit 0 / `UI_SMOKE_PASS`，含实际履约、反对、授权、排队、暂停重连；主代理已查看邀请与规则两张截图。
+- 需要与休息 HTTP tracer 已验证一张真实容量 1 长椅只能让一人恢复、按实际持续时间推进，私有身体经历不会传播给别人；饮水竞争和植物照料走同一公开会话。实际 GPU/HTTP `--scenario life --capture artifacts/runtime/phase3-life.png` exit 0 / `UI_SMOKE_PASS`，覆盖真实休息、私有需要隐藏、送达水和工具后才照料、用水一次消耗而工具保留、暂停重连。主代理查看照料中与完成后的截图；修复活动文字与面板顺序后再次通过。
+- 活动撤回的真实客户端 tracer 首先复现公告完成后按钮过早停用。现由服务端返回权威 `can_cancel`；实际 `--scenario social-cancel --capture artifacts/runtime/phase3-social-cancel.png` exit 0 / `UI_SMOKE_PASS`，旧承诺在撤回公告到达前保留，到达后中断且历史可读，不能重复撤回。主代理查看在途与最终截图。
+- 管理员合法配送+天气混合计划的公开反例复现配送模块提前宣布整案完成，现须等待所有步骤真正结束；末步非法的天气/来源权限/跨事件社会步骤均整案零部分生效。
+- 为后续恢复阶段提前补充真实故障证据：`tests/launcher/test_process_recovery.py` 6 passed。测试服务在成功/普通失败的实际 SQLite 事务中，于事件写入后、COMMIT 前、COMMIT 后直接结束进程；恢复只通过公开 HTTP 检查原人物、记忆、事实、M、结果、归档和候选身份。前两点只能得到完整旧挑战，最后一点得到完整新结局；不查询内部表作为结果断言，也不再调用模型补写历史。测试故障钩子仅存在 `tests/support/crash_authority.py`，生产启动没有故障开关。两个测试源文件 mypy/Ruff 通过。
+- 生活与目录工作者最终定向 18 passed（life 8、catalog 10）；含原排队身份在真实 FIFO 授位后才开始休息、租期到点不多恢复，以及裁判屏障/暂停/退出/离线期间需要与植物冻结。社会工作者 13 passed，含权限拒绝与沉默、有限活动窗口、实际容量、公告撤回和无响应不被算成同意。默认目录共 9 个候选，新增花坛、两种社会情境和窄路茶歇，保留原候选身份。
+- 主代理后端及四个 UI 工具 mypy 46 源文件通过；自有交通/故障测试/UI 工具 Ruff check 与 9 文件格式检查通过，Godot import 无解析错误。撤回终态消息曾错误残留“正在运输”，根据真实公告送达更新后，新增显示断言的 `social-cancel` headless 再得 exit 0 / `UI_SMOKE_PASS`。尚未执行全仓 pytest，仍留到全部离线实施结束。
+- 核心最终两组定向回归分别 135 与 75 passed，其中管理员 42 项重复，合计覆盖 168 个不同用例；范围涵盖既有人物、对话、结算、生命周期、后台、公平调度、准备以及新生活/社会/通路/混合计划。自有 13 个生产文件及组合测试 mypy/Ruff/format 通过。这些是固定外部模型边界的程序证据。
+
 阶段三落实后台调度、约 20 人事件及组合模板、社会与生活模块。阶段四完成恢复、版本、中文质量和容量评估。
 
 中文质量语料准备见 `docs/chinese-evaluation-cases.md`；40 个案例目前只是带预期的语料草案，尚未绑定全部公开会话回放，也未执行真实模型评估。

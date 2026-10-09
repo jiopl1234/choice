@@ -59,6 +59,9 @@ var facts: Array = []
 var outcome_reason: String = ""
 var archive: Dictionary = {}
 var runtime: Dictionary = {}
+var traffic: Dictionary = {}
+var social: Dictionary = {}
+var life: Dictionary = {}
 
 static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 	for field in ["event_id", "title", "description", "region", "outcome", "simulation_mode"]:
@@ -105,6 +108,15 @@ static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 		return _invalid("干预、配送或结局记录无效")
 	if not _valid_runtime(body.get("runtime", {})):
 		return _invalid("事件生活频率或等待状态无效")
+	var parsed_traffic: Dictionary = preload("res://scripts/traffic_snapshot.gd").parse(body.get("traffic"), width_value, height_value)
+	if not parsed_traffic["ok"]:
+		return _invalid("通路、容量或行程状态无效")
+	var parsed_social: Dictionary = preload("res://scripts/social_snapshot.gd").parse(body.get("social"), width_value, height_value)
+	if not parsed_social["ok"]:
+		return _invalid("邀请、承诺或设施规则无效")
+	var parsed_life: Dictionary = preload("res://scripts/life_snapshot.gd").parse(body.get("life"))
+	if not parsed_life["ok"]:
+		return _invalid("天气或生活过程无效")
 	var snapshot := new()
 	snapshot.event_id = body["event_id"]
 	snapshot.title = body["title"]
@@ -135,6 +147,9 @@ static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 	snapshot.outcome_reason = str(body["outcome_reason"]) if body.get("outcome_reason") is String else ""
 	snapshot.archive = body["archive"].duplicate(true) if body.get("archive") is Dictionary else {}
 	snapshot.runtime = body.get("runtime", {}).duplicate(true)
+	snapshot.traffic = parsed_traffic["traffic"]
+	snapshot.social = parsed_social["social"]
+	snapshot.life = parsed_life["life"]
 	var ids: Dictionary = {}
 	for raw in body["npcs"]:
 		if not raw is Dictionary or not _valid_actor(raw, width_value, height_value):
@@ -262,6 +277,8 @@ static func _valid_lifecycle(body: Dictionary, width_value: float, height_value:
 		if not row is Dictionary or not row.get("request_id") is String or not row.get("message") is String:
 			return false
 		if not row.get("status") in ["queued", "planning", "executing", "completed", "rejected", "cancelled", "unavailable"] or not _strings(row.get("alternatives", [])):
+			return false
+		if row.has("can_cancel") and not row["can_cancel"] is bool:
 			return false
 		for field in ["completed_steps", "total_steps"]:
 			if not _integer(row.get(field)) or float(row[field]) < 0:

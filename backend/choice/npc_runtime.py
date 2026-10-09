@@ -22,9 +22,9 @@ from choice.scheduling import cadence, decision_interval_ms, language_interval_m
 from choice.world import (
     commit_reflection,
     commit_speech,
-    execute_choice,
     interrupt_unreachable_conversations,
 )
+from choice.world_systems import execute_runtime_choice
 
 if TYPE_CHECKING:
     from choice.session import GameSession
@@ -234,7 +234,7 @@ class NPCRuntime:
                 session.set_ai_message("人物决策已失效或不合法；保持已有意图并等待。")
                 return False
             try:
-                candidate = execute_choice(event, npc.id, result.payload)
+                candidate = execute_runtime_choice(event, npc.id, result.payload)
             except ValueError:
                 session.set_ai_message("行动目标已改变；保持已有意图并等待下一次决策。")
                 return False

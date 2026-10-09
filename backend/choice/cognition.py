@@ -4,7 +4,10 @@ import math
 from dataclasses import dataclass
 from typing import Any
 
+from choice.life import LifeSystem
 from choice.models import EventState, NPCState, ProposalStamp, WorldFact
+from choice.social import SocialSystem
+from choice.social_types import SocialPolicy
 
 OBSERVATION_RADIUS = 250.0
 INTERACTION_RADIUS = 70.0
@@ -122,6 +125,15 @@ def decision_request(event: EventState, npc: NPCState) -> DecisionRequest:
         for action in actions
         if action["kind"] in {"wait", "end"} or event.supports(str(action["kind"]))
     ]
+    social_system = SocialSystem(event.social.policy or SocialPolicy())
+    actions = [
+        action
+        for action in actions
+        if not (
+            str(action["id"]).startswith("use:")
+            and social_system.blocks_use(event, str(action["target_id"]))
+        )
+    ]
     state: dict[str, Any] = {
         "event_id": event.event_id,
         "npc_id": npc.id,
@@ -144,6 +156,21 @@ def decision_request(event: EventState, npc: NPCState) -> DecisionRequest:
         "observations": observations,
         "actions": actions,
     }
+    if event.life_config is not None and event.life is not None:
+        life = LifeSystem(event.life_config).choices(event, event.life, npc.id)
+        existing = {action["id"] for action in actions}
+        for action in life.actions:
+            if action.code not in existing:
+                kind, _, target = action.code.partition(":")
+                actions.append(
+                    {"id": action.code, "label": action.label, "kind": kind, "target_id": target}
+                )
+        state["life"] = life.model_dump(mode="json", exclude={"actions"})
+    if event.supports("social_choice") and event.social.policy is not None:
+        social = social_system.choices(event, npc.id)
+        actions.extend(action.model_dump() for action in social.actions)
+        observations.extend(social.observations)
+        state["social"] = {"observations": social.observations}
     return DecisionRequest(
         ProposalStamp(
             event_id=event.event_id,

@@ -17,6 +17,8 @@ from choice.models import (
     WorldFact,
 )
 from choice.npc_language import LanguageRequest, ReflectionProposal, SpeechProposal
+from choice.traffic import TrafficSystem
+from choice.values import FactProposal
 
 
 def replace_npc(npc: NPCState, **changes: object) -> NPCState:
@@ -88,7 +90,15 @@ def observed_fact(
     y: float,
     listener_ids: list[str] | None = None,
     fact_id: str | None = None,
+    public: bool = True,
+    evidence_ids: list[str] | None = None,
+    time_ms: int | None = None,
 ) -> EventState:
+    at = event.simulation_time_ms if time_ms is None else time_ms
+    if not 0 <= at <= event.simulation_time_ms:
+        raise ValueError("事实时间必须来自已实际推进的世界，不能补造未来。")
+    if at != event.simulation_time_ms and listener_ids is None:
+        raise ValueError("过去边界的见证者必须来自当时的真实活动分段。")
     witnesses = (
         listener_ids
         if listener_ids is not None
@@ -101,18 +111,25 @@ def observed_fact(
         source=source,
         npc_ids=actor_ids,
         witnesses=witnesses,
-        public=True,
-        simulation_time_ms=event.simulation_time_ms,
+        public=public,
+        simulation_time_ms=at,
+        evidence_ids=evidence_ids or [],
     )
     npcs = []
     for npc in event.npcs:
         if npc.id in witnesses:
             memory = Memory(
                 id=f"{event.event_id}:{uuid4().hex}",
-                kind="hearsay" if kind == "utterance" and npc.id != source else "experience",
+                kind=(
+                    "inference"
+                    if kind == "inference"
+                    else "hearsay"
+                    if kind == "hearsay" or (kind == "utterance" and npc.id != source)
+                    else "experience"
+                ),
                 text=text,
                 source=fact.id,
-                simulation_time_ms=event.simulation_time_ms,
+                simulation_time_ms=at,
                 evidence_ids=[fact.id],
             )
             npc = replace_npc(
@@ -124,6 +141,48 @@ def observed_fact(
         npcs.append(npc)
     return replace_event(
         event, facts=[*event.facts, fact], npcs=npcs, fact_version=event.fact_version + 1
+    )
+
+
+def apply_fact_proposal(event: EventState, proposal: FactProposal) -> EventState:
+    """Validate one ordered module fact against the same authority invariants."""
+    if (
+        not proposal.id.startswith(event.event_id + ":")
+        or proposal.x > event.width
+        or proposal.y > event.height
+    ):
+        raise ValueError("事实的身份与发生位置必须属于本事件。")
+    existing = {fact.id for fact in event.facts} | {
+        memory.id for npc in event.npcs for memory in npc.memories
+    }
+    if proposal.id in existing:
+        raise ValueError("已发生事实与记忆不能覆盖或重复提交。")
+    people = {npc.id for npc in event.npcs}
+    if (
+        len(set(proposal.actor_ids)) != len(proposal.actor_ids)
+        or not set(proposal.actor_ids) <= people
+    ):
+        raise ValueError("事实主体必须是本事件内不同的实际人物。")
+    if proposal.listener_ids is not None and (
+        len(set(proposal.listener_ids)) != len(proposal.listener_ids)
+        or not set(proposal.listener_ids) <= people
+    ):
+        raise ValueError("事实见证者必须是本事件内不同的实际人物。")
+    if len(set(proposal.evidence_ids)) != len(proposal.evidence_ids):
+        raise ValueError("事实来源链不能重复。")
+    return observed_fact(
+        event,
+        kind=proposal.kind,
+        text=proposal.text,
+        source=proposal.source,
+        actor_ids=proposal.actor_ids,
+        x=proposal.x,
+        y=proposal.y,
+        listener_ids=proposal.listener_ids,
+        fact_id=proposal.id,
+        public=proposal.public,
+        evidence_ids=proposal.evidence_ids,
+        time_ms=proposal.time_ms,
     )
 
 
@@ -212,6 +271,18 @@ def execute_choice(event: EventState, npc_id: str, option: str) -> EventState:
         event = replace_event(
             event, props=props, npcs=[npc if item.id == npc_id else item for item in event.npcs]
         )
+        if kind == "move" and event.traffic is not None:
+            event = replace_event(
+                event,
+                traffic=TrafficSystem(event.traffic.definition).request(
+                    event.traffic,
+                    actor_id=npc.id,
+                    actor_kind="npc",
+                    source_id=npc.id,
+                    destination_id=prop.id,
+                    ready_at_ms=event.simulation_time_ms,
+                ),
+            )
         return observed_fact(
             event,
             kind="consumption" if kind == "drink" else "activity",
@@ -490,6 +561,8 @@ def interrupt_unreachable_conversations(event: EventState) -> EventState:
 
 
 def advance_world(event: EventState, elapsed_ms: int) -> EventState:
+    if event.traffic is not None:
+        raise ValueError("启用共享通路的世界必须只由同一时序推进，不能再走独立线性移动。")
     npcs = list(event.npcs)
     arrivals: list[str] = []
     for index, npc in enumerate(npcs):

@@ -2,16 +2,17 @@
 
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import Field, model_validator
 
-Identifier = Annotated[str, Field(min_length=1, max_length=128, pattern=r"^[\w.:-]+$")]
-Text = Annotated[str, Field(min_length=1, max_length=4000)]
-Score = Annotated[float, Field(ge=0, le=100, allow_inf_nan=False)]
-Coordinate = Annotated[float, Field(ge=0, le=10000, allow_inf_nan=False)]
-
-
-class ValueModel(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+from choice.life_types import LifeConfiguration, LifeState, TransitionWeatherStep
+from choice.social_types import OpenResourceDiscussionStep, PublishInvitationStep, SocialState
+from choice.traffic_types import TrafficState
+from choice.values import Coordinate as Coordinate
+from choice.values import Identifier as Identifier
+from choice.values import ItemKind as ItemKind
+from choice.values import Score as Score
+from choice.values import Text as Text
+from choice.values import ValueModel as ValueModel
 
 
 class Memory(ValueModel):
@@ -47,6 +48,7 @@ class Intent(ValueModel):
     origin_y: Coordinate = 0.0
     duration_ms: int = Field(default=0, ge=0)
     elapsed_ms: int = Field(default=0, ge=0)
+    purpose: Literal["facility_use", "social_stay", "rest", "watering"] | None = None
 
 
 class LimitedNPC(ValueModel):
@@ -80,9 +82,7 @@ class Prop(ValueModel):
     y: Coordinate
     capacity: int = Field(ge=1, le=1000)
     occupants: list[Identifier] = Field(default_factory=list)
-    inventory: dict[Literal["tea", "bench"], Annotated[int, Field(ge=0, le=1000)]] = Field(
-        default_factory=dict
-    )
+    inventory: dict[ItemKind, Annotated[int, Field(ge=0, le=1000)]] = Field(default_factory=dict)
     version: int = Field(default=0, ge=0)
 
 
@@ -103,19 +103,23 @@ class SupplySource(ValueModel):
     name: Text
     x: Coordinate
     y: Coordinate
-    inventory: dict[Literal["tea", "bench"], Annotated[int, Field(ge=0, le=1000)]]
-    reserved: dict[Literal["tea", "bench"], Annotated[int, Field(ge=0, le=1000)]] = Field(
-        default_factory=dict
-    )
+    inventory: dict[ItemKind, Annotated[int, Field(ge=0, le=1000)]]
+    reserved: dict[ItemKind, Annotated[int, Field(ge=0, le=1000)]] = Field(default_factory=dict)
     dispatch_delay_ms: int = Field(default=1000, ge=0, le=60000)
     speed_pixels_per_second: float = Field(default=100.0, gt=0, le=1000, allow_inf_nan=False)
+
+
+class EnvironmentSource(ValueModel):
+    id: Identifier
+    name: Text
+    kind: Identifier
 
 
 class DeliveryStepState(ValueModel):
     kind: Literal["delivery"] = "delivery"
     source_id: Identifier
     destination_id: Identifier
-    item_kind: Literal["tea", "bench"]
+    item_kind: ItemKind
     quantity: int = Field(ge=1, le=10)
 
 
@@ -131,7 +135,12 @@ class InterventionState(ValueModel):
     text: Text
     epoch: int = Field(ge=1)
     fact_version: int = Field(ge=0)
-    steps: list[DeliveryStepState] = Field(default_factory=list)
+    steps: list[
+        DeliveryStepState
+        | TransitionWeatherStep
+        | PublishInvitationStep
+        | OpenResourceDiscussionStep
+    ] = Field(default_factory=list)
     cancel_requested: bool = False
 
 
@@ -140,7 +149,7 @@ class DeliveryState(ValueModel):
     request_id: Identifier
     source_id: Identifier
     destination_id: Identifier
-    item_kind: Literal["tea", "bench"]
+    item_kind: ItemKind
     quantity: int = Field(ge=1, le=10)
     status: Literal["in_transit", "delivered", "cancelled"] = "in_transit"
     x: Coordinate
@@ -257,6 +266,11 @@ class EventState(ValueModel):
     knowledge_initialized: bool = False
     content_config: dict[str, Any] = Field(default_factory=dict)
     preparation_metadata: dict[str, Any] = Field(default_factory=dict)
+    environment_sources: list[EnvironmentSource] = Field(default_factory=list)
+    life_config: LifeConfiguration | None = None
+    life: LifeState | None = None
+    traffic: TrafficState | None = None
+    social: SocialState = Field(default_factory=SocialState)
 
     def supports(self, capability: str) -> bool:
         declared = self.content_config.get("capabilities")
@@ -269,6 +283,7 @@ class EventState(ValueModel):
         supply_ids = {source.id for source in self.supply_sources}
         fact_ids = {fact.id for fact in self.facts}
         memory_ids = {memory.id for npc in self.npcs for memory in npc.memories}
+        environment_ids = {source.id for source in self.environment_sources}
         if len(npc_ids) != len(self.npcs) or len(prop_ids) != len(self.props):
             raise ValueError("人物与设施的身份必须唯一。")
         if len(supply_ids) != len(self.supply_sources) or len(fact_ids) != len(self.facts):
@@ -277,7 +292,11 @@ class EventState(ValueModel):
             raise ValueError("人物、设施与供给点的身份不能重复。")
         if len(memory_ids) != sum(len(npc.memories) for npc in self.npcs):
             raise ValueError("人物记忆的身份必须唯一。")
-        entity_ids = npc_ids | prop_ids | supply_ids
+        if len(environment_ids) != len(self.environment_sources) or environment_ids & (
+            npc_ids | prop_ids | supply_ids | memory_ids
+        ):
+            raise ValueError("环境来源身份必须唯一，不能覆盖已有实体。")
+        entity_ids = npc_ids | prop_ids | supply_ids | environment_ids
         if not all(
             identity.startswith(self.event_id + ":")
             for identity in entity_ids | fact_ids | memory_ids
@@ -288,6 +307,16 @@ class EventState(ValueModel):
         ):
             raise ValueError("计分名单必须完整且唯一地锁定本事件人物。")
         sources = entity_ids | fact_ids | memory_ids
+        if self.traffic is not None:
+            definition = self.traffic.definition
+            if set(definition.bindings) != npc_ids | prop_ids | supply_ids:
+                raise ValueError("共享通路必须完整引用本事件的真实人物、设施和供给点。")
+            if not all(
+                item.id.startswith(self.event_id + ":") for item in definition.waypoints
+            ) or not all(item.id.startswith(self.event_id + ":") for item in definition.passages):
+                raise ValueError("共享路点和通道必须属于本事件。")
+            if self.traffic.last_advanced_at_ms > self.simulation_time_ms:
+                raise ValueError("通路不能提前推进未来世界。")
         facts_by_id = {fact.id: fact for fact in self.facts}
         for npc in self.npcs:
             if not set(npc.relations) <= npc_ids - {npc.id}:
@@ -347,6 +376,14 @@ class EventState(ValueModel):
                 set(detector.known_fact_ids) | {memory.id for memory in detector.memories}
             ):
                 raise ValueError("识破候选只能引用当事人物实际获得的证据。")
+        self.social.validate_references(
+            event_id=self.event_id,
+            npc_ids=npc_ids,
+            facility_ids=prop_ids,
+            source_ids=supply_ids,
+            fact_sources={fact.id: fact.source for fact in self.facts},
+            fact_kinds={fact.id: fact.kind for fact in self.facts},
+        )
         items: list[LimitedNPC | Prop | SupplySource] = [
             *self.npcs,
             *self.props,
@@ -391,6 +428,9 @@ class EventSnapshot(ValueModel):
     archive: dict[str, object] | None = None
     runtime: RuntimeStatus = Field(default_factory=RuntimeStatus)
     preparation: dict[str, Any] | None = None
+    life: dict[str, Any] | None = None
+    traffic: TrafficState | None = None
+    social: dict[str, Any] = Field(default_factory=dict)
 
 
 class SessionState(ValueModel):
@@ -479,6 +519,7 @@ class InterventionResponse(ValueModel):
     alternatives: list[str] = Field(default_factory=list)
     completed_steps: int = 0
     total_steps: int = 0
+    can_cancel: bool = False
 
 
 class CancelInterventionCommand(ValueModel):

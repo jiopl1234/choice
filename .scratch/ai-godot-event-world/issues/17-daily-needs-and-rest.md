@@ -5,6 +5,7 @@
 **Blocked by:** 03 — NPC 根据自己的观察选择并执行行动
 
 **Status:** ready-for-agent
+**State:** in-progress
 
 **来源：** AI 驱动的 Godot 2D 事件世界规格；US40、US41、US42、US49；V06、V09、V15；ADR-03、ADR-05、ADR-08。
 

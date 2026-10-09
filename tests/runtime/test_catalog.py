@@ -21,6 +21,36 @@ def test_catalog_offers_different_daily_scenes_and_twenty_independent_people(
         assert len(catalog) >= 3
         assert len({row["title"] for row in catalog}) == len(catalog)
         assert all(isinstance(row["generation_enabled"], bool) for row in catalog)
+        baseline_counts = {
+            "ordinary-afternoon": 3,
+            "neighborhood-reading": 6,
+            "street-tea-break": 20,
+            "park-evening": 4,
+        }
+        baseline = [row for row in catalog if row["template_id"] in baseline_counts]
+        assert {row["template_id"]: row["npc_count"] for row in baseline} == baseline_counts
+        assert sum(row["npc_count"] for row in baseline) == 33
+        assert all(not row["generation_enabled"] for row in baseline)
+        additions = {
+            "life-garden": 3,
+            "social-courtyard": 3,
+            "social-reading-room": 6,
+            "narrow-path-tea": 2,
+        }
+        added = [row for row in catalog if row["template_id"] in additions]
+        assert {row["template_id"]: row["npc_count"] for row in added} == additions
+        assert sum(row["npc_count"] for row in added) == 14
+        assert all(not row["generation_enabled"] for row in added)
+        life = next(row for row in added if row["template_id"] == "life-garden")
+        assert {"weather", "needs", "ecology"} <= {module["name"] for module in life["modules"]}
+        assert {"transition_weather", "rest", "water_plant"} <= set(life["capabilities"])
+        traffic = next(row for row in added if row["template_id"] == "narrow-path-tea")
+        assert "traffic" in {module["name"] for module in traffic["modules"]}
+        assert all(
+            "social" in {module["name"] for module in row["modules"]}
+            for row in added
+            if row["template_id"].startswith("social-")
+        )
         large = next(row for row in catalog if row["npc_count"] == 20)
         entered = []
         for row in catalog:

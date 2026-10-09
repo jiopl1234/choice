@@ -24,6 +24,8 @@ var _preparation_label: Label
 var _preparation_retry: Button
 var _dialogue_label: RichTextLabel
 var _world_log_label: RichTextLabel
+var _social_label: RichTextLabel
+var _life_label: RichTextLabel
 var _activity_selector: OptionButton
 var _admin_label: RichTextLabel
 var _admin_selector: OptionButton
@@ -183,7 +185,9 @@ func _build_ui() -> void:
 	_activity_selector = OptionButton.new()
 	_activity_selector.add_item("眼前的声音")
 	_activity_selector.add_item("生活记录")
-	_activity_selector.item_selected.connect(func(index: int) -> void: set_activity_view(index == 1))
+	_activity_selector.add_item("社会往来")
+	_activity_selector.add_item("环境与生活")
+	_activity_selector.item_selected.connect(set_activity_page)
 	conversations.add_child(_activity_selector)
 	_dialogue_label = RichTextLabel.new()
 	_dialogue_label.bbcode_enabled = false
@@ -200,6 +204,10 @@ func _build_ui() -> void:
 	_world_log_label.custom_minimum_size.y = 76
 	_world_log_label.visible = false
 	conversations.add_child(_world_log_label)
+	_social_label = _activity_label("尚无公开邀请、协商或共同规则。")
+	conversations.add_child(_social_label)
+	_life_label = _activity_label("尚无公开的环境变化或休息过程。")
+	conversations.add_child(_life_label)
 	center.add_child(Style.panel(conversations))
 	var admin := VBoxContainer.new()
 	admin.add_child(Style.label("向管理员表达一个意图", 17))
@@ -246,6 +254,16 @@ func _build_ui() -> void:
 	inspector_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	right.add_child(inspector_panel)
 	right.add_child(Style.panel(admin))
+
+func _activity_label(placeholder: String) -> RichTextLabel:
+	var label := RichTextLabel.new()
+	label.bbcode_enabled = false
+	label.text = placeholder
+	label.add_theme_font_size_override("normal_font_size", 14)
+	label.add_theme_color_override("default_color", Style.MUTED)
+	label.custom_minimum_size.y = 76
+	label.visible = false
+	return label
 
 func reconnect_service() -> void:
 	if _shutdown_pending:
@@ -322,6 +340,8 @@ func _prepare_selection() -> void:
 	_cancel_request_id = ""
 	_admin_selector.visible = false
 	_intervention_ids.clear()
+	_social_label.text = "正在读取本次事件的社会往来。"
+	_life_label.text = "正在读取本次事件的环境与生活。"
 	_update_controls()
 
 func retry_preparation() -> void:
@@ -373,9 +393,16 @@ func select_npc(npc_id: String) -> void:
 	_inspector.show_npc(_snapshot.find_npc(npc_id), _full_mode and _view_ready and _snapshot.full_view, _npc_names())
 
 func set_activity_view(world_records: bool) -> void:
-	_activity_selector.select(1 if world_records else 0)
-	_world_log_label.visible = world_records
-	_dialogue_label.visible = not world_records
+	set_activity_page(1 if world_records else 0)
+
+func set_activity_page(index: int) -> void:
+	if index < 0 or index > 3:
+		return
+	_activity_selector.select(index)
+	_dialogue_label.visible = index == 0
+	_world_log_label.visible = index == 1
+	_social_label.visible = index == 2
+	_life_label.visible = index == 3
 
 func set_information_mode(full: bool) -> void:
 	_full_mode = full
@@ -436,7 +463,7 @@ func select_intervention(request_id: String) -> void:
 			return
 
 func cancel_intervention() -> void:
-	if _snapshot == null or not _connected or _loading or _cancel_pending or _admin_pending or _shutdown_pending or not _admin_status in ["queued", "planning", "executing"]:
+	if _snapshot == null or not _connected or _loading or _cancel_pending or _admin_pending or _shutdown_pending or not _can_cancel_selected():
 		return
 	if _cancel_request_id.is_empty():
 		_cancel_request_id = _request_id()
@@ -496,6 +523,8 @@ func get_ui_state() -> Dictionary:
 		"all_npc_targets_visible": rendered["all_npc_targets_visible"],
 		"npc_targets": rendered["npc_targets"],
 		"facility_text": rendered["facility_text"],
+		"traffic_text": rendered["traffic_text"],
+		"weather_text": rendered["weather_text"],
 		"selected_npc_id": _selected_npc_id,
 		"selected_memory_count": visible_memory_count,
 		"npc_count": _snapshot.npcs.size() if _snapshot != null else 0,
@@ -510,6 +539,8 @@ func get_ui_state() -> Dictionary:
 		"runtime_text": _runtime_label.text,
 		"dialogue_text": _dialogue_label.text,
 		"world_log_text": _world_log_label.text, "world_log_visible": _world_log_label.visible,
+		"social_text": _social_label.text, "social_visible": _social_label.visible,
+		"life_text": _life_label.text, "life_visible": _life_label.visible,
 		"outcome": _snapshot.outcome if _snapshot != null else "",
 		"outcome_reason": _snapshot.outcome_reason if _snapshot != null else "",
 		"archive_read_only": _snapshot != null and _snapshot.outcome == "failure" and _admin_button.disabled,
@@ -744,6 +775,13 @@ func _render_snapshot() -> void:
 		var fact_seconds: int = int(fact["simulation_time_ms"] / 1000)
 		public_records.append("%02d:%02d:%02d  %s" % [int(fact_seconds / 3600), int(fact_seconds / 60) % 60, fact_seconds % 60, fact["text"]])
 	_world_log_label.text = "\n".join(public_records.slice(max(0, public_records.size() - 20))) if not public_records.is_empty() else "还没有新的公开经历。"
+	var names: Dictionary = _npc_names()
+	for prop in _snapshot.props:
+		names[prop.id] = prop.name
+	for source in _snapshot.supply_sources:
+		names[source["id"]] = source["name"]
+	_social_label.text = preload("res://scripts/social_snapshot.gd").describe(_snapshot.social, names, _snapshot.simulation_time_ms)
+	_life_label.text = preload("res://scripts/life_snapshot.gd").describe(_snapshot.life, names, _snapshot.simulation_time_ms)
 	_render_admin()
 
 func _status_name(status: String) -> String:
@@ -780,13 +818,20 @@ func _update_controls() -> void:
 	_admin_button.disabled = not can_act or _snapshot == null or _admin_pending or _cancel_pending or (_snapshot != null and _snapshot.outcome == "failure")
 	_admin_button.text = "等待确认…" if _admin_pending else ("重试同一意图" if _admin_retry else "提交意图")
 	_admin_input.editable = can_act and _snapshot != null and _snapshot.outcome != "failure"
-	_admin_cancel.disabled = not can_act or _cancel_pending or _admin_pending or _snapshot == null or (_snapshot != null and _snapshot.outcome == "failure") or not _admin_status in ["queued", "planning", "executing"]
+	_admin_cancel.disabled = not can_act or _cancel_pending or _admin_pending or _snapshot == null or (_snapshot != null and _snapshot.outcome == "failure") or not _can_cancel_selected()
 	_admin_cancel.text = "正在取消…" if _cancel_pending else "取消尚未发生的步骤"
 	_admin_selector.disabled = not can_act or _admin_pending or _cancel_pending
 	_quit_button.disabled = _shutdown_pending
 	_quit_button.text = "正在保存…" if _shutdown_pending else "保存并退出"
 	_preparation_retry.visible = _preparation_status in ["failed", "cancelled"]
 	_preparation_retry.disabled = not can_act
+
+func _can_cancel_selected() -> bool:
+	if _snapshot != null:
+		for row in _snapshot.interventions:
+			if row["request_id"] == _admin_request_id:
+				return bool(row.get("can_cancel", row["status"] in ["queued", "planning", "executing"]))
+	return _admin_status in ["queued", "planning", "executing"]
 
 func _valid_list(body: Dictionary, fields: Array, catalogue: bool) -> bool:
 	if not body.get("events") is Array or body["events"].size() > 1000:

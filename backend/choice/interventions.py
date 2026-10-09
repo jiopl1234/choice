@@ -13,11 +13,13 @@ from choice.admin import (
     AdminWorldView,
 )
 from choice.ai import ModelResult
-from choice.delivery_execution import reject, reserve
+from choice.delivery_execution import reject
 from choice.models import EventState, InterventionState, Prop, SupplySource
 from choice.runtime_tasks import RuntimeTasks
 from choice.scheduling import ScheduledJob, current_job
+from choice.social_types import SocialAdminView
 from choice.world import replace_event
+from choice.world_systems import admit_plan
 
 if TYPE_CHECKING:
     from choice.session import GameSession
@@ -45,8 +47,15 @@ def administrator_view(event: EventState) -> AdminWorldView:
                 quantity=source.inventory.get(kind, 0) - source.reserved.get(kind, 0),
             )
             for source in event.supply_sources
-            for kind in ("tea", "bench")
+            for kind in ("tea", "bench", "water", "watering_can")
         ),
+        weather=event.life_config.weather if event.life_config is not None else None,
+        social=SocialAdminView(policy=event.social.policy, npc_ids=[npc.id for npc in event.npcs])
+        if event.social.policy is not None
+        else None,
+        weather_kind=event.life.weather.kind
+        if event.life is not None and event.life.weather is not None
+        else None,
     )
 
 
@@ -177,7 +186,7 @@ class InterventionRuntime:
         candidate: EventState | None = None
         if result.ok and result.payload is not None:
             try:
-                candidate = reserve(event, result.payload)
+                candidate = admit_plan(event, result.payload)
             except ValueError as error:
                 message = str(error)
         elif result.failure:

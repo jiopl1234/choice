@@ -38,6 +38,12 @@
 .venv\Scripts\python.exe tools\run_game.py --smoke --scene-check crowd
 .venv\Scripts\python.exe tools\run_game.py --smoke --scenario generated
 .venv\Scripts\python.exe tools\run_game.py --smoke --scenario generation-retry
+# 通路、渐变天气、自愿邀请/协商、休息与植物照料（同样是标记的固定响应）
+.venv\Scripts\python.exe tools\run_game.py --smoke --scenario traffic
+.venv\Scripts\python.exe tools\run_game.py --smoke --scenario weather
+.venv\Scripts\python.exe tools\run_game.py --smoke --scenario social
+.venv\Scripts\python.exe tools\run_game.py --smoke --scenario social-cancel
+.venv\Scripts\python.exe tools\run_game.py --smoke --scenario life
 # 也可把 --smoke 换为 --capture artifacts/runtime/lifecycle.png 查看真实渲染
 # 公开行为回归与静态检查
 .venv\Scripts\python.exe -m pytest tests\runtime\test_session.py
@@ -49,7 +55,9 @@
 
 配送请求会显示排队、规划、执行和完成状态；已发生的步骤不会因取消而回滚。场景内可查看设施的实际占用与库存。完整信息模式显示人物的显式记忆、来源、需要和关系，切回有限模式立即隐藏私有内容；它不是模型的隐藏思维链。
 
-目录包含庭院、公共阅读室、20 人公共会客角、公园和一个 AI 生成候选。生成候选需要先完成内容校验与独立初评；手工配置可在未配置模型时用于查看场景。底部可切换对话和公开生活记录，后者保留实际发生的配送及其他经历。第三阶段仍在集成，以上入口的通过情况以验收记录为准。
+目录包含庭院、公共阅读室、20 人公共会客角、公园、共享花坛、两种社会活动场景、小路两边的茶歇和一个 AI 生成候选。生成候选需要先完成内容校验与独立初评；手工配置可在未配置模型时用于查看场景。底部可切换对话、公开生活记录、社会往来和环境与生活。
+
+社会活动区分未回应、接受、拒绝、承诺和实际履行；共享规则须经过人物提案、真实表态和管理者授权。生活模块记录渐变天气、实际休息和浇水；水来自设施中的真实库存，工具可重复使用。这些物理变化不会直接写入 M。第三阶段仍在集成，以上入口的通过情况以验收记录为准。
 
 ## 规则与设计
 

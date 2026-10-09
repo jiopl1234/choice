@@ -17,7 +17,10 @@ from choice.content_configuration import (
     baseline_capabilities,
     baseline_modules,
 )
+from choice.life import LifeSystem
+from choice.life_types import LifeConfiguration
 from choice.models import (
+    EnvironmentSource,
     EventState,
     Goodwill,
     Identifier,
@@ -28,6 +31,9 @@ from choice.models import (
     Text,
     ValueModel,
 )
+from choice.social import SocialSystem
+from choice.social_types import SocialPolicy, SocialState
+from choice.traffic_types import TrafficDefinition, TrafficState
 
 
 class EventTemplate(ValueModel):
@@ -48,10 +54,13 @@ class EventTemplate(ValueModel):
     time_of_day: SceneTime = Field(default_factory=SceneTime)
     topics: list[Text] = Field(default_factory=lambda: ["普通生活"], min_length=1, max_length=8)
     capabilities: list[Capability] = Field(
-        default_factory=baseline_capabilities, min_length=1, max_length=5
+        default_factory=baseline_capabilities, min_length=1, max_length=16
     )
-    modules: list[ModuleConfiguration] = Field(default_factory=baseline_modules, max_length=4)
+    modules: list[ModuleConfiguration] = Field(default_factory=baseline_modules, max_length=16)
     generation: GenerationPolicy | None = None
+    life: LifeConfiguration | None = None
+    traffic: TrafficDefinition | None = None
+    social: SocialPolicy | None = None
 
     @model_validator(mode="before")
     @classmethod
@@ -92,6 +101,26 @@ class EventTemplate(ValueModel):
                 raise ValueError(f"能力 {capability} 缺少对应模块依赖。")
         if "delivery" in self.capabilities and not self.supply_sources:
             raise ValueError("配送能力必须声明真实供给点和库存。")
+        if (self.life is not None and self.life.weather is not None) != ("weather" in enabled):
+            raise ValueError("天气模块必须与已有来源的生活天气配置同时声明。")
+        if (self.life is not None and self.life.needs is not None) != ("needs" in enabled):
+            raise ValueError("需要模块必须与人物已有需要和实际恢复过程同时声明。")
+        if (self.life is not None and self.life.ecology is not None) != ("ecology" in enabled):
+            raise ValueError("生态模块必须与已有设施的单一植物和真实照料过程同时声明。")
+        if (self.traffic is not None) != ("traffic" in enabled):
+            raise ValueError("有限通路模块必须与完整路网配置同时声明。")
+        if (self.social is not None) != ("social" in enabled):
+            raise ValueError("社会模块必须与已有来源、活动和资源权限同时声明。")
+        if self.traffic is not None:
+            self.traffic.validate_entities(
+                {
+                    **{item.id: (item.x, item.y) for item in self.npcs},
+                    **{item.id: (item.x, item.y) for item in self.props},
+                    **{item.id: (item.x, item.y) for item in self.supply_sources},
+                },
+                self.width,
+                self.height,
+            )
         known_sources = (
             {npc.id for npc in self.npcs}
             | {prop.id for prop in self.props}
@@ -203,7 +232,8 @@ class EventTemplate(ValueModel):
             )
             for prop in self.props
         ]
-        return EventState(
+        life_config = self.life.namespace(identity) if self.life is not None else None
+        event = EventState(
             event_id=identity,
             template_id=self.template_id,
             title=self.title,
@@ -227,7 +257,25 @@ class EventTemplate(ValueModel):
                 for source in self.supply_sources
             ],
             scoring_npc_ids=[identities[npc.id] for npc in self.npcs],
+            life_config=life_config,
+            social=SocialState(policy=self.social.bind(identity))
+            if self.social is not None
+            else SocialState(),
+            traffic=TrafficState(definition=self.traffic.namespaced(identity))
+            if self.traffic is not None
+            else None,
+            environment_sources=[
+                EnvironmentSource(id=source.id, name=source.name, kind=source.kind)
+                for source in life_config.weather.sources
+            ]
+            if life_config is not None and life_config.weather is not None
+            else [],
         )
+        if life_config is not None:
+            LifeSystem(life_config).validate_world(event)
+        if event.social.policy is not None:
+            SocialSystem(event.social.policy).validate_policy(event)
+        return event
 
 
 class TemplateCatalog(ValueModel):

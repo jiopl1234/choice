@@ -5,10 +5,33 @@ from typing import Annotated, Literal
 
 from pydantic import Field, field_validator, model_validator
 
-from choice.models import Text, ValueModel
+from choice.values import Text, ValueModel
 
-type Capability = Literal["move", "use", "speak", "respond", "delivery"]
-type ModuleName = Literal["movement", "facilities", "conversation", "delivery"]
+type Capability = Literal[
+    "move",
+    "use",
+    "speak",
+    "respond",
+    "delivery",
+    "transition_weather",
+    "publish_invitation",
+    "open_resource_discussion",
+    "social_choice",
+    "timed_seat",
+    "rest",
+    "water_plant",
+]
+type ModuleName = Literal[
+    "movement",
+    "facilities",
+    "conversation",
+    "delivery",
+    "weather",
+    "traffic",
+    "social",
+    "needs",
+    "ecology",
+]
 type GeneratedField = Literal[
     "title",
     "description",
@@ -28,6 +51,11 @@ MODULE_DEPENDENCIES: Mapping[ModuleName, frozenset[ModuleName]] = {
     "facilities": frozenset({"movement"}),
     "conversation": frozenset({"movement"}),
     "delivery": frozenset({"movement", "facilities"}),
+    "weather": frozenset({"movement", "facilities"}),
+    "traffic": frozenset({"movement", "facilities"}),
+    "social": frozenset({"movement", "facilities", "conversation", "delivery"}),
+    "needs": frozenset({"movement", "facilities", "conversation"}),
+    "ecology": frozenset({"movement", "facilities", "delivery"}),
 }
 CAPABILITY_MODULES: Mapping[Capability, ModuleName] = {
     "move": "movement",
@@ -35,6 +63,13 @@ CAPABILITY_MODULES: Mapping[Capability, ModuleName] = {
     "speak": "conversation",
     "respond": "conversation",
     "delivery": "delivery",
+    "transition_weather": "weather",
+    "publish_invitation": "social",
+    "open_resource_discussion": "social",
+    "social_choice": "social",
+    "timed_seat": "social",
+    "rest": "needs",
+    "water_plant": "ecology",
 }
 GENERATED_FIELDS: tuple[GeneratedField, ...] = (
     "title",

@@ -4,7 +4,7 @@ from collections import Counter
 from math import ceil, hypot, isfinite
 from uuid import uuid4
 
-from choice.admin import AdminPlan
+from choice.admin import AdminPlan, DeliveryStep
 from choice.models import (
     DeliveryState,
     DeliveryStepState,
@@ -49,6 +49,8 @@ def reserve(event: EventState, plan: AdminPlan) -> EventState:
             receiving[delivery.destination_id, delivery.item_kind] += delivery.quantity
     deliveries: list[DeliveryState] = []
     for index, step in enumerate(plan.steps):
+        if not isinstance(step, DeliveryStep):
+            continue
         source, target = sources.get(step.source_id), props.get(step.destination_id)
         if source is None or target is None:
             raise ValueError("配送必须有本事件中的供给来源和目的设施。")
@@ -63,7 +65,11 @@ def reserve(event: EventState, plan: AdminPlan) -> EventState:
         if needed[source.id, step.item_kind] > available:
             raise ValueError("整份配送计划超过供给来源的可用库存。")
         receiving[target.id, step.item_kind] += step.quantity
-        current = target.inventory.get("tea", 0) if step.item_kind == "tea" else target.capacity
+        current = (
+            target.capacity
+            if step.item_kind == "bench"
+            else target.inventory.get(step.item_kind, 0)
+        )
         if current + receiving[target.id, step.item_kind] > 1000:
             raise ValueError("整份配送计划超过目的设施的容纳范围。")
         travel_ms = (
@@ -95,7 +101,7 @@ def reserve(event: EventState, plan: AdminPlan) -> EventState:
     supplies = []
     for source in event.supply_sources:
         reserved = dict(source.reserved)
-        for kind in ("tea", "bench"):
+        for kind in ("tea", "bench", "water", "watering_can"):
             quantity = needed[source.id, kind]
             if quantity:
                 reserved[kind] = reserved.get(kind, 0) + quantity
@@ -105,7 +111,12 @@ def reserve(event: EventState, plan: AdminPlan) -> EventState:
             **request.model_dump(),
             "status": "executing",
             "message": plan.reason,
-            "steps": [DeliveryStepState.model_validate(step.model_dump()) for step in plan.steps],
+            "steps": [
+                DeliveryStepState.model_validate(step.model_dump())
+                if isinstance(step, DeliveryStep)
+                else step
+                for step in plan.steps
+            ],
             "total_steps": len(plan.steps),
             "completed_steps": 0,
         }
@@ -117,7 +128,7 @@ def reserve(event: EventState, plan: AdminPlan) -> EventState:
         interventions=[
             request if item.request_id == plan.request_id else item for item in event.interventions
         ],
-        fact_version=event.fact_version + 1,
+        fact_version=event.fact_version + bool(needed),
     )
 
 
@@ -156,7 +167,9 @@ def advance(event: EventState) -> EventState:
             )
             sources[source.id] = source
             delivery = DeliveryState.model_validate({**delivery.model_dump(), "picked_up": True})
-            noun = "茶" if delivery.item_kind == "tea" else "长椅"
+            noun = {"tea": "茶", "bench": "长椅", "water": "水", "watering_can": "浇水壶"}[
+                delivery.item_kind
+            ]
             facts.append(
                 (
                     "delivery_departure",
@@ -187,16 +200,19 @@ def advance(event: EventState) -> EventState:
         deliveries[index] = delivery
         if arrived:
             changes: dict[str, object] = {"version": target.version + 1}
-            if delivery.item_kind == "tea":
+            if delivery.item_kind != "bench":
                 changes["inventory"] = {
                     **target.inventory,
-                    "tea": target.inventory.get("tea", 0) + delivery.quantity,
+                    delivery.item_kind: target.inventory.get(delivery.item_kind, 0)
+                    + delivery.quantity,
                 }
             else:
                 changes["capacity"] = target.capacity + delivery.quantity
             target = Prop.model_validate({**target.model_dump(), **changes})
             props[target.id] = target
-            noun = "茶" if delivery.item_kind == "tea" else "长椅"
+            noun = {"tea": "茶", "bench": "长椅", "water": "水", "watering_can": "浇水壶"}[
+                delivery.item_kind
+            ]
             facts.append(
                 (
                     "delivery_arrival",
@@ -213,7 +229,9 @@ def advance(event: EventState) -> EventState:
             requests.append(request)
             continue
         completed = sum(delivery.status == "delivered" for delivery in own)
-        terminal = all(delivery.status != "in_transit" for delivery in own)
+        terminal = len(own) == request.total_steps and all(
+            delivery.status != "in_transit" for delivery in own
+        )
         status: str = request.status
         message = request.message
         if terminal:
@@ -262,7 +280,8 @@ def cancel(event: EventState, request_id: str) -> EventState:
     if request.status in {"completed", "cancelled", "rejected", "unavailable"}:
         return event
     # Bring already-due departures into the candidate before deciding what is unshipped.
-    event = advance(event)
+    if event.traffic is None:
+        event = advance(event)
     request = _request(event, request_id)
     if request.status == "completed":
         return event

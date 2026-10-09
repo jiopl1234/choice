@@ -184,8 +184,27 @@ def scene_check_catalog(directory: Path, variant: str) -> Path:
 
 def scenario_catalog(directory: Path, scenario: str = "success") -> Path:
     """A legal authored event; all later changes still go through the authority."""
+    if scenario in {"traffic", "weather", "life"}:
+        from ui_life_content import garden_scene, weather_scene
+
+        scene = traffic_scene()
+        if scenario == "weather":
+            scene = weather_scene(scene)
+        elif scenario == "life":
+            scene = garden_scene(scene)
+        path = directory / f"ui-{scenario}.json"
+        path.write_text(json.dumps({"events": [scene]}, ensure_ascii=False), encoding="utf-8")
+        return path
     source = ROOT / "backend" / "choice" / "data" / "ordinary_day.json"
     scene = json.loads(source.read_text(encoding="utf-8"))["events"][0]
+    if scenario in {"social", "social-cancel"}:
+        from ui_social_content import social_scene
+
+        path = directory / "ui-social.json"
+        path.write_text(
+            json.dumps({"events": [social_scene(scene)]}, ensure_ascii=False), encoding="utf-8"
+        )
+        return path
     scene["template_id"] = "ui-lifecycle-scenario"
     scene["title"] = "庭院里的普通下午 · 开发验证"
     if scenario in {"generated", "generation-retry"}:
@@ -217,6 +236,86 @@ def scenario_catalog(directory: Path, scenario: str = "success") -> Path:
     path = directory / "ui-scenario.json"
     path.write_text(json.dumps({"events": [scene]}, ensure_ascii=False), encoding="utf-8")
     return path
+
+
+def traffic_scene() -> dict[str, Any]:
+    """Two independently chosen walks and a later delivery share one narrow path."""
+    return {
+        "template_id": "ui-traffic",
+        "title": "窄通道两边的茶歇 · 开发验证",
+        "description": "两位邻居各有自己的去处，物资配送也要等通道空出来。",
+        "region": "社区小路",
+        "width": 800.0,
+        "height": 500.0,
+        "initial_m": 50.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "npcs": [
+            {
+                "id": identity,
+                "name": name,
+                "role": "来休息的邻居",
+                "x": x,
+                "y": 250.0,
+                "activity": "看看两边的休息处",
+                "color": color,
+                "observable": {"mood": "平静", "detail": "留意通道中的行人。"},
+                "memories": [
+                    {
+                        "id": identity + "-memory",
+                        "kind": "experience",
+                        "text": "今天我来到社区小路，准备去另一边休息。",
+                        "source": identity,
+                        "simulation_time_ms": 0,
+                    }
+                ],
+                "goals": ["按自己的安排去休息"],
+            }
+            for identity, name, x, color in [
+                ("lin", "林", 280.0, "#B97452"),
+                ("chen", "陈", 520.0, "#517DA6"),
+            ]
+        ],
+        "props": [
+            {"id": identity, "kind": "bench", "name": name, "x": x, "y": 250.0, "capacity": 2}
+            for identity, name, x in [
+                ("left-seat", "左边休息处", 280.0),
+                ("right-seat", "右边休息处", 520.0),
+            ]
+        ],
+        "supply_sources": [
+            {
+                "id": "supply",
+                "name": "社区茶水站",
+                "x": 280.0,
+                "y": 250.0,
+                "inventory": {"tea": 3},
+                "dispatch_delay_ms": 500,
+            }
+        ],
+        "capabilities": ["move", "use", "speak", "respond", "delivery"],
+        "modules": [
+            {"name": "movement", "dependencies": []},
+            {"name": "facilities", "dependencies": ["movement"]},
+            {"name": "conversation", "dependencies": ["movement"]},
+            {"name": "delivery", "dependencies": ["movement", "facilities"]},
+            {"name": "traffic", "dependencies": ["movement", "facilities"]},
+        ],
+        "traffic": {
+            "waypoints": [
+                {"id": "left", "x": 280.0, "y": 250.0},
+                {"id": "right", "x": 520.0, "y": 250.0},
+            ],
+            "passages": [{"id": "shared-path", "a": "left", "b": "right", "capacity": 1}],
+            "bindings": {
+                "lin": "left",
+                "chen": "right",
+                "left-seat": "left",
+                "right-seat": "right",
+                "supply": "left",
+            },
+        },
+    }
 
 
 def launch(
@@ -296,6 +395,16 @@ def launch(
                     script = "lifecycle_smoke.gd" if scenario is not None else "ui_smoke.gd"
                     if scenario in {"generated", "generation-retry"}:
                         script = "preparation_smoke.gd"
+                    elif scenario == "traffic":
+                        script = "traffic_smoke.gd"
+                    elif scenario == "weather":
+                        script = "weather_smoke.gd"
+                    elif scenario == "social":
+                        script = "social_smoke.gd"
+                    elif scenario == "social-cancel":
+                        script = "social_cancel_smoke.gd"
+                    elif scenario == "life":
+                        script = "life_smoke.gd"
                     command += ["--script", "res://tests/" + script]
                     if capture is None:
                         command.append("--headless")
@@ -366,7 +475,17 @@ def main() -> int:
     )
     parser.add_argument(
         "--scenario",
-        choices=("success", "failure", "generated", "generation-retry"),
+        choices=(
+            "success",
+            "failure",
+            "generated",
+            "generation-retry",
+            "traffic",
+            "weather",
+            "social",
+            "social-cancel",
+            "life",
+        ),
         help="Run a labeled offline model scenario through the real HTTP authority and UI",
     )
     parser.add_argument("--port", type=int, help="Local service port (default: an available port)")

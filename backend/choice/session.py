@@ -9,8 +9,6 @@ from typing import Any, Literal
 from uuid import uuid4
 
 from choice.ai import AIProviders, ModelResult
-from choice.delivery_execution import advance as advance_deliveries
-from choice.delivery_execution import cancel as cancel_delivery
 from choice.generation import PreparationProgress, PreparationResult
 from choice.interventions import InterventionRuntime
 from choice.models import (
@@ -37,9 +35,22 @@ from choice.preparation_runtime import PreparationRuntime
 from choice.preparation_state import TERMINAL_PREPARATION, cancel_pending, cohort, configured_event
 from choice.scheduling import RuntimeScheduler, SchedulerConfig, cadence, decision_interval_ms
 from choice.settlement import SettlementRuntime
+from choice.social_runtime import advance_social, social_public
 from choice.storage import RequestReceipt, WorldStore
 from choice.templates import EventTemplate
-from choice.world import advance_world, initialize_knowledge
+from choice.world import initialize_knowledge
+from choice.world_systems import (
+    advance_life,
+    advance_physics,
+    can_cancel_intervention,
+    cancel_plan,
+    hold_life,
+    initialize_systems,
+    life_public,
+    listeners_at,
+    refresh_interventions,
+    start_granted_life,
+)
 
 
 class SessionError(Exception):
@@ -68,7 +79,8 @@ class GameSession:
         self.store = store
         self.templates = templates
         self.events = {
-            key: initialize_knowledge(event) for key, event in store.load_events().items()
+            key: initialize_systems(initialize_knowledge(event))
+            for key, event in store.load_events().items()
         }
         self.preparations = store.load_preparations()
         saved_session = store.load_session()
@@ -286,25 +298,32 @@ class GameSession:
         if self.settlement.holds(event.event_id):
             # Clock revisions keep observers responsive while the semantic batch
             # is frozen. Shipping deadlines shift; no catch-up fact is invented.
-            return self.changed_event(
-                candidate,
-                deliveries=[
-                    item.model_copy(
-                        update={
-                            **(
-                                {"held_ms": item.held_ms + elapsed_ms}
-                                if item.picked_up
-                                else {"departed_at_ms": item.departed_at_ms + elapsed_ms}
-                            ),
-                            "arrival_at_ms": item.arrival_at_ms + elapsed_ms,
-                        }
-                    )
-                    if item.status == "in_transit"
-                    else item
-                    for item in candidate.deliveries
-                ],
+            return hold_life(
+                self.changed_event(
+                    candidate,
+                    deliveries=[
+                        item.model_copy(
+                            update={
+                                **(
+                                    {"held_ms": item.held_ms + elapsed_ms}
+                                    if item.picked_up
+                                    else {"departed_at_ms": item.departed_at_ms + elapsed_ms}
+                                ),
+                                "arrival_at_ms": item.arrival_at_ms + elapsed_ms,
+                            }
+                        )
+                        if item.status == "in_transit"
+                        else item
+                        for item in candidate.deliveries
+                    ],
+                ),
+                elapsed_ms,
             )
-        return advance_deliveries(advance_world(candidate, elapsed_ms))
+        updated, motions = advance_physics(event, candidate, elapsed_ms)
+        updated = advance_life(event, updated, motions)
+        updated = advance_social(updated, lambda at, x, y: listeners_at(event, motions, at, x, y))
+        updated = start_granted_life(updated)
+        return refresh_interventions(updated)
 
     def snapshot(self, event_id: str, view: Literal["limited", "full"]) -> EventSnapshot:
         event = self.events.get(event_id)
@@ -325,8 +344,12 @@ class GameSession:
             "supply_sources",
             "facts",
             "archive",
+            "life",
+            "social",
         }
         data = event.model_dump(include=fields)
+        if event.evaluated_fact_version < event.fact_version:
+            data["m"]["pending"] = True
         if view == "full" and event.judgment_reason:
             data["m"]["reason"] = event.judgment_reason
         return EventSnapshot(
@@ -336,18 +359,10 @@ class GameSession:
             session_revision=self.state.revision,
             focus_event_id=self.state.focus_event_id,
             ai_status=self.ai_status,
+            life=life_public(event),
+            social=social_public(event),
             interventions=[
-                item.model_dump(
-                    include={
-                        "request_id",
-                        "status",
-                        "message",
-                        "alternatives",
-                        "completed_steps",
-                        "total_steps",
-                    }
-                )
-                for item in event.interventions
+                self.intervention_response(event, item).model_dump() for item in event.interventions
             ],
             deliveries=[
                 item.model_dump(
@@ -363,6 +378,7 @@ class GameSession:
                         "y",
                         "departed_at_ms",
                         "arrival_at_ms",
+                        "picked_up",
                     }
                 )
                 for item in event.deliveries
@@ -498,7 +514,9 @@ class GameSession:
                 raise SessionError(404, "事件模板不存在。")
             if template.generation is not None:
                 return self.queue_preparation(command, fingerprint)
-            event = configured_event(template, initialize_knowledge(template.instantiate()))
+            event = initialize_systems(
+                configured_event(template, initialize_knowledge(template.instantiate()))
+            )
             events = [
                 self.changed_event(previous, simulation_mode="background")
                 for previous in self.events.values()
@@ -634,8 +652,8 @@ class GameSession:
                 raise ValueError("准备结果不能更改候选或事件的身份。")
             if any(event.template_id == record.template_id for event in self.events.values()):
                 return False
-            event = configured_event(
-                self.templates[record.template_id], initialize_knowledge(prepared)
+            event = initialize_systems(
+                configured_event(self.templates[record.template_id], initialize_knowledge(prepared))
             ).model_copy(update={"preparation_metadata": metadata})
             events = [
                 self.changed_event(previous, simulation_mode="background")
@@ -779,6 +797,16 @@ class GameSession:
                 self.lease_deadline = self.clock() + self.heartbeat_timeout_seconds
             return {"alive": True}
 
+    def intervention_response(
+        self, event: EventState, row: InterventionState
+    ) -> InterventionResponse:
+        return InterventionResponse.model_validate(
+            {
+                **row.model_dump(include=set(InterventionResponse.model_fields)),
+                "can_cancel": not self.state.closed and can_cancel_intervention(event, row),
+            }
+        )
+
     async def intervene(self, event_id: str, command: InterventionCommand) -> InterventionResponse:
         async with self.lock:
             fingerprint = self.request_fingerprint(
@@ -794,9 +822,7 @@ class GameSession:
             )
             if receipt is not None:
                 if row is not None:
-                    return InterventionResponse.model_validate(
-                        row.model_dump(include=set(InterventionResponse.model_fields))
-                    )
+                    return self.intervention_response(event, row)
                 return InterventionResponse(
                     request_id=command.request_id,
                     message="尚未配置管理员模型；此请求没有改变世界。",
@@ -804,7 +830,15 @@ class GameSession:
             self.ensure_open()
             if event.outcome == "failure":
                 raise SessionError(409, "失败归档只供阅读，不能再接受干预。")
-            if not event.supports("delivery"):
+            if not any(
+                event.supports(capability)
+                for capability in (
+                    "delivery",
+                    "transition_weather",
+                    "publish_invitation",
+                    "open_resource_discussion",
+                )
+            ):
                 raise SessionError(409, "此事件未启用配送能力；可观察人物已启用的日常行动。")
             if self.providers.mode == "unconfigured":
                 self.commit(
@@ -832,9 +866,7 @@ class GameSession:
                 "intervention_queued",
                 receipt=RequestReceipt(command.request_id, fingerprint, event_id),
             )
-            return InterventionResponse(
-                request_id=command.request_id, status="queued", message=row.message
-            )
+            return self.intervention_response(candidate, row)
 
     async def cancel_intervention(
         self, event_id: str, intervention_id: str, command: CancelInterventionCommand
@@ -860,7 +892,7 @@ class GameSession:
                 self.ensure_open()
                 if event.outcome == "failure":
                     raise SessionError(409, "失败归档只供阅读，不能再取消或改变事实。")
-                candidate = cancel_delivery(event, intervention_id)
+                candidate = cancel_plan(event, intervention_id)
                 self.commit(
                     [candidate] if candidate != event else [],
                     "intervention_cancelled",
@@ -871,9 +903,7 @@ class GameSession:
                     for item in self.events[event_id].interventions
                     if item.request_id == intervention_id
                 )
-            return InterventionResponse.model_validate(
-                row.model_dump(include=set(InterventionResponse.model_fields))
-            )
+            return self.intervention_response(self.events[event_id], row)
 
     def list_events(self) -> list[dict[str, object]]:
         return [
