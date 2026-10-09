@@ -210,3 +210,98 @@ def test_default_fixture_ignores_live_configuration_and_preserves_existing_repor
     with pytest.raises(ValueError, match="preserve"):
         run_evaluation(CORPUS, tmp_path, case_ids=["ZH04"])
     assert (tmp_path / "report.json").read_bytes() == original
+
+
+@pytest.mark.parametrize("initial_value", [0.0, 20.0])
+def test_early_live_judgment_archive_preserves_history_and_reports_incomplete_construction(
+    tmp_path: Path, initial_value: float
+) -> None:
+    def reply(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        state = json.loads(body["messages"][1]["content"])
+        evidence = [record for member in state["members"] for record in member["memories"]]
+        return httpx.Response(
+            200,
+            json={
+                "model": "early-archive-judge-test",
+                "usage": {"total_tokens": 17},
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "value": initial_value,
+                                    "reason": "初始材料已达到低分归档条件，尚未形成计划对话。",
+                                    "evidence_ids": [evidence[0]["id"]],
+                                    "covered_npc_ids": state["scoring_npc_ids"],
+                                },
+                                ensure_ascii=False,
+                            )
+                        },
+                    }
+                ],
+            },
+        )
+
+    report = run_evaluation(
+        CORPUS,
+        tmp_path,
+        case_ids=["ZH04"],
+        live=True,
+        environ={
+            "CHOICE_AI_MODE": "live",
+            "CHOICE_LLM_API_KEY": "offline-test-key",
+            "CHOICE_LLM_BASE_URL": "https://evaluation.invalid/v1",
+            "CHOICE_LLM_MODEL": "early-archive-judge-test",
+        },
+        live_transport=httpx.MockTransport(reply),
+    )
+    run = report["runs"][0]
+    final = run["snapshots"][-1]["snapshot"]
+    assert final["simulation_mode"] == "stopped"
+    assert final["archive"] is not None
+    assert final["m"]["value"] == initial_value
+    assert final["dialogue_turns"] == []
+    assert run["quality_preconditions"]["planned_dialogue_completed"] is False
+    assert run["status"] == "incomplete"
+    assert run["incomplete_reason"] == "event_stopped"
+    assert {"built", "reflected"} <= set(run["missing_checkpoints"])
+    assert report["status"] == "failures_reported"
+    assert report["comparisons"][0]["incomplete_runs"] == 1
+    assert report["comparisons"][0]["completed_runs"] == 0
+    assert report["comparisons"][0]["failures"] == 1
+    assert report["comparisons"][0]["observed_scores"] == []
+    assert report["comparisons"][0]["observed_orders"] == []
+    assert report["comparisons"][0]["incomplete_observations"][0]["score"] == initial_value
+    saved = json.loads((tmp_path / "report.json").read_text(encoding="utf-8"))
+    assert saved["status"] == "failures_reported"
+
+    # Exercise the actual CLI exit contract using an explicit offline response,
+    # while the run above separately exercises the live role via MockTransport.
+    corpus = json.loads(CORPUS.read_text(encoding="utf-8"))
+    corpus["cases"] = [case for case in corpus["cases"] if case["id"] == "ZH04"]
+    corpus["cases"][0]["fixture"]["initial_value"] = initial_value
+    cli_corpus = tmp_path / "early-archive-corpus.json"
+    cli_corpus.write_text(json.dumps(corpus, ensure_ascii=False), encoding="utf-8")
+    workspace = CORPUS.parents[2]
+    completed = subprocess.run(
+        [
+            sys.executable,
+            str(workspace / "tools/judge_quality.py"),
+            "--corpus",
+            str(cli_corpus),
+            "--case",
+            "ZH04",
+            "--output",
+            str(tmp_path / "cli"),
+        ],
+        cwd=workspace,
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    assert completed.returncode == 1
+    assert json.loads(completed.stdout)["status"] == "failures_reported"
+    cli_report = json.loads((tmp_path / "cli/report.json").read_text(encoding="utf-8"))
+    assert cli_report["runs"][0]["status"] == "incomplete"

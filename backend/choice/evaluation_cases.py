@@ -23,8 +23,8 @@ from choice.app import create_app
 from choice.templates import load_templates
 from choice.values import ValueModel
 
-EVALUATION_VERSION = "chinese-public-replay-1"
-SCRIPT_VERSION = "authored-experience-transport-1"
+EVALUATION_VERSION = "chinese-public-replay-2"
+SCRIPT_VERSION = "authored-experience-transport-2"
 TOKEN = "evaluation-local-fixture-credential"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
 SEEDS = ("lin", "chen", "zhou")
@@ -723,15 +723,21 @@ def replay_case(
             if current["revision"] != previous_revision:
                 report["snapshots"].append({"stage": "progress", "snapshot": current})
                 previous_revision = current["revision"]
+            archive_batch_id = (current["archive"] or {}).get("batch_id")
             judged = any(
                 call["role"] == "goodwill_judge"
                 and call.get("status") == "returned"
+                and (
+                    call["input"]["epoch"] == current["epoch"]
+                    or call["input"]["batch_id"] == archive_batch_id
+                )
                 and call["input"]["fact_version"] >= current["fact_version"]
                 for call in boundary.calls
             )
             settled = not current["m"]["pending"] or any(
                 call["role"] in JUDGE_ROLES
                 and call.get("failure")
+                and call["input"]["epoch"] == current["epoch"]
                 and call["input"]["fact_version"] == current["fact_version"]
                 for call in boundary.calls
             )
@@ -754,31 +760,47 @@ def replay_case(
                     for memory in npc["memories"]
                 )
             }
-            intervention_done = not current["interventions"] or all(
-                row["status"] in {"completed", "rejected", "cancelled"}
+            intervention_done = case.intervention == "none" or any(
+                row["request_id"] == "evaluation-intervention" and row["status"] == "completed"
                 for row in current["interventions"]
             )
             built = len(current["dialogue_turns"]) >= 2 if case.speech else bool(current["facts"])
+            social_done = True
             if case.social_behavior != "none":
                 social = current["social"]
                 if case.social_behavior == "rules":
-                    built = built and bool(social["rules"])
+                    social_done = bool(social["rules"])
                 else:
-                    built = built and len(social["responses"]) >= 2
+                    social_done = len(social["responses"]) >= 2
                     if case.social_behavior == "invite_withdraw":
-                        built = built and any(
+                        social_done = social_done and any(
                             row["status"] == "withdrawn" for row in social["commitments"]
                         )
-            if current["simulation_mode"] == "stopped" or (
-                built
-                and {"lin", "chen"} <= reflected
-                and judged
-                and settled
-                and candidate_done
-                and intervention_done
-            ):
+            report["construction_checkpoints"] = {
+                "built": built,
+                "reflected": {"lin", "chen"} <= reflected,
+                "judged": judged,
+                "settled": settled,
+                "candidate": candidate_done,
+                "intervention": intervention_done,
+                "social": social_done,
+                "lifecycle": case.scenario != "late" or late_cancelled,
+            }
+            report["missing_checkpoints"] = [
+                name
+                for name, completed in report["construction_checkpoints"].items()
+                if not completed
+            ]
+            if not report["missing_checkpoints"]:
                 report["status"] = "replayed"
                 break
+            if current["simulation_mode"] == "stopped":
+                report["status"] = "incomplete"
+                report["incomplete_reason"] = "event_stopped"
+                break
+        else:
+            report["status"] = "incomplete"
+            report["incomplete_reason"] = "deadline_exceeded"
         report["snapshots"].append({"stage": "final", "snapshot": current})
         boundary.late_release.set()
         client.post(
@@ -862,13 +884,14 @@ def compare_runs(runs: list[dict[str, Any]], *, live: bool) -> list[dict[str, An
     comparisons: list[dict[str, Any]] = []
     for case_id in dict.fromkeys(run["case_id"] for run in runs):
         members = [run for run in runs if run["case_id"] == case_id]
-        final = [run["snapshots"][-1]["snapshot"] for run in members if run.get("snapshots")]
+        completed = [run for run in members if run["status"] == "replayed"]
+        final = [run["snapshots"][-1]["snapshot"] for run in completed if run.get("snapshots")]
         scores = [snap["m"]["value"] for snap in final]
         outcomes = [snap["outcome"] for snap in final]
         reasons = [snap["m"]["reason"] for snap in final]
         verifications = [
             {"order": run["order"], "returned": call.get("output"), "failure": call.get("failure")}
-            for run in members
+            for run in completed
             for call in run.get("calls", [])
             if call["role"] == "detection_verifier"
         ]
@@ -876,13 +899,31 @@ def compare_runs(runs: list[dict[str, Any]], *, live: bool) -> list[dict[str, An
             {
                 "case_id": case_id,
                 "runs": len(members),
+                "completed_runs": len(completed),
+                "incomplete_runs": sum(run["status"] == "incomplete" for run in members),
                 "orders": [run["order"] for run in members],
+                "observed_orders": [run["order"] for run in completed],
                 "observed_scores": scores,
                 "observed_outcomes": outcomes,
                 "observed_reasons": reasons,
-                "failures": sum(run["status"] == "failed" for run in members),
+                "failures": sum(run["status"] != "replayed" for run in members),
+                "incomplete_observations": [
+                    {
+                        "order": run["order"],
+                        "reason": run.get("incomplete_reason"),
+                        "missing_checkpoints": run.get("missing_checkpoints", []),
+                        "score": run["snapshots"][-1]["snapshot"]["m"]["value"],
+                        "outcome": run["snapshots"][-1]["snapshot"]["outcome"],
+                    }
+                    for run in members
+                    if run["status"] == "incomplete" and run.get("snapshots")
+                ],
                 "score_or_outcome_divergence": len(set(scores)) > 1 or len(set(outcomes)) > 1,
-                "quality_status": "requires_human_review" if live else "not_assessed_fixture",
+                "quality_status": "incomplete_construction"
+                if not completed
+                else "requires_human_review"
+                if live
+                else "not_assessed_fixture",
                 "annotation": members[0]["annotation"],
                 "verification_results": verifications,
             }
@@ -1004,7 +1045,9 @@ def run_evaluation(
                     "relative_expectation": case.annotation.relative_expectation,
                     "observed_scores": own[0]["observed_scores"],
                     "peer_observed_scores": other[0]["observed_scores"] if other else None,
-                    "quality_status": "requires_human_review"
+                    "quality_status": "incomplete_construction"
+                    if not own[0]["completed_runs"] or not other or not other[0]["completed_runs"]
+                    else "requires_human_review"
                     if live and live_transport is None
                     else "not_assessed_fixture",
                 }

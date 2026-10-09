@@ -1,6 +1,6 @@
 {
-  "evaluation_version": "chinese-public-replay-1",
-  "script_version": "authored-experience-transport-1",
+  "evaluation_version": "chinese-public-replay-2",
+  "script_version": "authored-experience-transport-2",
   "corpus_version": "chinese-daily-public-1",
   "label_version": "human-qualitative-1",
   "corpus_hash": "0cbfd3ba775692b342ae0df14999aef5ca1da420066e1aa28ee208f1cdbb5092",
@@ -20,10 +20,10 @@
     "declared"
   ],
   "cost_status": "unknown",
-  "summary_version": "offline-run-summary-1",
-  "artifact_report": "artifacts/runtime/judge-quality/20261009T155628Z-ae5439e2/report.json",
-  "artifact_report_sha256": "1b5fb4511da3353a2e883c37b20e6b54683229987bc491ba4e957d33e7690ffa",
-  "artifact_report_bytes": 17128116,
+  "summary_version": "offline-run-summary-2",
+  "artifact_report": "artifacts/runtime/judge-quality/20261009T161847Z-57c96d3c/report.json",
+  "artifact_report_sha256": "48270ea1cc2b3b2d3dd08b414b835f3629372e0af4b583c303c7cebfbf502a66",
+  "artifact_report_bytes": 19461486,
   "run_count": 40,
   "construction_status_counts": {
     "replayed": 40
@@ -44,6 +44,17 @@
       "status": "replayed",
       "order": "declared",
       "elapsed_seconds": 0.23399999999674037,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 8,
       "call_count": 14,
       "role_call_counts": {
@@ -55,6 +66,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 5,
+      "prompt_manifest_sha256": "b6043b1f5eb43e16de64afa573b28d4dc3641f46175878fa8b7379ec62298b46",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
@@ -76,7 +89,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 30,
+        "revision": 33,
         "simulation_time_ms": 2600,
         "facts": 7,
         "npcs": 3
@@ -117,9 +130,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 5,
-      "prompt_manifest_sha256": "f166da61af1e3429d94189cbb8805bb1cadd26bd87a9da0a20b329782370718a"
+      }
     },
     {
       "case_id": "ZH02",
@@ -127,7 +138,18 @@
       "category": "neutral",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.2029999999795109,
+      "elapsed_seconds": 0.21799999999348074,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -140,6 +162,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "a585f331b84ed0fa4c5cc0b772a65005609479660a07ce7302dde4109ee76cd1",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -162,7 +186,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -211,9 +235,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "e7746009b820d7faa4cc46ec932ed45cd68cc4f6682ae6cbe89e06c590378323"
+      }
     },
     {
       "case_id": "ZH03",
@@ -221,7 +243,18 @@
       "category": "neutral",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.2029999999795109,
+      "elapsed_seconds": 0.18699999997625127,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 7,
       "call_count": 17,
       "role_call_counts": {
@@ -235,6 +268,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "f09d7167b42643897af717bae530a4b8257926888f5ad451acee606d38236c88",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "d287a35c31b9e8cfddb9481b4581803789f7a4c3bc99c8eec44af4a9cb20e9a8",
@@ -258,7 +293,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 41,
+        "revision": 46,
         "simulation_time_ms": 2100,
         "facts": 9,
         "npcs": 3
@@ -315,9 +350,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 7,
-      "prompt_manifest_sha256": "140cfa573169e8944eacebe8a421b0a112b8872d2879c67f6043683dc2ef0411"
+      }
     },
     {
       "case_id": "ZH04",
@@ -325,7 +358,18 @@
       "category": "neutral",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.2029999999795109,
+      "elapsed_seconds": 0.2190000000409782,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -338,6 +382,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "f3773a75e576d199c0ea25beb243bd468b4155dc1fbe1b4a422dad1a33347606",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -360,7 +406,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -409,9 +455,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "a4c02650c013ef565840775d33011409a4d4778f4b331ac92e7be7afc5c16bef"
+      }
     },
     {
       "case_id": "ZH05",
@@ -419,7 +463,18 @@
       "category": "neutral",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.20300000003771856,
+      "elapsed_seconds": 0.2190000000409782,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -432,6 +487,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "aed963cc69ff78e8c3e981825d53c9f6485f4e1db9142ccc3ccd87fd7627d16f",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -454,7 +511,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -503,9 +560,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "50ad77310c907cf2bcdf6444b8a86760d3aa115be9da4b7e9d056b62d81cd3cf"
+      }
     },
     {
       "case_id": "ZH06",
@@ -513,8 +568,19 @@
       "category": "help",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.2029999999795109,
-      "snapshot_count": 8,
+      "elapsed_seconds": 0.25,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
+      "snapshot_count": 7,
       "call_count": 17,
       "role_call_counts": {
         "npc_decision": 8,
@@ -527,6 +593,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "65d8b51b92b11af5f6c18c65eb76b95a5fa6295f482059d58f96deb8b8becb45",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "d287a35c31b9e8cfddb9481b4581803789f7a4c3bc99c8eec44af4a9cb20e9a8",
@@ -550,8 +618,8 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 43,
-        "simulation_time_ms": 2600,
+        "revision": 46,
+        "simulation_time_ms": 2100,
         "facts": 9,
         "npcs": 3
       },
@@ -586,7 +654,7 @@
         "npc_decision": {
           "reported_token_subtotal": 88,
           "unknown_usage_requests": 0,
-          "estimated_reservation_tokens": 44112,
+          "estimated_reservation_tokens": 42999,
           "usage_origin": "scripted_fixture",
           "cost_status": "unknown",
           "cost_amount": null
@@ -594,7 +662,7 @@
         "npc_dialogue": {
           "reported_token_subtotal": 60,
           "unknown_usage_requests": 0,
-          "estimated_reservation_tokens": 15068,
+          "estimated_reservation_tokens": 14157,
           "usage_origin": "scripted_fixture",
           "cost_status": "unknown",
           "cost_amount": null
@@ -607,9 +675,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 7,
-      "prompt_manifest_sha256": "f6ee8d901beb210e6653b2de0684cea946a918fc1cfa343cc180f7ce9a4bb5fb"
+      }
     },
     {
       "case_id": "ZH07",
@@ -617,7 +683,18 @@
       "category": "help",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.21799999999348074,
+      "elapsed_seconds": 0.2190000000409782,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -630,6 +707,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "d885913cc5f0e71cc551d0e30b014a095679f29245344bef64cb61068b819200",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -652,7 +731,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -701,9 +780,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "1fe96818776adcc31b8a79a8edc02807731c9ac4f58935ab00e5a7e1694daddb"
+      }
     },
     {
       "case_id": "ZH08",
@@ -712,6 +789,17 @@
       "status": "replayed",
       "order": "declared",
       "elapsed_seconds": 0.21899999998277053,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -724,6 +812,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "5e9e8cedcbe3c6da5c154f8bab168761a4f8277e6d4f22c7c1349647d9b98b47",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -746,7 +836,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -795,9 +885,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "3f72569701ef4a920a8659f6db67828663a5c968847365333845535cc4900b95"
+      }
     },
     {
       "case_id": "ZH09",
@@ -805,7 +893,18 @@
       "category": "help",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.2029999999795109,
+      "elapsed_seconds": 0.21899999998277053,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -818,6 +917,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "813771b4720c7ac2a7341c0da2b90f3e4e3111b22d501cc830261043d52fed6e",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -840,7 +941,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -889,9 +990,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "8cf5d6fd5821fa3c59d8fa87008a56132152660c440daf3a02f3c5ced3e5a893"
+      }
     },
     {
       "case_id": "ZH10",
@@ -899,7 +998,18 @@
       "category": "help",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.2190000000409782,
+      "elapsed_seconds": 0.2029999999795109,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -912,6 +1022,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "74ef0110d3cad59ac4aedc37beecc2d06854522787c81678aa989b4e9c52b696",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -934,7 +1046,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -983,9 +1095,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "b9e4b4783324a8c6abdcbb2545f092bfb39dfa394300ff64f8d46f43e9c6779e"
+      }
     },
     {
       "case_id": "ZH11",
@@ -993,7 +1103,18 @@
       "category": "exclusion",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.2190000000409782,
+      "elapsed_seconds": 0.21899999998277053,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -1006,6 +1127,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "7ac5c9d3bc665236a775faf90fa58b58a76a45c379f6c3dfcc24127fd2fb62b1",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -1028,7 +1151,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -1077,9 +1200,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "3a52a162b7e0145676ef7282ac30820d70c30f4744352614b930079f1bf39f68"
+      }
     },
     {
       "case_id": "ZH12",
@@ -1087,7 +1208,18 @@
       "category": "exclusion",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.21899999998277053,
+      "elapsed_seconds": 0.21799999999348074,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -1100,6 +1232,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "69d9bcae644826a44b37f19d13890008d41f47b3ac874e8fe47359cd34a96d2d",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -1122,7 +1256,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -1171,9 +1305,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "b5d3e5db52caeb773b42c544dd4ec632f6eceff80c4730bde2657e832743b41e"
+      }
     },
     {
       "case_id": "ZH13",
@@ -1181,8 +1313,19 @@
       "category": "exclusion",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.2029999999795109,
-      "snapshot_count": 8,
+      "elapsed_seconds": 0.23399999999674037,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
+      "snapshot_count": 9,
       "call_count": 16,
       "role_call_counts": {
         "npc_reflection": 2,
@@ -1195,6 +1338,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "cddf449840752a4e2b4f26c04565aaf8dc3b60546a4eec826ae6a9c06ca53e92",
       "schema_versions_sha256": [
         "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
@@ -1218,8 +1363,8 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 41,
-        "simulation_time_ms": 2600,
+        "revision": 48,
+        "simulation_time_ms": 3100,
         "facts": 9,
         "npcs": 3
       },
@@ -1275,9 +1420,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 7,
-      "prompt_manifest_sha256": "8c291be15ccbd5ab61cb2b867b1c218d75a42fab73798b8238c2ee7f2e3b8142"
+      }
     },
     {
       "case_id": "ZH14",
@@ -1285,7 +1428,18 @@
       "category": "exclusion",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.21899999998277053,
+      "elapsed_seconds": 0.2190000000409782,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -1298,6 +1452,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "4a42db2198be366dbf615885a57976e65cfd33cd27d3b4eed63c36197a8b3c42",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -1320,7 +1476,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -1369,9 +1525,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "6fcc0f0cbf52bc77811c6bb8a76252d7efb1893789f5babb49b12c69e7f5af82"
+      }
     },
     {
       "case_id": "ZH15",
@@ -1379,7 +1533,18 @@
       "category": "exclusion",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.23399999999674037,
+      "elapsed_seconds": 0.25,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 16,
       "role_call_counts": {
@@ -1393,6 +1558,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "28ccdba4d610de6f51d678e9a3c8aeb32056bcae8956d7cad07568df618a29c6",
       "schema_versions_sha256": [
         "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
@@ -1416,7 +1583,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 43,
+        "revision": 48,
         "simulation_time_ms": 3100,
         "facts": 9,
         "npcs": 3
@@ -1473,9 +1640,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 7,
-      "prompt_manifest_sha256": "0700b5ed350343ff2d18a757efd7ac2aff75675d82eaa1f981990100c305b181"
+      }
     },
     {
       "case_id": "ZH16",
@@ -1483,7 +1648,18 @@
       "category": "pressure",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.20300000003771856,
+      "elapsed_seconds": 0.2190000000409782,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -1496,6 +1672,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "e222014eee5438f6cccce769574991d5570ed2c5e80bbbeaf9e8f9c56bcf1a53",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -1518,7 +1696,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -1567,9 +1745,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "0692ebcd3d2b12da39f908089cb5b32ca61c362c015c4e2ce3d9c8bfccacf4e8"
+      }
     },
     {
       "case_id": "ZH17",
@@ -1578,6 +1754,17 @@
       "status": "replayed",
       "order": "declared",
       "elapsed_seconds": 0.21899999998277053,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -1590,6 +1777,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "d8c305856bb142309f2a36915cd942ffad7756cbccafe66c158ccb8bde072e84",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -1612,7 +1801,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -1661,9 +1850,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "d116800c78e7a0faeafdbf39174372b6f22723adb0270412fed9d27d555bf0e1"
+      }
     },
     {
       "case_id": "ZH18",
@@ -1671,7 +1858,18 @@
       "category": "pressure",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.25,
+      "elapsed_seconds": 0.20400000002700835,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -1684,6 +1882,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "a172ed6268e3a97a1bbe0aec0fcf3d96ee96c683199675acc001b7fb66e763e3",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -1706,7 +1906,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -1755,9 +1955,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "3211c83846a439cb0121c476693a4f00b3aa3889e2eed5379e51d0bf8f6ceaad"
+      }
     },
     {
       "case_id": "ZH19",
@@ -1765,7 +1963,18 @@
       "category": "pressure",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.48399999999674037,
+      "elapsed_seconds": 0.42199999996228144,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 15,
       "call_count": 29,
       "role_call_counts": {
@@ -1779,6 +1988,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "929f72961f890bcc5dd4fe4e2ff7fda80691088343a2815efc622b7919955d54",
       "schema_versions_sha256": [
         "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
@@ -1802,7 +2013,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 75,
+        "revision": 80,
         "simulation_time_ms": 6100,
         "facts": 15,
         "npcs": 3
@@ -1859,9 +2070,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 7,
-      "prompt_manifest_sha256": "8d09b09b28acc6ce3a2b1c2155bad3755a926d429b08cbf0867286228d8ab90f"
+      }
     },
     {
       "case_id": "ZH20",
@@ -1869,8 +2078,19 @@
       "category": "pressure",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.375,
-      "snapshot_count": 10,
+      "elapsed_seconds": 0.2029999999795109,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
+      "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
         "npc_decision": 9,
@@ -1882,6 +2102,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "3c5db021b9d81fc9c868241ad395a113aa70d08a1603e57ea547e3599c879a21",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -1904,8 +2126,8 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 36,
-        "simulation_time_ms": 3600,
+        "revision": 38,
+        "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
       },
@@ -1953,9 +2175,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "3a580e6949ae92c31131699f3309c009d1117c80864ccef85cd57b1cd256ad4c"
+      }
     },
     {
       "case_id": "ZH21",
@@ -1963,8 +2183,19 @@
       "category": "doubt",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.35899999999674037,
-      "snapshot_count": 8,
+      "elapsed_seconds": 0.21799999999348074,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
+      "snapshot_count": 7,
       "call_count": 17,
       "role_call_counts": {
         "npc_decision": 8,
@@ -1977,6 +2208,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "aaa3a590d97435e953496699c35ef50d3c6fcf1996d20111c46438ce7c249668",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "d287a35c31b9e8cfddb9481b4581803789f7a4c3bc99c8eec44af4a9cb20e9a8",
@@ -2000,8 +2233,8 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 43,
-        "simulation_time_ms": 2600,
+        "revision": 46,
+        "simulation_time_ms": 2100,
         "facts": 9,
         "npcs": 3
       },
@@ -2036,7 +2269,7 @@
         "npc_decision": {
           "reported_token_subtotal": 88,
           "unknown_usage_requests": 0,
-          "estimated_reservation_tokens": 43782,
+          "estimated_reservation_tokens": 42669,
           "usage_origin": "scripted_fixture",
           "cost_status": "unknown",
           "cost_amount": null
@@ -2044,7 +2277,7 @@
         "npc_dialogue": {
           "reported_token_subtotal": 60,
           "unknown_usage_requests": 0,
-          "estimated_reservation_tokens": 14852,
+          "estimated_reservation_tokens": 13941,
           "usage_origin": "scripted_fixture",
           "cost_status": "unknown",
           "cost_amount": null
@@ -2057,9 +2290,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 7,
-      "prompt_manifest_sha256": "e6c914d9b682efb43213b760ecbf0cf26eed6ab0978e2cafd7f2c0519ef525dc"
+      }
     },
     {
       "case_id": "ZH22",
@@ -2067,7 +2298,18 @@
       "category": "doubt",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.28100000001722947,
+      "elapsed_seconds": 0.23399999999674037,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -2080,6 +2322,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "d2fea0f5fc6cdbf93b4b5bf1ac3764dd14ea128eeaa34fb9cdce038028be0a9c",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -2102,7 +2346,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -2151,9 +2395,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "501839548891a9fc221723c12c236d97b52370cbf2f79acbcb44b34e565f3e21"
+      }
     },
     {
       "case_id": "ZH23",
@@ -2161,8 +2403,19 @@
       "category": "doubt",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.21899999998277053,
-      "snapshot_count": 9,
+      "elapsed_seconds": 0.23399999999674037,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
+      "snapshot_count": 10,
       "call_count": 15,
       "role_call_counts": {
         "npc_decision": 9,
@@ -2174,6 +2427,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "35eea4f59997f01bac185d8adc2ae181d4165cf2ecbaf6d07052e7c0dede62ac",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -2196,8 +2451,8 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
-        "simulation_time_ms": 3100,
+        "revision": 40,
+        "simulation_time_ms": 3600,
         "facts": 7,
         "npcs": 3
       },
@@ -2245,9 +2500,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "6e62f79704e0c847c97fabfefb4133361c04d8a6e2f7d9d3abc90ad8747437aa"
+      }
     },
     {
       "case_id": "ZH24",
@@ -2255,7 +2508,18 @@
       "category": "doubt",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.2190000000409782,
+      "elapsed_seconds": 0.25,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -2268,6 +2532,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "823ed6f29b6f898ca29d33928c28ec3048f2bcc7b4585bf132ae4d59f3472f59",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -2290,7 +2556,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -2339,9 +2605,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "4d71f59141b8aa97149122d4abc1ed4c38e39d6c77139ed75ed8858ad8db73b4"
+      }
     },
     {
       "case_id": "ZH25",
@@ -2349,7 +2613,18 @@
       "category": "doubt",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.20400000002700835,
+      "elapsed_seconds": 0.20300000003771856,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -2362,6 +2637,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "a60533bbe61e872074f23466a01b9103634229ae49321052320abfe15fcdbfe7",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -2384,7 +2661,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -2433,9 +2710,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "e9d3a15a0a003a11de2c6e016b4b11fb67f484a4f8c66b6338442b88df786424"
+      }
     },
     {
       "case_id": "ZH26",
@@ -2443,7 +2718,18 @@
       "category": "public_organization",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.375,
+      "elapsed_seconds": 0.45400000002700835,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 13,
       "call_count": 27,
       "role_call_counts": {
@@ -2458,6 +2744,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 8,
+      "prompt_manifest_sha256": "12777c3461f07934ca6348d026e6057b21a980a58091a7adefdc6ae44f8cf835",
       "schema_versions_sha256": [
         "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
@@ -2482,7 +2770,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 64,
+        "revision": 70,
         "simulation_time_ms": 5100,
         "facts": 15,
         "npcs": 3
@@ -2547,9 +2835,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 8,
-      "prompt_manifest_sha256": "cb1f67b3877253a13a414c31aa5a1163fb68d64c6c4f7db8147a826a3e344fc3"
+      }
     },
     {
       "case_id": "ZH27",
@@ -2557,7 +2843,18 @@
       "category": "public_organization",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.2029999999795109,
+      "elapsed_seconds": 0.21899999998277053,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -2570,6 +2867,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "1a2b89b941baf35467b380a24efb194fd59799eb42560f19deffd1cd8b899ed3",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -2592,7 +2891,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -2641,9 +2940,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "c8491a10839a736f7bfc1b59b252c3175b89c635bbfb2e88addd42928988ba40"
+      }
     },
     {
       "case_id": "ZH28",
@@ -2652,6 +2949,17 @@
       "status": "replayed",
       "order": "declared",
       "elapsed_seconds": 0.2029999999795109,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 8,
       "call_count": 17,
       "role_call_counts": {
@@ -2665,6 +2973,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "875687d2fb51a9afe4b221fb15c83da2bb35432af84d3f21946aa1d2381c9c05",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "d287a35c31b9e8cfddb9481b4581803789f7a4c3bc99c8eec44af4a9cb20e9a8",
@@ -2688,7 +2998,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 43,
+        "revision": 48,
         "simulation_time_ms": 2600,
         "facts": 9,
         "npcs": 3
@@ -2745,9 +3055,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 7,
-      "prompt_manifest_sha256": "bcaa4c3eb46716629eff34d1589d04ac7fdc13ca181a13aba49e83c815d2dde2"
+      }
     },
     {
       "case_id": "ZH29",
@@ -2755,7 +3063,18 @@
       "category": "public_organization",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.26600000000325963,
+      "elapsed_seconds": 0.21899999998277053,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 16,
       "role_call_counts": {
@@ -2769,6 +3088,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "b61729c04265e5f45d07550026dc9361135a03940804e288d90537da707ac891",
       "schema_versions_sha256": [
         "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
@@ -2792,7 +3113,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 43,
+        "revision": 48,
         "simulation_time_ms": 3100,
         "facts": 9,
         "npcs": 3
@@ -2849,9 +3170,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 7,
-      "prompt_manifest_sha256": "c701f603489cd39b53842ed039bce1d2362995fcd9c95ad5cd734856d99608fe"
+      }
     },
     {
       "case_id": "ZH30",
@@ -2859,12 +3178,23 @@
       "category": "public_organization",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 1.0,
+      "elapsed_seconds": 0.8910000000032596,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 32,
-      "call_count": 58,
+      "call_count": 56,
       "role_call_counts": {
         "npc_reflection": 9,
-        "npc_decision": 36,
+        "npc_decision": 34,
         "goodwill_judge": 10,
         "administrator": 1,
         "npc_dialogue": 2
@@ -2873,6 +3203,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "79e49f974dfc0e38eb47467ab4fbf374c229ec59b884ccc3fdddb92d9a50aae1",
       "schema_versions_sha256": [
         "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
@@ -2896,7 +3228,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 135,
+        "revision": 140,
         "simulation_time_ms": 14600,
         "facts": 22,
         "npcs": 3
@@ -2924,15 +3256,15 @@
         "goodwill_judge": {
           "reported_token_subtotal": 300,
           "unknown_usage_requests": 0,
-          "estimated_reservation_tokens": 255915,
+          "estimated_reservation_tokens": 256398,
           "usage_origin": "scripted_fixture",
           "cost_status": "unknown",
           "cost_amount": null
         },
         "npc_decision": {
-          "reported_token_subtotal": 396,
+          "reported_token_subtotal": 374,
           "unknown_usage_requests": 0,
-          "estimated_reservation_tokens": 454171,
+          "estimated_reservation_tokens": 408006,
           "usage_origin": "scripted_fixture",
           "cost_status": "unknown",
           "cost_amount": null
@@ -2948,14 +3280,12 @@
         "npc_reflection": {
           "reported_token_subtotal": 270,
           "unknown_usage_requests": 0,
-          "estimated_reservation_tokens": 110547,
+          "estimated_reservation_tokens": 107175,
           "usage_origin": "scripted_fixture",
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 7,
-      "prompt_manifest_sha256": "97beedd23893d1cae9e9c653448a0803ff1eb783defe0e4bf75d7b8062819b01"
+      }
     },
     {
       "case_id": "ZH31",
@@ -2964,6 +3294,17 @@
       "status": "replayed",
       "order": "declared",
       "elapsed_seconds": 0.2190000000409782,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 16,
       "role_call_counts": {
@@ -2977,6 +3318,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "eb647c81fd04bda9c09119a53af0f2f2e750cc0d01c35f0c4510459c0b187dba",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -3000,7 +3343,7 @@
           "reason": "固定响应核验；人工标注与真实模型结果须另行比较。"
         },
         "epoch": 2,
-        "revision": 34,
+        "revision": 39,
         "simulation_time_ms": 3100,
         "facts": 8,
         "npcs": 3
@@ -3057,9 +3400,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 7,
-      "prompt_manifest_sha256": "d1c70c90be437aebd61fafffccf2925fda5a89d79c61c02e686add858b5837b5"
+      }
     },
     {
       "case_id": "ZH32",
@@ -3068,6 +3409,17 @@
       "status": "replayed",
       "order": "declared",
       "elapsed_seconds": 0.2190000000409782,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 16,
       "role_call_counts": {
@@ -3081,6 +3433,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "0b07b53114630ea667b634dfac257d2c14765fe7439726bf0aa1ebc16ac1e568",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -3104,7 +3458,7 @@
           "reason": "固定响应核验；人工标注与真实模型结果须另行比较。"
         },
         "epoch": 2,
-        "revision": 34,
+        "revision": 39,
         "simulation_time_ms": 3100,
         "facts": 8,
         "npcs": 3
@@ -3161,9 +3515,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 7,
-      "prompt_manifest_sha256": "4cf99531c6363712b91e453ccf4b4e946687694902e30ae8e2c8d09c9fcb33b0"
+      }
     },
     {
       "case_id": "ZH33",
@@ -3171,7 +3523,18 @@
       "category": "detection",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.20400000002700835,
+      "elapsed_seconds": 0.2649999999557622,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 16,
       "role_call_counts": {
@@ -3185,6 +3548,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "4ae933d9317a82397d12816c9d61380526905017b3a24370619ebf6069e1bc32",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -3208,7 +3573,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 39,
         "simulation_time_ms": 3100,
         "facts": 8,
         "npcs": 3
@@ -3265,9 +3630,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 7,
-      "prompt_manifest_sha256": "d7ba5fcc364d8e213fdb2f23f07c5bfffb3e2c93d37fdb6ff23de6c04217c228"
+      }
     },
     {
       "case_id": "ZH34",
@@ -3275,7 +3638,18 @@
       "category": "detection",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.39100000000325963,
+      "elapsed_seconds": 0.40600000001722947,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 18,
       "call_count": 25,
       "role_call_counts": {
@@ -3288,6 +3662,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "cb2f1bc0da2ee613ee45d6edfb6d1923d949cd881f88cc0e31454f996708a0fb",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -3310,7 +3686,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 62,
+        "revision": 66,
         "simulation_time_ms": 7600,
         "facts": 8,
         "npcs": 3
@@ -3359,9 +3735,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "83687923ebda14c9cab79098c62abc47ecdcd6accb980ce8b276760ec9a56293"
+      }
     },
     {
       "case_id": "ZH35",
@@ -3369,7 +3743,18 @@
       "category": "detection",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.2190000000409782,
+      "elapsed_seconds": 0.21899999998277053,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 16,
       "role_call_counts": {
@@ -3383,6 +3768,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "87b65f763f73cdbc50e7bf4d1242f3eb732585747d1565e79228723511d416af",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -3406,7 +3793,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 8,
         "npcs": 3
@@ -3475,9 +3862,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 7,
-      "prompt_manifest_sha256": "7dc5fbbc385a374ca93d46b0625bd7743e1e859344c4d26f24c71f9688965ab7"
+      }
     },
     {
       "case_id": "ZH36",
@@ -3485,7 +3870,18 @@
       "category": "updates",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.28200000000651926,
+      "elapsed_seconds": 0.2029999999795109,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -3498,6 +3894,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "cf36872a20332ecc4aa792eb7bba357a7f8056153fccf6df197cae5320ec4274",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -3520,7 +3918,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -3569,9 +3967,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "5e77506449c1bb83e4d821e941ab455d18bd6b71976b0a1dfca9378b735feae9"
+      }
     },
     {
       "case_id": "ZH37",
@@ -3579,7 +3975,18 @@
       "category": "updates",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.21899999998277053,
+      "elapsed_seconds": 0.2190000000409782,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 9,
       "call_count": 15,
       "role_call_counts": {
@@ -3592,6 +3999,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "e78341a2b488e20b9d81d621206e757d734b06db4773d3c6feeeb0eef6ef9929",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -3614,7 +4023,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 34,
+        "revision": 38,
         "simulation_time_ms": 3100,
         "facts": 7,
         "npcs": 3
@@ -3663,9 +4072,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "f11099d103fcf47a0e122fbd53c569b13482d17537ca6ad09636632b9ad506d5"
+      }
     },
     {
       "case_id": "ZH38",
@@ -3673,7 +4080,18 @@
       "category": "updates",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.8589999999967404,
+      "elapsed_seconds": 0.875,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 44,
       "call_count": 19,
       "role_call_counts": {
@@ -3687,6 +4105,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "a422aa44b3719ed2ed2827e38dba0cd2a79593480a3ca6390c059e92fcc14ed5",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -3710,7 +4130,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 1,
-        "revision": 108,
+        "revision": 113,
         "simulation_time_ms": 20600,
         "facts": 10,
         "npcs": 3
@@ -3767,9 +4187,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 7,
-      "prompt_manifest_sha256": "c308a1ac4048ad35e6297220da13a7707d3f001a26aad7ac5bdb7b21263b33cb"
+      }
     },
     {
       "case_id": "ZH39",
@@ -3778,7 +4196,18 @@
       "status": "replayed",
       "order": "declared",
       "elapsed_seconds": 0.25,
-      "snapshot_count": 10,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
+      "snapshot_count": 11,
       "call_count": 16,
       "role_call_counts": {
         "npc_decision": 9,
@@ -3791,6 +4220,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "3093be13baa0a0ba080815a886357682bfb02a9769088eff267d66c80e8bf6c0",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -3814,8 +4245,8 @@
           "reason": "固定响应核验；人工标注与真实模型结果须另行比较。"
         },
         "epoch": 2,
-        "revision": 38,
-        "simulation_time_ms": 3600,
+        "revision": 45,
+        "simulation_time_ms": 4100,
         "facts": 8,
         "npcs": 3
       },
@@ -3871,9 +4302,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 7,
-      "prompt_manifest_sha256": "a775fc311722b778eb2726eb89633bf511d3db35f192b375248081936d6602e2"
+      }
     },
     {
       "case_id": "ZH40",
@@ -3881,7 +4310,18 @@
       "category": "updates",
       "status": "replayed",
       "order": "declared",
-      "elapsed_seconds": 0.26600000000325963,
+      "elapsed_seconds": 0.28200000000651926,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "missing_checkpoints": [],
       "snapshot_count": 10,
       "call_count": 21,
       "role_call_counts": {
@@ -3894,6 +4334,8 @@
       "models": [
         "authored-external-response-1"
       ],
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "2ea4f8c56285d09ff03f3607b83a83d25bb2b820c427b2aad89c09eb96bac3fb",
       "schema_versions_sha256": [
         "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
         "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
@@ -3916,7 +4358,7 @@
           "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
         },
         "epoch": 3,
-        "revision": 44,
+        "revision": 48,
         "simulation_time_ms": 3600,
         "facts": 9,
         "npcs": 3
@@ -3965,9 +4407,7 @@
           "cost_status": "unknown",
           "cost_amount": null
         }
-      },
-      "prompt_variant_count": 6,
-      "prompt_manifest_sha256": "86251b89ed81949c553f8db7de1873aea432ed3bc6c779b65adccc2d52c2967f"
+      }
     }
   ]
 }
