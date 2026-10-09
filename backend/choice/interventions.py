@@ -2,7 +2,6 @@
 
 from functools import partial
 from typing import TYPE_CHECKING
-from uuid import uuid4
 
 from choice.admin import (
     AdminLocation,
@@ -90,7 +89,11 @@ class InterventionRuntime:
                     job.status = "adopted" if adopted else "discarded"
                     session.scheduler.report(job)
         for event in list(session.events.values()):
-            if event.simulation_mode == "stopped" or session.settlement.holds(event.event_id):
+            if (
+                event.simulation_mode == "stopped"
+                or session.settlement.holds(event.event_id)
+                or not session.model_policy_ready(event)
+            ):
                 continue
             if any(key.startswith(event.event_id + ":") for key in self.tasks.pending):
                 continue
@@ -153,7 +156,10 @@ class InterventionRuntime:
     async def complete(self, request: AdminRequest, result: ModelResult[AdminPlan]) -> bool | None:
         session = self.authority
         async with session.lock:
-            session.store.record_usage(uuid4().hex, request.event_id, "administrator", result)
+            if not session.record_model_result(
+                request.event_id, "administrator", result, request.epoch
+            ):
+                return False
             event = session.events.get(request.event_id)
             if (
                 event is None

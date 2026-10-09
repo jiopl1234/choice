@@ -18,6 +18,8 @@
 
 启动器创建只在本机监听的会话服务和临时访问凭证，再启动 Godot。保存默认位于 `data/choice.sqlite3`，日志位于 `artifacts/runtime/backend.log`。这些文件不进入 Git。正常使用“保存并退出”；客户端异常退出时由服务的存活检测暂停世界。重新启动不补算现实中经过的时间。
 
+首次读取受支持的旧格式存档时，服务先保存同目录的 `.pre-v2.sqlite3` 备份，再升级原记录。旧事件或无法核实的模型别名需要继续选择时，界面会显示“采用当前模型继续”；这只决定今后的调用，原人物、事实、M 和结局保持原记录。失败档案始终只读。升级范围、依赖缺失提示与恢复入口见 [版本与档案](docs/versioned-archives.md)。
+
 ## 稍后配置 AI
 
 复制 `.env.example` 为项目根目录的 `.env`，填写 Jev 密钥、通用 LLM API 地址、模型名称与密钥，再将 `CHOICE_AI_MODE` 改为 `live`。`.env` 已被 Git 忽略。LLM 地址须包含服务的 API 前缀（常见为 `/v1`），适配器会追加 `/chat/completions`，并要求支持严格 JSON schema 输出。具体服务必须通过结构化输出和错误处理联调后才算验收。
@@ -51,6 +53,8 @@
 .venv\Scripts\python.exe -m pytest tests\runtime\test_session.py
 # 实际 Godot 响应故障与真实进程提交中断（均为离线验证）
 .venv\Scripts\python.exe -m pytest tests\launcher\test_client_recovery.py tests\launcher\test_process_recovery.py
+# 旧存档继续选择、真实迁移故障和模型标签变化（同样是离线验证）
+.venv\Scripts\python.exe -m pytest tests\runtime\test_versioned_archives.py tests\launcher\test_versioned_client.py
 .venv\Scripts\python.exe -m mypy
 .venv\Scripts\python.exe -m ruff check backend tests tools
 ```

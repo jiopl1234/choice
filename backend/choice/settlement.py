@@ -149,6 +149,7 @@ class SettlementRuntime:
             and not session.state.closed
             and session.providers.mode != "unconfigured"
             and event.simulation_mode != "stopped"
+            and session.model_policy_ready(event)
             and not self.holds(event.event_id)
             and self.next_attempt.get(event.event_id, 0) <= event.simulation_time_ms
             and (event.evaluated_fact_version < event.fact_version or event.m.pending)
@@ -315,9 +316,10 @@ class SettlementRuntime:
         self, collection: BatchCollection, result: ModelResult[GoodwillJudgment]
     ) -> bool | None:
         async with self.authority.lock:
-            self.authority.store.record_usage(
-                uuid4().hex, collection.batch.event_id, "goodwill_judge", result
-            )
+            if not self.authority.record_model_result(
+                collection.batch.event_id, "goodwill_judge", result, collection.batch.epoch
+            ):
+                return False
             if self.collections.get(collection.batch.event_id) is not collection:
                 return False
             collection.judgment = result
@@ -327,9 +329,10 @@ class SettlementRuntime:
         self, collection: BatchCollection, index: int, result: ModelResult[DetectionVerdict]
     ) -> bool | None:
         async with self.authority.lock:
-            self.authority.store.record_usage(
-                uuid4().hex, collection.batch.event_id, "detection_verifier", result
-            )
+            if not self.authority.record_model_result(
+                collection.batch.event_id, "detection_verifier", result, collection.batch.epoch
+            ):
+                return False
             if self.collections.get(collection.batch.event_id) is not collection:
                 return False
             collection.detections[index] = result

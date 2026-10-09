@@ -279,7 +279,7 @@ class ManyDetectionsModels(BackgroundModels):
             return ModelResult(
                 next(item for item in options if item.startswith("use:")),
                 "fixture",
-                "trigger-reflections",
+                "background-decisions",
             )
         return await super().choose(state, question, options)
 

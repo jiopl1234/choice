@@ -9,6 +9,7 @@ from typing import Any, Literal
 from uuid import uuid4
 
 from choice.ai import AIProviders, ModelResult
+from choice.archive_types import ArchiveVersioning, VersionPolicyCommand
 from choice.generation import PreparationProgress, PreparationResult
 from choice.interventions import InterventionRuntime
 from choice.models import (
@@ -38,6 +39,7 @@ from choice.settlement import SettlementRuntime
 from choice.social_runtime import advance_social, social_public
 from choice.storage import RequestReceipt, WorldStore
 from choice.templates import EventTemplate
+from choice.versioning import current_policy, new_provenance, public_versioning, recovered_event
 from choice.world import initialize_knowledge
 from choice.world_systems import (
     advance_life,
@@ -79,8 +81,7 @@ class GameSession:
         self.store = store
         self.templates = templates
         self.events = {
-            key: initialize_systems(initialize_knowledge(event))
-            for key, event in store.load_events().items()
+            key: recovered_event(event, providers) for key, event in store.load_events().items()
         }
         self.preparations = store.load_preparations()
         saved_session = store.load_session()
@@ -256,7 +257,9 @@ class GameSession:
             events = [
                 self.advance_event(event, elapsed_ms)
                 for event in self.events.values()
-                if event.simulation_mode != "stopped" and elapsed_ms > 0
+                if event.simulation_mode != "stopped"
+                and elapsed_ms > 0
+                and self.model_policy_ready(event)
             ]
             if now >= self.lease_deadline:
                 by_id = {event.event_id: event for event in events}
@@ -338,6 +341,8 @@ class GameSession:
                 for npc in event.npcs
             ]
         fields = set(EventSnapshot.model_fields) - {
+            "archive_versioning",
+            "history_provenance",
             "npcs",
             "interventions",
             "deliveries",
@@ -354,6 +359,8 @@ class GameSession:
             data["m"]["reason"] = event.judgment_reason
         return EventSnapshot(
             **data,
+            archive_versioning=public_versioning(event, set(self.templates)),
+            history_provenance=event.provenance if view == "full" else None,
             npcs=npcs,
             paused=self.paused,
             session_revision=self.state.revision,
@@ -429,6 +436,8 @@ class GameSession:
         message = (
             "事件已归档，停止生活。"
             if mode == "stopped"
+            else self.version_status(event).message
+            if not self.model_policy_ready(event)
             else "会话已暂停，全部事件停止推进。"
             if self.paused
             else "成功已保留，人物以低频继续生活。"
@@ -440,7 +449,12 @@ class GameSession:
         return RuntimeStatus(
             cadence=mode,
             decision_interval_ms=0 if mode == "stopped" else decision_interval_ms(event),
-            waiting=not self.paused and (active + queued > 0 or event.m.pending),
+            waiting=mode != "stopped"
+            and (
+                not self.model_policy_ready(event)
+                or not self.paused
+                and (active + queued > 0 or event.m.pending)
+            ),
             active_calls=active,
             queued_calls=queued,
             last_semantic_update_ms=event.last_semantic_update_ms,
@@ -454,6 +468,126 @@ class GameSession:
             ),
             message=message,
         )
+
+    def version_status(self, event: EventState) -> ArchiveVersioning:
+        return public_versioning(event, set(self.templates))
+
+    def model_policy_ready(self, event: EventState) -> bool:
+        return self.version_status(event).continuation_status == "ready"
+
+    def record_model_result(
+        self, event_id: str, role: str, result: ModelResult[Any], epoch: int
+    ) -> bool:
+        """Record consumption even when the historical model policy rejects adoption."""
+        event = self.events.get(event_id)
+        record = event.provenance if event else None
+        policies = (
+            [policy for policy in record.policies if policy.event_epoch <= epoch] if record else []
+        )
+        policy = policies[-1] if policies else None
+        context = {
+            "policy_revision": policy.revision if policy else None,
+            "prompt_version": policy.prompt_versions.get(role) if policy else None,
+            "evaluation_version": policy.evaluation_version if policy else None,
+            "configured_model_label": policy.policy.configured_labels.get(
+                "jev" if role == "npc_decision" else "llm"
+            )
+            if policy
+            else None,
+            "model_verification": "unverified_alias"
+            if result.provider in {"llm", "jev"}
+            else "fixture"
+            if self.providers.mode == "fixture"
+            else "unknown",
+            "version_status": "recorded",
+        }
+        current = (
+            event is not None
+            and epoch == event.epoch
+            and not self.paused
+            and not self.state.closed
+            and self.model_policy_ready(event)
+        )
+        expected = policy.policy.reported_labels.get(role) if policy else None
+        changed = (
+            current
+            and result.ok
+            and bool(result.model)
+            and expected is not None
+            and result.model != expected
+        )
+        if changed:
+            context["version_status"] = "model_label_changed"
+        self.store.record_usage(uuid4().hex, event_id, role, result, version_context=context)
+        if not current or event is None or record is None or policy is None:
+            return False
+        if changed:
+            blocked = record.model_copy(
+                update={
+                    "continuation_required": True,
+                    "blocked_reason": (
+                        "模型报告的版本标签已改变；本次输出未采用，原事实与 M 保留，"
+                        "请明确选择今后的版本。"
+                    ),
+                }
+            )
+            self.commit(
+                [self.changed_event(event, epoch=event.epoch + 1, provenance=blocked)],
+                "model_label_changed",
+            )
+            return False
+        if result.ok and result.model and expected is None:
+            observed = policy.model_copy(
+                update={
+                    "policy": policy.policy.model_copy(
+                        update={
+                            "reported_labels": {**policy.policy.reported_labels, role: result.model}
+                        }
+                    )
+                }
+            )
+            updated = record.model_copy(update={"policies": [*record.policies[:-1], observed]})
+            self.commit([self.changed_event(event, provenance=updated)], "model_label_observed")
+        return True
+
+    async def accept_version_policy(
+        self, event_id: str, command: VersionPolicyCommand
+    ) -> EventSnapshot:
+        async with self.lock:
+            fingerprint = self.request_fingerprint(
+                "version_policy", {"event_id": event_id, "decision": command.decision}
+            )
+            if self.existing_receipt(command.request_id, fingerprint) is not None:
+                return self.snapshot(event_id, "limited")
+            self.ensure_open()
+            event = self.events.get(event_id)
+            if event is None:
+                raise SessionError(404, "事件不存在。")
+            if event.outcome == "failure":
+                raise SessionError(409, "失败档案只读，不能通过模型迁移重开挑战。")
+            if self.version_status(event).continuation_status == "missing_dependencies":
+                raise SessionError(
+                    409, "原事件依赖缺失，请先安装相应资源或模板版本；不能重新生成。"
+                )
+            record = event.provenance
+            if record is None:
+                raise SessionError(409, "事件缺少版本记录，不能静默继续。")
+            accepted = record.model_copy(
+                update={
+                    "policies": [
+                        *record.policies,
+                        current_policy(self.providers, event, request_id=command.request_id),
+                    ],
+                    "continuation_required": False,
+                    "blocked_reason": None,
+                }
+            )
+            self.commit(
+                [self.changed_event(event, epoch=event.epoch + 1, provenance=accepted)],
+                "model_policy_accepted",
+                receipt=RequestReceipt(command.request_id, fingerprint, event_id),
+            )
+            return self.snapshot(event_id, "limited")
 
     def diagnostics(self) -> dict[str, object]:
         return {
@@ -517,6 +651,7 @@ class GameSession:
             event = initialize_systems(
                 configured_event(template, initialize_knowledge(template.instantiate()))
             )
+            event = event.model_copy(update={"provenance": new_provenance(event, self.providers)})
             events = [
                 self.changed_event(previous, simulation_mode="background")
                 for previous in self.events.values()
@@ -655,6 +790,7 @@ class GameSession:
             event = initialize_systems(
                 configured_event(self.templates[record.template_id], initialize_knowledge(prepared))
             ).model_copy(update={"preparation_metadata": metadata})
+            event = event.model_copy(update={"provenance": new_provenance(event, self.providers)})
             events = [
                 self.changed_event(previous, simulation_mode="background")
                 for previous in self.events.values()
@@ -830,6 +966,8 @@ class GameSession:
             self.ensure_open()
             if event.outcome == "failure":
                 raise SessionError(409, "失败归档只供阅读，不能再接受干预。")
+            if not self.model_policy_ready(event):
+                raise SessionError(409, self.version_status(event).message)
             if not any(
                 event.supports(capability)
                 for capability in (
@@ -917,6 +1055,7 @@ class GameSession:
                 "simulation_time_ms": event.simulation_time_ms,
                 "paused": self.paused,
                 "runtime": self.runtime_status(event).model_dump(),
+                "archive_versioning": self.version_status(event).model_dump(),
             }
             for event in self.events.values()
         ]

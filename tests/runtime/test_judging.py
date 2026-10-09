@@ -186,7 +186,7 @@ class ConversationDecisionFixture(WaitingDecisionFixture):
             target = next((option for option in options if option.startswith("talk:")), None)
             if target is not None:
                 self.spoke = True
-                return ModelResult(target, "fixture", "conversation-choice-v1")
+                return ModelResult(target, "fixture", "waiting-npc-v1")
         return await super().choose(state, question, options)
 
 

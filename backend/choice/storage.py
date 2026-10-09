@@ -11,6 +11,7 @@ from typing import Any, BinaryIO
 from choice.ai import ModelResult
 from choice.models import EventState, PreparationRecord, SessionState
 from choice.scheduling import ScheduledJob, current_job
+from choice.versioning import upgrade
 
 
 @dataclass(frozen=True)
@@ -57,6 +58,7 @@ class WorldStore:
                 self.lease_file.close()
             raise
         try:
+            upgrade(self.connection, path.resolve() if str(path) != ":memory:" else path)
             self.initialize()
         except BaseException:
             self.close()
@@ -114,6 +116,7 @@ class WorldStore:
             );
             """
         )
+        self.connection.execute("PRAGMA user_version=2")
 
     def load_events(self) -> dict[str, EventState]:
         events = {
@@ -133,6 +136,7 @@ class WorldStore:
         result: ModelResult[T],
         *,
         latency_ms: float | None = None,
+        version_context: dict[str, Any] | None = None,
     ) -> None:
         """Technical consumption is durable without modifying an archived world."""
         if self.closed:
@@ -159,6 +163,8 @@ class WorldStore:
             )
         if latency_ms is not None:
             details["latency_ms"] = latency_ms
+        if version_context:
+            details.update(version_context)
         self.connection.execute(
             "INSERT INTO model_usage(call_id,event_id,role,details) VALUES (?,?,?,?)",
             (call_id, event_id, role, json.dumps(details, ensure_ascii=False)),

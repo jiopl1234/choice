@@ -62,6 +62,7 @@ var runtime: Dictionary = {}
 var traffic: Dictionary = {}
 var social: Dictionary = {}
 var life: Dictionary = {}
+var archive_versioning: Dictionary = {}
 
 static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 	for field in ["event_id", "title", "description", "region", "outcome", "simulation_mode"]:
@@ -108,6 +109,8 @@ static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 		return _invalid("干预、配送或结局记录无效")
 	if not _valid_runtime(body.get("runtime", {})):
 		return _invalid("事件生活频率或等待状态无效")
+	if not _valid_versioning(body.get("archive_versioning", {})):
+		return _invalid("存档版本或继续条件无效")
 	var parsed_traffic: Dictionary = preload("res://scripts/traffic_snapshot.gd").parse(body.get("traffic"), width_value, height_value)
 	if not parsed_traffic["ok"]:
 		return _invalid("通路、容量或行程状态无效")
@@ -150,6 +153,7 @@ static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 	snapshot.traffic = parsed_traffic["traffic"]
 	snapshot.social = parsed_social["social"]
 	snapshot.life = parsed_life["life"]
+	snapshot.archive_versioning = body.get("archive_versioning", {}).duplicate(true)
 	var ids: Dictionary = {}
 	for raw in body["npcs"]:
 		if not raw is Dictionary or not _valid_actor(raw, width_value, height_value):
@@ -213,6 +217,30 @@ func find_npc(id: String) -> NPCData:
 		if npc.id == id:
 			return npc
 	return null
+
+static func _valid_versioning(raw: Variant) -> bool:
+	if not raw is Dictionary:
+		return false
+	if raw.is_empty():
+		return true
+	if raw.get("format_version") != 2 or not raw.get("history_status") in ["recorded", "legacy_unknown"]:
+		return false
+	if not raw.get("continuation_status") in ["ready", "decision_required", "missing_dependencies", "archived"]:
+		return false
+	if not raw.get("message") is String or str(raw["message"]).length() > 8000:
+		return false
+	if not _integer(raw.get("policy_revision")) or float(raw["policy_revision"]) < 0:
+		return false
+	if not raw.get("dependencies") is Array or raw["dependencies"].size() > 100 or not raw.get("model_policy") is Dictionary:
+		return false
+	for dependency in raw["dependencies"]:
+		if not dependency is Dictionary or not dependency.get("name") is String:
+			return false
+		if not dependency.get("status") in ["available", "missing", "unknown"]:
+			return false
+		if dependency.get("version") != null and not dependency.get("version") is String:
+			return false
+	return true
 
 static func _valid_actor(raw: Dictionary, width_value: float, height_value: float) -> bool:
 	for field in ["id", "name", "role", "activity", "color"]:

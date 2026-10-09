@@ -2,7 +2,6 @@
 
 from functools import partial
 from typing import TYPE_CHECKING, Any
-from uuid import uuid4
 
 from pydantic import ValidationError
 
@@ -72,7 +71,7 @@ class NPCRuntime:
             return
         events = []
         for event in list(session.events.values()):
-            if event.simulation_mode == "stopped":
+            if event.simulation_mode == "stopped" or not session.model_policy_ready(event):
                 continue
             if session.settlement.holds(event.event_id):
                 continue
@@ -201,7 +200,10 @@ class NPCRuntime:
     async def complete_decision(self, request: DecisionRequest, result: ModelResult[str]) -> bool:
         session = self.authority
         async with session.lock:
-            session.store.record_usage(uuid4().hex, request.stamp.event_id, "npc_decision", result)
+            if not session.record_model_result(
+                request.stamp.event_id, "npc_decision", result, request.stamp.epoch
+            ):
+                return False
             event = session.events.get(request.stamp.event_id)
             if (
                 event is None
@@ -330,7 +332,10 @@ class NPCRuntime:
     ) -> bool:
         session = self.authority
         async with session.lock:
-            session.store.record_usage(uuid4().hex, request.stamp.event_id, role, result)
+            if not session.record_model_result(
+                request.stamp.event_id, role, result, request.stamp.epoch
+            ):
+                return False
             current = self.current(request.stamp)
             if current is None:
                 event = session.events.get(request.stamp.event_id)

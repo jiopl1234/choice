@@ -22,6 +22,9 @@ var _reason_label: Label
 var _runtime_label: Label
 var _preparation_label: Label
 var _preparation_retry: Button
+var _version_row: VBoxContainer
+var _version_label: Label
+var _version_button: Button
 var _dialogue_label: RichTextLabel
 var _world_log_label: RichTextLabel
 var _social_label: RichTextLabel
@@ -71,6 +74,8 @@ var _preparation_id: String = ""
 var _preparation_template: String = ""
 var _preparation_status: String = ""
 var _preparation_inflight: bool = false
+var _version_pending: bool = false
+var _version_request_id: String = ""
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
@@ -132,6 +137,17 @@ func _build_ui() -> void:
 	_preparation_retry.visible = false
 	_preparation_retry.pressed.connect(retry_preparation)
 	preparation_row.add_child(_preparation_retry)
+	_version_row = VBoxContainer.new()
+	_version_row.visible = false
+	_version_label = Style.label("", 14, true)
+	_version_label.max_lines_visible = 3
+	_version_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_version_row.add_child(_version_label)
+	_version_button = Button.new()
+	_version_button.text = "采用当前模型继续"
+	_version_button.tooltip_text = "记录新的模型选择，仅影响今后推进；已发生的经历与结局保留原记录。"
+	_version_button.pressed.connect(continue_with_current_models)
+	_version_row.add_child(_version_button)
 	var body := HBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(body)
@@ -248,6 +264,7 @@ func _build_ui() -> void:
 	var right := VBoxContainer.new()
 	right.custom_minimum_size.x = 313
 	body.add_child(right)
+	right.add_child(_version_row)
 	_inspector = Inspector.new()
 	_inspector.npc_selected.connect(select_npc)
 	var inspector_panel := Style.panel(_inspector)
@@ -277,6 +294,7 @@ func reconnect_service() -> void:
 	_loading = false
 	_preparation_inflight = false
 	_pause_pending = false
+	_version_pending = false
 	_admin_pending = false
 	_cancel_pending = false
 	_view_ready = false
@@ -318,6 +336,9 @@ func enter_saved_event(event_id: String) -> void:
 
 func _prepare_selection() -> void:
 	_selection_generation += 1
+	_version_pending = false
+	_version_request_id = ""
+	_version_row.visible = false
 	_preparation_status = ""
 	_preparation_id = ""
 	_preparation_template = ""
@@ -432,8 +453,23 @@ func pause_session(paused: bool) -> void:
 	_update_controls()
 	_send("pause", "/v1/session/pause", HTTPClient.METHOD_POST, {"paused": paused, "request_id": _request_id()})
 
+func continue_with_current_models() -> void:
+	if _snapshot == null or not _connected or _loading or _version_pending or _shutdown_pending or _snapshot.outcome == "failure":
+		return
+	if _snapshot.archive_versioning.get("continuation_status") != "decision_required":
+		return
+	if _version_request_id.is_empty():
+		_version_request_id = _request_id()
+	_version_pending = true
+	_view_generation += 1
+	_update_controls()
+	_send("version_policy", "/v1/events/%s/version-policy" % _snapshot.event_id.uri_encode(), HTTPClient.METHOD_POST, {"request_id": _version_request_id, "decision": "use_current_models"}, {"event_id": _snapshot.event_id})
+
+func _version_locked() -> bool:
+	return _snapshot != null and _snapshot.archive_versioning.get("continuation_status", "ready") in ["decision_required", "missing_dependencies"]
+
 func submit_intervention(text: String) -> void:
-	if _snapshot == null or not _connected or _loading or _admin_pending or _cancel_pending or _shutdown_pending or _snapshot.outcome == "failure":
+	if _snapshot == null or not _connected or _loading or _admin_pending or _cancel_pending or _shutdown_pending or _snapshot.outcome == "failure" or _version_locked():
 		return
 	text = text.strip_edges()
 	if text.is_empty() or text.length() > 4000:
@@ -463,7 +499,7 @@ func select_intervention(request_id: String) -> void:
 			return
 
 func cancel_intervention() -> void:
-	if _snapshot == null or not _connected or _loading or _cancel_pending or _admin_pending or _shutdown_pending or not _can_cancel_selected():
+	if _snapshot == null or not _connected or _loading or _cancel_pending or _admin_pending or _shutdown_pending or _version_locked() or not _can_cancel_selected():
 		return
 	if _cancel_request_id.is_empty():
 		_cancel_request_id = _request_id()
@@ -495,6 +531,7 @@ func shutdown_session(quit_after_save: bool = false) -> void:
 	_admin_pending = false
 	_cancel_pending = false
 	_timer.stop()
+	_version_pending = false
 	_update_controls()
 	_connection_label.text = "正在暂停全部事件并保存…"
 	_send("shutdown", "/v1/session/shutdown", HTTPClient.METHOD_POST)
@@ -537,6 +574,10 @@ func get_ui_state() -> Dictionary:
 		"score_text": _score_label.text, "inspector_text": _inspector.display_text(),
 		"reason_text": _reason_label.text, "reason_tooltip": _reason_label.tooltip_text,
 		"runtime_text": _runtime_label.text,
+		"version_text": _version_label.text if _version_row.visible else "",
+		"can_accept_version": _version_row.visible and _version_button.visible and not _version_button.disabled,
+		"continuation_status": _snapshot.archive_versioning.get("continuation_status", "") if _snapshot != null else "",
+		"version_policy_revision": int(_snapshot.archive_versioning.get("policy_revision", 0)) if _snapshot != null else 0,
 		"dialogue_text": _dialogue_label.text,
 		"world_log_text": _world_log_label.text, "world_log_visible": _world_log_label.visible,
 		"social_text": _social_label.text, "social_visible": _social_label.visible,
@@ -582,8 +623,11 @@ func _on_completed(kind: String, context: Dictionary, body: Dictionary) -> void:
 		_poll_inflight = false
 	if kind == "heartbeat":
 		_heartbeat_inflight = false
-	if kind in ["create", "focus", "snapshot", "admin", "admin_cancel", "preparation"] and int(context["selection"]) != _selection_generation:
+	if kind in ["create", "focus", "snapshot", "admin", "admin_cancel", "preparation", "version_policy"] and int(context["selection"]) != _selection_generation:
 		return
+	if kind == "version_policy":
+		_version_pending = false
+		_update_controls()
 	if kind == "preparation":
 		_preparation_inflight = false
 	match kind:
@@ -613,7 +657,7 @@ func _on_completed(kind: String, context: Dictionary, body: Dictionary) -> void:
 			_browser.set_saved(body["events"])
 		"preparation":
 			_accept_preparation(context, body)
-		"create", "focus", "snapshot":
+		"create", "focus", "snapshot", "version_policy":
 			if kind == "create" and body.has("request_id") and body.has("status"):
 				_accept_preparation(context, body)
 				return
@@ -635,8 +679,10 @@ func _on_completed(kind: String, context: Dictionary, body: Dictionary) -> void:
 			if not next.focus_event_id.is_empty() and next.focus_event_id != next.event_id:
 				_on_failed(kind, context, "聚焦事件已发生变化，请重新进入需要观察的事件。")
 				return
-			if kind == "snapshot" and _snapshot != null and (next.epoch < _snapshot.epoch or (next.epoch == _snapshot.epoch and next.revision < _snapshot.revision)):
+			if kind in ["snapshot", "version_policy"] and _snapshot != null and (next.epoch < _snapshot.epoch or (next.epoch == _snapshot.epoch and next.revision < _snapshot.revision)):
 				return
+			if kind == "version_policy":
+				_version_request_id = ""
 			if kind != "snapshot":
 				_loading = false
 				if kind == "create":
@@ -694,11 +740,14 @@ func _on_failed(kind: String, context: Dictionary, message: String) -> void:
 		if int(context["view"]) != _view_generation:
 			_fetch_snapshot()
 			return
-	if kind in ["create", "focus", "snapshot", "admin", "admin_cancel", "preparation"] and int(context["selection"]) != _selection_generation:
+	if kind in ["create", "focus", "snapshot", "admin", "admin_cancel", "preparation", "version_policy"] and int(context["selection"]) != _selection_generation:
 		return
 	if kind == "preparation":
 		_preparation_inflight = false
 	match kind:
+		"version_policy":
+			_version_pending = false
+			_connection_label.text = message + " 版本选择尚未确认，可以重试。"
 		"admin":
 			_admin_pending = false
 			_admin_retry = true
@@ -736,6 +785,8 @@ func _render_snapshot() -> void:
 	_meter.value = _snapshot.m_value
 	var seconds := int(_snapshot.simulation_time_ms / 1000)
 	var clock_status: String = "已归档" if _snapshot.simulation_mode == "stopped" else ("已暂停" if _snapshot.paused else "模拟中")
+	if _version_locked():
+		clock_status = "等待继续"
 	_time_label.text = "%02d:%02d:%02d · %s" % [int(seconds / 3600), int(seconds / 60) % 60, seconds % 60, clock_status]
 	var ai_message: String = str(_snapshot.ai_status.get("message", ""))
 	if not _snapshot.outcome_reason.is_empty():
@@ -756,6 +807,13 @@ func _render_snapshot() -> void:
 		var unchanged_seconds: int = int(max(0, _snapshot.simulation_time_ms - int(_snapshot.runtime["last_semantic_update_ms"])) / 1000)
 		_runtime_label.text += " · 模型等待 %d 秒 · 距上次生活变化 %d 秒" % [lag_seconds, unchanged_seconds]
 	_runtime_label.tooltip_text = _runtime_label.text
+	var versioning: Dictionary = _snapshot.archive_versioning
+	var missing_dependencies: bool = false
+	for dependency in versioning.get("dependencies", []):
+		missing_dependencies = missing_dependencies or dependency.get("status") == "missing"
+	_version_row.visible = _version_locked() or missing_dependencies or versioning.get("history_status") == "legacy_unknown"
+	_version_label.text = str(versioning.get("message", ""))
+	_version_label.tooltip_text = _version_label.text
 	_courtyard.show_snapshot(_snapshot)
 	_courtyard.select_npc(_selected_npc_id)
 	_inspector.set_people(_snapshot.npcs, _selected_npc_id)
@@ -815,16 +873,19 @@ func _update_controls() -> void:
 	_browser.set_busy(not can_act)
 	_pause_button.disabled = not _connected or _shutdown_pending or _pause_pending or (_loading and not _preparation_active())
 	_pause_button.text = "等待确认…" if _pause_pending else ("继续全部事件" if _session_paused else "暂停全部事件")
-	_admin_button.disabled = not can_act or _snapshot == null or _admin_pending or _cancel_pending or (_snapshot != null and _snapshot.outcome == "failure")
+	_admin_button.disabled = not can_act or _snapshot == null or _admin_pending or _cancel_pending or _version_locked() or (_snapshot != null and _snapshot.outcome == "failure")
 	_admin_button.text = "等待确认…" if _admin_pending else ("重试同一意图" if _admin_retry else "提交意图")
-	_admin_input.editable = can_act and _snapshot != null and _snapshot.outcome != "failure"
-	_admin_cancel.disabled = not can_act or _cancel_pending or _admin_pending or _snapshot == null or (_snapshot != null and _snapshot.outcome == "failure") or not _can_cancel_selected()
+	_admin_input.editable = can_act and _snapshot != null and _snapshot.outcome != "failure" and not _version_locked()
+	_admin_cancel.disabled = not can_act or _cancel_pending or _admin_pending or _snapshot == null or _version_locked() or (_snapshot != null and _snapshot.outcome == "failure") or not _can_cancel_selected()
 	_admin_cancel.text = "正在取消…" if _cancel_pending else "取消尚未发生的步骤"
 	_admin_selector.disabled = not can_act or _admin_pending or _cancel_pending
 	_quit_button.disabled = _shutdown_pending
 	_quit_button.text = "正在保存…" if _shutdown_pending else "保存并退出"
 	_preparation_retry.visible = _preparation_status in ["failed", "cancelled"]
 	_preparation_retry.disabled = not can_act
+	_version_button.visible = _snapshot != null and _snapshot.outcome != "failure" and _snapshot.archive_versioning.get("continuation_status") == "decision_required"
+	_version_button.disabled = not can_act or _version_pending
+	_version_button.text = "正在记录…" if _version_pending else "采用当前模型继续"
 
 func _can_cancel_selected() -> bool:
 	if _snapshot != null:
@@ -867,8 +928,8 @@ func _npc_names() -> Dictionary:
 
 func _layout_fits() -> bool:
 	var visible_rect: Rect2 = get_viewport().get_visible_rect().grow(1.0)
-	for control in [_courtyard, _admin_input, _admin_button, _admin_cancel, _pause_button, _quit_button, _time_label]:
-		if not visible_rect.encloses((control as Control).get_global_rect()):
+	for control in [_courtyard, _admin_input, _admin_button, _admin_cancel, _pause_button, _quit_button, _time_label, _version_label, _version_button]:
+		if control.is_visible_in_tree() and not visible_rect.encloses((control as Control).get_global_rect()):
 			return false
 	return true
 

@@ -392,11 +392,11 @@ class ChainedEvidenceModels(ConversationModels):
             return ModelResult(
                 next(option for option in options if option.startswith("use:")),
                 "fixture",
-                "chained-evidence",
+                "conversation",
             )
         if state["name"] == "乙" and not self.allow_reply.is_set():
             self.requests.append({"role": "decision", "state": deepcopy(dict(state))})
-            return ModelResult("wait", "fixture", "chained-evidence")
+            return ModelResult("wait", "fixture", "conversation")
         return await super().choose(state, question, options)
 
     async def complete(

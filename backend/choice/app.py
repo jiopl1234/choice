@@ -23,6 +23,7 @@ from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from choice.ai import AIConfig, AIProviders, create_providers
+from choice.archive_types import VersionPolicyCommand
 from choice.models import (
     CancelInterventionCommand,
     CreateEventCommand,
@@ -206,6 +207,12 @@ def create_app(
     @app.post("/v1/focus", dependencies=[Depends(authorized)])
     async def focus(request: Request, command: FocusCommand) -> EventSnapshot:
         return await session(request).focus(command)
+
+    @app.post("/v1/events/{event_id}/version-policy", dependencies=[Depends(authorized)])
+    async def version_policy(
+        request: Request, event_id: str, command: VersionPolicyCommand
+    ) -> EventSnapshot:
+        return await session(request).accept_version_policy(event_id, command)
 
     @app.post("/v1/session/pause", dependencies=[Depends(authorized)])
     async def pause(request: Request, command: PauseCommand) -> dict[str, bool]:

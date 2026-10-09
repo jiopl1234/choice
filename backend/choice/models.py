@@ -4,6 +4,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import Field, model_validator
 
+from choice.archive_types import ArchiveProvenance, ArchiveVersioning
 from choice.life_types import LifeConfiguration, LifeState, TransitionWeatherStep
 from choice.social_types import OpenResourceDiscussionStep, PublishInvitationStep, SocialState
 from choice.traffic_types import TrafficState
@@ -232,7 +233,8 @@ class RuntimeStatus(ValueModel):
 
 
 class EventState(ValueModel):
-    schema_version: Literal[1] = 1
+    schema_version: Literal[2] = 2
+    provenance: ArchiveProvenance | None = None
     event_id: Identifier
     template_id: Identifier
     title: Text
@@ -398,6 +400,8 @@ class EventState(ValueModel):
 
 
 class EventSnapshot(ValueModel):
+    archive_versioning: ArchiveVersioning
+    history_provenance: ArchiveProvenance | None = None
     event_id: Identifier
     template_id: Identifier
     title: Text

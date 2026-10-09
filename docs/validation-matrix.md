@@ -17,7 +17,7 @@
 | V11 服务异常 | providers 配额/取消/边界文件及调度、无效裁判反例 | 程序有界等待/重试；供应商实际服务表现待测 |
 | V12 恢复与幂等 | `test_client_recovery.py` 七次实际响应故障、`test_process_recovery.py` 六次真实事务进程中断 | 继续同一候选，不能用技术恢复重试失败 |
 | V13 晚到响应 | 生命周期、归档、准备取消及 `test_cancelled_accounting.py` | 已丢弃结果的用量单独记账，不改档案 |
-| V14 版本与长期记录 | 固定旧应用通过公开 HTTP 生成 `fixtures/archives/v1.sqlite3` | 迁移、版本保留与失败恢复正在实施 |
+| V14 版本与长期记录 | 旧应用生成的 `fixtures/archives/v1.sqlite3`；`test_versioned_archives.py` 的迁移、失败回滚、受限恢复和标签变化；`test_versioned_client.py` 实际 Godot 明确继续 | 支持 v1→v2；历史未知版本保留未知，无法识别供应商同一标签内部的模型漂移 |
 | V15 模板覆盖 | 庭院/阅读室/茶歇/公园/花坛/窄路；社会双模板、通用天气/需要/生态配置 | 共同能力复用有程序证据；真实模型体验待测 |
 
 测试路径相对于 `tests/runtime/`；进程与客户端恢复文件位于 `tests/launcher/`。准确执行次数与阶段结果参见 `acceptance.md`，各次独立审查及修复记录位于 `reviews/`。

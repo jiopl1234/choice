@@ -151,3 +151,11 @@ Godot 使用实际 `create_app` 和同一世界执行路径。验证模型只在
 容量报告工具已提供真实公共会话观测入口，定向 13 passed。实际 20 秒 fixture 报告保存在 `artifacts/runtime/capacity-fixture.json` 与同名 Markdown；范围与观测见 `docs/capacity-report.md`。20 人前台加 3 个后台事件、238 条调用记录、234 次合成 transport 请求、230 条采用、8 条停止取消；未知 usage 与价格明确保留。没有运行真实模型或一小时负载，不关闭工单 11/23 的真实测量条件。
 
 中文质量工具的定向 6 项验证包含全 40 例、ZH39 两种人物声明顺序各两次、缺配置 not_run 与仅裁判/核验的 live MockTransport 路由。实际全 40 CLI 已保存完整报告，精简结果及报告 SHA256 位于 fixtures/evaluation/offline-run-summary.json。历史初始经历、脚本生成经历和当前能力的适配限制逐项披露；未运行真实裁判、不提供准确率、不关闭工单 22。
+
+第四段前半已固定提交 `da9b232`，从 `4ed1dcd` 独立双轴审查。两轴均发现中文评估遇开场普通失败时错误计为完整回放，主代理独立复现后已修复；详见 docs/reviews/phase4a.md。构造未完成现保留实际归档、返回 incomplete 并排除出完整场景比较，CLI 返回 1；作者定向 8 passed，主代理独立复验两个反例 2 passed。新版 40 例实际 fixture CLI 全部完成，报告 SHA256 和模型质量 not_run 状态已核对。恢复范围无新增缺陷，工单 20 关闭。
+
+版本 UI 首次真实 Godot/HTTP 测试按预期缺少明确继续入口而失败；接入权威 archive_versioning 与 version-policy 之后，又复现横向提示挤出底部控件，现将提示和按钮放入右侧可伸缩区域。实际 GPU 回归 1 passed / UI_VERSION_PASS：旧人物、记忆和 M 不重采样，普通恢复不绕过版本选择，双击只记录一次，保留全局暂停，明确选择后原事件继续，原失败档案永不复活。主代理查看 phase4-version.png，全部主要控件可见。相邻断线故障文件再得 1 passed。此时存档回滚与模型标签漂移仍由核心工作者完成，不以客户端通过宣称整票 21 完成。
+
+版本核心 8 项与原会话 16 项定向通过。实际 SQLite authorizer 拒绝迁移 UPDATE 后，事务回滚，原数据库 SHA256 不变，备份保留；解除故障后公开读取仍是原失败 M=20。实际 Jev/LLM transport 返回变化的模型标签时，原 M=50 保留、新 M=95 不采用，真实请求与 token 仍记账；明确接受未来政策后才允许新评分。恢复 CLI 在运行中或已有新世界进展时拒绝，只允许原路径无新进展的升级回退。原规格与旧格式样本 SHA256 均保持不变。
+
+主代理整体后端与工具 mypy 52 源文件通过；backend/tests/tools Ruff check 与 96 文件格式检查通过。最后一段实现仍待全仓测试和独立双轴审查，因此本条尚不关闭工单 21。
