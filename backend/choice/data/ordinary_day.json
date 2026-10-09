@@ -1474,9 +1474,33 @@
           "x": 430.0,
           "y": 280.0,
           "capacity": 6
+        },
+        {
+          "id": "entry-table",
+          "kind": "table",
+          "name": "门边小桌",
+          "x": 220.0,
+          "y": 170.0,
+          "capacity": 2
+        },
+        {
+          "id": "east-table",
+          "kind": "table",
+          "name": "窗边小桌",
+          "x": 650.0,
+          "y": 170.0,
+          "capacity": 2
+        },
+        {
+          "id": "west-seat",
+          "kind": "bench",
+          "name": "门廊座位",
+          "x": 220.0,
+          "y": 390.0,
+          "capacity": 2
         }
       ],
-      "template_version": "1.1",
+      "template_version": "1.2",
       "content_schema_version": 1,
       "time_of_day": {
         "season": "秋",
@@ -3036,9 +3060,17 @@
           "x": 430.0,
           "y": 280.0,
           "capacity": 6
+        },
+        {
+          "id": "entry-table",
+          "kind": "table",
+          "name": "入口阅读小桌",
+          "x": 220.0,
+          "y": 170.0,
+          "capacity": 2
         }
       ],
-      "template_version": "1.0",
+      "template_version": "1.1",
       "content_schema_version": 1,
       "time_of_day": {
         "season": "秋",

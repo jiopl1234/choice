@@ -1,0 +1,927 @@
+{
+  "source_commit": "1eba39b0e6a50de41df10fc6ce26f201f0ad2a6d",
+  "database_sha256": "7ff7493935768d8ca7b996d498ae517f0f1fae015f198dddaca50163459ee5c4",
+  "fixture_mode": "public_http_with_explicit_external_model_fixtures",
+  "has_live_model_calls": false,
+  "model_provenance_limit": "旧格式无提示/评价版本字段，迁移必须记为未知，不能补造。",
+  "snapshots_before_shutdown": [
+    {
+      "event_id": "9605646e1d634589905b0852f684ec87",
+      "template_id": "ordinary-afternoon",
+      "title": "庭院里的普通下午",
+      "description": "初秋的社区庭院里，邻居们有各自要做的事情。一张公共长椅、花坛和一壶茶让他们有机会相遇。",
+      "region": "梧桐社区庭院",
+      "width": 900.0,
+      "height": 600.0,
+      "outcome": "challenge",
+      "simulation_mode": "background",
+      "paused": true,
+      "simulation_time_ms": 47,
+      "epoch": 2,
+      "revision": 14,
+      "session_revision": 3,
+      "focus_event_id": "4677639fc0844563aed45a5ba26bbef5",
+      "m": {
+        "value": 50.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "旧版本离线档案样本：保留当时人物的实际经历与显式评价。"
+      },
+      "npcs": [
+        {
+          "id": "9605646e1d634589905b0852f684ec87:lin",
+          "name": "林阿姨",
+          "role": "照料花坛的退休邻居",
+          "x": 220.0,
+          "y": 200.0,
+          "activity": "自主等候",
+          "color": "#B97452",
+          "observable": {
+            "mood": "平静",
+            "detail": "手里拿着空的浇水壶。"
+          },
+          "memories": [
+            {
+              "id": "9605646e1d634589905b0852f684ec87:lin-memory-1",
+              "kind": "experience",
+              "text": "昨天自己独自给公共花坛浇了水。",
+              "source": "9605646e1d634589905b0852f684ec87:lin",
+              "simulation_time_ms": 0,
+              "evidence_ids": [
+                "9605646e1d634589905b0852f684ec87:initial:b2de8985b39bc78a"
+              ]
+            }
+          ],
+          "goals": [
+            "照顾公共花坛，也希望有人分担"
+          ],
+          "relations": {
+            "9605646e1d634589905b0852f684ec87:chen": {
+              "trust": 45.0,
+              "description": "认识，但还不熟悉彼此的安排。"
+            }
+          },
+          "suspicion": {
+            "level": 0.0,
+            "evidence_ids": []
+          },
+          "needs": {},
+          "traits": [],
+          "intent": {
+            "kind": "wait",
+            "target_id": null,
+            "status": "waiting",
+            "started_at_ms": 0,
+            "origin_x": 0.0,
+            "origin_y": 0.0,
+            "duration_ms": 0,
+            "elapsed_ms": 0,
+            "purpose": null
+          },
+          "knowledge_version": 0,
+          "known_fact_ids": [
+            "9605646e1d634589905b0852f684ec87:initial:b2de8985b39bc78a"
+          ]
+        },
+        {
+          "id": "9605646e1d634589905b0852f684ec87:chen",
+          "name": "陈立",
+          "role": "刚搬来的上班族",
+          "x": 450.0,
+          "y": 360.0,
+          "activity": "自主等候",
+          "color": "#517DA6",
+          "observable": {
+            "mood": "有些拘谨",
+            "detail": "看着手机，偶尔抬头看看周围。"
+          },
+          "memories": [
+            {
+              "id": "9605646e1d634589905b0852f684ec87:chen-memory-1",
+              "kind": "experience",
+              "text": "搬来时林阿姨帮忙介绍了垃圾分类的位置。",
+              "source": "9605646e1d634589905b0852f684ec87:chen",
+              "simulation_time_ms": 0,
+              "evidence_ids": [
+                "9605646e1d634589905b0852f684ec87:initial:c8d780342e155289"
+              ]
+            }
+          ],
+          "goals": [
+            "在忙碌的工作之余认识邻居"
+          ],
+          "relations": {
+            "9605646e1d634589905b0852f684ec87:lin": {
+              "trust": 55.0,
+              "description": "记得她曾经帮忙，愿意进一步了解。"
+            }
+          },
+          "suspicion": {
+            "level": 0.0,
+            "evidence_ids": []
+          },
+          "needs": {},
+          "traits": [],
+          "intent": {
+            "kind": "wait",
+            "target_id": null,
+            "status": "waiting",
+            "started_at_ms": 0,
+            "origin_x": 0.0,
+            "origin_y": 0.0,
+            "duration_ms": 0,
+            "elapsed_ms": 0,
+            "purpose": null
+          },
+          "knowledge_version": 0,
+          "known_fact_ids": [
+            "9605646e1d634589905b0852f684ec87:initial:c8d780342e155289"
+          ]
+        },
+        {
+          "id": "9605646e1d634589905b0852f684ec87:zhou",
+          "name": "周悦",
+          "role": "在家办公的自由职业者",
+          "x": 675.0,
+          "y": 240.0,
+          "activity": "自主等候",
+          "color": "#619376",
+          "observable": {
+            "mood": "专注",
+            "detail": "带着一本笔记本。"
+          },
+          "memories": [
+            {
+              "id": "9605646e1d634589905b0852f684ec87:zhou-memory-1",
+              "kind": "experience",
+              "text": "午间在家开了很久的会议，想出来透透气。",
+              "source": "9605646e1d634589905b0852f684ec87:zhou",
+              "simulation_time_ms": 0,
+              "evidence_ids": [
+                "9605646e1d634589905b0852f684ec87:initial:69e1cf707aca398f"
+              ]
+            }
+          ],
+          "goals": [
+            "安静休息，同时愿意参加合适的邻里活动"
+          ],
+          "relations": {},
+          "suspicion": {
+            "level": 0.0,
+            "evidence_ids": []
+          },
+          "needs": {},
+          "traits": [],
+          "intent": {
+            "kind": "wait",
+            "target_id": null,
+            "status": "waiting",
+            "started_at_ms": 0,
+            "origin_x": 0.0,
+            "origin_y": 0.0,
+            "duration_ms": 0,
+            "elapsed_ms": 0,
+            "purpose": null
+          },
+          "knowledge_version": 0,
+          "known_fact_ids": [
+            "9605646e1d634589905b0852f684ec87:initial:69e1cf707aca398f"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "9605646e1d634589905b0852f684ec87:flowerbed",
+          "kind": "garden",
+          "name": "公共花坛",
+          "x": 200.0,
+          "y": 180.0,
+          "capacity": 3,
+          "occupants": [],
+          "inventory": {},
+          "version": 0
+        },
+        {
+          "id": "9605646e1d634589905b0852f684ec87:bench",
+          "kind": "bench",
+          "name": "公共长椅",
+          "x": 430.0,
+          "y": 380.0,
+          "capacity": 3,
+          "occupants": [],
+          "inventory": {},
+          "version": 0
+        },
+        {
+          "id": "9605646e1d634589905b0852f684ec87:tea",
+          "kind": "table",
+          "name": "庭院茶桌",
+          "x": 700.0,
+          "y": 260.0,
+          "capacity": 4,
+          "occupants": [],
+          "inventory": {},
+          "version": 0
+        },
+        {
+          "id": "9605646e1d634589905b0852f684ec87:common-table",
+          "kind": "table",
+          "name": "庭院会面小桌",
+          "x": 450.0,
+          "y": 250.0,
+          "capacity": 4,
+          "occupants": [],
+          "inventory": {},
+          "version": 0
+        }
+      ],
+      "dialogue": [],
+      "dialogue_turns": [],
+      "ai_status": {
+        "mode": "fixture",
+        "status": "waiting",
+        "message": "开发验证模式；人物等待模型决策，不代表真实 AI 质量。"
+      },
+      "fact_version": 0,
+      "interventions": [],
+      "deliveries": [],
+      "supply_sources": [
+        {
+          "id": "9605646e1d634589905b0852f684ec87:store",
+          "name": "社区物资间",
+          "x": 320.0,
+          "y": 420.0,
+          "inventory": {
+            "tea": 12,
+            "bench": 4
+          },
+          "reserved": {}
+        }
+      ],
+      "facts": [
+        {
+          "id": "9605646e1d634589905b0852f684ec87:initial:b2de8985b39bc78a",
+          "kind": "experience",
+          "text": "昨天自己独自给公共花坛浇了水。",
+          "source": "9605646e1d634589905b0852f684ec87:lin",
+          "npc_ids": [
+            "9605646e1d634589905b0852f684ec87:lin"
+          ],
+          "witnesses": [
+            "9605646e1d634589905b0852f684ec87:lin"
+          ],
+          "public": false,
+          "simulation_time_ms": 0,
+          "evidence_ids": []
+        },
+        {
+          "id": "9605646e1d634589905b0852f684ec87:initial:c8d780342e155289",
+          "kind": "experience",
+          "text": "搬来时林阿姨帮忙介绍了垃圾分类的位置。",
+          "source": "9605646e1d634589905b0852f684ec87:chen",
+          "npc_ids": [
+            "9605646e1d634589905b0852f684ec87:chen"
+          ],
+          "witnesses": [
+            "9605646e1d634589905b0852f684ec87:chen"
+          ],
+          "public": false,
+          "simulation_time_ms": 0,
+          "evidence_ids": []
+        },
+        {
+          "id": "9605646e1d634589905b0852f684ec87:initial:69e1cf707aca398f",
+          "kind": "experience",
+          "text": "午间在家开了很久的会议，想出来透透气。",
+          "source": "9605646e1d634589905b0852f684ec87:zhou",
+          "npc_ids": [
+            "9605646e1d634589905b0852f684ec87:zhou"
+          ],
+          "witnesses": [
+            "9605646e1d634589905b0852f684ec87:zhou"
+          ],
+          "public": false,
+          "simulation_time_ms": 0,
+          "evidence_ids": []
+        }
+      ],
+      "outcome_reason": null,
+      "archive": null,
+      "runtime": {
+        "cadence": "background",
+        "decision_interval_ms": 10000,
+        "waiting": false,
+        "queued_calls": 0,
+        "active_calls": 0,
+        "last_semantic_update_ms": 0,
+        "lag_ms": 0,
+        "message": "会话已暂停，全部事件停止推进。"
+      },
+      "preparation": {},
+      "life": null,
+      "traffic": null,
+      "social": {
+        "notices": [],
+        "invitations": [],
+        "responses": [],
+        "commitments": [],
+        "discussions": [],
+        "proposals": [],
+        "ballots": [],
+        "rules": [],
+        "resource_use": []
+      }
+    },
+    {
+      "event_id": "4677639fc0844563aed45a5ba26bbef5",
+      "template_id": "neighborhood-reading",
+      "title": "阅读室的周末上午",
+      "description": "周末上午，几位街坊来阅读室翻书、备课或安静休息。大家对交谈音量和座位有不同需要，可以慢慢了解彼此。",
+      "region": "街角公共阅读室",
+      "width": 900.0,
+      "height": 600.0,
+      "outcome": "failure",
+      "simulation_mode": "stopped",
+      "paused": true,
+      "simulation_time_ms": 15,
+      "epoch": 3,
+      "revision": 12,
+      "session_revision": 3,
+      "focus_event_id": "4677639fc0844563aed45a5ba26bbef5",
+      "m": {
+        "value": 20.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "旧版本离线档案样本：保留当时人物的实际经历与显式评价。"
+      },
+      "npcs": [
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:person-01",
+          "name": "林阿姨",
+          "role": "喜欢散文的退休读者",
+          "x": 100.0,
+          "y": 170.0,
+          "activity": "自主等候",
+          "color": "#647F9B",
+          "observable": {
+            "mood": "有些拘谨",
+            "detail": "看看周围，留意自己接下来的安排。"
+          },
+          "memories": [
+            {
+              "id": "4677639fc0844563aed45a5ba26bbef5:person-01-memory",
+              "kind": "experience",
+              "text": "上次来时有人轻声提醒自己把书放回原处。",
+              "source": "4677639fc0844563aed45a5ba26bbef5:person-01",
+              "simulation_time_ms": 0,
+              "evidence_ids": [
+                "4677639fc0844563aed45a5ba26bbef5:initial:c93e16b9b4fad93e"
+              ]
+            }
+          ],
+          "goals": [
+            "安静读完手里的文章，同时愿意给初次来的人指路"
+          ],
+          "relations": {},
+          "suspicion": {
+            "level": 0.0,
+            "evidence_ids": []
+          },
+          "needs": {
+            "thirst": 15.0,
+            "fatigue": 10.0,
+            "comfort": 70.0
+          },
+          "traits": [
+            "重视安静"
+          ],
+          "intent": {
+            "kind": "wait",
+            "target_id": null,
+            "status": "waiting",
+            "started_at_ms": 0,
+            "origin_x": 0.0,
+            "origin_y": 0.0,
+            "duration_ms": 0,
+            "elapsed_ms": 0,
+            "purpose": null
+          },
+          "knowledge_version": 0,
+          "known_fact_ids": [
+            "4677639fc0844563aed45a5ba26bbef5:initial:c93e16b9b4fad93e"
+          ]
+        },
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:person-02",
+          "name": "许岚",
+          "role": "准备读书分享的学生",
+          "x": 145.0,
+          "y": 170.0,
+          "activity": "自主等候",
+          "color": "#647F9B",
+          "observable": {
+            "mood": "平静",
+            "detail": "看看周围，留意自己接下来的安排。"
+          },
+          "memories": [
+            {
+              "id": "4677639fc0844563aed45a5ba26bbef5:person-02-memory",
+              "kind": "experience",
+              "text": "曾因说得太快让听者跟不上，后来得到耐心提醒。",
+              "source": "4677639fc0844563aed45a5ba26bbef5:person-02",
+              "simulation_time_ms": 0,
+              "evidence_ids": [
+                "4677639fc0844563aed45a5ba26bbef5:initial:4ec1ce89fb9f509d"
+              ]
+            }
+          ],
+          "goals": [
+            "挑选一段自己喜欢的文字，先征求邻座是否愿意听"
+          ],
+          "relations": {
+            "4677639fc0844563aed45a5ba26bbef5:person-01": {
+              "trust": 45.0,
+              "description": "以前在这里见过，但还不完全了解对方的习惯。"
+            }
+          },
+          "suspicion": {
+            "level": 0.0,
+            "evidence_ids": []
+          },
+          "needs": {
+            "thirst": 23.0,
+            "fatigue": 19.0,
+            "comfort": 65.0
+          },
+          "traits": [
+            "愿意倾听"
+          ],
+          "intent": {
+            "kind": "wait",
+            "target_id": null,
+            "status": "waiting",
+            "started_at_ms": 0,
+            "origin_x": 0.0,
+            "origin_y": 0.0,
+            "duration_ms": 0,
+            "elapsed_ms": 0,
+            "purpose": null
+          },
+          "knowledge_version": 0,
+          "known_fact_ids": [
+            "4677639fc0844563aed45a5ba26bbef5:initial:4ec1ce89fb9f509d"
+          ]
+        },
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:person-03",
+          "name": "何文",
+          "role": "来备课的教师",
+          "x": 250.0,
+          "y": 170.0,
+          "activity": "自主等候",
+          "color": "#647F9B",
+          "observable": {
+            "mood": "平静",
+            "detail": "看看周围，留意自己接下来的安排。"
+          },
+          "memories": [
+            {
+              "id": "4677639fc0844563aed45a5ba26bbef5:person-03-memory",
+              "kind": "experience",
+              "text": "昨天备课很晚，今天希望减少被打断的次数。",
+              "source": "4677639fc0844563aed45a5ba26bbef5:person-03",
+              "simulation_time_ms": 0,
+              "evidence_ids": [
+                "4677639fc0844563aed45a5ba26bbef5:initial:028530ae8185ef73"
+              ]
+            }
+          ],
+          "goals": [
+            "完成明天的教案，休息时可以交流阅读经验"
+          ],
+          "relations": {
+            "4677639fc0844563aed45a5ba26bbef5:person-02": {
+              "trust": 50.0,
+              "description": "以前在这里见过，但还不完全了解对方的习惯。"
+            }
+          },
+          "suspicion": {
+            "level": 0.0,
+            "evidence_ids": []
+          },
+          "needs": {
+            "thirst": 31.0,
+            "fatigue": 28.0,
+            "comfort": 60.0
+          },
+          "traits": [
+            "做事细致"
+          ],
+          "intent": {
+            "kind": "wait",
+            "target_id": null,
+            "status": "waiting",
+            "started_at_ms": 0,
+            "origin_x": 0.0,
+            "origin_y": 0.0,
+            "duration_ms": 0,
+            "elapsed_ms": 0,
+            "purpose": null
+          },
+          "knowledge_version": 0,
+          "known_fact_ids": [
+            "4677639fc0844563aed45a5ba26bbef5:initial:028530ae8185ef73"
+          ]
+        },
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:person-04",
+          "name": "吴禾",
+          "role": "刚办借阅卡的新住户",
+          "x": 295.0,
+          "y": 170.0,
+          "activity": "自主等候",
+          "color": "#647F9B",
+          "observable": {
+            "mood": "有些拘谨",
+            "detail": "看看周围，留意自己接下来的安排。"
+          },
+          "memories": [
+            {
+              "id": "4677639fc0844563aed45a5ba26bbef5:person-04-memory",
+              "kind": "experience",
+              "text": "办卡时得到工作人员清楚的说明，但还没有结识其他读者。",
+              "source": "4677639fc0844563aed45a5ba26bbef5:person-04",
+              "simulation_time_ms": 0,
+              "evidence_ids": [
+                "4677639fc0844563aed45a5ba26bbef5:initial:19164d11773d04d6"
+              ]
+            }
+          ],
+          "goals": [
+            "弄清这里借还图书的习惯，逐渐认识常来的读者"
+          ],
+          "relations": {
+            "4677639fc0844563aed45a5ba26bbef5:person-03": {
+              "trust": 55.0,
+              "description": "以前在这里见过，但还不完全了解对方的习惯。"
+            }
+          },
+          "suspicion": {
+            "level": 0.0,
+            "evidence_ids": []
+          },
+          "needs": {
+            "thirst": 39.0,
+            "fatigue": 37.0,
+            "comfort": 55.0
+          },
+          "traits": [
+            "稍显谨慎"
+          ],
+          "intent": {
+            "kind": "wait",
+            "target_id": null,
+            "status": "waiting",
+            "started_at_ms": 0,
+            "origin_x": 0.0,
+            "origin_y": 0.0,
+            "duration_ms": 0,
+            "elapsed_ms": 0,
+            "purpose": null
+          },
+          "knowledge_version": 0,
+          "known_fact_ids": [
+            "4677639fc0844563aed45a5ba26bbef5:initial:19164d11773d04d6"
+          ]
+        },
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:person-05",
+          "name": "陆遥",
+          "role": "轮休的店员",
+          "x": 400.0,
+          "y": 170.0,
+          "activity": "自主等候",
+          "color": "#647F9B",
+          "observable": {
+            "mood": "平静",
+            "detail": "看看周围，留意自己接下来的安排。"
+          },
+          "memories": [
+            {
+              "id": "4677639fc0844563aed45a5ba26bbef5:person-05-memory",
+              "kind": "experience",
+              "text": "这周连续接待顾客，今天想少说一点话。",
+              "source": "4677639fc0844563aed45a5ba26bbef5:person-05",
+              "simulation_time_ms": 0,
+              "evidence_ids": [
+                "4677639fc0844563aed45a5ba26bbef5:initial:8b8b302c681330b3"
+              ]
+            }
+          ],
+          "goals": [
+            "享受一小段独处时间，也不想让拒绝聊天显得失礼"
+          ],
+          "relations": {
+            "4677639fc0844563aed45a5ba26bbef5:person-04": {
+              "trust": 40.0,
+              "description": "以前在这里见过，但还不完全了解对方的习惯。"
+            }
+          },
+          "suspicion": {
+            "level": 0.0,
+            "evidence_ids": []
+          },
+          "needs": {
+            "thirst": 47.0,
+            "fatigue": 46.0,
+            "comfort": 70.0
+          },
+          "traits": [
+            "重视边界"
+          ],
+          "intent": {
+            "kind": "wait",
+            "target_id": null,
+            "status": "waiting",
+            "started_at_ms": 0,
+            "origin_x": 0.0,
+            "origin_y": 0.0,
+            "duration_ms": 0,
+            "elapsed_ms": 0,
+            "purpose": null
+          },
+          "knowledge_version": 0,
+          "known_fact_ids": [
+            "4677639fc0844563aed45a5ba26bbef5:initial:8b8b302c681330b3"
+          ]
+        },
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:person-06",
+          "name": "沈青",
+          "role": "常来阅读室的自由职业者",
+          "x": 445.0,
+          "y": 170.0,
+          "activity": "自主等候",
+          "color": "#647F9B",
+          "observable": {
+            "mood": "平静",
+            "detail": "看看周围，留意自己接下来的安排。"
+          },
+          "memories": [
+            {
+              "id": "4677639fc0844563aed45a5ba26bbef5:person-06-memory",
+              "kind": "experience",
+              "text": "以前有人给自己推荐了不感兴趣的书，礼貌拒绝后对方仍很友好。",
+              "source": "4677639fc0844563aed45a5ba26bbef5:person-06",
+              "simulation_time_ms": 0,
+              "evidence_ids": [
+                "4677639fc0844563aed45a5ba26bbef5:initial:3a296e7c83414ee3"
+              ]
+            }
+          ],
+          "goals": [
+            "找一本适合推荐给朋友的书，不强迫旁人接受推荐"
+          ],
+          "relations": {
+            "4677639fc0844563aed45a5ba26bbef5:person-05": {
+              "trust": 45.0,
+              "description": "以前在这里见过，但还不完全了解对方的习惯。"
+            }
+          },
+          "suspicion": {
+            "level": 0.0,
+            "evidence_ids": []
+          },
+          "needs": {
+            "thirst": 55.0,
+            "fatigue": 10.0,
+            "comfort": 65.0
+          },
+          "traits": [
+            "尊重差异"
+          ],
+          "intent": {
+            "kind": "wait",
+            "target_id": null,
+            "status": "waiting",
+            "started_at_ms": 0,
+            "origin_x": 0.0,
+            "origin_y": 0.0,
+            "duration_ms": 0,
+            "elapsed_ms": 0,
+            "purpose": null
+          },
+          "knowledge_version": 0,
+          "known_fact_ids": [
+            "4677639fc0844563aed45a5ba26bbef5:initial:3a296e7c83414ee3"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:bench",
+          "kind": "bench",
+          "name": "公共休息座位",
+          "x": 410.0,
+          "y": 470.0,
+          "capacity": 4,
+          "occupants": [],
+          "inventory": {},
+          "version": 0
+        },
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:tea",
+          "kind": "table",
+          "name": "自助饮水桌",
+          "x": 740.0,
+          "y": 470.0,
+          "capacity": 3,
+          "occupants": [],
+          "inventory": {
+            "tea": 3
+          },
+          "version": 0
+        },
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:shared-table",
+          "kind": "table",
+          "name": "共享阅读长桌",
+          "x": 430.0,
+          "y": 280.0,
+          "capacity": 6,
+          "occupants": [],
+          "inventory": {},
+          "version": 0
+        }
+      ],
+      "dialogue": [],
+      "dialogue_turns": [],
+      "ai_status": {
+        "mode": "fixture",
+        "status": "waiting",
+        "message": "开发验证模式；人物等待模型决策，不代表真实 AI 质量。"
+      },
+      "fact_version": 0,
+      "interventions": [],
+      "deliveries": [],
+      "supply_sources": [
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:store",
+          "name": "街角公共阅读室物资间",
+          "x": 70.0,
+          "y": 480.0,
+          "inventory": {
+            "tea": 30,
+            "bench": 6
+          },
+          "reserved": {}
+        }
+      ],
+      "facts": [
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:initial:c93e16b9b4fad93e",
+          "kind": "experience",
+          "text": "上次来时有人轻声提醒自己把书放回原处。",
+          "source": "4677639fc0844563aed45a5ba26bbef5:person-01",
+          "npc_ids": [
+            "4677639fc0844563aed45a5ba26bbef5:person-01"
+          ],
+          "witnesses": [
+            "4677639fc0844563aed45a5ba26bbef5:person-01"
+          ],
+          "public": false,
+          "simulation_time_ms": 0,
+          "evidence_ids": []
+        },
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:initial:4ec1ce89fb9f509d",
+          "kind": "experience",
+          "text": "曾因说得太快让听者跟不上，后来得到耐心提醒。",
+          "source": "4677639fc0844563aed45a5ba26bbef5:person-02",
+          "npc_ids": [
+            "4677639fc0844563aed45a5ba26bbef5:person-02"
+          ],
+          "witnesses": [
+            "4677639fc0844563aed45a5ba26bbef5:person-02"
+          ],
+          "public": false,
+          "simulation_time_ms": 0,
+          "evidence_ids": []
+        },
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:initial:028530ae8185ef73",
+          "kind": "experience",
+          "text": "昨天备课很晚，今天希望减少被打断的次数。",
+          "source": "4677639fc0844563aed45a5ba26bbef5:person-03",
+          "npc_ids": [
+            "4677639fc0844563aed45a5ba26bbef5:person-03"
+          ],
+          "witnesses": [
+            "4677639fc0844563aed45a5ba26bbef5:person-03"
+          ],
+          "public": false,
+          "simulation_time_ms": 0,
+          "evidence_ids": []
+        },
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:initial:19164d11773d04d6",
+          "kind": "experience",
+          "text": "办卡时得到工作人员清楚的说明，但还没有结识其他读者。",
+          "source": "4677639fc0844563aed45a5ba26bbef5:person-04",
+          "npc_ids": [
+            "4677639fc0844563aed45a5ba26bbef5:person-04"
+          ],
+          "witnesses": [
+            "4677639fc0844563aed45a5ba26bbef5:person-04"
+          ],
+          "public": false,
+          "simulation_time_ms": 0,
+          "evidence_ids": []
+        },
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:initial:8b8b302c681330b3",
+          "kind": "experience",
+          "text": "这周连续接待顾客，今天想少说一点话。",
+          "source": "4677639fc0844563aed45a5ba26bbef5:person-05",
+          "npc_ids": [
+            "4677639fc0844563aed45a5ba26bbef5:person-05"
+          ],
+          "witnesses": [
+            "4677639fc0844563aed45a5ba26bbef5:person-05"
+          ],
+          "public": false,
+          "simulation_time_ms": 0,
+          "evidence_ids": []
+        },
+        {
+          "id": "4677639fc0844563aed45a5ba26bbef5:initial:3a296e7c83414ee3",
+          "kind": "experience",
+          "text": "以前有人给自己推荐了不感兴趣的书，礼貌拒绝后对方仍很友好。",
+          "source": "4677639fc0844563aed45a5ba26bbef5:person-06",
+          "npc_ids": [
+            "4677639fc0844563aed45a5ba26bbef5:person-06"
+          ],
+          "witnesses": [
+            "4677639fc0844563aed45a5ba26bbef5:person-06"
+          ],
+          "public": false,
+          "simulation_time_ms": 0,
+          "evidence_ids": []
+        }
+      ],
+      "outcome_reason": "旧版本离线档案样本：保留当时人物的实际经历与显式评价。",
+      "archive": {
+        "cause": "ordinary_failure",
+        "reason": "旧版本离线档案样本：保留当时人物的实际经历与显式评价。",
+        "simulation_time_ms": 15,
+        "batch_id": "4677639fc0844563aed45a5ba26bbef5:a8a6cdae845d474b8791d8cdd65463ae",
+        "evidence_ids": [
+          "4677639fc0844563aed45a5ba26bbef5:initial:c93e16b9b4fad93e",
+          "4677639fc0844563aed45a5ba26bbef5:initial:4ec1ce89fb9f509d",
+          "4677639fc0844563aed45a5ba26bbef5:initial:028530ae8185ef73",
+          "4677639fc0844563aed45a5ba26bbef5:initial:19164d11773d04d6",
+          "4677639fc0844563aed45a5ba26bbef5:initial:8b8b302c681330b3",
+          "4677639fc0844563aed45a5ba26bbef5:initial:3a296e7c83414ee3",
+          "4677639fc0844563aed45a5ba26bbef5:psychology:935ea3559f89f60a",
+          "4677639fc0844563aed45a5ba26bbef5:psychology:9b76a21571b98a70",
+          "4677639fc0844563aed45a5ba26bbef5:psychology:a46c0b29655f70e7",
+          "4677639fc0844563aed45a5ba26bbef5:psychology:249997386c766972",
+          "4677639fc0844563aed45a5ba26bbef5:psychology:e631e3dd76e7e026",
+          "4677639fc0844563aed45a5ba26bbef5:psychology:b785e7769bef4548",
+          "4677639fc0844563aed45a5ba26bbef5:person-01-memory",
+          "4677639fc0844563aed45a5ba26bbef5:person-02-memory",
+          "4677639fc0844563aed45a5ba26bbef5:person-03-memory",
+          "4677639fc0844563aed45a5ba26bbef5:person-04-memory",
+          "4677639fc0844563aed45a5ba26bbef5:person-05-memory",
+          "4677639fc0844563aed45a5ba26bbef5:person-06-memory"
+        ]
+      },
+      "runtime": {
+        "cadence": "stopped",
+        "decision_interval_ms": 0,
+        "waiting": false,
+        "queued_calls": 0,
+        "active_calls": 0,
+        "last_semantic_update_ms": 0,
+        "lag_ms": 0,
+        "message": "事件已归档，停止生活。"
+      },
+      "preparation": {},
+      "life": null,
+      "traffic": null,
+      "social": {
+        "notices": [],
+        "invitations": [],
+        "responses": [],
+        "commitments": [],
+        "discussions": [],
+        "proposals": [],
+        "ballots": [],
+        "rules": [],
+        "resource_use": []
+      }
+    }
+  ]
+}

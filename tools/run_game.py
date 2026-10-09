@@ -184,6 +184,8 @@ def scene_check_catalog(directory: Path, variant: str) -> Path:
 
 def scenario_catalog(directory: Path, scenario: str = "success") -> Path:
     """A legal authored event; all later changes still go through the authority."""
+    if scenario in {"crowd-success", "crowd-failure"}:
+        return scene_check_catalog(directory, "crowd")
     if scenario in {"traffic", "weather", "life"}:
         from ui_life_content import garden_scene, weather_scene
 
@@ -413,7 +415,7 @@ def launch(
                     game_environment["CHOICE_CAPTURE_PATH"] = str(capture.resolve())
                 if scenario is not None:
                     game_environment["CHOICE_UI_SCENARIO"] = scenario
-                if scene_check == "crowd":
+                if scene_check == "crowd" or scenario in {"crowd-success", "crowd-failure"}:
                     game_environment["CHOICE_EXPECTED_NPC_COUNT"] = "20"
                 game = subprocess.Popen(
                     command,
@@ -478,6 +480,8 @@ def main() -> int:
         choices=(
             "success",
             "failure",
+            "crowd-success",
+            "crowd-failure",
             "generated",
             "generation-retry",
             "traffic",

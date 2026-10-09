@@ -34,6 +34,8 @@ class ScenarioModels:
     """Finite authored choices, explicitly different from real AI quality."""
 
     def __init__(self, scenario: str) -> None:
+        self.crowd = scenario.startswith("crowd-")
+        scenario = scenario.removeprefix("crowd-")
         if scenario not in {
             "success",
             "failure",
@@ -110,9 +112,18 @@ class ScenarioModels:
             choice = replies[0]
         elif endings and self.choices[npc_id] >= 2:
             choice = endings[0]
-        elif talks and npc_id.endswith(":lin") and self.choices[npc_id] == 0:
+        elif talks and npc_id.endswith((":lin", ":person-01")) and self.choices[npc_id] == 0:
             choice = talks[0]
-        if choice != "wait":
+        elif self.crowd and npc_id.endswith((":person-01", ":person-02")):
+            choice = next(
+                (
+                    code
+                    for code in options
+                    if code.startswith("move:") and code.endswith(":entry-table")
+                ),
+                "wait",
+            )
+        if choice.startswith(("talk:", "reply:", "end:")):
             self.choices[npc_id] += 1
         return await ScriptedDecisionProvider([choice]).choose(state, question, options)
 

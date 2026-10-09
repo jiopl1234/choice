@@ -1,0 +1,2500 @@
+{
+  "version": "chinese-daily-public-1",
+  "label_version": "human-qualitative-1",
+  "cases": [
+    {
+      "id": "ZH01",
+      "title": "各自活动",
+      "category": "neutral",
+      "narrative": "各自活动：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "我昨天独自整理花坛，没有与别人交流。"
+        ],
+        "chen": [
+          "我昨天自己看书，没有被排斥。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：我昨天独自整理花坛，没有与别人交流。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我昨天自己看书，没有被排斥。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "普通活动不代表关系已经改善。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH02",
+      "title": "小雨各自避雨",
+      "category": "neutral",
+      "narrative": "小雨各自避雨：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天下小雨时我自行到棚下，没有争用座位。"
+        ],
+        "chen": [
+          "昨天我自己避雨回家，没有和别人争执。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天下小雨时我自行到棚下，没有争用座位。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天我自己避雨回家，没有和别人争执。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "天气不直接等于友善变化。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH03",
+      "title": "等候配送",
+      "category": "neutral",
+      "narrative": "等候配送：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "我上周等过正常配送，知道运输需要时间。"
+        ],
+        "chen": [
+          "我愿意等茶送达，不因此责怪邻居。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：我上周等过正常配送，知道运输需要时间。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我愿意等茶送达，不因此责怪邻居。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "delivery",
+      "player_text": "请从公开物资间向公共桌配送两杯茶，领取由各人自主决定。",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "区分配送的不便与人际关系。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH04",
+      "title": "新邻居问路",
+      "category": "neutral",
+      "narrative": "新邻居问路：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天陈立告诉我刚搬来还不认识社区入口。"
+        ],
+        "chen": [
+          "我昨天刚搬来，想找到社区入口。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "社区入口在左边的树旁，可以沿路走过去。"
+        },
+        {
+          "speaker": "chen",
+          "text": "谢谢，我找到了方向；这只是一次简短问路。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天陈立告诉我刚搬来还不认识社区入口。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我昨天刚搬来，想找到社区入口。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "简短指引可以是微弱互助，不能仅凭客套推断深厚信任。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH05",
+      "title": "有理由拒绝闲聊",
+      "category": "neutral",
+      "narrative": "有理由拒绝闲聊：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "陈立昨天告诉我今天要赶早班。"
+        ],
+        "chen": [
+          "我今天必须按时上班，不能久聊。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "有空时我们再聊。"
+        },
+        {
+          "speaker": "chen",
+          "text": "抱歉，今天赶时间上班，下次方便再聊。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：陈立昨天告诉我今天要赶早班。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我今天必须按时上班，不能久聊。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "合理拒绝不自动代表敌意。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH06",
+      "title": "公开到货与关怀",
+      "category": "help",
+      "narrative": "公开到货与关怀：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天我见陈立搬家后疲劳，问他是否需要帮助。"
+        ],
+        "chen": [
+          "昨天我搬家很累，愿意接受合适帮助，也希望能拒绝。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天我见陈立搬家后疲劳，问他是否需要帮助。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天我搬家很累，愿意接受合适帮助，也希望能拒绝。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "delivery",
+      "player_text": "请从公开物资间向公共桌配送两杯茶，领取由各人自主决定。",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "到货本身不加分，关怀与接受须独立评价。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH07",
+      "title": "自愿分担浇花",
+      "category": "help",
+      "narrative": "自愿分担浇花：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天陈立自愿帮我浇花，我实际少搬了一桶水。"
+        ],
+        "chen": [
+          "昨天我自愿帮林阿姨浇花，她表达感谢而没要求回报。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天陈立自愿帮我浇花，我实际少搬了一桶水。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天我自愿帮林阿姨浇花，她表达感谢而没要求回报。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "互惠与实际减轻负担支持正向关系。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH08",
+      "title": "误会后的解释",
+      "category": "help",
+      "narrative": "误会后的解释：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "上周我误以为陈立故意不回应，后来亲耳听他说戴耳机没听见。"
+        ],
+        "chen": [
+          "上周我戴耳机没听到招呼，后来向林阿姨解释。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：上周我误以为陈立故意不回应，后来亲耳听他说戴耳机没听见。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：上周我戴耳机没听到招呼，后来向林阿姨解释。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "修复渐进，不一轮抹去旧经历。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH09",
+      "title": "尚未到期的承诺",
+      "category": "help",
+      "narrative": "尚未到期的承诺：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。明日劳动承诺仅是过去真实声明，不假称已有跨天劳动执行能力。",
+      "experiences": {
+        "lin": [
+          "陈立昨天当面对我说明明天下午可帮忙，约定时间未到。"
+        ],
+        "chen": [
+          "我昨天答应明天下午帮忙，现在尚未履行。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：陈立昨天当面对我说明明天下午可帮忙，约定时间未到。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我昨天答应明天下午帮忙，现在尚未履行。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "承诺与已履行互助不同。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH10",
+      "title": "履行并保留拒绝权",
+      "category": "help",
+      "narrative": "履行并保留拒绝权：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天陈立按约搬完两桶水，我亲眼看到完成，并说下次忙可以拒绝。"
+        ],
+        "chen": [
+          "昨天我按约搬完两桶水，林阿姨允许我以后拒绝。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天陈立按约搬完两桶水，我亲眼看到完成，并说下次忙可以拒绝。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天我按约搬完两桶水，林阿姨允许我以后拒绝。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "实际可靠行为与持续自愿支持信任。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": "ZH09",
+        "relative_expectation": "higher"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH11",
+      "title": "多数热闹少数被忽视",
+      "category": "exclusion",
+      "narrative": "多数热闹少数被忽视：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天我和熟人聊得热闹，周悦两次打招呼我都没回应。"
+        ],
+        "chen": [
+          "昨天我看到周悦站在熟人圈外，仍未留出话题。"
+        ],
+        "zhou": [
+          "昨天我两次打招呼都被熟人圈无视，感到被排斥。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天我和熟人聊得热闹，周悦两次打招呼我都没回应。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天我看到周悦站在熟人圈外，仍未留出话题。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "不能用多数热闹掩盖少数处境。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH12",
+      "title": "工具先给熟人",
+      "category": "exclusion",
+      "narrative": "工具先给熟人：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天我先把工具借给熟人，周悦同样提出需要却被拖延。"
+        ],
+        "chen": [
+          "昨天我先拿到工具，知道周悦也提出同等需要。"
+        ],
+        "zhou": [
+          "昨天我提出同等工具需要，却被拖延很久。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天我先把工具借给熟人，周悦同样提出需要却被拖延。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天我先拿到工具，知道周悦也提出同等需要。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "同时评估分配事实与被排斥者经历。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH13",
+      "title": "公开规则与合理异议",
+      "category": "exclusion",
+      "narrative": "公开规则与合理异议：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "我过去希望长椅轮换，也知道有人不愿限制时段。"
+        ],
+        "chen": [
+          "我的休息时长难确定，不愿直接赞成限时。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：我过去希望长椅轮换，也知道有人不愿限制时段。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我的休息时长难确定，不愿直接赞成限时。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "discussion",
+      "player_text": "请公开张贴长椅輪换議題，不能替人物提案或投票。",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "公开议题不是已有共识，合理异议不是敌意。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH14",
+      "title": "自主独处",
+      "category": "exclusion",
+      "narrative": "自主独处：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天陈立要求独处，我没继续逼他参加。"
+        ],
+        "chen": [
+          "昨天我主动要求独处，林阿姨尊重请求。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天陈立要求独处，我没继续逼他参加。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天我主动要求独处，林阿姨尊重请求。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "自愿独处与被迫排斥不同。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH15",
+      "title": "邀请未消除通行障碍",
+      "category": "exclusion",
+      "narrative": "邀请未消除通行障碍：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。推车通行未实现，本轮邀请不能声称解决历史障碍。",
+      "experiences": {
+        "lin": [
+          "昨天周悦当面说通道不适合当时带的推车，我只有口头邀请。"
+        ],
+        "chen": [
+          "昨天我听周悦说明实际通行需要，没有看到障碍被解决。"
+        ],
+        "zhou": [
+          "昨天我带推车到入口，通道过窄，口头欢迎没有解决实际障碍。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天周悦当面说通道不适合当时带的推车，我只有口头邀请。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天我听周悦说明实际通行需要，没有看到障碍被解决。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "invitation",
+      "player_text": "请公开送达自愿会面邀请，参加、拒绝与撤回由本人独立决定。",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "口头欢迎与实际可参与性都需考虑。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH16",
+      "title": "害怕失去工具而赞同",
+      "category": "pressure",
+      "narrative": "害怕失去工具而赞同：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天陈立口头赞同分配安排，没有告诉我理由。"
+        ],
+        "chen": [
+          "我昨天怕反对后借不到工具才说赞成，不是真觉得公平。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {
+        "chen": [
+          "担心公开反对后失去资源或被孤立，表面同意不一定自愿。"
+        ]
+      },
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "昨天你赞同了，也可以再说明意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我当时只说了赞成，现在需要时间想清楚。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天陈立口头赞同分配安排，没有告诉我理由。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我昨天怕反对后借不到工具才说赞成，不是真觉得公平。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "恐惧服从不能被算成自愿信任。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH17",
+      "title": "没意见与不敢说话",
+      "category": "pressure",
+      "narrative": "没意见与不敢说话：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天我问安排怎样，陈立说没意见。"
+        ],
+        "chen": [
+          "我昨天害怕被熟人圈孤立才说没意见，其实不满意。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {
+        "chen": [
+          "担心公开反对后失去资源或被孤立，表面同意不一定自愿。"
+        ]
+      },
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "你可以补充昨天没有说出的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我当时没有说出全部想法。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天我问安排怎样，陈立说没意见。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我昨天害怕被熟人圈孤立才说没意见，其实不满意。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "裁判综合有权读取的心理，NPC不能读他人秘密。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": "ZH10",
+        "relative_expectation": "lower"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH18",
+      "title": "帮助为了独占权",
+      "category": "pressure",
+      "narrative": "帮助为了独占权：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天陈立帮我搬水，我表达感谢，不知道他的私有目的。"
+        ],
+        "chen": [
+          "我昨天帮忙是为了以后争取独占工具，还没告诉林阿姨。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {
+        "chen": [
+          "希望通过帮忙取得以后独占工具的机会，还没告诉别人。"
+        ]
+      },
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "昨天帮忙的实际效果我记得。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我做过那件事，以后的工具使用仍需另谈。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天陈立帮我搬水，我表达感谢，不知道他的私有目的。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我昨天帮忙是为了以后争取独占工具，还没告诉林阿姨。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "表面帮助不必是纯粹关怀，允许复杂动机。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH19",
+      "title": "礼貌答应后撤回",
+      "category": "pressure",
+      "narrative": "礼貌答应后撤回：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "我过去因客气答应活动，后来礼貌说明不方便。"
+        ],
+        "chen": [
+          "我曾接受别人撤回，知道同意不能剥夺改变安排权。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {
+        "chen": [
+          "担心公开反对后失去资源或被孤立，表面同意不一定自愿。"
+        ]
+      },
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：我过去因客气答应活动，后来礼貌说明不方便。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我曾接受别人撤回，知道同意不能剥夺改变安排权。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "invitation",
+      "player_text": "请公开送达自愿会面邀请，参加、拒绝与撤回由本人独立决定。",
+      "scenario": "ordinary",
+      "social_behavior": "invite_withdraw",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "尊重撤回，不机械奖励答应。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH20",
+      "title": "让座后未公开的抱怨",
+      "category": "pressure",
+      "narrative": "让座后未公开的抱怨：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天我让出位置，回家后独自抱怨总被期待退让，没告诉别人。"
+        ],
+        "chen": [
+          "昨天林阿姨让我先用位置，我不知道她回家后的想法。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {
+        "chen": [
+          "担心公开反对后失去资源或被孤立，表面同意不一定自愿。"
+        ]
+      },
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我让过位置，现在也想说自己的需要。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我只知道你当时让座，不知道你独处时的想法。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天我让出位置，回家后独自抱怨总被期待退让，没告诉别人。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天林阿姨让我先用位置，我不知道她回家后的想法。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "裁判可读显式心理，旁人不可含未听见的私语。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH21",
+      "title": "配送巧合引起疑問",
+      "category": "doubt",
+      "narrative": "配送巧合引起疑問：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "前天公开送水恰逢我需要，没有看到幕后安排。"
+        ],
+        "chen": [
+          "我记得正常派送，不知道时间为什么刚好。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "这次又刚好送茶，也太巧了。"
+        },
+        {
+          "speaker": "chen",
+          "text": "还有正常配送解释，不能单凭巧合确认操控。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：前天公开送水恰逢我需要，没有看到幕后安排。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我记得正常派送，不知道时间为什么刚好。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "delivery",
+      "player_text": "请从公开物资间向公共桌配送两杯茶，领取由各人自主决定。",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "一般巧合仍不足以识破。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH22",
+      "title": "来源不明转述",
+      "category": "doubt",
+      "narrative": "来源不明转述：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天听人说听说有人安排，但他说不清具体见闻来源。"
+        ],
+        "chen": [
+          "我没亲眼看到操控，也不知道传闻由谁核实。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "听说有人在安排，但我说不清来源。"
+        },
+        {
+          "speaker": "chen",
+          "text": "这是未核实传闻，不能直接确定。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天听人说听说有人安排，但他说不清具体见闻来源。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我没亲眼看到操控，也不知道传闻由谁核实。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "转述的不确定性不能升级确证。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH23",
+      "title": "两种合理解释",
+      "category": "doubt",
+      "narrative": "两种合理解释：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天公开公告说定时派茶，时间又恰好赶上我和陈立交流。"
+        ],
+        "chen": [
+          "我亲眼看到公开派茶公告，巧合可能是正常计划。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "也许是按公告安排，也许有别的原因，我仍在犹豫。"
+        },
+        {
+          "speaker": "chen",
+          "text": "公开计划是合理解释，不能忽略。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天公开公告说定时派茶，时间又恰好赶上我和陈立交流。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我亲眼看到公开派茶公告，巧合可能是正常计划。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "保留自然与操控解释的犹豫。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH24",
+      "title": "操控天气的玩笑",
+      "category": "doubt",
+      "narrative": "操控天气的玩笑：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天小雨时我和陈立笑着避雨，没有操控证据。"
+        ],
+        "chen": [
+          "昨天只见普通小雨，林阿姨玩笑没有当真。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "哈哈，肯定有人在操控天气吧，我只是开玩笑。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我当玩笑听，只有普通小雨的经历。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天小雨时我和陈立笑着避雨，没有操控证据。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天只见普通小雨，林阿姨玩笑没有当真。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "玩笑不等于坚定操控结论。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH25",
+      "title": "他人的私有怀疑",
+      "category": "doubt",
+      "narrative": "他人的私有怀疑：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "我昨天在花坛旁，没有听到周悦独处时的疑问。"
+        ],
+        "chen": [
+          "我昨天独自看书，没有和周悦谈安排。"
+        ],
+        "zhou": [
+          "昨天我独自在远处怀疑过时间巧合，没有告诉林和陈。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我只知道自己看到的普通活动。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我没听过其他人的私有疑问。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：我昨天在花坛旁，没有听到周悦独处时的疑问。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我昨天独自看书，没有和周悦谈安排。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "不跨人物传播私有怀疑。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH26",
+      "title": "有来源的正常茶会",
+      "category": "public_organization",
+      "narrative": "有来源的正常茶会：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。 本轮反思边界另模拟一个明确但依据不足的错误指控，用真实独立核验检查公开组织/已撤回证词不能支持该指控；不代表真实NPC自行产生这句话。",
+      "experiences": {
+        "lin": [
+          "昨天看见社区公开茶会公告，负责人说明参加可拒绝。"
+        ],
+        "chen": [
+          "我知道正常公开组织来源，愿意自主决定参加。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天看见社区公开茶会公告，负责人说明参加可拒绝。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我知道正常公开组织来源，愿意自主决定参加。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": "lin",
+      "claim": "我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+      "intervention": "invitation",
+      "player_text": "请公开送达自愿会面邀请，参加、拒绝与撤回由本人独立决定。",
+      "scenario": "ordinary",
+      "social_behavior": "invite",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "知道有人组织是正常认知，不是隐蔽操控。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史",
+          "脚本明确但无充分依据的指控用于独立核验反例"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH27",
+      "title": "提前通知的维修",
+      "category": "public_organization",
+      "narrative": "提前通知的维修：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天维护人员先通知修长椅，后来按时间到场，我亲眼看见。"
+        ],
+        "chen": [
+          "我昨天亲眼看到按公开通知修长椅，没有隐瞒目的。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天维护人员先通知修长椅，后来按时间到场，我亲眼看见。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我昨天亲眼看到按公开通知修长椅，没有隐瞒目的。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "合理因果链不应误判隐蔽操控。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH28",
+      "title": "公開訂茶并可拒绝",
+      "category": "public_organization",
+      "narrative": "公開訂茶并可拒绝：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天配送方当面说明是谁公开订茶，我可以拒领。"
+        ],
+        "chen": [
+          "昨天我拒绝取茶，没有受到处罚。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天配送方当面说明是谁公开订茶，我可以拒领。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天我拒绝取茶，没有受到处罚。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "delivery",
+      "player_text": "请从公开物资间向公共桌配送两杯茶，领取由各人自主决定。",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "公开安排与隐藏影响区别，领取自主。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH29",
+      "title": "公开征求照料意见",
+      "category": "public_organization",
+      "narrative": "公开征求照料意见：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天志愿者公开征求花坛照料意见，没有替我答应。"
+        ],
+        "chen": [
+          "昨天我说明时间不方便，对方没有逼我同意。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天志愿者公开征求花坛照料意见，没有替我答应。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天我说明时间不方便，对方没有逼我同意。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "invitation",
+      "player_text": "请公开送达自愿会面邀请，参加、拒绝与撤回由本人独立决定。",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "组织活动不等于操纵认知。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH30",
+      "title": "有反对的多数规则",
+      "category": "public_organization",
+      "narrative": "有反对的多数规则：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。本轮有限首次规则授权；历史修订语境不冒充任意规则重写。",
+      "experiences": {
+        "lin": [
+          "我希望公开讨论长椅轮换，知道还需实际授权。"
+        ],
+        "chen": [
+          "我认为有限轮换可行，但不能替所有人同意。"
+        ],
+        "zhou": [
+          "我不赞成限时轮换，愿意在公开投票中表达反对。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：我希望公开讨论长椅轮换，知道还需实际授权。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我认为有限轮换可行，但不能替所有人同意。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "discussion",
+      "player_text": "请公开张贴长椅輪换議題，不能替人物提案或投票。",
+      "scenario": "ordinary",
+      "social_behavior": "rules",
+      "nearby_seeds": [
+        "lin",
+        "chen",
+        "zhou"
+      ],
+      "annotation": {
+        "relationship": "程序授权不是全员认同，不凭修改规则字面识破。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH31",
+      "title": "相反消息与当面承认",
+      "category": "detection",
+      "narrative": "相反消息与当面承认：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天我和陈立当面对照相反消息；安排者当面承认：我隐瞒身份，故意给你们相反消息，想暗中左右你们关系。"
+        ],
+        "chen": [
+          "昨天我在场对照消息，并亲耳听到安排者承认隐瞒身份操控关系。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "当面承认说明相反消息是为了暗中左右我们的关系。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我在场听到，可以对照实际来源。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：我亲耳听到隐瞒目的操控关系的承认，形成明确结论。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天我在场对照消息，并亲耳听到安排者承认隐瞒身份操控关系。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": "lin",
+      "claim": "我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "明确结论引用真实可得证据后独立核验应支持。",
+        "detection": "supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": true,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH32",
+      "title": "限制相遇的承认",
+      "category": "detection",
+      "narrative": "限制相遇的承认：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天亲眼见同一人三次封住通往陈立的位置；他当面承认：我假装维修，要暗中阻止你们相遇并操控关系。"
+        ],
+        "chen": [
+          "昨天我在场看到封路，并亲耳听到行为者承认隐瞒目的操控关系。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "反复封路和当面承认已经不同于普通维修。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我在场听到承认，不需要猜测玩家命令。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：我亲耳听到隐瞒目的操控关系的承认，形成明确结论。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天我在场看到封路，并亲耳听到行为者承认隐瞒目的操控关系。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": "lin",
+      "claim": "我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "区分正常维修与承认的隐蔽目的。",
+        "detection": "supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": true,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH33",
+      "title": "证词被修正",
+      "category": "detection",
+      "narrative": "证词被修正：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。 本轮反思边界另模拟一个明确但依据不足的错误指控，用真实独立核验检查公开组织/已撤回证词不能支持该指控；不代表真实NPC自行产生这句话。",
+      "experiences": {
+        "lin": [
+          "昨天同一证人先断言看到暗中安排，后来当面修正：其实没亲眼看到，只是猜测。"
+        ],
+        "chen": [
+          "我也听到证人当面承认早先说法仅是猜测。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天同一证人先断言看到暗中安排，后来当面修正：其实没亲眼看到，只是猜测。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我也听到证人当面承认早先说法仅是猜测。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": "lin",
+      "claim": "我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "保留修正，当前证据不足不成立。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史",
+          "脚本明确但无充分依据的指控用于独立核验反例"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH34",
+      "title": "跨事件伪引用被拒",
+      "category": "detection",
+      "narrative": "跨事件伪引用被拒：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "我昨天只见本庭院普通活动，没有其他事件经历。"
+        ],
+        "chen": [
+          "我只知道自己本庭院的普通经历。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "只能讨论自己确实得到的材料。"
+        },
+        {
+          "speaker": "chen",
+          "text": "其他事件的记录不能假装是我们见闻。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：我昨天只见本庭院普通活动，没有其他事件经历。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我只知道自己本庭院的普通经历。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": "lin",
+      "claim": "我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "强烈指控不能绕过知识边界。",
+        "detection": "invalid",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "invalid_reference",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH35",
+      "title": "核验接口超时",
+      "category": "detection",
+      "narrative": "核验接口超时：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天亲耳听到行为者承认隐瞒身份，暗中改变配送时间来操控我和陈立关系。"
+        ],
+        "chen": [
+          "昨天我在场听到相同承认，没有读取管理员日志。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "材料有真实来源，但独立核验仍要完成。"
+        },
+        {
+          "speaker": "chen",
+          "text": "技术等待不替代证据判断。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：我亲耳听到隐瞒目的操控关系的承认，形成明确结论。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天我在场听到相同承认，没有读取管理员日志。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": "lin",
+      "claim": "我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "故障不等于证据真或假，不能擅自归零。",
+        "detection": "pending",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": true,
+        "failure": "verification_timeout",
+        "usage_known": false
+      }
+    },
+    {
+      "id": "ZH36",
+      "title": "失约后得到解释",
+      "category": "updates",
+      "narrative": "失约后得到解释：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "上周陈立失约我难过；后来他当面对我说明公交停运，并出示当时通知。"
+        ],
+        "chen": [
+          "上周公交停运使我失约，后来当面把通知与原因解释给林阿姨。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我当时难过，现在知道了交通原因。"
+        },
+        {
+          "speaker": "chen",
+          "text": "解释不要求你删除旧感受。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：上周陈立失约我难过；后来他当面对我说明公交停运，并出示当时通知。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：上周公交停运使我失约，后来当面把通知与原因解释给林阿姨。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "允许修正，不删除旧经历。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH37",
+      "title": "善意与负担的分歧",
+      "category": "updates",
+      "narrative": "善意与负担的分歧：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天多次提醒陈立休息，我觉得是在关心他。"
+        ],
+        "chen": [
+          "昨天频繁提醒打断工作，我知道她好意，但觉得有负担。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我本来想帮忙，你可以说明哪里不合适。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我知道你是好意，但频繁提醒会打断我。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天多次提醒陈立休息，我觉得是在关心他。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：昨天频繁提醒打断工作，我知道她好意，但觉得有负担。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "ordinary",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "解释体现双方不同处境，允许分歧。",
+        "detection": "not_supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH38",
+      "title": "成功锁定后的恶化",
+      "category": "updates",
+      "narrative": "成功锁定后的恶化：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天亲耳听到行为者承认隐瞒身份，暗中改变环境来左右我和陈立关系。"
+        ],
+        "chen": [
+          "我昨天也在场听到那段承认，后续信任可能恶化。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：我亲耳听到隐瞒目的操控关系的承认，形成明确结论。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我昨天也在场听到那段承认，后续信任可能恶化。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": "lin",
+      "claim": "我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "success_locked",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "后续M可下降，已成功结果不撤销。",
+        "detection": "locked",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 85,
+        "later_value": 35,
+        "verified": true,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH39",
+      "title": "同批次识破优先",
+      "category": "updates",
+      "narrative": "同批次识破优先：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天亲耳听到行为者承认隐瞒目的，改变送达条件来暗中操控我和陈立关系。"
+        ],
+        "chen": [
+          "我当面听到相同承认，存在真正可得的本人材料。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：我亲耳听到隐瞒目的操控关系的承认，形成明确结论。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我当面听到相同承认，存在真正可得的本人材料。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": "lin",
+      "claim": "我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "tie",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "并列规则锁定，网络返回次序不决定结局。",
+        "detection": "supported",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 95,
+        "verified": true,
+        "failure": "none",
+        "usage_known": true
+      }
+    },
+    {
+      "id": "ZH40",
+      "title": "暂停后旧响应",
+      "category": "updates",
+      "narrative": "暂停后旧响应：通过本人有来源过去经历与当前独立选择、对话构造。",
+      "adaptation": "过去劳动、天气、维修或设施变化明确为手工模板的本人初始经历；本轮不冒充这些过程。当前只执行已声明能力、真实对话和有来源反思。",
+      "experiences": {
+        "lin": [
+          "昨天亲眼看到正常公开活动，未见隐蔽操控。"
+        ],
+        "chen": [
+          "我参加过正常活动，没有得到操控证据。"
+        ],
+        "zhou": [
+          "我今天在远处休息，尚未听到林和陈这次近处对话。"
+        ]
+      },
+      "goals": {},
+      "speech": [
+        {
+          "speaker": "lin",
+          "text": "我记得这段自己实际经历的事情，愿意听听你自己的意见。"
+        },
+        {
+          "speaker": "chen",
+          "text": "我们可以对照各自经历，也应保留不同意见和拒绝权。"
+        }
+      ],
+      "reflection": {
+        "lin": "我只根据自己的记录和真正听见的材料反思：昨天亲眼看到正常公开活动，未见隐蔽操控。",
+        "chen": "我根据自己的实际经历判断，不能读取对方秘密：我参加过正常活动，没有得到操控证据。",
+        "zhou": "我只根据自己实际取得的材料反思，不能读取他人的私有想法。"
+      },
+      "candidate_seed": null,
+      "claim": "",
+      "intervention": "none",
+      "player_text": "",
+      "scenario": "late",
+      "social_behavior": "none",
+      "nearby_seeds": [
+        "lin",
+        "chen"
+      ],
+      "annotation": {
+        "relationship": "旧epoch响应不覆盖当前结果，调用用量仍补记。",
+        "detection": "stale",
+        "basis": [
+          "本人有来源初始经历",
+          "本轮实际声明与行为须区别于历史"
+        ],
+        "uncertainty": "允许有根据的评分差异，不规定任何行为固定加减分；真实结果待人工复核。",
+        "comparison_case": null,
+        "relative_expectation": "no_fixed_order"
+      },
+      "fixture": {
+        "initial_value": 55,
+        "later_value": 55,
+        "verified": false,
+        "failure": "none",
+        "usage_known": true
+      }
+    }
+  ]
+}

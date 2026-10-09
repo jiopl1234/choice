@@ -5,6 +5,7 @@
 **Blocked by:** 05 — 切换有限与完整信息查看 NPC；09 — NPC 识破操控后经核验触发失败；11 — 约 20 名 NPC 并发生活并显示调用状态
 
 **Status:** ready-for-agent
+**State:** in-progress
 
 **来源：** AI 驱动的 Godot 2D 事件世界规格；US15、US16、US33、US34、US56、US57、US58、US63；V06、V10、V12、V13；ADR-01、ADR-02、ADR-05、ADR-06、ADR-07。
 
@@ -28,3 +29,5 @@
 ## Comments
 
 2026-10-09：用户调用 implement 并明确要求子代理实施及主代理分段验收，按当前拆分登记并开始执行。待定项依实施记录保持可追溯，不改写为此前已确认。
+
+2026-10-09：七次实际 Godot/HTTP 响应故障与六次 SQLite 事务进程中断均已通过，证据和逐项故障点在 docs/recovery-contract.md；等待本段独立审查后收尾。

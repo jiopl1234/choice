@@ -5,6 +5,7 @@
 **Blocked by:** 08 — 普通失败后完整归档并只读回顾；12 — 通过通用配置选择不同日常事件
 
 **Status:** ready-for-agent
+**State:** in-progress
 
 **来源：** AI 驱动的 Godot 2D 事件世界规格；US25、US29、US34、US58、US62；V04、V12、V14；ADR-03、ADR-07、ADR-08。
 

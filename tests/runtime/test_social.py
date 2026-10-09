@@ -238,7 +238,7 @@ class SocialModels:
             },
         )
 
-    def providers(self) -> AIProviders:
+    def providers(self, *, max_requests_per_window: int = 120) -> AIProviders:
         return AIProviders(
             JevDecisionProvider(
                 ProviderConfig(
@@ -246,6 +246,7 @@ class SocialModels:
                     "https://social.invalid/v1",
                     "social-decision",
                     max_attempts=1,
+                    max_requests_per_window=max_requests_per_window,
                     max_tokens_per_window=2_000_000,
                     max_context_bytes=256_000,
                 ),
@@ -257,6 +258,7 @@ class SocialModels:
                     "https://social.invalid/v1",
                     "social-completion",
                     max_attempts=1,
+                    max_requests_per_window=max_requests_per_window,
                     max_tokens_per_window=2_000_000,
                     max_context_bytes=256_000,
                 ),

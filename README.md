@@ -36,6 +36,8 @@
 .venv\Scripts\python.exe tools\run_game.py --smoke --scenario failure
 # 20 人布局与选人；AI 生成进度和失败重试的固定响应验证
 .venv\Scripts\python.exe tools\run_game.py --smoke --scene-check crowd
+.venv\Scripts\python.exe tools\run_game.py --smoke --scenario crowd-success
+.venv\Scripts\python.exe tools\run_game.py --smoke --scenario crowd-failure
 .venv\Scripts\python.exe tools\run_game.py --smoke --scenario generated
 .venv\Scripts\python.exe tools\run_game.py --smoke --scenario generation-retry
 # 通路、渐变天气、自愿邀请/协商、休息与植物照料（同样是标记的固定响应）
@@ -47,6 +49,8 @@
 # 也可把 --smoke 换为 --capture artifacts/runtime/lifecycle.png 查看真实渲染
 # 公开行为回归与静态检查
 .venv\Scripts\python.exe -m pytest tests\runtime\test_session.py
+# 实际 Godot 响应故障与真实进程提交中断（均为离线验证）
+.venv\Scripts\python.exe -m pytest tests\launcher\test_client_recovery.py tests\launcher\test_process_recovery.py
 .venv\Scripts\python.exe -m mypy
 .venv\Scripts\python.exe -m ruff check backend tests tools
 ```
@@ -57,7 +61,18 @@
 
 目录包含庭院、公共阅读室、20 人公共会客角、公园、共享花坛、两种社会活动场景、小路两边的茶歇和一个 AI 生成候选。生成候选需要先完成内容校验与独立初评；手工配置可在未配置模型时用于查看场景。底部可切换对话、公开生活记录、社会往来和环境与生活。
 
-社会活动区分未回应、接受、拒绝、承诺和实际履行；共享规则须经过人物提案、真实表态和管理者授权。生活模块记录渐变天气、实际休息和浇水；水来自设施中的真实库存，工具可重复使用。这些物理变化不会直接写入 M。第三阶段仍在集成，以上入口的通过情况以验收记录为准。
+社会活动区分未回应、接受、拒绝、承诺和实际履行；共享规则须经过人物提案、真实表态和管理者授权。生活模块记录渐变天气、实际休息和浇水；水来自设施中的真实库存，工具可重复使用。这些物理变化不会直接写入 M。第三阶段已完成独立审查与修复，以上入口的通过情况见验收记录。
+
+## 离线评估与容量报告
+
+```powershell
+# 40 个中文案例；报告保留脚本标识，不能据此认定模型质量
+.venv\Scripts\python.exe tools\judge_quality.py
+# 20 人前台加 3 个后台，观测调度与未知用量；不调用真实模型
+.venv\Scripts\python.exe tools\capacity_report.py --fixture --duration 20
+```
+
+见 [中文判定回放](docs/judge-quality.md)、[容量报告说明](docs/capacity-report.md)、[恢复故障记录](docs/recovery-contract.md) 和 [V01–V15 证据索引](docs/validation-matrix.md)。真实调用必须另行显式启用并配置；当前未运行真实中文质量评估或一小时负载测量。
 
 ## 规则与设计
 

@@ -68,8 +68,12 @@ def create_app(
         raise ValueError("客户端存活超时必须为有限正数。")
     if ai_config is not None and providers is not None:
         raise ValueError("请只注入 AI 配置或模型依赖其中之一。")
-    config = ai_config or AIConfig.from_env()
-    mode = providers.mode if providers is not None else config.ai_mode
+    if providers is not None:
+        config = None
+        mode = providers.mode
+    else:
+        config = ai_config or AIConfig.from_env()
+        mode = config.ai_mode
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:

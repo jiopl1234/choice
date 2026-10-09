@@ -19,6 +19,9 @@ func _run() -> void:
 		_finish()
 		return
 	_check(str(original["connection_text"]).contains("固定模型替身"), "Fixture mode must be clearly visible")
+	if OS.has_environment("CHOICE_EXPECTED_NPC_COUNT"):
+		_check(int(original["npc_count"]) == int(OS.get_environment("CHOICE_EXPECTED_NPC_COUNT")), "The complete configured cast must participate in this lifecycle")
+		_check(bool(original["all_npc_targets_visible"]), "The whole cast must have visible scene targets")
 	var event_id: String = original["event_id"]
 	_app.select_npc(original["first_npc_id"])
 	_app.submit_intervention("请从庭院物资点给公共长椅送来一个休息座位，人物自行决定是否使用。")
@@ -29,7 +32,7 @@ func _run() -> void:
 		await _wait("shutdown_saved", true)
 		_finish()
 		return
-	var desired: String = OS.get_environment("CHOICE_UI_SCENARIO")
+	var desired: String = OS.get_environment("CHOICE_UI_SCENARIO").trim_prefix("crowd-")
 	await _wait("outcome", desired, 30.0)
 	_check(int(_app.get_ui_state()["delivery_count"]) > 0, "Visible delivery must come from the authority")
 	_check(_app.get_ui_state()["facility_text"] != original["facility_text"], "The displayed facility availability must change after the real delivery")
@@ -62,6 +65,14 @@ func _run() -> void:
 		_app.cancel_intervention()
 		await _wait("admin_status", "cancelled", 10.0)
 		_check(_app.get_ui_state()["outcome"] == "success", "Cancelling an unfinished delivery must preserve success")
+		if OS.get_environment("CHOICE_UI_SCENARIO").begins_with("crowd-"):
+			_app.enter_catalog_event(1)
+			await _wait("event_ready", true)
+			_check(_app.get_ui_state()["event_id"] != event_id, "The successful crowd event can be left for another independent event")
+			await create_timer(0.5).timeout
+			_app.enter_saved_event(event_id)
+			await _wait("event_ready", true)
+			_check(_app.get_ui_state()["outcome"] == "success" and int(_app.get_ui_state()["npc_count"]) == 20, "Revisit preserves success and the complete original cast")
 	_app.reconnect_service()
 	await _wait("event_ready", true)
 	_check(_app.get_ui_state()["event_id"] == event_id, "Reconnect must preserve event identity")

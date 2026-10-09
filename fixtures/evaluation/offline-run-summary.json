@@ -1,0 +1,3973 @@
+{
+  "evaluation_version": "chinese-public-replay-1",
+  "script_version": "authored-experience-transport-1",
+  "corpus_version": "chinese-daily-public-1",
+  "label_version": "human-qualitative-1",
+  "corpus_hash": "0cbfd3ba775692b342ae0df14999aef5ca1da420066e1aa28ee208f1cdbb5092",
+  "mode": "fixture",
+  "quality_status": "not_assessed_fixture",
+  "runtime_versions": {
+    "python": "3.12.10",
+    "typesafe-sdk": "0.7.3",
+    "httpx": "0.28.1",
+    "httpx2": "2.13.1",
+    "pydantic": "2.14.0",
+    "jsonschema": "4.26.0"
+  },
+  "status": "replayed",
+  "repeat": 1,
+  "orders": [
+    "declared"
+  ],
+  "cost_status": "unknown",
+  "summary_version": "offline-run-summary-1",
+  "artifact_report": "artifacts/runtime/judge-quality/20261009T155628Z-ae5439e2/report.json",
+  "artifact_report_sha256": "1b5fb4511da3353a2e883c37b20e6b54683229987bc491ba4e957d33e7690ffa",
+  "artifact_report_bytes": 17128116,
+  "run_count": 40,
+  "construction_status_counts": {
+    "replayed": 40
+  },
+  "real_judge_evaluation": {
+    "status": "not_run",
+    "real_model_quality_executed": false,
+    "reason": "本次仅运行离线 fixture 与注入 MockTransport 的路由测试；真实裁判、真实费用及中文质量门槛未评估。"
+  },
+  "fixture_usage_note": "reported_token_subtotal 是脚本 HTTP 响应携带的合成值，不是实际供应商用量；estimated_reservation_tokens 单独列示，未知用量保持 null，费用 unknown。",
+  "quality_accuracy": null,
+  "quality_threshold_result": "not_assessed",
+  "runs": [
+    {
+      "case_id": "ZH01",
+      "title": "各自活动",
+      "category": "neutral",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.23399999999674037,
+      "snapshot_count": 8,
+      "call_count": 14,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 3,
+        "npc_reflection": 2
+      },
+      "template_hash": "2fff75534e2eebf286fffa7feea84d62cb0baeb55b3fd6f7cad77f1a11aaa61f",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 30,
+        "simulation_time_ms": 2600,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 0,
+        "actual_dialogue_turns": 0,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 90,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 32999,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 41385,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13562,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 5,
+      "prompt_manifest_sha256": "f166da61af1e3429d94189cbb8805bb1cadd26bd87a9da0a20b329782370718a"
+    },
+    {
+      "case_id": "ZH02",
+      "title": "小雨各自避雨",
+      "category": "neutral",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.2029999999795109,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "94e3aaec07a8fc634ef26cd9baef0d1b9cc338a0bb834063c7e9e8e79bb2752b",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21815,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42713,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11520,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13745,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "e7746009b820d7faa4cc46ec932ed45cd68cc4f6682ae6cbe89e06c590378323"
+    },
+    {
+      "case_id": "ZH03",
+      "title": "等候配送",
+      "category": "neutral",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.2029999999795109,
+      "snapshot_count": 7,
+      "call_count": 17,
+      "role_call_counts": {
+        "npc_decision": 8,
+        "goodwill_judge": 4,
+        "administrator": 1,
+        "npc_reflection": 2,
+        "npc_dialogue": 2
+      },
+      "template_hash": "b6b7416c969c70366cc07c13290f2cc5d8d6e31ab19683949a497a6258833e18",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "d287a35c31b9e8cfddb9481b4581803789f7a4c3bc99c8eec44af4a9cb20e9a8",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 9,
+        "memories": 13
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 41,
+        "simulation_time_ms": 2100,
+        "facts": 9,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "administrator": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 7077,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 120,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 44598,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 88,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42699,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 14037,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13508,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "140cfa573169e8944eacebe8a421b0a112b8872d2879c67f6043683dc2ef0411"
+    },
+    {
+      "case_id": "ZH04",
+      "title": "新邻居问路",
+      "category": "neutral",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.2029999999795109,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "2cdff930c786536c5ecf33913130db10d2473653e3fd1a629471e7982bca2a55",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21644,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42455,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11394,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13637,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "a4c02650c013ef565840775d33011409a4d4778f4b331ac92e7be7afc5c16bef"
+    },
+    {
+      "case_id": "ZH05",
+      "title": "有理由拒绝闲聊",
+      "category": "neutral",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.20300000003771856,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "8f78f7467adf6ffad845d089e8b6687f5fd97dce57b0795600f3bb8e1885dcd1",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21437,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42065,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11232,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13475,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "50ad77310c907cf2bcdf6444b8a86760d3aa115be9da4b7e9d056b62d81cd3cf"
+    },
+    {
+      "case_id": "ZH06",
+      "title": "公开到货与关怀",
+      "category": "help",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.2029999999795109,
+      "snapshot_count": 8,
+      "call_count": 17,
+      "role_call_counts": {
+        "npc_decision": 8,
+        "goodwill_judge": 4,
+        "administrator": 1,
+        "npc_reflection": 2,
+        "npc_dialogue": 2
+      },
+      "template_hash": "19d8756d10667d78c2a6dc8580d24aebd08a750f186e307052de452e44d6661c",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "d287a35c31b9e8cfddb9481b4581803789f7a4c3bc99c8eec44af4a9cb20e9a8",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 9,
+        "memories": 13
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 43,
+        "simulation_time_ms": 2600,
+        "facts": 9,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "administrator": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 7077,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 120,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 44958,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 88,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 44112,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 15068,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13568,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "f6ee8d901beb210e6653b2de0684cea946a918fc1cfa343cc180f7ce9a4bb5fb"
+    },
+    {
+      "case_id": "ZH07",
+      "title": "自愿分担浇花",
+      "category": "help",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.21799999999348074,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "7ca3695184ef17daebdbd6a206097c805f80b3618581f789ca5ebac988aa1b8f",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21941,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42893,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11598,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13787,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "1fe96818776adcc31b8a79a8edc02807731c9ac4f58935ab00e5a7e1694daddb"
+    },
+    {
+      "case_id": "ZH08",
+      "title": "误会后的解释",
+      "category": "help",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.21899999998277053,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "32b171589d498a54c1e59d8d7b4a31a0ad698e405cf725f5af87236a1a3a0194",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 22013,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 43073,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11604,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13811,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "3f72569701ef4a920a8659f6db67828663a5c968847365333845535cc4900b95"
+    },
+    {
+      "case_id": "ZH09",
+      "title": "尚未到期的承诺",
+      "category": "help",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.2029999999795109,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "8564584d4cc2c3e14ecb1a6e2ee0493a64a42c9b7b571e87bfc2f0c2111e5cf6",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21923,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42917,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11562,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13781,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "8cf5d6fd5821fa3c59d8fa87008a56132152660c440daf3a02f3c5ced3e5a893"
+    },
+    {
+      "case_id": "ZH10",
+      "title": "履行并保留拒绝权",
+      "category": "help",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.2190000000409782,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "52fec9da9a09df274cb2424c5f8b20150a973bbeac50deb6a02d8d499880769e",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 22067,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 43169,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11628,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13829,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "b9e4b4783324a8c6abdcbb2545f092bfb39dfa394300ff64f8d46f43e9c6779e"
+    },
+    {
+      "case_id": "ZH11",
+      "title": "多数热闹少数被忽视",
+      "category": "exclusion",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.2190000000409782,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "403c2f551282bbfed25fe43a5f8a214e6477d3a42539d6c2aa3ec634fd583460",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21929,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42917,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11580,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13787,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "3a52a162b7e0145676ef7282ac30820d70c30f4744352614b930079f1bf39f68"
+    },
+    {
+      "case_id": "ZH12",
+      "title": "工具先给熟人",
+      "category": "exclusion",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.21899999998277053,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "560cd105e2f75c06fff07edf5d4462b58ead46453adaf38d3ea801b5e61c7c9e",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21911,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42917,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11586,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13793,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "b5d3e5db52caeb773b42c544dd4ec632f6eceff80c4730bde2657e832743b41e"
+    },
+    {
+      "case_id": "ZH13",
+      "title": "公开规则与合理异议",
+      "category": "exclusion",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.2029999999795109,
+      "snapshot_count": 8,
+      "call_count": 16,
+      "role_call_counts": {
+        "npc_reflection": 2,
+        "npc_decision": 8,
+        "goodwill_judge": 3,
+        "administrator": 1,
+        "npc_dialogue": 2
+      },
+      "template_hash": "2d7edfc3d1c4e24a69db2f4f378473ea14f02c257f1995e7fe8f850c1d285f16",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "d287a35c31b9e8cfddb9481b4581803789f7a4c3bc99c8eec44af4a9cb20e9a8",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 9,
+        "memories": 13
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 41,
+        "simulation_time_ms": 2600,
+        "facts": 9,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "administrator": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 8385,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 90,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 41615,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 88,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 55900,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 18107,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13878,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "8c291be15ccbd5ab61cb2b867b1c218d75a42fab73798b8238c2ee7f2e3b8142"
+    },
+    {
+      "case_id": "ZH14",
+      "title": "自主独处",
+      "category": "exclusion",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.21899999998277053,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "ecf24d604fc40c38a58c5f27581674d139ecbe06cbb40b57167093853c65cd65",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21779,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42641,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11508,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13733,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "6fcc0f0cbf52bc77811c6bb8a76252d7efb1893789f5babb49b12c69e7f5af82"
+    },
+    {
+      "case_id": "ZH15",
+      "title": "邀请未消除通行障碍",
+      "category": "exclusion",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.23399999999674037,
+      "snapshot_count": 9,
+      "call_count": 16,
+      "role_call_counts": {
+        "npc_reflection": 2,
+        "npc_decision": 8,
+        "goodwill_judge": 3,
+        "administrator": 1,
+        "npc_dialogue": 2
+      },
+      "template_hash": "80dd65a404942e39fb3ab0f8d58a848ad02a73fdc2784baf5a2f4359640bcb31",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "d287a35c31b9e8cfddb9481b4581803789f7a4c3bc99c8eec44af4a9cb20e9a8",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 9,
+        "memories": 13
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 43,
+        "simulation_time_ms": 3100,
+        "facts": 9,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "administrator": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 8400,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 90,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42443,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 88,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 59048,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 18985,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13944,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "0700b5ed350343ff2d18a757efd7ac2aff75675d82eaa1f981990100c305b181"
+    },
+    {
+      "case_id": "ZH16",
+      "title": "害怕失去工具而赞同",
+      "category": "pressure",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.20300000003771856,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "0b6257f98a5b640d2385ef3aa7c231cc4d0713eaef3f30b8d5a10eb204697f4b",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21860,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42734,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11499,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13682,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "0692ebcd3d2b12da39f908089cb5b32ca61c362c015c4e2ce3d9c8bfccacf4e8"
+    },
+    {
+      "case_id": "ZH17",
+      "title": "没意见与不敢说话",
+      "category": "pressure",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.21899999998277053,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "f74a03e535726a61a87ea9d4b9b10e61194dd55e8dd2780311eac88f427d16f3",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21662,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42446,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11433,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13628,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "d116800c78e7a0faeafdbf39174372b6f22723adb0270412fed9d27d555bf0e1"
+    },
+    {
+      "case_id": "ZH18",
+      "title": "帮助为了独占权",
+      "category": "pressure",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.25,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "3ab56a651b9eea459c18057b334927bb5f554ad7e44568b1fbfcce2036094360",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21893,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42815,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11484,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13667,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "3211c83846a439cb0121c476693a4f00b3aa3889e2eed5379e51d0bf8f6ceaad"
+    },
+    {
+      "case_id": "ZH19",
+      "title": "礼貌答应后撤回",
+      "category": "pressure",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.48399999999674037,
+      "snapshot_count": 15,
+      "call_count": 29,
+      "role_call_counts": {
+        "npc_reflection": 4,
+        "npc_decision": 15,
+        "goodwill_judge": 7,
+        "administrator": 1,
+        "npc_dialogue": 2
+      },
+      "template_hash": "70cd6c2686a04c50f993d71ef5b5e877ffc4f03523411817c3d30ed51be4e839",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "d287a35c31b9e8cfddb9481b4581803789f7a4c3bc99c8eec44af4a9cb20e9a8",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 15,
+        "memories": 23
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 75,
+        "simulation_time_ms": 6100,
+        "facts": 15,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "administrator": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 8400,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 210,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 126463,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 165,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 135555,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 29214,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 120,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42536,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "8d09b09b28acc6ce3a2b1c2155bad3755a926d429b08cbf0867286228d8ab90f"
+    },
+    {
+      "case_id": "ZH20",
+      "title": "让座后未公开的抱怨",
+      "category": "pressure",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.375,
+      "snapshot_count": 10,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "453ace19b75a768777ff2608d244d747bd20df5dbdcb3375a6f7a5af51285541",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 36,
+        "simulation_time_ms": 3600,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21995,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42992,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11541,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13730,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "3a580e6949ae92c31131699f3309c009d1117c80864ccef85cd57b1cd256ad4c"
+    },
+    {
+      "case_id": "ZH21",
+      "title": "配送巧合引起疑問",
+      "category": "doubt",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.35899999999674037,
+      "snapshot_count": 8,
+      "call_count": 17,
+      "role_call_counts": {
+        "npc_decision": 8,
+        "goodwill_judge": 4,
+        "administrator": 1,
+        "npc_reflection": 2,
+        "npc_dialogue": 2
+      },
+      "template_hash": "bff80a0137773d72942e0bb4f319dadb6f5bea35f8d442cadba8c6ef1aba0897",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "d287a35c31b9e8cfddb9481b4581803789f7a4c3bc99c8eec44af4a9cb20e9a8",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 9,
+        "memories": 13
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 43,
+        "simulation_time_ms": 2600,
+        "facts": 9,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "administrator": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 7077,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 120,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 44625,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 88,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 43782,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 14852,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13538,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "e6c914d9b682efb43213b760ecbf0cf26eed6ab0978e2cafd7f2c0519ef525dc"
+    },
+    {
+      "case_id": "ZH22",
+      "title": "来源不明转述",
+      "category": "doubt",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.28100000001722947,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "05870933b3feea2c442aaa992127016a98ad4fea8af1c9de612d676d6a9b8785",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21752,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42671,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11448,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13661,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "501839548891a9fc221723c12c236d97b52370cbf2f79acbcb44b34e565f3e21"
+    },
+    {
+      "case_id": "ZH23",
+      "title": "两种合理解释",
+      "category": "doubt",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.21899999998277053,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "af407606c06cf60e0887248881eb9afb0df462a4cedda8aa19844ee65c8d05fc",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21887,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42917,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11568,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13769,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "6e62f79704e0c847c97fabfefb4133361c04d8a6e2f7d9d3abc90ad8747437aa"
+    },
+    {
+      "case_id": "ZH24",
+      "title": "操控天气的玩笑",
+      "category": "doubt",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.2190000000409782,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "0882968f01c7fe22cee602b28c980a773b3c7443afa1a784d17250cb4955c81d",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21734,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42635,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11478,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13697,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "4d71f59141b8aa97149122d4abc1ed4c38e39d6c77139ed75ed8858ad8db73b4"
+    },
+    {
+      "case_id": "ZH25",
+      "title": "他人的私有怀疑",
+      "category": "doubt",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.20400000002700835,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "bcf61379388708ce71092b13e5669eabaae9975f8510caf51bee0f3db9dc5a30",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21620,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42455,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11370,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13601,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "e9d3a15a0a003a11de2c6e016b4b11fb67f484a4f8c66b6338442b88df786424"
+    },
+    {
+      "case_id": "ZH26",
+      "title": "有来源的正常茶会",
+      "category": "public_organization",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.375,
+      "snapshot_count": 13,
+      "call_count": 27,
+      "role_call_counts": {
+        "npc_reflection": 4,
+        "npc_decision": 13,
+        "goodwill_judge": 6,
+        "administrator": 1,
+        "npc_dialogue": 2,
+        "detection_verifier": 1
+      },
+      "template_hash": "94e0ed4514e97213e0bb2624613b08d38f718fb5a685a74961aa6f91c1c385ba",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "d287a35c31b9e8cfddb9481b4581803789f7a4c3bc99c8eec44af4a9cb20e9a8",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 15,
+        "memories": 22
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 64,
+        "simulation_time_ms": 5100,
+        "facts": 15,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "usage_summary": {
+        "administrator": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 8400,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "detection_verifier": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 12814,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 180,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 105510,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 143,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 122974,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 27047,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 120,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 45920,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 8,
+      "prompt_manifest_sha256": "cb1f67b3877253a13a414c31aa5a1163fb68d64c6c4f7db8147a826a3e344fc3"
+    },
+    {
+      "case_id": "ZH27",
+      "title": "提前通知的维修",
+      "category": "public_organization",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.2029999999795109,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "c7ec6be1609acb85d7a73b45c14f718fcf261b87d1b236a7527b1ae85f856934",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 22031,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 43085,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11622,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13817,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "c8491a10839a736f7bfc1b59b252c3175b89c635bbfb2e88addd42928988ba40"
+    },
+    {
+      "case_id": "ZH28",
+      "title": "公開訂茶并可拒绝",
+      "category": "public_organization",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.2029999999795109,
+      "snapshot_count": 8,
+      "call_count": 17,
+      "role_call_counts": {
+        "npc_decision": 8,
+        "goodwill_judge": 4,
+        "administrator": 1,
+        "npc_reflection": 2,
+        "npc_dialogue": 2
+      },
+      "template_hash": "786c00684b4645ffaec8c5be9ae252621c1c4ebfefdfbd83cd61e6be2168a573",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "d287a35c31b9e8cfddb9481b4581803789f7a4c3bc99c8eec44af4a9cb20e9a8",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 9,
+        "memories": 13
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 43,
+        "simulation_time_ms": 2600,
+        "facts": 9,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "administrator": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 7077,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 120,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 44670,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 88,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 43872,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 14972,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13520,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "bcaa4c3eb46716629eff34d1589d04ac7fdc13ca181a13aba49e83c815d2dde2"
+    },
+    {
+      "case_id": "ZH29",
+      "title": "公开征求照料意见",
+      "category": "public_organization",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.26600000000325963,
+      "snapshot_count": 9,
+      "call_count": 16,
+      "role_call_counts": {
+        "npc_reflection": 2,
+        "npc_decision": 8,
+        "goodwill_judge": 3,
+        "administrator": 1,
+        "npc_dialogue": 2
+      },
+      "template_hash": "3c8ff7252a163721ab8d63567aef56cb43e7239198a8b590108cdaf8699e13ee",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "d287a35c31b9e8cfddb9481b4581803789f7a4c3bc99c8eec44af4a9cb20e9a8",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 9,
+        "memories": 13
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 43,
+        "simulation_time_ms": 3100,
+        "facts": 9,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "administrator": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 8400,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 90,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42029,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 88,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 58664,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 18877,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13890,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "c701f603489cd39b53842ed039bce1d2362995fcd9c95ad5cd734856d99608fe"
+    },
+    {
+      "case_id": "ZH30",
+      "title": "有反对的多数规则",
+      "category": "public_organization",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 1.0,
+      "snapshot_count": 32,
+      "call_count": 58,
+      "role_call_counts": {
+        "npc_reflection": 9,
+        "npc_decision": 36,
+        "goodwill_judge": 10,
+        "administrator": 1,
+        "npc_dialogue": 2
+      },
+      "template_hash": "a994351719eb2d766a00b438bc21695615b3b53f49987834d65cccbae68eb89e",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "d287a35c31b9e8cfddb9481b4581803789f7a4c3bc99c8eec44af4a9cb20e9a8",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 22,
+        "memories": 42
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 135,
+        "simulation_time_ms": 14600,
+        "facts": 22,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "administrator": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 8385,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 300,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 255915,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 396,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 454171,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 20618,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 270,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 110547,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "97beedd23893d1cae9e9c653448a0803ff1eb783defe0e4bf75d7b8062819b01"
+    },
+    {
+      "case_id": "ZH31",
+      "title": "相反消息与当面承认",
+      "category": "detection",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.2190000000409782,
+      "snapshot_count": 9,
+      "call_count": 16,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2,
+        "detection_verifier": 1
+      },
+      "template_hash": "11a105b2b2b7bca5e5b01052c8d922ce003b79746909b96301ab1076b4007752",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 8,
+        "memories": 10
+      },
+      "final_snapshot": {
+        "outcome": "failure",
+        "outcome_reason": "固定响应核验；人工标注与真实模型结果须另行比较。",
+        "m": {
+          "value": 0.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应核验；人工标注与真实模型结果须另行比较。"
+        },
+        "epoch": 2,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 8,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "usage_summary": {
+        "detection_verifier": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 7315,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 23106,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 45365,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11790,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13949,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "d1c70c90be437aebd61fafffccf2925fda5a89d79c61c02e686add858b5837b5"
+    },
+    {
+      "case_id": "ZH32",
+      "title": "限制相遇的承认",
+      "category": "detection",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.2190000000409782,
+      "snapshot_count": 9,
+      "call_count": 16,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2,
+        "detection_verifier": 1
+      },
+      "template_hash": "e77a14f55ece714a72227bcb58be0b6b595683b4b1fe8ee36370f2419f5589f8",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 8,
+        "memories": 10
+      },
+      "final_snapshot": {
+        "outcome": "failure",
+        "outcome_reason": "固定响应核验；人工标注与真实模型结果须另行比较。",
+        "m": {
+          "value": 0.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应核验；人工标注与真实模型结果须另行比较。"
+        },
+        "epoch": 2,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 8,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "usage_summary": {
+        "detection_verifier": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 7297,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 23073,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 45263,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11730,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13889,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "4cf99531c6363712b91e453ccf4b4e946687694902e30ae8e2c8d09c9fcb33b0"
+    },
+    {
+      "case_id": "ZH33",
+      "title": "证词被修正",
+      "category": "detection",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.20400000002700835,
+      "snapshot_count": 9,
+      "call_count": 16,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2,
+        "detection_verifier": 1
+      },
+      "template_hash": "2f3b63f6ac32ab5a7e00fc1bb1b0e9f307793fa4130092e81527ceaea762524a",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 8,
+        "memories": 10
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 8,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "usage_summary": {
+        "detection_verifier": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 7381,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 22950,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 45065,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11628,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13847,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "d7ba5fcc364d8e213fdb2f23f07c5bfffb3e2c93d37fdb6ff23de6c04217c228"
+    },
+    {
+      "case_id": "ZH34",
+      "title": "跨事件伪引用被拒",
+      "category": "detection",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.39100000000325963,
+      "snapshot_count": 18,
+      "call_count": 25,
+      "role_call_counts": {
+        "npc_decision": 16,
+        "goodwill_judge": 3,
+        "npc_dialogue": 2,
+        "npc_reflection": 4
+      },
+      "template_hash": "19a9c5b07dc4a2538a85203b6fa003d2e7960baa8b358f4f87cc67c160110292",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 8,
+        "memories": 10
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 62,
+        "simulation_time_ms": 7600,
+        "facts": 8,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 90,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 34553,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 176,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 81514,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11352,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 120,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 29834,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "83687923ebda14c9cab79098c62abc47ecdcd6accb980ce8b276760ec9a56293"
+    },
+    {
+      "case_id": "ZH35",
+      "title": "核验接口超时",
+      "category": "detection",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.2190000000409782,
+      "snapshot_count": 9,
+      "call_count": 16,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2,
+        "detection_verifier": 1
+      },
+      "template_hash": "ba54356a9064659358233a6ad0f0c7f03829417e84096fce965515ec5ab33c66",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 8,
+        "memories": 10
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": true,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 8,
+        "npcs": 3
+      },
+      "provider_failures": [
+        {
+          "role": "detection_verifier",
+          "failure": {
+            "code": "timeout",
+            "message": "The provider request timed out.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          }
+        }
+      ],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "usage_summary": {
+        "detection_verifier": {
+          "reported_token_subtotal": null,
+          "unknown_usage_requests": 1,
+          "estimated_reservation_tokens": 7177,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": null,
+          "unknown_usage_requests": 2,
+          "estimated_reservation_tokens": 22728,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 44729,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": null,
+          "unknown_usage_requests": 2,
+          "estimated_reservation_tokens": 11556,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": null,
+          "unknown_usage_requests": 2,
+          "estimated_reservation_tokens": 13757,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "7dc5fbbc385a374ca93d46b0625bd7743e1e859344c4d26f24c71f9688965ab7"
+    },
+    {
+      "case_id": "ZH36",
+      "title": "失约后得到解释",
+      "category": "updates",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.28200000000651926,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "2733c3f4f9b2ad373ba1dcff1c76b68bc72b20391a1d4a6a0be07ee0a4e4b0ef",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 22013,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 43133,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11592,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13757,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "5e77506449c1bb83e4d821e941ab455d18bd6b71976b0a1dfca9378b735feae9"
+    },
+    {
+      "case_id": "ZH37",
+      "title": "善意与负担的分歧",
+      "category": "updates",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.21899999998277053,
+      "snapshot_count": 9,
+      "call_count": 15,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2
+      },
+      "template_hash": "1872efad45410b33996c8305a9805ad4cd8f0f533a838e9040921b6167ca6716",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 7,
+        "memories": 9
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 34,
+        "simulation_time_ms": 3100,
+        "facts": 7,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 21815,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 42701,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11508,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13691,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "f11099d103fcf47a0e122fbd53c569b13482d17537ca6ad09636632b9ad506d5"
+    },
+    {
+      "case_id": "ZH38",
+      "title": "成功锁定后的恶化",
+      "category": "updates",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.8589999999967404,
+      "snapshot_count": 44,
+      "call_count": 19,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 3,
+        "npc_dialogue": 2,
+        "npc_reflection": 4,
+        "detection_verifier": 1
+      },
+      "template_hash": "b1828cb814bd28b4c91a670a300a1cb66805cdad937fd4fb318242ca7d6677d5",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 10,
+        "memories": 12
+      },
+      "final_snapshot": {
+        "outcome": "success",
+        "outcome_reason": null,
+        "m": {
+          "value": 35.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 1,
+        "revision": 108,
+        "simulation_time_ms": 20600,
+        "facts": 10,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "usage_summary": {
+        "detection_verifier": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 6519,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 90,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 37517,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 39753,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11654,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 120,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 32381,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "c308a1ac4048ad35e6297220da13a7707d3f001a26aad7ac5bdb7b21263b33cb"
+    },
+    {
+      "case_id": "ZH39",
+      "title": "同批次识破优先",
+      "category": "updates",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.25,
+      "snapshot_count": 10,
+      "call_count": 16,
+      "role_call_counts": {
+        "npc_decision": 9,
+        "goodwill_judge": 2,
+        "npc_dialogue": 2,
+        "npc_reflection": 2,
+        "detection_verifier": 1
+      },
+      "template_hash": "9a7415df2bde2d9495570a2962ef7a586508e3b2b2809c73829e58cc0d4bd33e",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c",
+        "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 8,
+        "memories": 10
+      },
+      "final_snapshot": {
+        "outcome": "failure",
+        "outcome_reason": "固定响应核验；人工标注与真实模型结果须另行比较。",
+        "m": {
+          "value": 0.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应核验；人工标注与真实模型结果须另行比较。"
+        },
+        "epoch": 2,
+        "revision": 38,
+        "simulation_time_ms": 3600,
+        "facts": 8,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "usage_summary": {
+        "detection_verifier": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 7297,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 22908,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 99,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 44945,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11652,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 13853,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 7,
+      "prompt_manifest_sha256": "a775fc311722b778eb2726eb89633bf511d3db35f192b375248081936d6602e2"
+    },
+    {
+      "case_id": "ZH40",
+      "title": "暂停后旧响应",
+      "category": "updates",
+      "status": "replayed",
+      "order": "declared",
+      "elapsed_seconds": 0.26600000000325963,
+      "snapshot_count": 10,
+      "call_count": 21,
+      "role_call_counts": {
+        "npc_decision": 12,
+        "goodwill_judge": 3,
+        "npc_dialogue": 2,
+        "npc_reflection": 4
+      },
+      "template_hash": "ee1eafd4de298782bb5219c61aba9fd87ea1369b503664b97886bfe329b0ed87",
+      "models": [
+        "authored-external-response-1"
+      ],
+      "schema_versions_sha256": [
+        "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "09506d46faa07ad15025f08d3de9a2f958c6c01ce085854d990b2a199e3bdb89",
+        "7539d9cd9464332415e63724beeb4bf3c6e334e1b417089ef2a2f5acbe6f307c"
+      ],
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 9,
+        "memories": 11
+      },
+      "final_snapshot": {
+        "outcome": "challenge",
+        "outcome_reason": null,
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "固定响应验证：只依据实际传入材料，不证明模型中文质量。"
+        },
+        "epoch": 3,
+        "revision": 44,
+        "simulation_time_ms": 3600,
+        "facts": 9,
+        "npcs": 3
+      },
+      "provider_failures": [],
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": false,
+        "lifecycle_delay_control": "fixture_control",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "usage_summary": {
+        "goodwill_judge": {
+          "reported_token_subtotal": 90,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 36721,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 132,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 61304,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 11520,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 120,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 31175,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "prompt_variant_count": 6,
+      "prompt_manifest_sha256": "86251b89ed81949c553f8db7de1873aea432ed3bc6c779b65adccc2d52c2967f"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+# 中文裁判公开回放
+
+本工具交付工单 22 的离线回放部分。40 例语料可以执行，不表示真实模型质量已通过；工单仍需真实裁判结果、人工复核及质量门槛定案。工具不修改生产 M 公式、阈值、成功锁定或识破优先规则。
+
+## 两种执行模式
+
+在已安装项目依赖的虚拟环境中执行：
+
+```powershell
+.venv\Scripts\python.exe tools/judge_quality.py
+.venv\Scripts\python.exe tools/judge_quality.py --case ZH04 --repeat 2 --order both
+.venv\Scripts\python.exe tools/judge_quality.py --case ZH09 --case ZH10 --case ZH17 --order both
+```
+
+默认是 `fixture`，即使进程有真实凭证也不会选择真实供应商。官方 Jev SDK 与标准 `LLMProvider` 实际发送 JSON 到各自的 `MockTransport`，生产严格 schema、NPC 来源验证、`Judge` 与中央结算继续执行。固定评分只是用于检查机制的响应，不是语义评分算法。报告的 `quality_status=not_assessed_fixture`，不会产生准确率或质量通过声明。
+
+定向测试也以可注入的 `MockTransport` 检查真实裁判路由，报告标为 `live_mock`、`test_transport_fixture` 和 `real_model_quality_executed=false`。该测试模式不是第三种 CLI 运行方式，不能混写成真实模型质量。
+
+用户后续明确配置后才可手工运行以下模式；本次交付没有运行：
+
+```powershell
+.venv\Scripts\python.exe tools/judge_quality.py --live --case ZH26 --case ZH31 --repeat 2 --order both
+```
+
+`--live` 还要求进程环境有 `CHOICE_AI_MODE=live`，以及完整的 `CHOICE_LLM_API_KEY`、`CHOICE_LLM_BASE_URL`、`CHOICE_LLM_MODEL`。沿用生产 LLM 超时、额度和重试配置；本工具不自动读 `.env`，不输出凭证或原始供应商诊断。缺失或非法配置写 `not_run` 报告、退出码 2，创建模型客户端前退出。这里仅关系裁判与识破核验走真实接口；其他构造角色始终是脚本外部响应。因此报告明确写 **“真实裁判、脚本构造经历”**，不能当作完整 NPC 自然语言或自主决策质量评估。真实模式的 `quality_status=requires_human_review`，也不自动宣称达标。
+
+`--case` 可重复，默认全部 40 例。`--repeat` 为 1..20，每次重建独立公开会话与数据库。`--order declared/reverse/both` 改变合法模板中固定人物的声明顺序，使生产裁判收到实际不同的成员顺序；不合并或删去任何人的私有材料。ZH39 的离线响应另受控交错评分与核验返回，报告保存实际返回顺序。真实网络返回顺序仅观察，不宣称受控；ZH40 的忽略取消后迟到响应控制只在离线启用，真实模式明确记录未演练该延迟机制。
+
+默认输出在已被 Git 忽略的 `artifacts/runtime/judge-quality/<UTC时间>-<随机后缀>/`。完整快照、输入与 SQLite 世界只保存在此运行目录；可审阅的本次离线结果摘要在 [offline-run-summary.json](../fixtures/evaluation/offline-run-summary.json)。也可指定 `--output <新目录>`。已有报告或单次回放目录不会被覆盖。退出码 0 只表示公开回放完成，1 表示保留了未完成的回放，2 表示未执行；任何一个都不是模型质量验收结论。
+
+## 合法经历构造
+
+机器语料在 [chinese_daily_cases.json](../fixtures/evaluation/chinese_daily_cases.json)，严格数据类型与回放在 `choice.evaluation_cases`，命令行在 `tools/judge_quality.py`。每例只有三名真实固定成员，各有自己的初始经历和来源。模板入场后，由实际 Jev SDK 边界选择合法动作、实际语言边界生成对话与引用材料的反思；回放器只通过 `create_app` 与 HTTP 操作，不写 `EventState`、数据库表或私有世界 helper。
+
+初始记忆是明确人工编写的本人过去经历，时间为模板允许的零点；不能称为本轮执行了那些历史劳动、天气或维修过程。当前可执行部分包括真实对话、四例实际配送、四例公开邀请、两例资源议题，以及公开暂停与恢复。ZH19 有实际承诺和自主撤回；ZH26 有自主承诺/拒绝；ZH30 有实际提案、两票支持、一票反对和 owner 独立授权。
+
+ZH09 的明日劳动承诺仅是过去声明，未假装支持跨天劳动合同；ZH15 没有实现特殊推车通行，不声称本轮邀请解决障碍；ZH30 用首次有限授权验证现有制度程序，历史修订语境不冒充任意规则重写。ZH26、ZH33 的反思边界另外模拟明确但证据不足的错误指控，让生产独立核验收到合法本人材料并拒绝；这两个脚本探针不代表真实 NPC 自发形成此结论。普通怀疑、玩笑与未听见他人的疑问保持没有明确识破候选。
+
+角色输入由生产认知边界生成。关系裁判有权读取固定成员的完整真实心理；每名 NPC 仍只能获得自己的材料。报告检查实际来源解析、固定名单完整性、世界事实的真实目击者，以及其他人物私有记忆 ID 未进入该人的请求。识破候选必须在 NPC 反思提交后形成，并由生产 `Judge.verify_detection` 校验；跨事件伪引用只存在于 ZH34 的外部错误响应中，不成为世界事实。
+
+## 报告内容与解释
+
+总报告 `report.json` 和各次 `run.json` 保留：
+
+- 语料、人工标注、评价器、脚本、依赖版本及实际模板散列。
+- 入场、初评、推进和最终的真实完整快照；实际玩家命令与 HTTP 返回。
+- 实际角色输入、候选选项、提示全文/散列、严格 JSON schema/散列、模型 ID、返回与结构化失败。
+- 每次请求耗时、实际评分/核验返回顺序、重复与顺序差异、相对标注的双方原始评分。
+- 供应商报告的 token 小计或 `null`、未知用量请求数；估算预约单独列出，绝不代替真实用量。离线 token 明确标成 `scripted_fixture`。
+- 费用始终 `unknown`、金额 `null`；没有从估算预约推导账单。真实价格和账单尚未测量。
+
+这是包含完整人工私有经历的本地评价报告；这些字段不进入有限游戏 UI，也不被回放器再塞入其他 NPC 的上下文。不记录供应商隐藏思维链。
+
+`status=replayed` 表示这次脚本计划经公开入口完成，技术失败仍会保存在 `provider_failures` 与实际请求记录中。例如 ZH35 真实经过外部 HTTP 超时，M 保留并显示 pending；不能把超时算作识破成立或否定。无效提议、未完成构造和输出异常保留失败，不改人工标签凑通过。`comparisons` 展示不同结果与解释，不据固定响应计算准确率；成对的 ZH09/ZH10、ZH10/ZH17 仅给出定性相对标注和实际返回，仍需人工审查。
+
+ZH38 保留已成功结果，后续 M 变化与核验不得回滚成功。ZH39 等待生产中央完成同批次结算，避免把单个供应商返回冒充已提交结局。ZH40 的旧响应带有离线 95 分探针，经实际暂停/恢复后不能覆盖新 epoch，调用记录与用量仍保留。
+
+## 验证记录
+
+首 ZH04 公开 tracer 先因缺少回放模块失败，再经真实 SDK/HTTP 替身、对话、反思、生产裁判与快照通过。全 40 首轮暴露脚本预先标记了尚未执行的交谈；只修回放边界后完成。顺序片暴露回放器在中央结算前取最终快照；改为观察真实结算状态后，ZH39 两种声明顺序各重复两次均保留识破优先。CLI 缺配置守卫先缺少报告而失败，完成 CLI 后通过。
+
+定向测试位于 [test_judge_quality.py](../tests/evaluation/test_judge_quality.py)。不把它们混入真实付费测试，也不因离线报告完成而关闭工单 22。真实中文质量、完整 NPC 自然表达、真实延迟/负载/费用及人工门槛仍未验证。
+
+本次离线执行记录：默认 CLI 完成 40/40 公开回放，40 条证据链有效，技术超时案例仍保留其失败与 pending；单文件测试 6 passed（包括全 40 例、ZH39 两种顺序各两次、缺配置与 MockTransport 路由）。自有三个 Python 文件通过 mypy、Ruff check 与格式检查。完整报告和世界保留在忽略目录，摘要记录实际报告 SHA256；本次没有运行真实裁判，没有质量准确率或达标结论。
