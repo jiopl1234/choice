@@ -44,7 +44,8 @@ func set_catalogue(events: Array) -> void:
 		button.pressed.connect(func() -> void: template_selected.emit(index))
 		card.add_child(button)
 		card.add_child(Style.label(str(row["description"]), 14, true))
-		card.add_child(Style.label("%d 位人物 · 首次进入后保存" % int(row["npc_count"]), 13, true))
+		var preparation: String = "AI 准备与初评后进入" if row.get("generation_enabled", false) == true else "首次进入后保存"
+		card.add_child(Style.label("%d 位人物 · %s" % [int(row["npc_count"]), preparation], 13, true))
 		_catalogue_box.add_child(card)
 	_status.text = "%d 个日常场景" % events.size()
 
@@ -57,6 +58,15 @@ func set_saved(events: Array) -> void:
 		var badge: String = {"challenge": "观察中", "success": "成功已保留", "failure": "只读档案"}.get(outcome, outcome)
 		var button := Button.new()
 		button.text = "%s\n%s" % [row["title"], badge]
+		var runtime: Variant = row.get("runtime")
+		if runtime is Dictionary and runtime.get("cadence") in ["background", "success"]:
+			var cadence: String = "成功后低频生活" if runtime["cadence"] == "success" else "后台低频生活"
+			button.text += "\n" + cadence
+			var lag: Variant = runtime.get("lag_ms")
+			if (lag is int or lag is float) and is_finite(float(lag)) and float(lag) >= 0:
+				button.text += " · %d 秒未更新" % int(float(lag) / 1000)
+			if runtime.get("message") is String:
+				button.tooltip_text = cadence + " · " + runtime["message"]
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.custom_minimum_size.y = 56
 		button.disabled = _busy

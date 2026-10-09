@@ -19,7 +19,12 @@ var _description_label: Label
 var _score_label: Label
 var _time_label: Label
 var _reason_label: Label
+var _runtime_label: Label
+var _preparation_label: Label
+var _preparation_retry: Button
 var _dialogue_label: RichTextLabel
+var _world_log_label: RichTextLabel
+var _activity_selector: OptionButton
 var _admin_label: RichTextLabel
 var _admin_selector: OptionButton
 var _admin_cancel: Button
@@ -60,6 +65,10 @@ var _view_generation: int = 0
 var _session_revision: int = 0
 var _create_ids: Dictionary = {}
 var _tick: int = 0
+var _preparation_id: String = ""
+var _preparation_template: String = ""
+var _preparation_status: String = ""
+var _preparation_inflight: bool = false
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
@@ -109,6 +118,18 @@ func _build_ui() -> void:
 	header.add_child(_quit_button)
 	_connection_label = Style.label("连接本地世界…", 14, true)
 	column.add_child(_connection_label)
+	var preparation_row := HBoxContainer.new()
+	column.add_child(preparation_row)
+	_preparation_label = Style.label("", 14)
+	_preparation_label.max_lines_visible = 2
+	_preparation_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_preparation_label.visible = false
+	preparation_row.add_child(_preparation_label)
+	_preparation_retry = Button.new()
+	_preparation_retry.text = "重新准备这个候选"
+	_preparation_retry.visible = false
+	_preparation_retry.pressed.connect(retry_preparation)
+	preparation_row.add_child(_preparation_retry)
 	var body := HBoxContainer.new()
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(body)
@@ -149,6 +170,9 @@ func _build_ui() -> void:
 	_reason_label = Style.label("M 由 AI 根据事件证据评估。", 14, true)
 	_reason_label.max_lines_visible = 3
 	metrics.add_child(_reason_label)
+	_runtime_label = Style.label("", 13, true)
+	_runtime_label.max_lines_visible = 2
+	metrics.add_child(_runtime_label)
 	center.add_child(Style.panel(metrics))
 	_courtyard = Courtyard.new()
 	_courtyard.npc_selected.connect(select_npc)
@@ -156,7 +180,11 @@ func _build_ui() -> void:
 	world_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	center.add_child(world_panel)
 	var conversations := VBoxContainer.new()
-	conversations.add_child(Style.label("眼前的声音", 16))
+	_activity_selector = OptionButton.new()
+	_activity_selector.add_item("眼前的声音")
+	_activity_selector.add_item("生活记录")
+	_activity_selector.item_selected.connect(func(index: int) -> void: set_activity_view(index == 1))
+	conversations.add_child(_activity_selector)
 	_dialogue_label = RichTextLabel.new()
 	_dialogue_label.bbcode_enabled = false
 	_dialogue_label.text = "还没有新的对话。"
@@ -164,6 +192,14 @@ func _build_ui() -> void:
 	_dialogue_label.add_theme_color_override("default_color", Style.MUTED)
 	_dialogue_label.custom_minimum_size.y = 76
 	conversations.add_child(_dialogue_label)
+	_world_log_label = RichTextLabel.new()
+	_world_log_label.bbcode_enabled = false
+	_world_log_label.text = "还没有新的公开经历。"
+	_world_log_label.add_theme_font_size_override("normal_font_size", 14)
+	_world_log_label.add_theme_color_override("default_color", Style.MUTED)
+	_world_log_label.custom_minimum_size.y = 76
+	_world_log_label.visible = false
+	conversations.add_child(_world_log_label)
 	center.add_child(Style.panel(conversations))
 	var admin := VBoxContainer.new()
 	admin.add_child(Style.label("向管理员表达一个意图", 17))
@@ -221,6 +257,7 @@ func reconnect_service() -> void:
 	_poll_inflight = false
 	_heartbeat_inflight = false
 	_loading = false
+	_preparation_inflight = false
 	_pause_pending = false
 	_admin_pending = false
 	_cancel_pending = false
@@ -250,6 +287,8 @@ func enter_catalog_event(index: int) -> void:
 	_prepare_selection()
 	if not _create_ids.has(template_id):
 		_create_ids[template_id] = _request_id()
+	_preparation_template = template_id
+	_preparation_id = _create_ids[template_id]
 	_send("create", "/v1/events", HTTPClient.METHOD_POST, {"template_id": template_id, "request_id": _create_ids[template_id]}, {"template_id": template_id})
 
 func enter_saved_event(event_id: String) -> void:
@@ -261,6 +300,12 @@ func enter_saved_event(event_id: String) -> void:
 
 func _prepare_selection() -> void:
 	_selection_generation += 1
+	_preparation_status = ""
+	_preparation_id = ""
+	_preparation_template = ""
+	_preparation_inflight = false
+	_preparation_label.visible = false
+	_preparation_retry.visible = false
 	_loading = true
 	_view_ready = false
 	_selected_npc_id = ""
@@ -279,12 +324,58 @@ func _prepare_selection() -> void:
 	_intervention_ids.clear()
 	_update_controls()
 
+func retry_preparation() -> void:
+	if not _preparation_status in ["failed", "cancelled"] or not _connected or _loading:
+		return
+	for index in _catalogue.size():
+		if _catalogue[index]["template_id"] == _preparation_template:
+			enter_catalog_event(index)
+			return
+
+func _preparation_active() -> bool:
+	return _preparation_status in ["queued", "generating", "validating", "evaluating"]
+
+func _fetch_preparation() -> void:
+	if not _connected or _shutdown_pending or _preparation_inflight or not _preparation_active():
+		return
+	_preparation_inflight = true
+	_send("preparation", "/v1/preparations/%s" % _preparation_id.uri_encode(), HTTPClient.METHOD_GET, {}, {"template_id": _preparation_template, "request_id": _preparation_id})
+
+func _accept_preparation(context: Dictionary, body: Dictionary) -> void:
+	if body.get("request_id") != _preparation_id or body.get("template_id") != _preparation_template or not body.get("message") is String or not body.get("status") in ["queued", "generating", "validating", "evaluating", "ready", "failed", "cancelled"]:
+		_on_failed("preparation", context, "事件准备响应格式无效；尚未确认新事件。")
+		return
+	var status: String = body["status"]
+	if status == "ready" and (not body.get("event_id") is String or str(body["event_id"]).is_empty()):
+		_on_failed("preparation", context, "准备完成但缺少事件身份；尚未进入事件。")
+		return
+	_preparation_status = status
+	_preparation_label.text = "事件准备 · " + body["message"]
+	_preparation_label.tooltip_text = _preparation_label.text
+	_preparation_label.visible = status != "ready"
+	_loading = _preparation_active() or status == "ready"
+	if status == "ready":
+		_create_ids.erase(_preparation_template)
+		_send("focus", "/v1/focus", HTTPClient.METHOD_POST, {"event_id": body["event_id"], "request_id": _request_id()}, {"event_id": body["event_id"]})
+	elif status in ["failed", "cancelled"]:
+		# Failure happened before entry. A deliberate retry gets a new receipt;
+		# uncertain HTTP retries keep their existing id instead.
+		_create_ids.erase(_preparation_template)
+		_inspector.clear("候选尚未进入挑战。可重新准备，或选择另一个事件。")
+		_fetch_snapshot()
+	_update_controls()
+
 func select_npc(npc_id: String) -> void:
 	if _snapshot == null or _loading:
 		return
 	_selected_npc_id = npc_id
 	_courtyard.select_npc(npc_id)
 	_inspector.show_npc(_snapshot.find_npc(npc_id), _full_mode and _view_ready and _snapshot.full_view, _npc_names())
+
+func set_activity_view(world_records: bool) -> void:
+	_activity_selector.select(1 if world_records else 0)
+	_world_log_label.visible = world_records
+	_dialogue_label.visible = not world_records
 
 func set_information_mode(full: bool) -> void:
 	_full_mode = full
@@ -306,7 +397,7 @@ func _clear_private_view() -> void:
 	_reason_label.tooltip_text = ""
 
 func pause_session(paused: bool) -> void:
-	if not _connected or _pause_pending or _loading or _shutdown_pending:
+	if not _connected or _pause_pending or (_loading and not _preparation_active()) or _shutdown_pending:
 		return
 	_pause_pending = true
 	# Reject snapshots already in flight before the control acknowledgement.
@@ -394,6 +485,10 @@ func get_ui_state() -> Dictionary:
 		"event_id": _snapshot.event_id if _snapshot != null else "",
 		"focus_event_id": _snapshot.focus_event_id if _snapshot != null else "",
 		"catalogue_count": _catalogue.size(),
+		"title_text": _title_label.text,
+		"preparation_status": _preparation_status, "preparation_active": _preparation_active(),
+		"preparation_text": _preparation_label.text,
+		"can_retry_preparation": _preparation_retry.visible and not _preparation_retry.disabled,
 		"region_text": _region_label.text if _snapshot != null else "",
 		"world_width": _snapshot.width if _snapshot != null else 0,
 		"world_height": _snapshot.height if _snapshot != null else 0,
@@ -412,7 +507,9 @@ func get_ui_state() -> Dictionary:
 		"limited_ready": not _full_mode and _view_ready,
 		"score_text": _score_label.text, "inspector_text": _inspector.display_text(),
 		"reason_text": _reason_label.text, "reason_tooltip": _reason_label.tooltip_text,
+		"runtime_text": _runtime_label.text,
 		"dialogue_text": _dialogue_label.text,
+		"world_log_text": _world_log_label.text, "world_log_visible": _world_log_label.visible,
 		"outcome": _snapshot.outcome if _snapshot != null else "",
 		"outcome_reason": _snapshot.outcome_reason if _snapshot != null else "",
 		"archive_read_only": _snapshot != null and _snapshot.outcome == "failure" and _admin_button.disabled,
@@ -440,9 +537,12 @@ func _on_tick() -> void:
 		return
 	_tick += 1
 	_fetch_snapshot()
+	_fetch_preparation()
 	if _tick % 3 == 0 and not _heartbeat_inflight:
 		_heartbeat_inflight = true
 		_send("heartbeat", "/v1/session/heartbeat", HTTPClient.METHOD_POST)
+	if _tick % 8 == 0:
+		_send("events", "/v1/events")
 
 func _on_completed(kind: String, context: Dictionary, body: Dictionary) -> void:
 	if int(context["generation"]) != _generation:
@@ -451,8 +551,10 @@ func _on_completed(kind: String, context: Dictionary, body: Dictionary) -> void:
 		_poll_inflight = false
 	if kind == "heartbeat":
 		_heartbeat_inflight = false
-	if kind in ["create", "focus", "snapshot", "admin", "admin_cancel"] and int(context["selection"]) != _selection_generation:
+	if kind in ["create", "focus", "snapshot", "admin", "admin_cancel", "preparation"] and int(context["selection"]) != _selection_generation:
 		return
+	if kind == "preparation":
+		_preparation_inflight = false
 	match kind:
 		"health":
 			if body.get("status") != "ok" or body.get("protocol_version") != 1 or not body.get("ai_mode") in ["unconfigured", "live", "fixture"]:
@@ -462,6 +564,9 @@ func _on_completed(kind: String, context: Dictionary, body: Dictionary) -> void:
 			_connection_label.text = "本地世界已连接 · %s" % {"unconfigured": "模型尚未配置，人物等待 AI", "live": "真实模型", "fixture": "开发验证模式 · 固定模型替身"}[body["ai_mode"]]
 			_send("catalog", "/v1/catalog")
 			_send("events", "/v1/events")
+			if _preparation_active():
+				_loading = true
+				_fetch_preparation()
 			_fetch_snapshot()
 		"catalog":
 			if not _valid_list(body, ["template_id", "title", "description"], true):
@@ -475,7 +580,12 @@ func _on_completed(kind: String, context: Dictionary, body: Dictionary) -> void:
 				_on_failed(kind, context, "已保存事件列表格式不兼容。")
 				return
 			_browser.set_saved(body["events"])
+		"preparation":
+			_accept_preparation(context, body)
 		"create", "focus", "snapshot":
+			if kind == "create" and body.has("request_id") and body.has("status"):
+				_accept_preparation(context, body)
+				return
 			if kind == "snapshot" and int(context["view"]) != _view_generation:
 				_fetch_snapshot()
 				return
@@ -553,8 +663,10 @@ func _on_failed(kind: String, context: Dictionary, message: String) -> void:
 		if int(context["view"]) != _view_generation:
 			_fetch_snapshot()
 			return
-	if kind in ["create", "focus", "snapshot", "admin", "admin_cancel"] and int(context["selection"]) != _selection_generation:
+	if kind in ["create", "focus", "snapshot", "admin", "admin_cancel", "preparation"] and int(context["selection"]) != _selection_generation:
 		return
+	if kind == "preparation":
+		_preparation_inflight = false
 	match kind:
 		"admin":
 			_admin_pending = false
@@ -604,6 +716,14 @@ func _render_snapshot() -> void:
 	if ai_mode == "fixture":
 		_reason_label.text += "\n开发验证模式：固定模型替身。"
 	_reason_label.tooltip_text = _reason_label.text
+	var cadence: String = str(_snapshot.runtime.get("cadence", "success" if _snapshot.outcome == "success" else _snapshot.simulation_mode))
+	var cadence_name: String = {"foreground": "前台生活", "background": "后台低频生活", "success": "成功后低频生活", "stopped": "已停止"}.get(cadence, cadence)
+	_runtime_label.text = cadence_name
+	if not _snapshot.runtime.is_empty():
+		_runtime_label.text += " · " + str(_snapshot.runtime["message"])
+		var lag_seconds: int = int(_snapshot.runtime["lag_ms"] / 1000)
+		_runtime_label.text += " · 距上次生活变化 %d 秒" % lag_seconds
+	_runtime_label.tooltip_text = _runtime_label.text
 	_courtyard.show_snapshot(_snapshot)
 	_courtyard.select_npc(_selected_npc_id)
 	_inspector.set_people(_snapshot.npcs, _selected_npc_id)
@@ -615,6 +735,14 @@ func _render_snapshot() -> void:
 		elif entry is String:
 			lines.append(entry)
 	_dialogue_label.text = "\n".join(lines) if not lines.is_empty() else "还没有新的对话。"
+	var public_records := PackedStringArray()
+	for fact in _snapshot.facts:
+		# This shared feed stays public even when the player inspects psychology.
+		if fact.get("public", false) != true:
+			continue
+		var fact_seconds: int = int(fact["simulation_time_ms"] / 1000)
+		public_records.append("%02d:%02d:%02d  %s" % [int(fact_seconds / 3600), int(fact_seconds / 60) % 60, fact_seconds % 60, fact["text"]])
+	_world_log_label.text = "\n".join(public_records.slice(max(0, public_records.size() - 20))) if not public_records.is_empty() else "还没有新的公开经历。"
 	_render_admin()
 
 func _status_name(status: String) -> String:
@@ -646,7 +774,7 @@ func _render_admin() -> void:
 func _update_controls() -> void:
 	var can_act: bool = _connected and not _loading and not _shutdown_pending
 	_browser.set_busy(not can_act)
-	_pause_button.disabled = not can_act or _pause_pending
+	_pause_button.disabled = not _connected or _shutdown_pending or _pause_pending or (_loading and not _preparation_active())
 	_pause_button.text = "等待确认…" if _pause_pending else ("继续全部事件" if _session_paused else "暂停全部事件")
 	_admin_button.disabled = not can_act or _snapshot == null or _admin_pending or _cancel_pending or (_snapshot != null and _snapshot.outcome == "failure")
 	_admin_button.text = "等待确认…" if _admin_pending else ("重试同一意图" if _admin_retry else "提交意图")
@@ -656,6 +784,8 @@ func _update_controls() -> void:
 	_admin_selector.disabled = not can_act or _admin_pending or _cancel_pending
 	_quit_button.disabled = _shutdown_pending
 	_quit_button.text = "正在保存…" if _shutdown_pending else "保存并退出"
+	_preparation_retry.visible = _preparation_status in ["failed", "cancelled"]
+	_preparation_retry.disabled = not can_act
 
 func _valid_list(body: Dictionary, fields: Array, catalogue: bool) -> bool:
 	if not body.get("events") is Array or body["events"].size() > 1000:

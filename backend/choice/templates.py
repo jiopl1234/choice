@@ -1,10 +1,22 @@
 """Configurable ordinary scenes; templates are validated before a session starts."""
 
+from collections.abc import Mapping
 from pathlib import Path
+from typing import Any, Literal
 from uuid import uuid4
 
 from pydantic import Field, ValidationError, model_validator
 
+from choice.content_configuration import (
+    CAPABILITY_MODULES,
+    Capability,
+    ContentVersion,
+    GenerationPolicy,
+    ModuleConfiguration,
+    SceneTime,
+    baseline_capabilities,
+    baseline_modules,
+)
 from choice.models import (
     EventState,
     Goodwill,
@@ -20,6 +32,8 @@ from choice.models import (
 
 class EventTemplate(ValueModel):
     template_id: Identifier
+    template_version: ContentVersion = "1.0"
+    content_schema_version: Literal[1] = 1
     title: Text
     description: Text
     region: Text
@@ -31,11 +45,53 @@ class EventTemplate(ValueModel):
     npcs: list[NPCState] = Field(min_length=1, max_length=100)
     props: list[Prop] = Field(min_length=1, max_length=100)
     supply_sources: list[SupplySource] = Field(default_factory=list, max_length=100)
+    time_of_day: SceneTime = Field(default_factory=SceneTime)
+    topics: list[Text] = Field(default_factory=lambda: ["普通生活"], min_length=1, max_length=8)
+    capabilities: list[Capability] = Field(
+        default_factory=baseline_capabilities, min_length=1, max_length=5
+    )
+    modules: list[ModuleConfiguration] = Field(default_factory=baseline_modules, max_length=4)
+    generation: GenerationPolicy | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def legacy_capability_defaults(cls, value: Any) -> Any:
+        # Older hand-authored definitions had these mechanisms implicitly.
+        # Once either declaration is supplied, its strict dependencies apply.
+        if isinstance(value, Mapping):
+            data = dict(value)
+            if "capabilities" not in data:
+                data["capabilities"] = ["move", "use", "speak", "respond"]
+                if data.get("supply_sources"):
+                    data["capabilities"].append("delivery")
+            if "modules" not in data:
+                declared = data["capabilities"]
+                data["modules"] = [
+                    module.model_dump()
+                    for module in baseline_modules(
+                        delivery=isinstance(declared, list) and "delivery" in declared
+                    )
+                ]
+            return data
+        return value
 
     @model_validator(mode="after")
     def valid_initial_world(self) -> "EventTemplate":
         if not self.loss_threshold < self.initial_m < self.win_threshold:
             raise ValueError("初始 M 必须严格位于失败与胜利阈值之间。")
+        enabled = {module.name for module in self.modules}
+        if len(enabled) != len(self.modules):
+            raise ValueError("可选模块不能重复。")
+        if len(set(self.capabilities)) != len(self.capabilities):
+            raise ValueError("能力不能重复。")
+        for module in self.modules:
+            if not set(module.dependencies) <= enabled:
+                raise ValueError(f"模块 {module.name} 缺少已启用的依赖。")
+        for capability in self.capabilities:
+            if CAPABILITY_MODULES[capability] not in enabled:
+                raise ValueError(f"能力 {capability} 缺少对应模块依赖。")
+        if "delivery" in self.capabilities and not self.supply_sources:
+            raise ValueError("配送能力必须声明真实供给点和库存。")
         known_sources = (
             {npc.id for npc in self.npcs}
             | {prop.id for prop in self.props}
@@ -45,6 +101,13 @@ class EventTemplate(ValueModel):
         if len({memory.id for memory in memories}) != len(memories):
             raise ValueError("模板中的记忆身份必须唯一。")
         known_sources |= {memory.id for memory in memories}
+        entity_ids = (
+            {npc.id for npc in self.npcs}
+            | {prop.id for prop in self.props}
+            | {source.id for source in self.supply_sources}
+        )
+        if entity_ids & {memory.id for memory in memories}:
+            raise ValueError("记忆与人物、设施的身份不能重复。")
         for memory in memories:
             if memory.source not in known_sources:
                 raise ValueError("记忆来源必须引用本事件内已有的人物、设施或记录。")
@@ -53,6 +116,34 @@ class EventTemplate(ValueModel):
                 raise ValueError("初始人物不能包含运行时提议或认知版本。")
             if not set(npc.suspicion.evidence_ids) <= {memory.id for memory in npc.memories}:
                 raise ValueError("怀疑证据必须来自该人物自己的记忆。")
+            own_records = {memory.id for memory in npc.memories}
+            available = entity_ids | own_records
+            for memory in npc.memories:
+                if memory.source not in available or not set(memory.evidence_ids) <= available:
+                    raise ValueError("初始记忆不能引用别人的私有记录或事件外来源。")
+                if memory.simulation_time_ms != 0:
+                    raise ValueError("初始记忆的模拟时间必须为零；过去经历由文字说明。")
+                if len(set(memory.evidence_ids)) != len(memory.evidence_ids):
+                    raise ValueError("记忆依据不能重复。")
+                if memory.kind == "inference" and not memory.evidence_ids:
+                    raise ValueError("推断记忆必须声明已有来源依据。")
+            references = {
+                memory.id: ({memory.source} | set(memory.evidence_ids)) & own_records
+                for memory in npc.memories
+            }
+            while references:
+                independent = {key for key, dependencies in references.items() if not dependencies}
+                if not independent:
+                    raise ValueError("初始记忆来源不能形成循环或引用自己。")
+                references = {
+                    key: dependencies - independent
+                    for key, dependencies in references.items()
+                    if key not in independent
+                }
+        if any(prop.version for prop in self.props) or any(
+            any(source.reserved.values()) for source in self.supply_sources
+        ):
+            raise ValueError("初始设施不能携带运行时版本或供给预留。")
         # Use the same state invariants at the definition and durable-commit boundaries.
         # Real event identities are UUID hex strings; preflight must reserve the
         # same namespace length or a valid-looking seed can fail on entry.
@@ -61,7 +152,15 @@ class EventTemplate(ValueModel):
 
     def instantiate(self, event_id: str | None = None) -> EventState:
         identity = event_id or uuid4().hex
-        identities = {npc.id: f"{identity}:{npc.id}" for npc in self.npcs}
+        identities = {
+            seed_id: f"{identity}:{seed_id}"
+            for seed_id in (
+                {npc.id for npc in self.npcs}
+                | {prop.id for prop in self.props}
+                | {source.id for source in self.supply_sources}
+                | {memory.id for npc in self.npcs for memory in npc.memories}
+            )
+        }
         npcs: list[NPCState] = []
         for seed in self.npcs:
             memories = [
@@ -70,6 +169,7 @@ class EventTemplate(ValueModel):
                         **memory.model_dump(),
                         "id": f"{identity}:{memory.id}",
                         "source": identities.get(memory.source, f"{identity}:{memory.source}"),
+                        "evidence_ids": [identities[key] for key in memory.evidence_ids],
                     }
                 )
                 for memory in seed.memories
@@ -126,6 +226,7 @@ class EventTemplate(ValueModel):
                 )
                 for source in self.supply_sources
             ],
+            scoring_npc_ids=[identities[npc.id] for npc in self.npcs],
         )
 
 

@@ -1,6 +1,6 @@
 """Validated state and the public observation contract."""
 
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -211,6 +211,17 @@ class AIStatus(ValueModel):
     message: Text
 
 
+class RuntimeStatus(ValueModel):
+    cadence: Literal["foreground", "background", "success", "stopped"] = "foreground"
+    decision_interval_ms: int = Field(default=2000, ge=0)
+    waiting: bool = False
+    queued_calls: int = Field(default=0, ge=0)
+    active_calls: int = Field(default=0, ge=0)
+    last_semantic_update_ms: int = Field(default=0, ge=0)
+    lag_ms: int = Field(default=0, ge=0)
+    message: Text = "人物按前台节奏等待自己的合法决定。"
+
+
 class EventState(ValueModel):
     schema_version: Literal[1] = 1
     event_id: Identifier
@@ -242,6 +253,14 @@ class EventState(ValueModel):
     judgment_reason: str | None = None
     archive: OutcomeRecord | None = None
     success_record: OutcomeRecord | None = None
+    last_semantic_update_ms: int = Field(default=0, ge=0)
+    knowledge_initialized: bool = False
+    content_config: dict[str, Any] = Field(default_factory=dict)
+    preparation_metadata: dict[str, Any] = Field(default_factory=dict)
+
+    def supports(self, capability: str) -> bool:
+        declared = self.content_config.get("capabilities")
+        return not isinstance(declared, list) or capability in declared
 
     @model_validator(mode="after")
     def isolated_and_valid_world(self) -> "EventState":
@@ -370,6 +389,8 @@ class EventSnapshot(ValueModel):
     facts: list[WorldFact] = Field(default_factory=list)
     outcome_reason: str | None = None
     archive: dict[str, object] | None = None
+    runtime: RuntimeStatus = Field(default_factory=RuntimeStatus)
+    preparation: dict[str, Any] | None = None
 
 
 class SessionState(ValueModel):
@@ -378,6 +399,41 @@ class SessionState(ValueModel):
     revision: int = Field(default=0, ge=0)
     sequence: int = Field(default=0, ge=0)
     focus_event_id: Identifier | None = None
+    preparation_epoch: int = Field(default=1, ge=1)
+
+
+PreparationStage = Literal[
+    "queued", "generating", "validating", "evaluating", "ready", "failed", "cancelled"
+]
+
+
+class PreparationStatus(ValueModel):
+    request_id: Identifier
+    template_id: Identifier
+    status: PreparationStage
+    message: Text
+    event_id: Identifier | None = None
+
+
+class PreparationRecord(ValueModel):
+    request_id: Identifier
+    template_id: Identifier
+    job_id: Identifier
+    reserved_event_id: Identifier
+    epoch: int = Field(ge=1)
+    status: PreparationStage = "queued"
+    message: Text
+    bound_event_id: Identifier | None = None
+    metadata: dict[str, Any] = Field(default_factory=dict)
+
+    def public(self) -> PreparationStatus:
+        return PreparationStatus(
+            request_id=self.request_id,
+            template_id=self.template_id,
+            status=self.status,
+            message=self.message,
+            event_id=self.bound_event_id if self.status == "ready" else None,
+        )
 
 
 class StreamNotification(ValueModel):

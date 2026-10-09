@@ -5,6 +5,7 @@
 **Blocked by:** 06 — 用自然语言完成一次安全且有来源的配送；08 — 普通失败后完整归档并只读回顾
 
 **Status:** ready-for-agent
+**State:** in-progress
 
 **来源：** AI 驱动的 Godot 2D 事件世界规格；US23、US24、US30、US31、US33、US35、US53；V02、V03、V06、V10；ADR-01、ADR-05、ADR-08。
 

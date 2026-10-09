@@ -1,5 +1,6 @@
 """Values crossing the model boundary, without world mutation or credentials."""
 
+import asyncio
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from enum import StrEnum
@@ -13,9 +14,12 @@ class FailureCode(StrEnum):
     AUTHENTICATION = "authentication"
     INVALID_REQUEST = "invalid_request"
     INVALID_RESPONSE = "invalid_response"
+    CONTEXT_LIMIT = "context_limit"
+    QUEUE_FULL = "queue_full"
     RATE_LIMIT = "rate_limit"
     OVERLOADED = "overloaded"
     TIMEOUT = "timeout"
+    CANCELLED = "cancelled"
     CONNECTION = "connection"
     REFUSED = "refused"
     PROVIDER_ERROR = "provider_error"
@@ -27,6 +31,37 @@ class ModelUsage:
     output_tokens: int | None = None
     total_tokens: int | None = None
     requests: int = 0
+
+
+@dataclass(frozen=True)
+class ProviderLimitsSnapshot:
+    """Safe current counters, containing neither credentials nor model content."""
+
+    active_calls: int
+    in_flight: int
+    queued: int
+    max_concurrency: int
+    max_queue_size: int
+    waiting_for_quota: int
+    window_requests: int
+    quota_window_seconds: float
+    max_requests_per_window: int
+    window_tokens: int
+    estimated_tokens: int
+    reported_tokens: int | None
+    unknown_usage_requests: int
+    max_tokens_per_window: int
+    max_context_bytes: int
+    max_output_tokens: int
+
+
+@dataclass(frozen=True)
+class ModelAccounting:
+    """Admission estimates and known usage subtotal, never substituted for real usage."""
+
+    estimated_tokens: int = 0
+    reported_tokens: int | None = None
+    unknown_usage_requests: int = 0
 
 
 @dataclass(frozen=True)
@@ -46,10 +81,20 @@ class ModelResult[T]:
     model: str
     usage: ModelUsage = field(default_factory=ModelUsage)
     failure: ModelFailure | None = None
+    accounting: ModelAccounting = field(default_factory=ModelAccounting)
 
     @property
     def ok(self) -> bool:
         return self.failure is None and self.payload is not None
+
+
+class ModelCallCancelled(asyncio.CancelledError):
+    """Cancellation still propagates, carrying safe accounting for sent attempts."""
+
+    def __init__(self, result: ModelResult[Any], *, role: str | None = None) -> None:
+        super().__init__("The model call was cancelled.")
+        self.result = result
+        self.role = role
 
 
 class DecisionProvider(Protocol):

@@ -151,7 +151,19 @@ def stop_backend(process: subprocess.Popen[Any], client: Any) -> None:
 def scene_check_catalog(directory: Path, variant: str) -> Path:
     """Author ordinary configurations through the same template input as players."""
     source = ROOT / "backend" / "choice" / "data" / "ordinary_day.json"
-    seed = json.loads(source.read_text(encoding="utf-8"))["events"][0]
+    catalog = json.loads(source.read_text(encoding="utf-8"))["events"]
+    if variant == "crowd":
+        crowd = next(scene for scene in catalog if len(scene["npcs"]) == 20)
+        path = directory / "scene-check.json"
+        path.write_text(
+            json.dumps(
+                {"events": [crowd, *[scene for scene in catalog if scene != crowd]]},
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+        return path
+    seed = catalog[0]
     sides = [1.0, 10000.0] if variant == "tiny" else [10000.0, 1.0]
     events = []
     for index, side in enumerate(sides):
@@ -170,12 +182,25 @@ def scene_check_catalog(directory: Path, variant: str) -> Path:
     return path
 
 
-def scenario_catalog(directory: Path) -> Path:
+def scenario_catalog(directory: Path, scenario: str = "success") -> Path:
     """A legal authored event; all later changes still go through the authority."""
     source = ROOT / "backend" / "choice" / "data" / "ordinary_day.json"
     scene = json.loads(source.read_text(encoding="utf-8"))["events"][0]
     scene["template_id"] = "ui-lifecycle-scenario"
     scene["title"] = "庭院里的普通下午 · 开发验证"
+    if scenario in {"generated", "generation-retry"}:
+        scene["generation"] = {
+            "fields": [
+                "title",
+                "description",
+                "npc.name",
+                "npc.goals",
+                "npc.traits",
+                "npc.memories",
+                "npc.relations",
+            ],
+            "guidance": "围绕共享小桌的普通下午生成有差异的中文生活细节。",
+        }
     for npc, position in zip(
         scene["npcs"], [(390.0, 350.0), (460.0, 350.0), (490.0, 420.0)], strict=True
     ):
@@ -226,7 +251,9 @@ def launch(
                 )
             if scenario is not None:
                 environment["CHOICE_UI_SCENARIO"] = scenario
-                environment["CHOICE_TEMPLATE_PATH"] = str(scenario_catalog(Path(str(temporary))))
+                environment["CHOICE_TEMPLATE_PATH"] = str(
+                    scenario_catalog(Path(str(temporary)), scenario)
+                )
             # A smoke test must never spend money even when the user's .env is live.
             for key in tuple(environment):
                 if key.startswith(("CHOICE_JEV_", "CHOICE_LLM_")):
@@ -267,6 +294,8 @@ def launch(
                 command = [str(godot), "--path", str(ROOT / "game")]
                 if smoke:
                     script = "lifecycle_smoke.gd" if scenario is not None else "ui_smoke.gd"
+                    if scenario in {"generated", "generation-retry"}:
+                        script = "preparation_smoke.gd"
                     command += ["--script", "res://tests/" + script]
                     if capture is None:
                         command.append("--headless")
@@ -275,6 +304,8 @@ def launch(
                     game_environment["CHOICE_CAPTURE_PATH"] = str(capture.resolve())
                 if scenario is not None:
                     game_environment["CHOICE_UI_SCENARIO"] = scenario
+                if scene_check == "crowd":
+                    game_environment["CHOICE_EXPECTED_NPC_COUNT"] = "20"
                 game = subprocess.Popen(
                     command,
                     cwd=ROOT,
@@ -330,12 +361,12 @@ def main() -> int:
     )
     parser.add_argument(
         "--scene-check",
-        choices=("wide", "tiny"),
-        help="Use two temporary region configurations during --smoke or --capture",
+        choices=("wide", "tiny", "crowd"),
+        help="Validate extreme region sizes or the 20-person scene with a temporary save",
     )
     parser.add_argument(
         "--scenario",
-        choices=("success", "failure"),
+        choices=("success", "failure", "generated", "generation-retry"),
         help="Run a labeled offline model scenario through the real HTTP authority and UI",
     )
     parser.add_argument("--port", type=int, help="Local service port (default: an available port)")

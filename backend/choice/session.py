@@ -4,12 +4,14 @@ import asyncio
 import hashlib
 import json
 from collections.abc import Callable
-from dataclasses import dataclass
-from typing import Literal
+from dataclasses import asdict, dataclass
+from typing import Any, Literal
+from uuid import uuid4
 
-from choice.ai import AIProviders
+from choice.ai import AIProviders, ModelResult
 from choice.delivery_execution import advance as advance_deliveries
 from choice.delivery_execution import cancel as cancel_delivery
+from choice.generation import PreparationProgress, PreparationResult
 from choice.interventions import InterventionRuntime
 from choice.models import (
     AIStatus,
@@ -24,10 +26,16 @@ from choice.models import (
     LimitedNPC,
     NPCState,
     PauseCommand,
+    PreparationRecord,
+    PreparationStatus,
+    RuntimeStatus,
     SessionState,
     StreamNotification,
 )
 from choice.npc_runtime import NPCRuntime
+from choice.preparation_runtime import PreparationRuntime
+from choice.preparation_state import TERMINAL_PREPARATION, cancel_pending, cohort, configured_event
+from choice.scheduling import RuntimeScheduler, SchedulerConfig, cadence, decision_interval_ms
 from choice.settlement import SettlementRuntime
 from choice.storage import RequestReceipt, WorldStore
 from choice.templates import EventTemplate
@@ -55,12 +63,14 @@ class GameSession:
         clock: Callable[[], float],
         heartbeat_timeout_seconds: float,
         providers: AIProviders,
+        scheduler_config: SchedulerConfig | None = None,
     ) -> None:
         self.store = store
         self.templates = templates
         self.events = {
             key: initialize_knowledge(event) for key, event in store.load_events().items()
         }
+        self.preparations = store.load_preparations()
         saved_session = store.load_session()
         self.state = saved_session or SessionState()
         self.lock = asyncio.Lock()
@@ -70,9 +80,21 @@ class GameSession:
         self.last_tick = clock()
         self.lease_deadline: float | None = None
         self.providers = providers
+        self.scheduler = RuntimeScheduler(
+            scheduler_config or SchedulerConfig(),
+            lambda identity: (
+                identity not in self.events or cadence(self.events[identity]) == "foreground"
+            ),
+            lambda identity: (
+                self.events[identity].simulation_time_ms if identity in self.events else 0
+            ),
+            self.store.record_job,
+            self.record_model_call,
+        )
         self.npc_runtime = NPCRuntime(self)
         self.settlement = SettlementRuntime(self)
         self.intervention_runtime = InterventionRuntime(self)
+        self.preparation_runtime = PreparationRuntime(self)
         mode = providers.mode
         self.ai_status = AIStatus(
             mode=mode,
@@ -91,8 +113,16 @@ class GameSession:
                 closed=False,
                 revision=self.state.revision + 1,
                 focus_event_id=self.state.focus_event_id,
+                preparation_epoch=self.state.preparation_epoch + 1,
             )
-            self.commit(self.invalidate_events(), "session_recovered", state=recovered)
+            self.commit(
+                self.invalidate_events(),
+                "session_recovered",
+                state=recovered,
+                preparations=cancel_pending(
+                    self.preparations, "服务已重开，旧准备已取消；候选未进入挑战，可重新准备。"
+                ),
+            )
 
     @property
     def paused(self) -> bool:
@@ -116,11 +146,29 @@ class GameSession:
         *,
         state: SessionState | None = None,
         receipt: RequestReceipt | None = None,
+        preparations: list[PreparationRecord] | None = None,
     ) -> None:
         # There is no await between validation, durable commit, and publication.
         # Every future causal capability must use this same boundary under self.lock.
+        updated_events = []
         for event in events:
             previous = self.events.get(event.event_id)
+            if previous is None or (
+                event.fact_version != previous.fact_version
+                or event.npcs != previous.npcs
+                or [
+                    item.model_dump(include={"id", "status", "x", "y", "picked_up"})
+                    for item in event.deliveries
+                ]
+                != [
+                    item.model_dump(include={"id", "status", "x", "y", "picked_up"})
+                    for item in previous.deliveries
+                ]
+            ):
+                event = event.model_copy(
+                    update={"last_semantic_update_ms": event.simulation_time_ms}
+                )
+            updated_events.append(event)
             if previous is not None:
                 if event.revision <= previous.revision or event.epoch < previous.epoch:
                     raise ValueError("事件提交不能覆盖较新的版本。")
@@ -132,13 +180,14 @@ class GameSession:
                     new_facts = event.model_dump(exclude={"epoch", "revision"})
                     if old_facts != new_facts:
                         raise ValueError("失败归档的世界不能继续改写。")
+        events = updated_events
         next_state = SessionState.model_validate(
             {
                 **(state or self.state).model_dump(),
                 "sequence": self.state.sequence + 1,
             }
         )
-        self.store.commit(events, kind, receipt, next_state)
+        self.store.commit(events, kind, receipt, next_state, preparations)
         for event in events:
             previous = self.events.get(event.event_id)
             if previous is not None and (
@@ -149,6 +198,7 @@ class GameSession:
                 self.intervention_runtime.invalidate(event.event_id)
         self.events.update({event.event_id: event for event in events})
         self.state = next_state
+        self.preparations.update({record.request_id: record for record in preparations or []})
         changed_ids = {event.event_id for event in events}
         if state is not None and self.state.focus_event_id is not None:
             changed_ids.add(self.state.focus_event_id)
@@ -209,8 +259,17 @@ class GameSession:
                     paused=True,
                     revision=self.state.revision + 1,
                     focus_event_id=self.state.focus_event_id,
+                    preparation_epoch=self.state.preparation_epoch + 1,
                 )
-                self.commit(events, "client_lease_expired", state=state)
+                self.commit(
+                    events,
+                    "client_lease_expired",
+                    state=state,
+                    preparations=cancel_pending(
+                        self.preparations, "客户端已离开，准备已取消；候选未进入挑战，可重新准备。"
+                    ),
+                )
+                self.preparation_runtime.invalidate()
                 self.lease_deadline = None
             elif events:
                 self.commit(events, "clock_advanced")
@@ -218,6 +277,7 @@ class GameSession:
             self.intervention_runtime.dispatch()
             self.npc_runtime.dispatch()
             self.settlement.dispatch()
+            self.preparation_runtime.dispatch()
 
     def advance_event(self, event: EventState, elapsed_ms: int) -> EventState:
         candidate = self.changed_event(
@@ -330,7 +390,68 @@ class GameSession:
             }
             if event.archive
             else None,
+            runtime=self.runtime_status(event),
+            preparation=event.preparation_metadata
+            if view == "full"
+            else {
+                "template_version": event.preparation_metadata.get("template_version"),
+                "content_schema_version": event.preparation_metadata.get("content_schema_version"),
+                "generator_schema_version": event.preparation_metadata.get(
+                    "generator_schema_version"
+                ),
+                "initial_value": event.preparation_metadata.get("initial_evaluation", {}).get(
+                    "value"
+                ),
+            }
+            if event.preparation_metadata
+            else None,
         )
+
+    def runtime_status(self, event: EventState) -> RuntimeStatus:
+        active, queued = self.scheduler.counts(event.event_id)
+        mode = cadence(event)
+        message = (
+            "事件已归档，停止生活。"
+            if mode == "stopped"
+            else "会话已暂停，全部事件停止推进。"
+            if self.paused
+            else "成功已保留，人物以低频继续生活。"
+            if mode == "success"
+            else "后台以低频继续生活，已有移动和配送持续推进。"
+            if mode == "background"
+            else "前台优先，人物等待自己的合法决定。"
+        )
+        return RuntimeStatus(
+            cadence=mode,
+            decision_interval_ms=0 if mode == "stopped" else decision_interval_ms(event),
+            waiting=not self.paused and (active + queued > 0 or event.m.pending),
+            active_calls=active,
+            queued_calls=queued,
+            last_semantic_update_ms=event.last_semantic_update_ms,
+            lag_ms=max(
+                (
+                    max(0, event.simulation_time_ms - job.queued_at_ms)
+                    for job in [*self.scheduler.queue, *self.scheduler.active.values()]
+                    if job.event_id == event.event_id and not job.cancelled
+                ),
+                default=0,
+            ),
+            message=message,
+        )
+
+    def diagnostics(self) -> dict[str, object]:
+        return {
+            "scheduler": self.scheduler.snapshot(),
+            "providers": {
+                name: asdict(snapshot)
+                for name, snapshot in self.providers.limits_snapshot().items()
+            },
+            "events": [
+                {"event_id": event.event_id, "runtime": self.runtime_status(event).model_dump()}
+                for event in self.events.values()
+            ],
+            "jobs": self.store.jobs(),
+        }
 
     def request_fingerprint(self, operation: str, payload: dict[str, str | bool]) -> str:
         encoded = json.dumps(
@@ -344,12 +465,14 @@ class GameSession:
             raise SessionError(409, "该请求标识已用于不同内容，请为新操作使用新的请求标识。")
         return receipt
 
-    async def create_event(self, command: CreateEventCommand) -> EventSnapshot:
+    async def create_event(self, command: CreateEventCommand) -> EventSnapshot | PreparationStatus:
         async with self.lock:
             fingerprint = self.request_fingerprint(
                 "create_event", {"template_id": command.template_id}
             )
             receipt = self.existing_receipt(command.request_id, fingerprint)
+            if command.request_id in self.preparations:
+                return self.preparations[command.request_id].public()
             if receipt is not None:
                 if receipt.event_id is None:
                     raise SessionError(409, "该请求没有对应的事件。")
@@ -373,7 +496,9 @@ class GameSession:
             template = self.templates.get(command.template_id)
             if template is None:
                 raise SessionError(404, "事件模板不存在。")
-            event = initialize_knowledge(template.instantiate())
+            if template.generation is not None:
+                return self.queue_preparation(command, fingerprint)
+            event = configured_event(template, initialize_knowledge(template.instantiate()))
             events = [
                 self.changed_event(previous, simulation_mode="background")
                 for previous in self.events.values()
@@ -383,6 +508,7 @@ class GameSession:
                 paused=self.paused,
                 revision=self.state.revision + 1,
                 focus_event_id=event.event_id,
+                preparation_epoch=self.state.preparation_epoch,
             )
             self.ensure_open()
             self.commit(
@@ -394,6 +520,148 @@ class GameSession:
             self.lease_deadline = self.clock() + self.heartbeat_timeout_seconds
             self.last_tick = self.clock()
             return self.snapshot(event.event_id, "limited")
+
+    def queue_preparation(self, command: CreateEventCommand, fingerprint: str) -> PreparationStatus:
+        pending = next(
+            (
+                record
+                for record in self.preparations.values()
+                if record.template_id == command.template_id
+                and record.status not in TERMINAL_PREPARATION
+            ),
+            None,
+        )
+        record = (
+            pending.model_copy(update={"request_id": command.request_id})
+            if pending
+            else (
+                PreparationRecord(
+                    request_id=command.request_id,
+                    template_id=command.template_id,
+                    job_id=command.request_id,
+                    reserved_event_id=uuid4().hex,
+                    epoch=self.state.preparation_epoch,
+                    message="候选已排队准备；完整生成与独立初评通过后才进入挑战。",
+                )
+            )
+        )
+        self.commit(
+            [],
+            "preparation_queued",
+            preparations=[record],
+            receipt=RequestReceipt(command.request_id, fingerprint, None),
+        )
+        if not self.paused:
+            self.lease_deadline = self.clock() + self.heartbeat_timeout_seconds
+            self.last_tick = self.clock()
+        return record.public()
+
+    def preparation_status(self, request_id: str) -> PreparationStatus:
+        record = self.preparations.get(request_id)
+        if record is None:
+            raise SessionError(404, "准备请求不存在。")
+        return record.public()
+
+    def update_preparation_progress(self, job_id: str, progress: PreparationProgress) -> None:
+        record = self.preparations.get(job_id)
+        if (
+            record is None
+            or record.status in TERMINAL_PREPARATION
+            or self.paused
+            or self.state.closed
+            or record.epoch != self.state.preparation_epoch
+            or progress.stage == "failed"
+        ):
+            return
+        stage = "evaluating" if progress.stage == "ready" else progress.stage
+        if record.status == stage:
+            return
+        self.commit(
+            [],
+            "preparation_progress",
+            preparations=cohort(
+                self.preparations,
+                job_id,
+                status=stage,
+                message="内容校验与初评已完成，正在保存完整事件。"
+                if progress.stage == "ready"
+                else progress.message,
+            ),
+        )
+
+    async def record_model_call(
+        self, event_id: str, role: str, result: ModelResult[Any], latency_ms: float | None = None
+    ) -> None:
+        async with self.lock:
+            self.store.record_usage(uuid4().hex, event_id, role, result, latency_ms=latency_ms)
+
+    async def accept_preparation(
+        self, record: PreparationRecord, result: PreparationResult
+    ) -> bool:
+        async with self.lock:
+            current = self.preparations.get(record.job_id)
+            if (
+                current is None
+                or current.status in TERMINAL_PREPARATION
+                or self.state.closed
+                or self.paused
+                or record.epoch != self.state.preparation_epoch
+                or current.reserved_event_id != record.reserved_event_id
+                or current.epoch != record.epoch
+            ):
+                return False
+            metadata = result.metadata.model_dump(mode="json")
+            if not result.ok or result.prepared is None:
+                self.commit(
+                    [],
+                    "preparation_failed",
+                    preparations=cohort(
+                        self.preparations,
+                        record.job_id,
+                        status="failed",
+                        metadata=metadata,
+                        message=result.failure.message
+                        if result.failure
+                        else "内容准备失败，候选未进入挑战，可重新准备。",
+                    ),
+                )
+                return False
+            prepared = result.prepared.event
+            if (
+                prepared.event_id != record.reserved_event_id
+                or prepared.template_id != record.template_id
+            ):
+                raise ValueError("准备结果不能更改候选或事件的身份。")
+            if any(event.template_id == record.template_id for event in self.events.values()):
+                return False
+            event = configured_event(
+                self.templates[record.template_id], initialize_knowledge(prepared)
+            ).model_copy(update={"preparation_metadata": metadata})
+            events = [
+                self.changed_event(previous, simulation_mode="background")
+                for previous in self.events.values()
+                if previous.simulation_mode == "foreground"
+            ]
+            state = self.state.model_copy(
+                update={
+                    "revision": self.state.revision + 1,
+                    "focus_event_id": event.event_id,
+                }
+            )
+            self.commit(
+                [*events, event],
+                "prepared_event_created",
+                state=state,
+                preparations=cohort(
+                    self.preparations,
+                    record.job_id,
+                    status="ready",
+                    metadata=metadata,
+                    bound_event_id=event.event_id,
+                    message="完整内容与独立初评已保存，可以进入挑战。",
+                ),
+            )
+            return True
 
     async def focus(self, command: FocusCommand) -> EventSnapshot:
         async with self.lock:
@@ -426,6 +694,7 @@ class GameSession:
             paused=self.paused,
             revision=self.state.revision + 1,
             focus_event_id=event_id,
+            preparation_epoch=self.state.preparation_epoch,
         )
         self.commit(events, kind, state=state, receipt=receipt)
 
@@ -439,14 +708,29 @@ class GameSession:
                 paused=command.paused,
                 revision=self.state.revision + 1,
                 focus_event_id=self.state.focus_event_id,
+                preparation_epoch=self.state.preparation_epoch + int(command.paused != self.paused),
             )
             events = self.invalidate_events() if command.paused != self.paused else []
+            preparations = (
+                cancel_pending(
+                    self.preparations, "会话已暂停，旧准备已取消；候选未进入挑战，可重新准备。"
+                )
+                if command.paused and not self.paused
+                else [
+                    record.model_copy(update={"epoch": state.preparation_epoch})
+                    for record in self.preparations.values()
+                    if record.status == "queued" and not command.paused
+                ]
+            )
             self.commit(
                 events,
                 "session_paused" if command.paused else "session_resumed",
                 state=state,
                 receipt=RequestReceipt(command.request_id, fingerprint, None),
+                preparations=preparations,
             )
+            if command.paused:
+                self.preparation_runtime.invalidate()
             now = self.clock()
             self.last_tick = now
             self.lease_deadline = None if command.paused else now + self.heartbeat_timeout_seconds
@@ -461,16 +745,29 @@ class GameSession:
                 closed=True,
                 revision=self.state.revision + 1,
                 focus_event_id=self.state.focus_event_id,
+                preparation_epoch=self.state.preparation_epoch + 1,
             )
-            self.commit(self.invalidate_events(), "session_shutdown", state=state)
+            self.commit(
+                self.invalidate_events(),
+                "session_shutdown",
+                state=state,
+                preparations=cancel_pending(
+                    self.preparations, "会话已保存关闭，旧准备已取消；重开后可重新准备。"
+                ),
+            )
+            self.preparation_runtime.invalidate()
             self.lease_deadline = None
             self.last_tick = self.clock()
             return {"saved": True}
 
     async def close_tasks(self) -> None:
         await asyncio.gather(
-            self.npc_runtime.aclose(), self.settlement.aclose(), self.intervention_runtime.aclose()
+            self.npc_runtime.aclose(),
+            self.settlement.aclose(),
+            self.intervention_runtime.aclose(),
+            self.preparation_runtime.aclose(),
         )
+        await self.scheduler.aclose()
 
     async def heartbeat(self) -> dict[str, bool]:
         # Check an already expired lease before renewing it. A late reconnection
@@ -507,6 +804,8 @@ class GameSession:
             self.ensure_open()
             if event.outcome == "failure":
                 raise SessionError(409, "失败归档只供阅读，不能再接受干预。")
+            if not event.supports("delivery"):
+                raise SessionError(409, "此事件未启用配送能力；可观察人物已启用的日常行动。")
             if self.providers.mode == "unconfigured":
                 self.commit(
                     [],
@@ -576,7 +875,7 @@ class GameSession:
                 row.model_dump(include=set(InterventionResponse.model_fields))
             )
 
-    def list_events(self) -> list[dict[str, str | int | bool]]:
+    def list_events(self) -> list[dict[str, object]]:
         return [
             {
                 "event_id": event.event_id,
@@ -587,6 +886,7 @@ class GameSession:
                 "simulation_mode": event.simulation_mode,
                 "simulation_time_ms": event.simulation_time_ms,
                 "paused": self.paused,
+                "runtime": self.runtime_status(event).model_dump(),
             }
             for event in self.events.values()
         ]

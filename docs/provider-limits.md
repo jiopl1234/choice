@@ -1,0 +1,69 @@
+# 供应商调用限额
+
+本模块落实工单 11 的供应商边界。以下默认值是可配置的实施参数，不是测得的供应商容量、用户费用预算或约 20 人场景的最终容量验收。供应商端点与凭证仍由用户稍后配置；本段验证使用 HTTP MockTransport 和官方 Jev SDK 的可注入 HTTP transport，没有进行真实模型生成调用。
+
+## 配置
+
+`ProviderConfig` 保留原来前 6 个位置参数：api_key、base_url、model、timeout_seconds、max_concurrency、max_attempts。新参数使用关键字。`AIConfig.from_env()` 读取下面的共享配置，每个配置都可用 `CHOICE_JEV_` 或 `CHOICE_LLM_` 替代 `CHOICE_AI_` 单独覆盖；空值沿用共享默认。示例见根目录 `.env.example`。
+
+| 环境变量后缀 | 默认 | 范围与含义 |
+| --- | ---: | --- |
+| TIMEOUT_SECONDS | 30 | 大于 0、有限、至多 300 秒；整个调用含排队、配额等待与重试 |
+| MAX_CONCURRENCY | 4 | 1–64；活跃逻辑调用，包括配额等待和重试退避 |
+| MAX_QUEUE_SIZE | 32 | 0–1024；等待活跃调用位置的 FIFO 队列 |
+| MAX_ATTEMPTS | 3 | 1–5；首次调用也计一次 |
+| QUOTA_WINDOW_SECONDS | 60 | 大于 0、有限、至多 3600 秒；滚动窗口 |
+| MAX_REQUESTS_PER_WINDOW | 120 | 1–100000；每次尝试单独计数 |
+| MAX_TOKENS_PER_WINDOW | 120000 | 1–100000000；实际用量加仍未知的估算占额 |
+| MAX_CONTEXT_BYTES | 64000 | 1–2000000；完整请求 JSON 的 UTF-8 大小 |
+| MAX_OUTPUT_TOKENS | 8192 | 1–100000；LLM 输出硬配置上限 |
+| DEFAULT_OUTPUT_TOKENS | 1024 | 1–100000；普通角色输出申请，Jev 的输出预约估算 |
+
+LLM 按 `role` 的冒号前缀申请输出：`event_generator` 使用 MAX_OUTPUT_TOKENS；`goodwill_judge` 使用至多 2048；其余角色使用 DEFAULT_OUTPUT_TOKENS。所有申请都夹在 MAX_OUTPUT_TOKENS 上限内。`CHOICE_LLM_OUTPUT_TOKEN_PARAMETER` 只允许 `max_tokens`（第三方兼容默认）或 `max_completion_tokens`，每次只发送所选参数，不通过额外生成试探兼容性。OpenAI 已弃用 max_tokens，o-series 需要 max_completion_tokens，该新参数包括可见输出和 reasoning tokens。[官方 Chat Completions 文档](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
+
+模型报告超过申请的 completion_tokens，或报告小于 input/output 已知部分之和的 total_tokens，都会得到 `invalid_response`；有效但因长度停止的 JSON 同样不能成为裁判结果。端点需要支持所选输出参数和现有严格 JSON schema；未知 usage 不能证明实际生成 token 没有越额。Jev 只做有限选项选择，官方 SDK 没有在此路径设置生成输出 token 上限，其输出配置用于预约估算。
+
+完整上下文超过限制时返回 `context_limit`，不发送、不截断、不省略裁判成员或证据。一个完整请求的预约本身超过 token 窗口时返回 `rate_limit`，也不发送。队列满返回 `queue_full`。暂时没有窗口额度的调用会等待，整个调用截止时间到了返回不自动重试的 `timeout`。这些失败消息不含模型内容、原始服务器错误、URL 或凭证。
+
+## 预约、发送与实际用量
+
+每个真实适配器实例有独立的内存窗口，按单调时钟和尝试开始时间计算。完成的尝试在发送时间加窗口长度之后退出账目；仍在等待供应商结果的尝试即使过了窗口也保留预约，直到终结，防止慢响应跨窗口释放出虚假的额度。服务重启会重建窗口，这不是跨进程共享的供应商计费账本。
+
+输入预约使用完整请求 UTF-8 字节数作为 token 估算，加上该调用的输出申请；它包含 state、问题或指令、选项或 schema，不包含 Authorization。该估算刻意保守，但不是供应商 tokenizer 的实测值。收到有效 total_tokens 后以实际值替换预约。只收到部分计数时，保留预约与已知部分之和中较大的值。usage 缺失、响应损坏、连接失败、超时或发送后的取消，都不能当成零费用：未知占额一直保留到窗口到期。
+
+实际报告可以超过原来的估算；模块保留真实值，即使它高于配置窗口，然后暂停后续发送，直到恢复额度。限额因此约束发送准入和后续背压，不能作为供应商账单的金额保证。请求计数表示交给 HTTP 客户端或官方 SDK 的尝试，并不证明供应商已经生成或收费。排队和配额等待期间取消没有发送尝试，也没有留下预约；一旦交给客户端，取消不会被记成未发送。
+
+SDK 重试固定为 0，`Calls` 是唯一重试拥有者。429、过载和连接失败遵守有限尝试和 Retry-After；每次重试都重新预约并消耗请求额度。认证、请求/响应校验失败、拒绝和任何超时不再自动重试。取消向调用方传播，清理活跃位置和等待队列，同时保留已发送未知占额。退避期间也占用活跃调用位置，因此退避不会形成额外无界等待任务。
+
+取消通过 `ModelCallCancelled(asyncio.CancelledError)` 继续传播，其 `result` 携带安全的用量与估算，`role` 保存实际 LLM 角色，Jev 由外层任务角色补充。队列或配额等待中尚未发送时请求数为零；已发送后的未知用量不能消失。全局调度只将这份取消信息持久记账一次，并标为未采用；生成准备内取消初始裁判时仍记为 `goodwill_judge`，不混为准备任务。超时继续使用 `TIMEOUT`，取消不触发重试或后续模型调用。
+
+## 公开接入
+
+`CompletionProvider.complete(role, state, instructions, schema)` 和 `DecisionProvider.choose(state, question, options)` 的协议签名保持不变。调用不会共享对话、扩充知识视图或混合 NPC 上下文。
+
+`ModelResult.usage` 只保存供应商真实报告的 input_tokens/output_tokens/total_tokens 与尝试数 requests。多次尝试中某项未知，该项累计值仍为 None。尾部新增 `ModelResult.accounting: ModelAccounting`：
+
+| 字段 | 含义 |
+| --- | --- |
+| estimated_tokens | 该逻辑调用全部已发送尝试最初预约的估算总和；不是实际计费 |
+| reported_tokens | 已知 total_tokens 的实际小计；完全未知时为 None |
+| unknown_usage_requests | 终结后 total_tokens 仍未知的尝试数；说明实际小计是否完整 |
+
+真实适配器提供 `limits_snapshot()`，返回不可变 `ProviderLimitsSnapshot`。`AIProviders.limits_snapshot()` 返回按 `jev`/`llm` 标记的安全汇总；unconfigured、fixture 和自定义替身没有实际适配器账目，返回空映射。
+
+| 汇总字段 | 含义 |
+| --- | --- |
+| active_calls / in_flight | 活跃逻辑调用 / 尚未终结的 HTTP 或 SDK 尝试 |
+| queued / waiting_for_quota | 等待活跃位置 / 已活跃但等待请求或 token 额度 |
+| window_requests | 该窗口发送数，加上跨窗口仍未终结的尝试 |
+| window_tokens | 实际已知用量加估算占额 |
+| reported_tokens | 当前账目已知实际 token 小计；没有已知报告时为 None |
+| estimated_tokens | 当前账目尚未被有效 total_tokens 替换的占额 |
+| unknown_usage_requests | 当前账目终结后仍未知 total_tokens 的尝试数 |
+| max_concurrency / max_queue_size / quota_window_seconds / max_requests_per_window / max_tokens_per_window / max_context_bytes / max_output_tokens | 对应配置上限 |
+
+调用关闭前由上层取消其任务；调用取消后仍可读取安全汇总。限额模块不访问世界、事件存储、玩家输入或其他 NPC 私有状态。角色公平性、事件优先级、后台滞后和持久指标由上层工单后续片段实现。
+
+## 验证边界
+
+`tests/providers/test_limits.py` 经过真实 LLM JSON 请求与官方 Jev SDK 请求，覆盖队列满、并发、滚动请求窗口、token 预约与实际对账、未知 usage、取消、跨窗口慢请求、重试计数、截止时间、超上下文和输出越额。`test_limits_config.py` 验证共享默认、逐供应商覆盖和非法数值。pytest 的全局外网守卫保持启用；完整项目测试留给实施结束时的根代理。真实供应商质量、计费和最终吞吐尚未验证。

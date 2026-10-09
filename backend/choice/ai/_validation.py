@@ -66,6 +66,10 @@ def decode_json(content: str | bytes) -> Any:
     return json.loads(content, object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
 
 
+class ContextLimitError(ValueError):
+    """The complete input cannot be sent within the configured context limit."""
+
+
 def snapshot_json(value: Any, *, secret: str = "", max_bytes: int = 256_000) -> Any:
     def check(item: Any, depth: int = 0) -> None:
         if depth > 64:
@@ -86,7 +90,7 @@ def snapshot_json(value: Any, *, secret: str = "", max_bytes: int = 256_000) -> 
     check(value)
     encoded = json.dumps(value, ensure_ascii=False, allow_nan=False)
     if len(encoded.encode("utf-8")) > max_bytes:
-        raise ValueError("Model content exceeds the request size limit.")
+        raise ContextLimitError("Model content exceeds the request size limit.")
     return decode_json(encoded)
 
 

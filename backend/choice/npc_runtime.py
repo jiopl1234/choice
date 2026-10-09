@@ -18,6 +18,7 @@ from choice.npc_language import (
     language_request,
 )
 from choice.runtime_tasks import RuntimeTasks
+from choice.scheduling import cadence, decision_interval_ms, language_interval_ms
 from choice.world import (
     commit_reflection,
     commit_speech,
@@ -32,17 +33,26 @@ if TYPE_CHECKING:
 class NPCRuntime:
     def __init__(self, authority: "GameSession") -> None:
         self.authority = authority
-        self.tasks = RuntimeTasks()
+        self.tasks = RuntimeTasks(authority.scheduler)
         self.next_decision: dict[tuple[str, str], int] = {}
+        self.last_decision_at: dict[tuple[str, str], int] = {}
+        self.decision_cadence: dict[tuple[str, str], int] = {}
         self.initial_round: dict[str, set[str]] = {}
         self.reflected_version: dict[tuple[str, str], int] = {}
         self.next_language: dict[tuple[str, str, str], int] = {}
+        self.admission_cursor = 0
 
     def invalidate(self, event_id: str) -> None:
         self.tasks.invalidate(event_id)
         self.initial_round.pop(event_id, None)
         self.next_decision = {
             key: due for key, due in self.next_decision.items() if key[0] != event_id
+        }
+        self.last_decision_at = {
+            key: started for key, started in self.last_decision_at.items() if key[0] != event_id
+        }
+        self.decision_cadence = {
+            key: interval for key, interval in self.decision_cadence.items() if key[0] != event_id
         }
         self.reflected_version = {
             key: version for key, version in self.reflected_version.items() if key[0] != event_id
@@ -55,6 +65,7 @@ class NPCRuntime:
         session = self.authority
         if session.paused or session.state.closed or session.providers.mode == "unconfigured":
             return
+        events = []
         for event in list(session.events.values()):
             if event.simulation_mode == "stopped":
                 continue
@@ -64,60 +75,80 @@ class NPCRuntime:
             if candidate != event:
                 for npc, updated in zip(event.npcs, candidate.npcs, strict=True):
                     if npc.intent is not None and updated.intent is None:
-                        self.next_decision[event.event_id, npc.id] = event.simulation_time_ms
+                        self.wake_decision(event, npc.id)
                 session.commit([candidate], "conversation_interrupted")
                 event = candidate
-            for npc in event.npcs:
-                task_key = f"{event.event_id}:npc:{npc.id}"
-                if task_key in self.tasks.pending:
-                    continue
-                key = (event.event_id, npc.id)
-                if (
-                    npc.knowledge_version > self.reflected_version.get(key, 0)
-                    and self.next_language.get((*key, "npc_reflection"), 0)
-                    <= event.simulation_time_ms
-                ):
-                    reflection = language_request(event, npc)
-                    self.submit_language(task_key, "npc_reflection", reflection)
-                    continue
-                if (
-                    npc.intent is not None
-                    and npc.intent.status == "active"
-                    and npc.intent.kind in {"speak", "respond"}
-                ):
-                    conversation = next(
-                        (
-                            item
-                            for item in event.conversations
-                            if item.id == npc.intent.target_id and item.open
-                        ),
-                        None,
-                    )
-                    if (
-                        conversation
-                        and self.next_language.get((*key, "npc_dialogue"), 0)
-                        <= event.simulation_time_ms
-                    ):
-                        self.submit_language(
-                            task_key, "npc_dialogue", language_request(event, npc, conversation)
-                        )
-                    continue
-                if (
-                    npc.intent is not None
-                    and npc.intent.status == "active"
-                    and npc.intent.kind in {"move", "speak", "respond"}
-                ):
-                    continue
-                if self.next_decision.get(key, 0) > event.simulation_time_ms:
-                    continue
-                request = decision_request(event, npc)
-                if self.tasks.submit(
-                    task_key,
-                    partial(self.choose, request),
-                    partial(self.complete_decision, request),
-                ):
-                    interval = 2000 if event.simulation_mode == "foreground" else 10000
-                    self.next_decision[key] = event.simulation_time_ms + interval
+            events.append(event)
+        if not events:
+            return
+        events.sort(key=lambda event: cadence(event) != "foreground")
+        cursor = self.admission_cursor % len(events)
+        self.admission_cursor = (cursor + 1) % len(events)
+        events = events[cursor:] + events[:cursor]
+        # Interleave admission by event and rotate the first chance. A full
+        # queue cannot permanently hide an event from the fair selector.
+        for index in range(max(len(event.npcs) for event in events)):
+            for event in events:
+                if index < len(event.npcs):
+                    self.schedule_npc(event, event.npcs[index])
+
+    def schedule_npc(self, event: EventState, npc: NPCState) -> None:
+        task_key = f"{event.event_id}:npc:{npc.id}"
+        if task_key in self.tasks.pending:
+            return
+        key = (event.event_id, npc.id)
+        interval = decision_interval_ms(event)
+        if key in self.decision_cadence and self.decision_cadence[key] != interval:
+            self.next_decision[key] = self.last_decision_at[key] + interval
+            self.decision_cadence[key] = interval
+        if (
+            npc.knowledge_version > self.reflected_version.get(key, 0)
+            and self.next_language.get((*key, "npc_reflection"), 0) <= event.simulation_time_ms
+        ):
+            reflection = language_request(event, npc)
+            self.submit_language(task_key, "npc_reflection", reflection)
+            return
+        if (
+            npc.intent is not None
+            and npc.intent.status == "active"
+            and npc.intent.kind in {"speak", "respond"}
+        ):
+            conversation = next(
+                (
+                    item
+                    for item in event.conversations
+                    if item.id == npc.intent.target_id and item.open
+                ),
+                None,
+            )
+            if (
+                conversation
+                and self.next_language.get((*key, "npc_dialogue"), 0) <= event.simulation_time_ms
+            ):
+                self.submit_language(
+                    task_key, "npc_dialogue", language_request(event, npc, conversation)
+                )
+            return
+        if (
+            npc.intent is not None
+            and npc.intent.status == "active"
+            and npc.intent.kind in {"move", "speak", "respond"}
+        ):
+            return
+        if self.next_decision.get(key, 0) > event.simulation_time_ms:
+            return
+        request = decision_request(event, npc)
+        if self.tasks.submit(
+            task_key,
+            partial(self.choose, request),
+            partial(self.complete_decision, request),
+            role="npc_decision",
+            valid=partial(self.proposal_current, request.stamp),
+            on_expired=partial(self.expire_proposal, request.stamp, "npc_decision"),
+        ):
+            self.next_decision[key] = event.simulation_time_ms + interval
+            self.last_decision_at[key] = event.simulation_time_ms
+            self.decision_cadence[key] = interval
 
     async def choose(self, request: DecisionRequest) -> ModelResult[str]:
         try:
@@ -143,7 +174,7 @@ class NPCRuntime:
                 ),
             )
 
-    async def complete_decision(self, request: DecisionRequest, result: ModelResult[str]) -> None:
+    async def complete_decision(self, request: DecisionRequest, result: ModelResult[str]) -> bool:
         session = self.authority
         async with session.lock:
             session.store.record_usage(uuid4().hex, request.stamp.event_id, "npc_decision", result)
@@ -154,9 +185,9 @@ class NPCRuntime:
                 or session.paused
                 or event.epoch != request.stamp.epoch
             ):
-                return
+                return False
             if event.simulation_mode == "stopped":
-                return
+                return False
             self.initial_round.setdefault(event.event_id, set()).add(request.stamp.npc_id)
             npc = next((item for item in event.npcs if item.id == request.stamp.npc_id), None)
             if (
@@ -166,34 +197,38 @@ class NPCRuntime:
             ):
                 if npc is not None:
                     self.next_decision[event.event_id, npc.id] = event.simulation_time_ms
-                return
+                return False
             if result.failure is not None or result.payload is None:
                 session.set_ai_message(
                     result.failure.message if result.failure else "人物未返回合法决策；等待。"
                 )
-                return
+                return False
             if (
                 result.payload not in request.options
                 or result.payload not in decision_request(event, npc).options
             ):
                 session.set_ai_message("人物决策已失效或不合法；保持已有意图并等待。")
-                return
+                return False
             try:
                 candidate = execute_choice(event, npc.id, result.payload)
             except ValueError:
                 session.set_ai_message("行动目标已改变；保持已有意图并等待下一次决策。")
-                return
+                return False
             session.commit([candidate], "npc_action_committed")
+            return True
 
     def submit_language(self, task_key: str, role: str, request: LanguageRequest) -> None:
         if self.tasks.submit(
             task_key,
             partial(self.complete_language, role, request),
             partial(self.apply_language, role, request),
+            role=role,
+            valid=partial(self.proposal_current, request.stamp),
+            on_expired=partial(self.expire_proposal, request.stamp, role),
         ):
-            self.next_language[request.stamp.event_id, request.stamp.npc_id, role] = (
-                request.state["simulation_time_ms"] + 5000
-            )
+            self.next_language[request.stamp.event_id, request.stamp.npc_id, role] = request.state[
+                "simulation_time_ms"
+            ] + language_interval_ms(self.authority.events[request.stamp.event_id])
 
     async def complete_language(
         self, role: str, request: LanguageRequest
@@ -245,9 +280,29 @@ class NPCRuntime:
             return None
         return event, npc
 
+    def proposal_current(self, stamp: ProposalStamp) -> bool:
+        return self.current(stamp) is not None
+
+    def expire_proposal(self, stamp: ProposalStamp, role: str) -> None:
+        session = self.authority
+        event = session.events.get(stamp.event_id)
+        if event is None or event.epoch != stamp.epoch or session.paused or session.state.closed:
+            return
+        if role == "npc_decision":
+            self.next_decision[event.event_id, stamp.npc_id] = event.simulation_time_ms
+        else:
+            self.next_language[event.event_id, stamp.npc_id, role] = event.simulation_time_ms
+
+    def wake_decision(self, event: EventState, npc_id: str) -> None:
+        key = event.event_id, npc_id
+        due = event.simulation_time_ms
+        if cadence(event) != "foreground" and key in self.last_decision_at:
+            due = max(due, self.last_decision_at[key] + decision_interval_ms(event))
+        self.next_decision[key] = due
+
     async def apply_language(
         self, role: str, request: LanguageRequest, result: ModelResult[dict[str, Any]]
-    ) -> None:
+    ) -> bool:
         session = self.authority
         async with session.lock:
             session.store.record_usage(uuid4().hex, request.stamp.event_id, role, result)
@@ -258,13 +313,13 @@ class NPCRuntime:
                     self.next_language[event.event_id, request.stamp.npc_id, role] = (
                         event.simulation_time_ms
                     )
-                return
+                return False
             event, npc = current
             if not result.ok:
                 session.set_ai_message(
                     result.failure.message if result.failure else "人物没有返回有效语言提议；等待。"
                 )
-                return
+                return False
             try:
                 if role == "npc_dialogue":
                     candidate = commit_speech(
@@ -275,20 +330,19 @@ class NPCRuntime:
                         for item in candidate.conversations
                         if item.id == request.conversation_id
                     )
-                    self.next_decision[candidate.event_id, conversation.next_speaker_id] = (
-                        candidate.simulation_time_ms
-                    )
+                    self.wake_decision(candidate, conversation.next_speaker_id)
                 else:
                     candidate = commit_reflection(
                         event, request, ReflectionProposal.model_validate(result.payload)
                     )
                     updated = next(item for item in candidate.npcs if item.id == npc.id)
                     self.reflected_version[candidate.event_id, npc.id] = updated.knowledge_version
-                    self.next_decision[candidate.event_id, npc.id] = candidate.simulation_time_ms
+                    self.wake_decision(candidate, npc.id)
             except (ValueError, ValidationError):
                 session.set_ai_message("人物语言格式、轮次或来源无效；保留已有事实并等待。")
-                return
+                return False
             session.commit([candidate], f"{role}_committed")
+            return True
 
     async def aclose(self) -> None:
         await self.tasks.aclose()

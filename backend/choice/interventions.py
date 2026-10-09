@@ -16,6 +16,7 @@ from choice.ai import ModelResult
 from choice.delivery_execution import reject, reserve
 from choice.models import EventState, InterventionState, Prop, SupplySource
 from choice.runtime_tasks import RuntimeTasks
+from choice.scheduling import ScheduledJob, current_job
 from choice.world import replace_event
 
 if TYPE_CHECKING:
@@ -53,21 +54,32 @@ class InterventionRuntime:
     def __init__(self, authority: "GameSession") -> None:
         self.authority = authority
         self.planner = AdminPlanner(authority.providers.llm)
-        self.tasks = RuntimeTasks()
-        self.ready: dict[tuple[str, str], tuple[AdminRequest, ModelResult[AdminPlan]]] = {}
+        self.tasks = RuntimeTasks(authority.scheduler)
+        self.ready: dict[
+            tuple[str, str], tuple[AdminRequest, ModelResult[AdminPlan], ScheduledJob | None]
+        ] = {}
 
     def invalidate(self, event_id: str) -> None:
         self.tasks.invalidate(event_id)
+        for key, (_, _, job) in self.ready.items():
+            if key[0] == event_id and job is not None:
+                job.adopted = False
+                job.status = "discarded"
+                self.authority.scheduler.report(job)
         self.ready = {key: value for key, value in self.ready.items() if key[0] != event_id}
 
     def dispatch(self) -> None:
         session = self.authority
         if session.paused or session.state.closed:
             return
-        for key, (request, result) in list(self.ready.items()):
+        for key, (request, result, job) in list(self.ready.items()):
             if not session.settlement.holds(request.event_id):
                 self.ready.pop(key)
-                self.apply(request, result)
+                adopted = self.apply(request, result)
+                if job is not None:
+                    job.adopted = adopted
+                    job.status = "adopted" if adopted else "discarded"
+                    session.scheduler.report(job)
         for event in list(session.events.values()):
             if event.simulation_mode == "stopped" or session.settlement.holds(event.event_id):
                 continue
@@ -88,6 +100,8 @@ class InterventionRuntime:
                     f"{event.event_id}:administrator:{request.request_id}",
                     partial(self.planner.plan, request, view),
                     partial(self.complete, request),
+                    role="administrator",
+                    valid=partial(self.request_current, request),
                 ):
                     updated = InterventionState.model_validate(
                         {
@@ -112,7 +126,22 @@ class InterventionRuntime:
                     )
                 break
 
-    async def complete(self, request: AdminRequest, result: ModelResult[AdminPlan]) -> None:
+    def request_current(self, request: AdminRequest) -> bool:
+        session = self.authority
+        event = session.events.get(request.event_id)
+        return (
+            not session.paused
+            and not session.state.closed
+            and event is not None
+            and event.epoch == request.epoch
+            and event.simulation_mode != "stopped"
+            and any(
+                row.request_id == request.request_id and row.status in {"queued", "planning"}
+                for row in event.interventions
+            )
+        )
+
+    async def complete(self, request: AdminRequest, result: ModelResult[AdminPlan]) -> bool | None:
         session = self.authority
         async with session.lock:
             session.store.record_usage(uuid4().hex, request.event_id, "administrator", result)
@@ -124,22 +153,26 @@ class InterventionRuntime:
                 or event.epoch != request.epoch
                 or event.simulation_mode == "stopped"
             ):
-                return
+                return False
             if session.settlement.holds(request.event_id):
-                self.ready[request.event_id, request.request_id] = (request, result)
-                return
-            self.apply(request, result)
+                self.ready[request.event_id, request.request_id] = (
+                    request,
+                    result,
+                    current_job.get(),
+                )
+                return None
+            return self.apply(request, result)
 
-    def apply(self, request: AdminRequest, result: ModelResult[AdminPlan]) -> None:
+    def apply(self, request: AdminRequest, result: ModelResult[AdminPlan]) -> bool:
         session = self.authority
         event = session.events.get(request.event_id)
         if event is None or event.epoch != request.epoch or event.simulation_mode == "stopped":
-            return
+            return False
         intervention = next(
             item for item in event.interventions if item.request_id == request.request_id
         )
         if intervention.status not in {"queued", "planning"}:
-            return
+            return False
         message = "规划期间事实发生变化；请根据当前库存重新提出配送意图。"
         candidate: EventState | None = None
         if result.ok and result.payload is not None:
@@ -161,6 +194,16 @@ class InterventionRuntime:
             ]
             candidate = replace_event(candidate, interventions=rows)
         session.commit([candidate], "intervention_planned")
+        return (
+            result.ok
+            and result.payload is not None
+            and next(
+                row.status
+                for row in candidate.interventions
+                if row.request_id == request.request_id
+            )
+            != "rejected"
+        )
 
     async def aclose(self) -> None:
         await self.tasks.aclose()

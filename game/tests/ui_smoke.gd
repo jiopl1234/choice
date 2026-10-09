@@ -26,6 +26,8 @@ func _run() -> void:
 	var state: Dictionary = _app.get_ui_state()
 	_check(bool(state.get("event_ready", false)), "Enter must render an authoritative event")
 	_check(int(state.get("npc_count", 0)) > 0, "Event must render NPCs")
+	if OS.has_environment("CHOICE_EXPECTED_NPC_COUNT"):
+		_check(int(state.get("npc_count", 0)) == int(OS.get_environment("CHOICE_EXPECTED_NPC_COUNT")), "All configured people must appear in the real client")
 	_check(str(state.get("score_text", "")).contains("M"), "M and thresholds must be visible")
 	if not _errors.is_empty():
 		_finish()

@@ -58,6 +58,7 @@ var supply_sources: Array = []
 var facts: Array = []
 var outcome_reason: String = ""
 var archive: Dictionary = {}
+var runtime: Dictionary = {}
 
 static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 	for field in ["event_id", "title", "description", "region", "outcome", "simulation_mode"]:
@@ -102,6 +103,8 @@ static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 		return _invalid("场景对象数量超出客户端边界")
 	if not _valid_lifecycle(body, width_value, height_value):
 		return _invalid("干预、配送或结局记录无效")
+	if not _valid_runtime(body.get("runtime", {})):
+		return _invalid("事件生活频率或等待状态无效")
 	var snapshot := new()
 	snapshot.event_id = body["event_id"]
 	snapshot.title = body["title"]
@@ -131,6 +134,7 @@ static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 	snapshot.facts = body.get("facts", []).duplicate(true)
 	snapshot.outcome_reason = str(body["outcome_reason"]) if body.get("outcome_reason") is String else ""
 	snapshot.archive = body["archive"].duplicate(true) if body.get("archive") is Dictionary else {}
+	snapshot.runtime = body.get("runtime", {}).duplicate(true)
 	var ids: Dictionary = {}
 	for raw in body["npcs"]:
 		if not raw is Dictionary or not _valid_actor(raw, width_value, height_value):
@@ -293,6 +297,18 @@ static func _valid_lifecycle(body: Dictionary, width_value: float, height_value:
 		if not record is Dictionary or not record.get("cause") in ["ordinary_failure", "manipulation_detected"] or not record.get("reason") is String:
 			return false
 		if not _integer(record.get("simulation_time_ms")) or float(record["simulation_time_ms"]) < 0 or not record.get("batch_id") is String:
+			return false
+	return true
+
+static func _valid_runtime(raw: Variant) -> bool:
+	if not raw is Dictionary:
+		return false
+	if raw.is_empty():
+		return true
+	if not raw.get("cadence") in ["foreground", "background", "success", "stopped"] or not raw.get("waiting") is bool or not raw.get("message") is String:
+		return false
+	for key in ["decision_interval_ms", "queued_calls", "active_calls", "last_semantic_update_ms", "lag_ms"]:
+		if not _integer(raw.get(key)) or float(raw[key]) < 0:
 			return false
 	return true
 

@@ -31,7 +31,9 @@ from choice.models import (
     InterventionCommand,
     InterventionResponse,
     PauseCommand,
+    PreparationStatus,
 )
+from choice.scheduling import SchedulerConfig
 from choice.session import GameSession, SessionError
 from choice.storage import WorldStore
 from choice.templates import load_templates
@@ -47,6 +49,7 @@ def create_app(
     heartbeat_timeout_seconds: float = 15.0,
     ai_config: AIConfig | None = None,
     providers: AIProviders | None = None,
+    scheduler_config: SchedulerConfig | None = None,
 ) -> FastAPI:
     templates = load_templates(Path(template_path) if template_path is not None else None)
     token = session_token if session_token is not None else os.environ.get("CHOICE_SESSION_TOKEN")
@@ -78,7 +81,12 @@ def create_app(
             raise
         try:
             game_session = GameSession(
-                store, templates, clock, heartbeat_timeout_seconds, model_providers
+                store,
+                templates,
+                clock,
+                heartbeat_timeout_seconds,
+                model_providers,
+                scheduler_config,
             )
         except BaseException:
             store.close()
@@ -141,7 +149,7 @@ def create_app(
         return {"status": "ok", "protocol_version": 1, "ai_mode": mode}
 
     @app.get("/v1/catalog", dependencies=[Depends(authorized)])
-    async def catalog() -> dict[str, list[dict[str, str | int]]]:
+    async def catalog() -> dict[str, list[dict[str, object]]]:
         return {
             "events": [
                 {
@@ -149,22 +157,41 @@ def create_app(
                     "title": template.title,
                     "description": template.description,
                     "npc_count": len(template.npcs),
+                    "generation_enabled": template.generation is not None,
+                    "template_version": template.template_version,
+                    "content_schema_version": template.content_schema_version,
+                    "time_of_day": template.time_of_day.model_dump(),
+                    "topics": template.topics,
+                    "capabilities": template.capabilities,
+                    "modules": [module.model_dump() for module in template.modules],
                 }
                 for template in templates.values()
             ]
         }
 
     @app.get("/v1/events", dependencies=[Depends(authorized)])
-    async def events(request: Request) -> dict[str, list[dict[str, str | int | bool]]]:
+    async def events(request: Request) -> dict[str, list[dict[str, object]]]:
         return {"events": session(request).list_events()}
 
     @app.get("/v1/usage", dependencies=[Depends(authorized)])
-    async def usage(request: Request) -> dict[str, list[dict[str, str | int | None]]]:
+    async def usage(request: Request) -> dict[str, list[dict[str, object]]]:
         return {"calls": session(request).store.usage()}
 
+    @app.get("/v1/diagnostics", dependencies=[Depends(authorized)])
+    async def diagnostics(request: Request) -> dict[str, object]:
+        return session(request).diagnostics()
+
     @app.post("/v1/events", dependencies=[Depends(authorized)], status_code=201)
-    async def create_event(request: Request, command: CreateEventCommand) -> EventSnapshot:
-        return await session(request).create_event(command)
+    async def create_event(
+        request: Request, response: Response, command: CreateEventCommand
+    ) -> EventSnapshot | PreparationStatus:
+        result = await session(request).create_event(command)
+        response.status_code = 202 if isinstance(result, PreparationStatus) else 201
+        return result
+
+    @app.get("/v1/preparations/{request_id}", dependencies=[Depends(authorized)])
+    async def preparation(request: Request, request_id: str) -> PreparationStatus:
+        return session(request).preparation_status(request_id)
 
     @app.get("/v1/events/{event_id}/snapshot", dependencies=[Depends(authorized)])
     async def snapshot(

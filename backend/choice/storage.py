@@ -6,10 +6,11 @@ import sqlite3
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import BinaryIO
+from typing import Any, BinaryIO
 
 from choice.ai import ModelResult
-from choice.models import EventState, SessionState
+from choice.models import EventState, PreparationRecord, SessionState
+from choice.scheduling import ScheduledJob, current_job
 
 
 @dataclass(frozen=True)
@@ -98,6 +99,19 @@ class WorldStore:
                 role TEXT NOT NULL,
                 details TEXT NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS runtime_jobs (
+                job_id TEXT PRIMARY KEY,
+                details TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS runtime_job_calls (
+                job_id TEXT NOT NULL,
+                call_id TEXT NOT NULL REFERENCES model_usage(call_id),
+                PRIMARY KEY(job_id,call_id)
+            );
+            CREATE TABLE IF NOT EXISTS preparations (
+                request_id TEXT PRIMARY KEY,
+                snapshot TEXT NOT NULL
+            );
             """
         )
 
@@ -112,12 +126,18 @@ class WorldStore:
         return events
 
     def record_usage[T](
-        self, call_id: str, event_id: str, role: str, result: ModelResult[T]
+        self,
+        call_id: str,
+        event_id: str,
+        role: str,
+        result: ModelResult[T],
+        *,
+        latency_ms: float | None = None,
     ) -> None:
         """Technical consumption is durable without modifying an archived world."""
         if self.closed:
             return
-        details = {
+        details: dict[str, Any] = {
             "provider": result.provider,
             "model": result.model,
             "input_tokens": result.usage.input_tokens,
@@ -125,18 +145,70 @@ class WorldStore:
             "total_tokens": result.usage.total_tokens,
             "requests": result.usage.requests,
             "failure": result.failure.code.value if result.failure else None,
+            "estimated_tokens": result.accounting.estimated_tokens,
+            "reported_tokens": result.accounting.reported_tokens,
+            "unknown_usage_requests": result.accounting.unknown_usage_requests,
+            "cost_status": "unknown",
+            "adopted": None,
+            "discarded": None,
         }
+        job = current_job.get()
+        if job is not None:
+            details.update(
+                job_id=job.job_id, latency_ms=job.latency_ms, queue_wait_ms=job.queue_wait_ms
+            )
+        if latency_ms is not None:
+            details["latency_ms"] = latency_ms
         self.connection.execute(
             "INSERT INTO model_usage(call_id,event_id,role,details) VALUES (?,?,?,?)",
             (call_id, event_id, role, json.dumps(details, ensure_ascii=False)),
         )
+        if job is not None:
+            self.connection.execute(
+                "INSERT INTO runtime_job_calls(job_id,call_id) VALUES (?,?)", (job.job_id, call_id)
+            )
 
-    def usage(self) -> list[dict[str, str | int | None]]:
+    def record_job(self, job: ScheduledJob) -> None:
+        if self.closed:
+            return
+        self.connection.execute(
+            "INSERT INTO runtime_jobs(job_id,details) VALUES (?,?) "
+            "ON CONFLICT(job_id) DO UPDATE SET details=excluded.details",
+            (job.job_id, json.dumps(job.telemetry(), ensure_ascii=False)),
+        )
+        if job.adopted is not None:
+            self.mark_job_usage(job.job_id, job.adopted, job.status)
+
+    def mark_job_usage(self, job_id: str, adopted: bool, status: str) -> None:
+        if self.closed:
+            return
+        for call_id, serialized in self.connection.execute(
+            "SELECT calls.call_id,calls.details FROM model_usage calls "
+            "JOIN runtime_job_calls jobs ON jobs.call_id=calls.call_id WHERE jobs.job_id=?",
+            (job_id,),
+        ):
+            details = json.loads(serialized)
+            if details.get("job_id") == job_id:
+                details.update(adopted=adopted, discarded=None if adopted else status)
+                self.connection.execute(
+                    "UPDATE model_usage SET details=? WHERE call_id=?",
+                    (json.dumps(details, ensure_ascii=False), call_id),
+                )
+
+    def jobs(self) -> list[dict[str, Any]]:
+        return [
+            json.loads(details)
+            for (details,) in self.connection.execute(
+                "SELECT details FROM runtime_jobs ORDER BY rowid DESC LIMIT 100"
+            )
+        ]
+
+    def usage(self) -> list[dict[str, Any]]:
         calls = []
         for call_id, event_id, role, details in self.connection.execute(
             "SELECT call_id,event_id,role,details FROM model_usage ORDER BY rowid"
         ):
-            entry: dict[str, str | int | None] = {
+            entry: dict[str, Any] = {
                 "call_id": call_id,
                 "event_id": event_id,
                 "role": role,
@@ -159,12 +231,22 @@ class WorldStore:
         ).fetchone()
         return None if row is None else SessionState.model_validate_json(row[0])
 
+    def load_preparations(self) -> dict[str, PreparationRecord]:
+        return {
+            record.request_id: record
+            for (snapshot,) in self.connection.execute(
+                "SELECT snapshot FROM preparations ORDER BY rowid"
+            )
+            for record in [PreparationRecord.model_validate_json(snapshot)]
+        }
+
     def commit(
         self,
         states: list[EventState],
         kind: str,
         receipt: RequestReceipt | None = None,
         session: SessionState | None = None,
+        preparations: list[PreparationRecord] | None = None,
     ) -> None:
         self.connection.execute("BEGIN IMMEDIATE")
         try:
@@ -199,6 +281,12 @@ class WorldStore:
                     "INSERT INTO session_state(singleton, snapshot) VALUES (1, ?) "
                     "ON CONFLICT(singleton) DO UPDATE SET snapshot=excluded.snapshot",
                     (session.model_dump_json(),),
+                )
+            for record in preparations or []:
+                self.connection.execute(
+                    "INSERT INTO preparations(request_id,snapshot) VALUES (?,?) "
+                    "ON CONFLICT(request_id) DO UPDATE SET snapshot=excluded.snapshot",
+                    (record.request_id, record.model_dump_json()),
                 )
             self.connection.execute("COMMIT")
         except BaseException:

@@ -180,6 +180,7 @@ class AdminPlanner:
                     else None,
                     attempts=result.failure.attempts if result.failure else 0,
                 ),
+                result.accounting,
             )
         try:
             proposal = _Proposal.model_validate(result.payload)
@@ -192,6 +193,7 @@ class AdminPlanner:
                     result.model,
                     result.usage,
                     ModelFailure(FailureCode.REFUSED, proposal.reason + _ALTERNATIVE),
+                    result.accounting,
                 )
             if not proposal.steps:
                 raise ValueError("配送计划必须含有实际步骤。")
@@ -203,6 +205,7 @@ class AdminPlanner:
                     result.model,
                     result.usage,
                     ModelFailure(FailureCode.REFUSED, rejection + _ALTERNATIVE),
+                    result.accounting,
                 )
             plan = AdminPlan(
                 event_id=request.event_id,
@@ -221,8 +224,11 @@ class AdminPlanner:
                 ModelFailure(
                     FailureCode.INVALID_RESPONSE, "管理员提议不符合配送能力约束。" + _ALTERNATIVE
                 ),
+                result.accounting,
             )
-        return ModelResult(plan, result.provider, result.model, result.usage)
+        return ModelResult(
+            plan, result.provider, result.model, result.usage, accounting=result.accounting
+        )
 
     @staticmethod
     def _invalid_view(request: AdminRequest, world: AdminWorldView) -> str | None:

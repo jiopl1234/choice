@@ -117,6 +117,11 @@ def decision_request(event: EventState, npc: NPCState) -> DecisionRequest:
                     "target_id": conversation.id,
                 }
             )
+    actions = [
+        action
+        for action in actions
+        if action["kind"] in {"wait", "end"} or event.supports(str(action["kind"]))
+    ]
     state: dict[str, Any] = {
         "event_id": event.event_id,
         "npc_id": npc.id,

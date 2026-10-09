@@ -34,6 +34,10 @@
 # 完整配送、对话与结局联调：固定模型替身，绝不调用外部模型
 .venv\Scripts\python.exe tools\run_game.py --smoke --scenario success
 .venv\Scripts\python.exe tools\run_game.py --smoke --scenario failure
+# 20 人布局与选人；AI 生成进度和失败重试的固定响应验证
+.venv\Scripts\python.exe tools\run_game.py --smoke --scene-check crowd
+.venv\Scripts\python.exe tools\run_game.py --smoke --scenario generated
+.venv\Scripts\python.exe tools\run_game.py --smoke --scenario generation-retry
 # 也可把 --smoke 换为 --capture artifacts/runtime/lifecycle.png 查看真实渲染
 # 公开行为回归与静态检查
 .venv\Scripts\python.exe -m pytest tests\runtime\test_session.py
@@ -44,6 +48,8 @@
 主要回归通过公开游戏会话验证，不查询内部数据库表来代替玩家可见结果。真实中文判断质量、真实 API 费用与多事件长时间容量需要另行运行并记录，模拟响应通过不等于这些验证通过。
 
 配送请求会显示排队、规划、执行和完成状态；已发生的步骤不会因取消而回滚。场景内可查看设施的实际占用与库存。完整信息模式显示人物的显式记忆、来源、需要和关系，切回有限模式立即隐藏私有内容；它不是模型的隐藏思维链。
+
+目录包含庭院、公共阅读室、20 人公共会客角、公园和一个 AI 生成候选。生成候选需要先完成内容校验与独立初评；手工配置可在未配置模型时用于查看场景。底部可切换对话和公开生活记录，后者保留实际发生的配送及其他经历。第三阶段仍在集成，以上入口的通过情况以验收记录为准。
 
 ## 规则与设计
 

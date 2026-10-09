@@ -8,6 +8,7 @@ provider. Only tools/run_game.py --scenario starts it, with a disposable save.
 from __future__ import annotations
 
 import asyncio
+import copy
 import os
 from collections import Counter
 from collections.abc import Mapping, Sequence
@@ -32,10 +33,11 @@ class ScenarioModels:
     """Finite authored choices, explicitly different from real AI quality."""
 
     def __init__(self, scenario: str) -> None:
-        if scenario not in {"success", "failure"}:
+        if scenario not in {"success", "failure", "generated", "generation-retry"}:
             raise ValueError("Unknown offline UI scenario.")
         self.scenario = scenario
         self.choices: Counter[str] = Counter()
+        self.generations = 0
 
     async def choose(self, state: State, question: str, options: Sequence[str]) -> ModelResult[str]:
         await asyncio.sleep(0.03)
@@ -68,7 +70,40 @@ class ScenarioModels:
         if not isinstance(state, Mapping):
             return self.unavailable()
         output: dict[str, Any]
-        if role == "administrator":
+        if role == "event_generator":
+            self.generations += 1
+            # A visible preparation phase, including an authored invalid first
+            # response in the retry case. This is only the external model seam.
+            await asyncio.sleep(1.2)
+            if self.scenario == "generation-retry" and self.generations == 1:
+                output = {"npcs": []}
+            else:
+                people = []
+                for index, slot in enumerate(state["slots"]):
+                    memories = copy.deepcopy(slot["memories"])
+                    for memory in memories:
+                        memory["text"] = (
+                            f"我记得今天来到共用小桌旁，这是第{index + 1}位人物自己的经历。"
+                        )
+                    people.append(
+                        {
+                            "slot_id": slot["id"],
+                            "name": f"生成邻居{index + 1}",
+                            "goals": [f"按自己的节奏完成第{index + 1}份日常小事"],
+                            "traits": ["愿意听取邻居意见，但会保留自己的安排"],
+                            "memories": memories,
+                            "relations": [
+                                {"target_slot_id": target, **relation}
+                                for target, relation in slot["relations"].items()
+                            ],
+                        }
+                    )
+                output = {
+                    "title": "小桌旁新的一天 · 生成验证",
+                    "description": "每位邻居带着自己的生活安排来到共享小桌旁。",
+                    "npcs": people,
+                }
+        elif role == "administrator":
             world = state["world"]
             stocks = [item for item in world["stocks"] if item["item_kind"] == "bench"]
             destinations = [item for item in world["locations"] if item["id"].endswith(":bench")]

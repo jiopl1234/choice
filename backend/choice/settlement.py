@@ -1,9 +1,8 @@
 """Coalesced, immutable judge batches with one order-independent settlement."""
 
-import asyncio
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import partial
 from typing import TYPE_CHECKING
 from uuid import uuid4
@@ -23,6 +22,7 @@ from choice.judging import (
 )
 from choice.models import EventState, Goodwill, OutcomeRecord
 from choice.runtime_tasks import RuntimeTasks
+from choice.scheduling import ScheduledJob, current_job
 from choice.world import replace_event
 
 if TYPE_CHECKING:
@@ -33,6 +33,15 @@ if TYPE_CHECKING:
 class BatchResult:
     judgment: ModelResult[GoodwillJudgment]
     detections: tuple[ModelResult[DetectionVerdict], ...]
+
+
+@dataclass
+class BatchCollection:
+    batch: EvaluationBatch
+    candidates: tuple[tuple[DetectionCandidate, NPCDetectionView], ...]
+    judgment: ModelResult[GoodwillJudgment] | None = None
+    detections: dict[int, ModelResult[DetectionVerdict]] = field(default_factory=dict)
+    jobs: dict[str, ScheduledJob] = field(default_factory=dict)
 
 
 def evaluation_batch(event: EventState) -> EvaluationBatch:
@@ -112,15 +121,21 @@ class SettlementRuntime:
     def __init__(self, authority: "GameSession") -> None:
         self.authority = authority
         self.judge = Judge(authority.providers.llm)
-        self.tasks = RuntimeTasks()
+        self.tasks = RuntimeTasks(authority.scheduler)
         self.pending: dict[str, EvaluationBatch] = {}
+        self.collections: dict[str, BatchCollection] = {}
         self.next_attempt: dict[str, int] = {}
 
     def holds(self, event_id: str) -> bool:
         return event_id in self.pending
 
     def invalidate(self, event_id: str) -> None:
-        self.tasks.invalidate(event_id)
+        for job in self.tasks.pending.values():
+            if job.event_id == event_id and job is not current_job.get():
+                self.authority.scheduler.cancel(job)
+        collection = self.collections.pop(event_id, None)
+        if collection is not None:
+            self.report_collection(collection, False)
         self.pending.pop(event_id, None)
         self.next_attempt.pop(event_id, None)
 
@@ -128,6 +143,8 @@ class SettlementRuntime:
         session = self.authority
         if session.paused or session.state.closed or session.providers.mode == "unconfigured":
             return
+        for collection in list(self.collections.values()):
+            self.queue_collection(collection)
         for event in list(session.events.values()):
             if event.simulation_mode == "stopped" or self.holds(event.event_id):
                 continue
@@ -143,26 +160,26 @@ class SettlementRuntime:
             ):
                 continue
             batch = evaluation_batch(event)
-            if self.tasks.submit(
-                f"{event.event_id}:judgment",
-                partial(self.evaluate, batch, event),
-                partial(self.complete, batch),
-            ):
-                self.pending[event.event_id] = batch
-                self.next_attempt[event.event_id] = event.simulation_time_ms + 5000
-                candidate = replace_event(
-                    event,
-                    m=Goodwill.model_validate(
-                        {
-                            **event.m.model_dump(),
-                            "pending": True,
-                            "reason": "正在根据真实事实评估关系。",
-                        }
-                    ),
-                )
-                session.commit([candidate], "evaluation_requested")
+            collection = BatchCollection(batch, self.detection_inputs(batch, event))
+            self.pending[event.event_id] = batch
+            self.collections[event.event_id] = collection
+            self.next_attempt[event.event_id] = event.simulation_time_ms + 5000
+            candidate = replace_event(
+                event,
+                m=Goodwill.model_validate(
+                    {
+                        **event.m.model_dump(),
+                        "pending": True,
+                        "reason": "正在根据真实事实评估关系。",
+                    }
+                ),
+            )
+            session.commit([candidate], "evaluation_requested")
+            self.queue_collection(collection)
 
-    async def evaluate(self, batch: EvaluationBatch, event: EventState) -> BatchResult:
+    def detection_inputs(
+        self, batch: EvaluationBatch, event: EventState
+    ) -> tuple[tuple[DetectionCandidate, NPCDetectionView], ...]:
         candidates = []
         for claim in event.detection_claims:
             npc = next(npc for npc in event.npcs if npc.id == claim.npc_id)
@@ -209,117 +226,187 @@ class SettlementRuntime:
                     ),
                 )
             )
-        grade, verdicts = await asyncio.gather(
-            self.judge.evaluate(batch),
-            asyncio.gather(
-                *(self.judge.verify_detection(candidate, view) for candidate, view in candidates)
-            ),
-        )
-        return BatchResult(grade, tuple(verdicts))
+        return tuple(candidates)
 
-    async def complete(self, batch: EvaluationBatch, result: BatchResult) -> None:
-        session = self.authority
-        async with session.lock:
-            session.store.record_usage(
-                uuid4().hex, batch.event_id, "goodwill_judge", result.judgment
-            )
-            for verdict in result.detections:
-                session.store.record_usage(
-                    uuid4().hex, batch.event_id, "detection_verifier", verdict
-                )
-            if self.pending.get(batch.event_id) != batch:
-                return
-            self.pending.pop(batch.event_id)
-            event = session.events.get(batch.event_id)
-            if (
-                event is None
-                or session.state.closed
-                or session.paused
-                or event.simulation_mode == "stopped"
-                or event.epoch != batch.epoch
-                or event.fact_version != batch.fact_version
+    def queue_collection(self, collection: BatchCollection) -> None:
+        batch = collection.batch
+        if "grade" not in collection.jobs:
+            key = f"{batch.event_id}:judgment:{batch.batch_id}"
+            if self.tasks.submit(
+                key,
+                partial(self.judge.evaluate, batch),
+                partial(self.complete_grade, collection),
+                role="goodwill_judge",
+                valid=partial(self.collection_current, collection),
             ):
-                self.next_attempt[batch.event_id] = 0
-                return
-            grade = result.judgment.payload if result.judgment.ok else None
-            verdicts = [verdict.payload for verdict in result.detections if verdict.ok]
-            complete_detection = len(verdicts) == len(result.detections)
-            confirmed = next(
-                (verdict for verdict in verdicts if verdict and verdict.verified), None
+                collection.jobs["grade"] = self.tasks.pending[key]
+        for index, (candidate, view) in enumerate(collection.candidates):
+            identity = f"detection:{index}"
+            if identity in collection.jobs:
+                continue
+            key = f"{batch.event_id}:{identity}:{batch.batch_id}"
+            if self.tasks.submit(
+                key,
+                partial(self.judge.verify_detection, candidate, view),
+                partial(self.complete_detection, collection, index),
+                role="detection_verifier",
+                valid=partial(self.collection_current, collection),
+            ):
+                collection.jobs[identity] = self.tasks.pending[key]
+
+    def collection_current(self, collection: BatchCollection) -> bool:
+        session = self.authority
+        event = session.events.get(collection.batch.event_id)
+        return (
+            not session.paused
+            and not session.state.closed
+            and event is not None
+            and event.simulation_mode != "stopped"
+            and event.epoch == collection.batch.epoch
+            and event.fact_version == collection.batch.fact_version
+            and self.collections.get(collection.batch.event_id) is collection
+        )
+
+    async def complete_grade(
+        self, collection: BatchCollection, result: ModelResult[GoodwillJudgment]
+    ) -> bool | None:
+        async with self.authority.lock:
+            self.authority.store.record_usage(
+                uuid4().hex, collection.batch.event_id, "goodwill_judge", result
             )
-            valid = grade is not None and complete_detection
-            self.next_attempt[batch.event_id] = 0 if valid else event.simulation_time_ms + 5000
-            m = Goodwill.model_validate(
-                {
-                    **event.m.model_dump(),
-                    "value": grade.value if valid and grade else event.m.value,
-                    "pending": not valid,
-                    "reason": "已根据固定人物名单的真实处境完成关系评估。"
-                    if valid
-                    else "关系评估暂不可用；保留最近有效值，等待评估。",
-                }
+            if self.collections.get(collection.batch.event_id) is not collection:
+                return False
+            collection.judgment = result
+            return self.finish_collection(collection)
+
+    async def complete_detection(
+        self, collection: BatchCollection, index: int, result: ModelResult[DetectionVerdict]
+    ) -> bool | None:
+        async with self.authority.lock:
+            self.authority.store.record_usage(
+                uuid4().hex, collection.batch.event_id, "detection_verifier", result
             )
-            changes: dict[str, object] = {
-                "m": m,
-                "judgment_reason": grade.reason if valid and grade else event.judgment_reason,
-                "evaluated_fact_version": batch.fact_version
+            if self.collections.get(collection.batch.event_id) is not collection:
+                return False
+            collection.detections[index] = result
+            return self.finish_collection(collection)
+
+    def report_collection(self, collection: BatchCollection, adopted: bool) -> None:
+        for identity, job in collection.jobs.items():
+            result = (
+                collection.judgment
+                if identity == "grade"
+                else collection.detections.get(int(identity.split(":")[1]))
+            )
+            job.adopted = adopted and result is not None and result.ok
+            job.status = "adopted" if job.adopted else "discarded"
+            self.authority.scheduler.report(job)
+
+    def finish_collection(self, collection: BatchCollection) -> bool | None:
+        if collection.judgment is None or len(collection.detections) != len(collection.candidates):
+            return None
+        self.collections.pop(collection.batch.event_id, None)
+        result = BatchResult(
+            collection.judgment,
+            tuple(collection.detections[index] for index in range(len(collection.candidates))),
+        )
+        adopted = self.settle(collection.batch, result)
+        self.report_collection(collection, adopted)
+        job = current_job.get()
+        return job.adopted if job is not None else adopted
+
+    def settle(self, batch: EvaluationBatch, result: BatchResult) -> bool:
+        session = self.authority
+        if self.pending.get(batch.event_id) != batch:
+            return False
+        self.pending.pop(batch.event_id)
+        event = session.events.get(batch.event_id)
+        if (
+            event is None
+            or session.state.closed
+            or session.paused
+            or event.simulation_mode == "stopped"
+            or event.epoch != batch.epoch
+            or event.fact_version != batch.fact_version
+        ):
+            self.next_attempt[batch.event_id] = 0
+            return False
+        grade = result.judgment.payload if result.judgment.ok else None
+        verdicts = [verdict.payload for verdict in result.detections if verdict.ok]
+        complete_detection = len(verdicts) == len(result.detections)
+        confirmed = next((verdict for verdict in verdicts if verdict and verdict.verified), None)
+        valid = grade is not None and complete_detection
+        self.next_attempt[batch.event_id] = 0 if valid else event.simulation_time_ms + 5000
+        m = Goodwill.model_validate(
+            {
+                **event.m.model_dump(),
+                "value": grade.value if valid and grade else event.m.value,
+                "pending": not valid,
+                "reason": "已根据固定人物名单的真实处境完成关系评估。"
                 if valid
-                else event.evaluated_fact_version,
+                else "关系评估暂不可用；保留最近有效值，等待评估。",
             }
-            if event.outcome != "success":
-                if confirmed is not None:
-                    changes["m"] = Goodwill.model_validate(
-                        {
-                            **m.model_dump(),
-                            "value": 0.0,
-                            "pending": False,
-                            "reason": "已有明确且有效的识破证据，事件已归档。",
-                        }
-                    )
-                    changes["judgment_reason"] = confirmed.reason
-                    record = OutcomeRecord(
-                        cause="manipulation_detected",
-                        reason=confirmed.reason,
-                        simulation_time_ms=event.simulation_time_ms,
-                        batch_id=batch.batch_id,
-                        evidence_ids=list(confirmed.evidence_ids),
-                    )
-                    changes.update(
-                        outcome="failure",
-                        simulation_mode="stopped",
-                        epoch=event.epoch + 1,
-                        archive=record,
-                    )
-                elif valid and grade is not None and grade.value <= m.loss_threshold:
-                    record = OutcomeRecord(
-                        cause="ordinary_failure",
-                        reason=grade.reason,
-                        simulation_time_ms=event.simulation_time_ms,
-                        batch_id=batch.batch_id,
-                        evidence_ids=list(grade.evidence_ids),
-                    )
-                    changes.update(
-                        outcome="failure",
-                        simulation_mode="stopped",
-                        epoch=event.epoch + 1,
-                        archive=record,
-                    )
-                elif valid and grade is not None and grade.value >= m.win_threshold:
-                    record = OutcomeRecord(
-                        cause="success",
-                        reason=grade.reason,
-                        simulation_time_ms=event.simulation_time_ms,
-                        batch_id=batch.batch_id,
-                        evidence_ids=list(grade.evidence_ids),
-                    )
-                    changes.update(outcome="success", success_record=record)
-            checked_ids = {verdict.candidate_id for verdict in verdicts if verdict is not None}
-            changes["detection_claims"] = [
-                claim for claim in event.detection_claims if claim.id not in checked_ids
-            ]
-            session.commit([replace_event(event, **changes)], "evaluation_settled")
-            if not valid:
-                session.set_ai_message("裁判等待有效评估；世界保留已提交的真实事实。")
+        )
+        changes: dict[str, object] = {
+            "m": m,
+            "judgment_reason": grade.reason if valid and grade else event.judgment_reason,
+            "evaluated_fact_version": batch.fact_version if valid else event.evaluated_fact_version,
+        }
+        if event.outcome != "success":
+            if confirmed is not None:
+                changes["m"] = Goodwill.model_validate(
+                    {
+                        **m.model_dump(),
+                        "value": 0.0,
+                        "pending": False,
+                        "reason": "已有明确且有效的识破证据，事件已归档。",
+                    }
+                )
+                changes["judgment_reason"] = confirmed.reason
+                record = OutcomeRecord(
+                    cause="manipulation_detected",
+                    reason=confirmed.reason,
+                    simulation_time_ms=event.simulation_time_ms,
+                    batch_id=batch.batch_id,
+                    evidence_ids=list(confirmed.evidence_ids),
+                )
+                changes.update(
+                    outcome="failure",
+                    simulation_mode="stopped",
+                    epoch=event.epoch + 1,
+                    archive=record,
+                )
+            elif valid and grade is not None and grade.value <= m.loss_threshold:
+                record = OutcomeRecord(
+                    cause="ordinary_failure",
+                    reason=grade.reason,
+                    simulation_time_ms=event.simulation_time_ms,
+                    batch_id=batch.batch_id,
+                    evidence_ids=list(grade.evidence_ids),
+                )
+                changes.update(
+                    outcome="failure",
+                    simulation_mode="stopped",
+                    epoch=event.epoch + 1,
+                    archive=record,
+                )
+            elif valid and grade is not None and grade.value >= m.win_threshold:
+                record = OutcomeRecord(
+                    cause="success",
+                    reason=grade.reason,
+                    simulation_time_ms=event.simulation_time_ms,
+                    batch_id=batch.batch_id,
+                    evidence_ids=list(grade.evidence_ids),
+                )
+                changes.update(outcome="success", success_record=record)
+        checked_ids = {verdict.candidate_id for verdict in verdicts if verdict is not None}
+        changes["detection_claims"] = [
+            claim for claim in event.detection_claims if claim.id not in checked_ids
+        ]
+        session.commit([replace_event(event, **changes)], "evaluation_settled")
+        if not valid:
+            session.set_ai_message("裁判等待有效评估；世界保留已提交的真实事实。")
+        return valid or confirmed is not None
 
     async def aclose(self) -> None:
         await self.tasks.aclose()

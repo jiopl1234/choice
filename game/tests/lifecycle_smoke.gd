@@ -34,6 +34,7 @@ func _run() -> void:
 	_check(int(_app.get_ui_state()["delivery_count"]) > 0, "Visible delivery must come from the authority")
 	_check(_app.get_ui_state()["facility_text"] != original["facility_text"], "The displayed facility availability must change after the real delivery")
 	_check(str(_app.get_ui_state()["dialogue_text"]) != "还没有新的对话。", "The authority must commit actual NPC dialogue")
+	_check(str(_app.get_ui_state().get("world_log_text", "")).contains("送达"), "Public life records must show the actual delivery arrival")
 	_app.set_information_mode(true)
 	await _wait("full_ready", true)
 	_check(str(_app.get_ui_state()["inspector_text"]).contains("记忆 · 含来源"), "Full view must expose explicit sourced memories")

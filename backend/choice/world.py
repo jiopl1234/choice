@@ -30,8 +30,15 @@ def replace_event(event: EventState, **changes: object) -> EventState:
 
 
 def initialize_knowledge(event: EventState) -> EventState:
-    if event.scoring_npc_ids:
+    if event.knowledge_initialized:
         return event
+    if event.facts:
+        return event.model_copy(
+            update={
+                "knowledge_initialized": True,
+                "scoring_npc_ids": event.scoring_npc_ids or [npc.id for npc in event.npcs],
+            }
+        )
     facts = []
     npcs = []
     for npc in event.npcs:
@@ -51,9 +58,12 @@ def initialize_knowledge(event: EventState) -> EventState:
                     witnesses=[npc.id],
                     public=False,
                     simulation_time_ms=memory.simulation_time_ms,
+                    evidence_ids=list(memory.evidence_ids),
                 )
             )
-            memories.append(memory.model_copy(update={"evidence_ids": [source_id]}))
+            memories.append(
+                memory.model_copy(update={"evidence_ids": memory.evidence_ids or [source_id]})
+            )
             known.append(source_id)
         npcs.append(replace_npc(npc, memories=memories, known_fact_ids=known))
     return EventState.model_validate(
@@ -62,6 +72,7 @@ def initialize_knowledge(event: EventState) -> EventState:
             "facts": facts,
             "npcs": npcs,
             "scoring_npc_ids": [npc.id for npc in npcs],
+            "knowledge_initialized": True,
         }
     )
 

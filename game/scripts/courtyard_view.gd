@@ -31,9 +31,9 @@ func select_npc(id: String) -> void:
 
 func _update_geometry() -> void:
 	var dimensions: Vector2 = Vector2(_snapshot.width, _snapshot.height) if _snapshot != null else Vector2(900, 600)
-	# Screen margins reserve room for fixed-size markers and their labels at the
-	# inclusive world boundaries. World coordinates retain a uniform scale.
-	var available := Vector2(max(1.0, size.x - 104.0), max(1.0, size.y - 116.0))
+	# Labels near the lower boundary move above their marker, leaving more room
+	# for the world while preserving fixed screen-size targets at every edge.
+	var available := Vector2(max(1.0, size.x - 104.0), max(1.0, size.y - 86.0))
 	_scale = min(available.x / dimensions.x, available.y / dimensions.y)
 	var extent: Vector2 = dimensions * _scale
 	_world_rect = Rect2(Vector2(52, 50) + (available - extent) / 2.0, extent)
@@ -124,13 +124,13 @@ func _draw_prop(prop: Snapshot.PropData) -> void:
 		_:
 			draw_style_box(Style.box(Color("c3ccbc"), 8, Color("9aac9b")), Rect2(-22, -20, 44, 40))
 	draw_set_transform(Vector2.ZERO)
-	_text(p + Vector2(-42, 36), prop.name, 12, Style.MUTED, 84)
+	_text(_label_position(p, 84, 36, -26), prop.name, 12, Style.MUTED, 84)
 
 func _draw_supply(source: Dictionary) -> void:
 	var p := _map(Vector2(float(source["x"]), float(source["y"])))
 	draw_style_box(Style.box(Color("cebb92"), 4, Color("8c7955")), Rect2(p - Vector2(11, 10), Vector2(22, 20)))
 	draw_line(p + Vector2(-8, -4), p + Vector2(8, -4), Color("8c7955"), 2)
-	_text(p + Vector2(-42, 31), str(source["name"]), 12, Style.MUTED, 84)
+	_text(_label_position(p, 84, 31, -18), str(source["name"]), 12, Style.MUTED, 84)
 
 func _draw_delivery(delivery: Dictionary) -> void:
 	var p := _map(Vector2(float(delivery["x"]), float(delivery["y"])))
@@ -152,10 +152,16 @@ func _draw_npc(npc: Snapshot.NPCData) -> void:
 	draw_circle(Vector2(-3, -13), 1, Style.INK)
 	draw_circle(Vector2(3, -13), 1, Style.INK)
 	draw_set_transform(Vector2.ZERO)
-	if _snapshot.npcs.size() <= 8 or npc.id == _selected_id or npc.id == _hovered_id:
-		_text(p + Vector2(-42, 34), npc.name, 14, Style.INK, 84)
-	if npc.id == _selected_id or npc.id == _hovered_id:
-		_text(p + Vector2(-46, 51), npc.activity.left(14), 11, Style.MUTED, 92)
+	var detailed: bool = npc.id == _selected_id or npc.id == _hovered_id
+	var above: bool = p.y + (51 if detailed else 34) > size.y - 6
+	if _snapshot.npcs.size() <= 8 or detailed:
+		_text(_label_position(p, 84, -42 if above else 34, -42), npc.name, 14, Style.INK, 84)
+	if detailed:
+		_text(_label_position(p, 92, -25 if above else 51, -25), npc.activity.left(14), 11, Style.MUTED, 92)
+
+func _label_position(at: Vector2, width: float, below: float, above: float) -> Vector2:
+	var offset: float = above if at.y + below > size.y - 6 else below
+	return Vector2(clamp(at.x - width / 2.0, 4.0, max(4.0, size.x - width - 4.0)), at.y + offset)
 
 func _text(at: Vector2, value: String, font_size: int, color: Color, width: float = -1) -> void:
 	draw_string(get_theme_default_font(), at, value, HORIZONTAL_ALIGNMENT_LEFT, width, font_size, color)

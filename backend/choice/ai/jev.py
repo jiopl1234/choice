@@ -1,5 +1,6 @@
 """Bounded choices through the official TypeSafe asynchronous SDK."""
 
+import json
 import math
 from collections.abc import Sequence
 
@@ -15,9 +16,9 @@ from typesafe_sdk import (
 )
 
 from ._calls import Calls, Sleep, failed, http_failure
-from ._validation import snapshot_json
+from ._validation import ContextLimitError, snapshot_json
 from .config import ProviderConfig
-from .types import FailureCode, ModelFailure, ModelResult, ModelUsage, State
+from .types import FailureCode, ModelFailure, ModelResult, ModelUsage, ProviderLimitsSnapshot, State
 
 
 class JevDecisionProvider:
@@ -65,6 +66,28 @@ class JevDecisionProvider:
                     "options": list(options),
                 },
                 secret=self.config.api_key,
+                max_bytes=self.config.max_context_bytes,
+            )
+            # Matches the installed SDK's SystemOne request wire format.
+            body = {
+                "model": self.config.model,
+                "state": request["state"],
+                "questions": {
+                    "decision": {
+                        "type": "choice",
+                        "instructions": request["question"],
+                        "criteria": dict.fromkeys(request["options"]),
+                    }
+                },
+            }
+            snapshot_json(body, max_bytes=self.config.max_context_bytes)
+        except ContextLimitError:
+            return failed(
+                "jev",
+                self.config.model,
+                ModelFailure(
+                    FailureCode.CONTEXT_LIMIT, "The complete model context exceeds its limit."
+                ),
             )
         except (ValueError, TypeError, OverflowError, RecursionError):
             return failed(
@@ -79,6 +102,8 @@ class JevDecisionProvider:
             lambda: self._choose_once(state, question, options),
             provider="jev",
             model=self.config.model,
+            estimated_tokens=len(json.dumps(body, ensure_ascii=False).encode("utf-8"))
+            + min(self.config.default_output_tokens, self.config.max_output_tokens),
         )
 
     async def _choose_once(
@@ -108,7 +133,7 @@ class JevDecisionProvider:
             return failed(
                 "jev",
                 self.config.model,
-                ModelFailure(FailureCode.TIMEOUT, "The provider request timed out.", True),
+                ModelFailure(FailureCode.TIMEOUT, "The provider request timed out."),
             )
         except TypeSafeAPIConnectionError:
             return failed(
@@ -161,6 +186,9 @@ class JevDecisionProvider:
         return ModelResult(
             payload=answer.choice, provider="jev", model=response.model, usage=model_usage
         )
+
+    def limits_snapshot(self) -> ProviderLimitsSnapshot:
+        return self._calls.quota.snapshot()
 
     async def aclose(self) -> None:
         if self._client is not None:

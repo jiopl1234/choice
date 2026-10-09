@@ -8,8 +8,16 @@ from dataclasses import replace
 from email.utils import parsedate_to_datetime
 from typing import TypeVar
 
+from ._quota import AdmissionRejected, Quota
 from .config import ProviderConfig
-from .types import FailureCode, ModelFailure, ModelResult, ModelUsage
+from .types import (
+    FailureCode,
+    ModelAccounting,
+    ModelCallCancelled,
+    ModelFailure,
+    ModelResult,
+    ModelUsage,
+)
 
 T = TypeVar("T")
 Sleep = Callable[[float], Awaitable[None]]
@@ -60,7 +68,7 @@ def http_failure(status: int, headers: Mapping[str, str]) -> ModelFailure:
             "The provider is temporarily unavailable.",
         )
     elif status == 408:
-        code, retryable, message = FailureCode.TIMEOUT, True, "The provider request timed out."
+        code, retryable, message = FailureCode.TIMEOUT, False, "The provider request timed out."
     else:
         code, retryable, message = FailureCode.PROVIDER_ERROR, False, "The provider request failed."
     return ModelFailure(code, message, retryable, status, retry_after(headers))
@@ -76,48 +84,104 @@ class Calls:
     def __init__(self, config: ProviderConfig, *, sleep: Sleep = asyncio.sleep) -> None:
         self.config = config
         self.sleep = sleep
-        self._slots = asyncio.Semaphore(config.max_concurrency)
+        self.quota = Quota(config)
 
     async def run(
-        self, call: Callable[[], Awaitable[ModelResult[T]]], *, provider: str, model: str
+        self,
+        call: Callable[[], Awaitable[ModelResult[T]]],
+        *,
+        provider: str,
+        model: str,
+        role: str | None = None,
+        estimated_tokens: int = 0,
     ) -> ModelResult[T]:
         attempts = 0
+        usages: list[ModelUsage] = []
+        reserved_tokens = 0
+
+        def accounted(result: ModelResult[T]) -> ModelResult[T]:
+            def count(name: str) -> int | None:
+                counts = [getattr(u, name) for u in usages]
+                return sum(counts) if counts and all(c is not None for c in counts) else None
+
+            known = [u.total_tokens for u in usages if u.total_tokens is not None]
+            return replace(
+                result,
+                usage=ModelUsage(
+                    count("input_tokens"), count("output_tokens"), count("total_tokens"), attempts
+                ),
+                failure=replace(result.failure, attempts=attempts) if result.failure else None,
+                accounting=ModelAccounting(
+                    reserved_tokens,
+                    sum(known) if known else None,
+                    sum(u.total_tokens is None for u in usages),
+                ),
+            )
+
         deadline = asyncio.get_running_loop().time() + self.config.timeout_seconds
         try:
             async with asyncio.timeout(self.config.timeout_seconds):
-                for attempt in range(1, self.config.max_attempts + 1):
-                    async with self._slots:
+                await self.quota.acquire_call()
+                try:
+                    for attempt in range(1, self.config.max_attempts + 1):
+                        reservation = await self.quota.reserve(estimated_tokens)
+                        if asyncio.get_running_loop().time() >= deadline:
+                            self.quota.finish(reservation, ModelUsage())
+                            raise TimeoutError
                         attempts = attempt
-                        result = await call()
-                    result = replace(
-                        result,
-                        usage=replace(result.usage, requests=attempt),
-                        failure=replace(result.failure, attempts=attempt)
-                        if result.failure
-                        else None,
+                        reserved_tokens += estimated_tokens
+                        self.quota.mark_sent(reservation)
+                        received: ModelUsage | None = None
+                        try:
+                            result = await call()
+                            received = result.usage
+                        finally:
+                            usage = received or ModelUsage(requests=1)
+                            usages.append(usage)
+                            self.quota.finish(reservation, usage)
+                        if asyncio.get_running_loop().time() >= deadline:
+                            raise TimeoutError
+                        result = accounted(result)
+                        if (
+                            result.failure is None
+                            or not result.failure.retryable
+                            or result.failure.code == FailureCode.TIMEOUT
+                            or attempt == self.config.max_attempts
+                        ):
+                            return result
+                        delay = result.failure.retry_after_seconds
+                        delay = delay if delay is not None else min(0.5 * 2 ** (attempt - 1), 5.0)
+                        # Do not retry early when the server's delay exceeds this call's budget.
+                        if delay >= deadline - asyncio.get_running_loop().time():
+                            return result
+                        await self.sleep(delay)
+                finally:
+                    self.quota.release_call()
+        except asyncio.CancelledError:
+            raise ModelCallCancelled(
+                accounted(
+                    failed(
+                        provider,
+                        model,
+                        ModelFailure(FailureCode.CANCELLED, "The model call was cancelled."),
                     )
-                    if (
-                        result.failure is None
-                        or not result.failure.retryable
-                        or attempt == self.config.max_attempts
-                    ):
-                        return result
-                    delay = result.failure.retry_after_seconds
-                    delay = delay if delay is not None else min(0.5 * 2 ** (attempt - 1), 5.0)
-                    # Do not retry early when the server's delay exceeds this call's budget.
-                    if delay >= deadline - asyncio.get_running_loop().time():
-                        return result
-                    await self.sleep(delay)
-        except TimeoutError:
-            return failed(
-                provider,
-                model,
-                ModelFailure(
-                    FailureCode.TIMEOUT,
-                    "The model call deadline was reached.",
-                    True,
-                    attempts=attempts,
                 ),
-                ModelUsage(requests=attempts),
+                role=role,
+            ) from None
+        except AdmissionRejected as error:
+            return accounted(failed(provider, model, error.failure))
+        except TimeoutError:
+            return accounted(
+                failed(
+                    provider,
+                    model,
+                    ModelFailure(
+                        FailureCode.TIMEOUT,
+                        "The model call deadline was reached.",
+                        False,
+                        attempts=attempts,
+                    ),
+                    ModelUsage(requests=attempts),
+                )
             )
         raise AssertionError("ProviderConfig requires at least one attempt.")

@@ -8,9 +8,15 @@ import httpx
 from jsonschema import SchemaError, ValidationError
 
 from ._calls import Calls, Sleep, failed, http_failure
-from ._validation import check_schema, decode_json, snapshot_json, validate_output
+from ._validation import (
+    ContextLimitError,
+    check_schema,
+    decode_json,
+    snapshot_json,
+    validate_output,
+)
 from .config import ProviderConfig
-from .types import FailureCode, ModelFailure, ModelResult, ModelUsage, State
+from .types import FailureCode, ModelFailure, ModelResult, ModelUsage, ProviderLimitsSnapshot, State
 
 
 class LLMProvider:
@@ -54,9 +60,18 @@ class LLMProvider:
                     "schema": dict(schema),
                 },
                 secret=self.config.api_key,
+                max_bytes=self.config.max_context_bytes,
             )
             schema = request["schema"]
             check_schema(schema)
+        except ContextLimitError:
+            return failed(
+                "llm",
+                self.config.model,
+                ModelFailure(
+                    FailureCode.CONTEXT_LIMIT, "The complete model context exceeds its limit."
+                ),
+            )
         except (ValueError, TypeError, KeyError, SchemaError, RecursionError, OverflowError):
             return failed(
                 "llm",
@@ -67,8 +82,18 @@ class LLMProvider:
                 ),
             )
         role, state, instructions = request["role"], request["state"], request["instructions"]
+        role_kind = role.split(":", 1)[0]
+        output_tokens = (
+            self.config.max_output_tokens
+            if role_kind == "event_generator"
+            else 2048
+            if role_kind == "goodwill_judge"
+            else self.config.default_output_tokens
+        )
+        output_limit = min(output_tokens, self.config.max_output_tokens)
         body = {
             "model": self.config.model,
+            self.config.output_token_parameter: output_limit,
             "messages": [
                 {
                     "role": "system",
@@ -92,8 +117,23 @@ class LLMProvider:
                 },
             },
         }
+        try:
+            snapshot_json(body, max_bytes=self.config.max_context_bytes)
+        except ContextLimitError:
+            return failed(
+                "llm",
+                self.config.model,
+                ModelFailure(
+                    FailureCode.CONTEXT_LIMIT, "The complete model context exceeds its limit."
+                ),
+            )
         return await self._calls.run(
-            lambda: self._complete_once(body, schema), provider="llm", model=self.config.model
+            lambda: self._complete_once(body, schema),
+            provider="llm",
+            model=self.config.model,
+            role=role,
+            estimated_tokens=len(json.dumps(body, ensure_ascii=False).encode("utf-8"))
+            + output_limit,
         )
 
     async def _complete_once(
@@ -106,7 +146,7 @@ class LLMProvider:
             return failed(
                 "llm",
                 self.config.model,
-                ModelFailure(FailureCode.TIMEOUT, "The provider request timed out.", True),
+                ModelFailure(FailureCode.TIMEOUT, "The provider request timed out."),
             )
         except httpx.RequestError:
             return failed(
@@ -137,7 +177,16 @@ class LLMProvider:
             input_tokens, output_tokens, total_tokens = counts
             if total_tokens is None and input_tokens is not None and output_tokens is not None:
                 total_tokens = input_tokens + output_tokens
+            if total_tokens is not None and total_tokens < (input_tokens or 0) + (
+                output_tokens or 0
+            ):
+                raise ValueError("Inconsistent token usage.")
             model_usage = ModelUsage(input_tokens, output_tokens, total_tokens, 1)
+            if (
+                output_tokens is not None
+                and output_tokens > body[self.config.output_token_parameter]
+            ):
+                raise ValueError("The provider exceeded the requested output limit.")
             model = decoded.get("model", self.config.model)
             if not isinstance(model, str) or not model.strip() or self.config.api_key in model:
                 raise ValueError("Invalid model identifier.")
@@ -173,6 +222,9 @@ class LLMProvider:
                 model_usage,
             )
         return ModelResult(payload, "llm", model, model_usage)
+
+    def limits_snapshot(self) -> ProviderLimitsSnapshot:
+        return self._calls.quota.snapshot()
 
     async def aclose(self) -> None:
         if self._client is not None:

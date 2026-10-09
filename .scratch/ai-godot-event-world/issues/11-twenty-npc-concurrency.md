@@ -5,6 +5,7 @@
 **Blocked by:** 10 — 切换独立事件并继续成功事件的生活
 
 **Status:** ready-for-agent
+**State:** in-progress
 
 **来源：** AI 驱动的 Godot 2D 事件世界规格；US54、US55、US59、US60、US61、US64；V09、V11、V13；ADR-02、ADR-03、ADR-05。
 

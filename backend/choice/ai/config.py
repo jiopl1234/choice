@@ -8,6 +8,7 @@ from typing import Literal, cast
 from urllib.parse import urlsplit
 
 AIMode = Literal["unconfigured", "live", "fixture"]
+OutputTokenParameter = Literal["max_tokens", "max_completion_tokens"]
 
 
 @dataclass(frozen=True)
@@ -18,6 +19,14 @@ class ProviderConfig:
     timeout_seconds: float = 30.0
     max_concurrency: int = 4
     max_attempts: int = 3
+    max_context_bytes: int = 64_000
+    max_output_tokens: int = 8192
+    default_output_tokens: int = 1024
+    max_queue_size: int = 32
+    quota_window_seconds: float = 60.0
+    max_requests_per_window: int = 120
+    max_tokens_per_window: int = 120_000
+    output_token_parameter: OutputTokenParameter = "max_tokens"
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.timeout_seconds) or not 0 < self.timeout_seconds <= 300:
@@ -26,6 +35,30 @@ class ProviderConfig:
             raise ValueError("Provider concurrency must be between 1 and 64.")
         if type(self.max_attempts) is not int or not 1 <= self.max_attempts <= 5:
             raise ValueError("Provider attempts must be between 1 and 5.")
+        if type(self.max_context_bytes) is not int or not 1 <= self.max_context_bytes <= 2_000_000:
+            raise ValueError("Provider context limit must be between 1 and 2000000 bytes.")
+        for count in (self.max_output_tokens, self.default_output_tokens):
+            if type(count) is not int or not 1 <= count <= 100_000:
+                raise ValueError("Provider output token limits must be between 1 and 100000.")
+        if type(self.max_queue_size) is not int or not 0 <= self.max_queue_size <= 1024:
+            raise ValueError("Provider queue size must be between 0 and 1024.")
+        if (
+            not math.isfinite(self.quota_window_seconds)
+            or not 0 < self.quota_window_seconds <= 3600
+        ):
+            raise ValueError("Provider quota window must be positive and at most 3600 seconds.")
+        if (
+            type(self.max_requests_per_window) is not int
+            or not 1 <= self.max_requests_per_window <= 100_000
+        ):
+            raise ValueError("Provider request limit must be between 1 and 100000.")
+        if (
+            type(self.max_tokens_per_window) is not int
+            or not 1 <= self.max_tokens_per_window <= 100_000_000
+        ):
+            raise ValueError("Provider token limit must be between 1 and 100000000.")
+        if self.output_token_parameter not in ("max_tokens", "max_completion_tokens"):
+            raise ValueError("LLM output parameter must be max_tokens or max_completion_tokens.")
         if self.api_key and (
             not self.api_key.isascii() or not self.api_key.isprintable() or " " in self.api_key
         ):
@@ -77,28 +110,42 @@ class AIConfig:
         mode = value("CHOICE_AI_MODE", "unconfigured")
         if mode not in ("unconfigured", "live", "fixture"):
             raise ValueError("CHOICE_AI_MODE must be unconfigured, live or fixture.")
-        try:
-            timeout = float(value("CHOICE_AI_TIMEOUT_SECONDS", "30"))
-            concurrency = int(value("CHOICE_AI_MAX_CONCURRENCY", "4"))
-            attempts = int(value("CHOICE_AI_MAX_ATTEMPTS", "3"))
-        except ValueError:
-            raise ValueError(
-                "Invalid numeric AI timeout, concurrency or attempts configuration."
-            ) from None
-        jev = ProviderConfig(
-            value("CHOICE_JEV_API_KEY"),
-            value("CHOICE_JEV_BASE_URL", "https://api.typesafe.ai"),
-            value("CHOICE_JEV_MODEL", "jev-1.13.0"),
-            timeout,
-            concurrency,
-            attempts,
-        )
-        llm = ProviderConfig(
-            value("CHOICE_LLM_API_KEY"),
-            value("CHOICE_LLM_BASE_URL"),
-            value("CHOICE_LLM_MODEL"),
-            timeout,
-            concurrency,
-            attempts,
-        )
+
+        def setting(prefix: str, name: str, default: str) -> str:
+            return value(f"CHOICE_{prefix}_{name}", value(f"CHOICE_AI_{name}", default))
+
+        def integer(prefix: str, name: str, default: int) -> int:
+            try:
+                return int(setting(prefix, name, str(default)))
+            except ValueError:
+                raise ValueError(f"Invalid numeric AI {name} configuration.") from None
+
+        def number(prefix: str, name: str, default: float) -> float:
+            try:
+                return float(setting(prefix, name, str(default)))
+            except ValueError:
+                raise ValueError(f"Invalid numeric AI {name} configuration.") from None
+
+        def provider(prefix: str, base_url: str = "", model: str = "") -> ProviderConfig:
+            return ProviderConfig(
+                api_key=value(f"CHOICE_{prefix}_API_KEY"),
+                base_url=value(f"CHOICE_{prefix}_BASE_URL", base_url),
+                model=value(f"CHOICE_{prefix}_MODEL", model),
+                timeout_seconds=number(prefix, "TIMEOUT_SECONDS", 30),
+                max_concurrency=integer(prefix, "MAX_CONCURRENCY", 4),
+                max_attempts=integer(prefix, "MAX_ATTEMPTS", 3),
+                max_queue_size=integer(prefix, "MAX_QUEUE_SIZE", 32),
+                quota_window_seconds=number(prefix, "QUOTA_WINDOW_SECONDS", 60),
+                max_requests_per_window=integer(prefix, "MAX_REQUESTS_PER_WINDOW", 120),
+                max_tokens_per_window=integer(prefix, "MAX_TOKENS_PER_WINDOW", 120_000),
+                max_context_bytes=integer(prefix, "MAX_CONTEXT_BYTES", 64_000),
+                max_output_tokens=integer(prefix, "MAX_OUTPUT_TOKENS", 8192),
+                default_output_tokens=integer(prefix, "DEFAULT_OUTPUT_TOKENS", 1024),
+                output_token_parameter=cast(
+                    OutputTokenParameter, setting(prefix, "OUTPUT_TOKEN_PARAMETER", "max_tokens")
+                ),
+            )
+
+        jev = provider("JEV", "https://api.typesafe.ai", "jev-1.13.0")
+        llm = provider("LLM")
         return cls(cast(AIMode, mode), jev, llm)

@@ -103,6 +103,8 @@ async def test_planner_proposes_only_existing_delivery_without_mutating_its_view
     assert result.payload.steps[0].quantity == 2
     assert result.payload.request_id == "bring-tea"
     assert result.usage.total_tokens == 70
+    assert result.accounting.reported_tokens == 70
+    assert result.accounting.estimated_tokens > 70
     assert view.model_dump() == before
     context = json.loads(bodies[0]["messages"][1]["content"])
     assert context["request"]["text"].startswith("程序员邻居")

@@ -14,9 +14,12 @@ from .types import (
     CompletionProvider,
     DecisionProvider,
     FailureCode,
+    ModelAccounting,
+    ModelCallCancelled,
     ModelFailure,
     ModelResult,
     ModelUsage,
+    ProviderLimitsSnapshot,
 )
 
 __all__ = [
@@ -26,9 +29,12 @@ __all__ = [
     "JevDecisionProvider",
     "LLMProvider",
     "ModelFailure",
+    "ModelAccounting",
+    "ModelCallCancelled",
     "ModelResult",
     "ModelUsage",
     "ProviderConfig",
+    "ProviderLimitsSnapshot",
     "AIConfig",
     "AIMode",
     "AIProviders",

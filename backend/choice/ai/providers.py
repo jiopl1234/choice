@@ -18,6 +18,7 @@ from .types import (
     FailureCode,
     ModelFailure,
     ModelResult,
+    ProviderLimitsSnapshot,
     State,
 )
 
@@ -49,6 +50,15 @@ class AIProviders:
     decision: DecisionProvider
     llm: CompletionProvider
     mode: AIMode
+
+    def limits_snapshot(self) -> dict[str, ProviderLimitsSnapshot]:
+        """Actual adapter counters; custom/fixture providers make no usage claims."""
+        summaries: dict[str, ProviderLimitsSnapshot] = {}
+        if isinstance(self.decision, JevDecisionProvider):
+            summaries["jev"] = self.decision.limits_snapshot()
+        if isinstance(self.llm, LLMProvider):
+            summaries["llm"] = self.llm.limits_snapshot()
+        return summaries
 
     async def aclose(self) -> None:
         try:

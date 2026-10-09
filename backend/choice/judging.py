@@ -182,7 +182,7 @@ def _evidence_state(evidence: Evidence) -> dict[str, Any]:
 
 
 def _result[T](raw: ModelResult[dict[str, Any]], payload: T | None) -> ModelResult[T]:
-    return ModelResult(payload, raw.provider, raw.model, raw.usage, raw.failure)
+    return ModelResult(payload, raw.provider, raw.model, raw.usage, raw.failure, raw.accounting)
 
 
 def _invalid[T](raw: ModelResult[dict[str, Any]], message: str) -> ModelResult[T]:
@@ -192,6 +192,7 @@ def _invalid[T](raw: ModelResult[dict[str, Any]], message: str) -> ModelResult[T
         raw.model,
         raw.usage,
         ModelFailure(FailureCode.INVALID_RESPONSE, message),
+        raw.accounting,
     )
 
 

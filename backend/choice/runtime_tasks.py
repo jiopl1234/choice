@@ -1,56 +1,44 @@
-"""Bounded asynchronous model work; completed results return to the authority."""
+"""Role owners share the session's single bounded model scheduler."""
 
-import asyncio
-import logging
 from collections.abc import Awaitable, Callable
-from typing import TypeVar
+from typing import Any, TypeVar
+
+from choice.scheduling import RuntimeScheduler, ScheduledJob
 
 T = TypeVar("T")
 
 
 class RuntimeTasks:
-    def __init__(self, capacity: int = 32) -> None:
-        self.capacity = capacity
-        self.pending: dict[str, asyncio.Task[None]] = {}
-        self.inflight: set[asyncio.Task[None]] = set()
+    def __init__(self, scheduler: RuntimeScheduler) -> None:
+        self.scheduler = scheduler
         self.closed = False
 
+    @property
+    def pending(self) -> dict[str, ScheduledJob]:
+        return {key: job for key, job in self.scheduler.jobs.items() if job.owner is self}
+
     def submit(
-        self, key: str, work: Callable[[], Awaitable[T]], completed: Callable[[T], Awaitable[None]]
+        self,
+        key: str,
+        work: Callable[[], Awaitable[T]],
+        completed: Callable[[T], Awaitable[bool | None]],
+        *,
+        role: str,
+        valid: Callable[[], bool] | None = None,
+        on_expired: Callable[[], None] | None = None,
     ) -> bool:
-        if self.closed or key in self.pending or len(self.inflight) >= self.capacity:
-            return False
-
-        async def run() -> None:
-            try:
-                result = await work()
-                await completed(result)
-            except asyncio.CancelledError:
-                raise
-            except Exception:
-                logging.getLogger(__name__).exception("运行任务失败：%s", key)
-            finally:
-                current = asyncio.current_task()
-                if self.pending.get(key) is current:
-                    self.pending.pop(key, None)
-                if current is not None:
-                    self.inflight.discard(current)
-
-        self.pending[key] = asyncio.create_task(run(), name=key)
-        self.inflight.add(self.pending[key])
-        return True
+        erased_work: Callable[[], Awaitable[Any]] = work
+        erased_completed: Callable[[Any], Awaitable[bool | None]] = completed
+        return self.scheduler.submit(
+            self, key, role, erased_work, erased_completed, valid, on_expired
+        )
 
     def invalidate(self, event_id: str) -> None:
-        for key, task in list(self.pending.items()):
+        for key, job in self.pending.items():
             if key.startswith(event_id + ":"):
-                self.pending.pop(key, None)
-                task.cancel()
+                self.scheduler.cancel(job)
 
     async def aclose(self) -> None:
         self.closed = True
-        tasks = list(self.inflight)
-        for task in tasks:
-            task.cancel()
-        if tasks:
-            await asyncio.wait(tasks, timeout=1.0)
-        self.pending.clear()
+        for job in self.pending.values():
+            self.scheduler.cancel(job)
