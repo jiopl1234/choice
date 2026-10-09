@@ -323,8 +323,9 @@ class EventState(ValueModel):
                 ):
                     raise ValueError("发言必须引用实际发生的上一轮和听者。")
         for claim in self.detection_claims:
-            if claim.npc_id not in npc_ids or not set(claim.evidence_ids) <= set(
-                next(npc for npc in self.npcs if npc.id == claim.npc_id).known_fact_ids
+            detector = next((npc for npc in self.npcs if npc.id == claim.npc_id), None)
+            if detector is None or not set(claim.evidence_ids) <= (
+                set(detector.known_fact_ids) | {memory.id for memory in detector.memories}
             ):
                 raise ValueError("识破候选只能引用当事人物实际获得的证据。")
         items: list[LimitedNPC | Prop | SupplySource] = [

@@ -348,9 +348,9 @@ def commit_reflection(
     facts = list(event.facts)
     known = list(npc.known_fact_ids)
     mapping = {fact.id: fact.id for fact in facts if fact.id in known}
-    for record in npc.memories:
-        if record.evidence_ids and record.evidence_ids[0] in mapping:
-            mapping[record.id] = record.evidence_ids[0]
+    # A remembered inference is its own source material, not the first fact
+    # supporting it. Preserve the record and its complete provenance chain.
+    mapping.update({record.id: record.id for record in npc.memories})
     for identity in set(required):
         if identity in mapping:
             continue
@@ -442,6 +442,38 @@ def commit_reflection(
         facts=facts,
         detection_claims=claims,
         npcs=[npc if item.id == npc.id else item for item in event.npcs],
+        fact_version=event.fact_version + 1,
+    )
+
+
+def interrupt_unreachable_conversations(event: EventState) -> EventState:
+    npcs_by_id = {npc.id: npc for npc in event.npcs}
+    interrupted = set()
+    for conversation in event.conversations:
+        if not conversation.open:
+            continue
+        first, second = (npcs_by_id[identity] for identity in conversation.participants)
+        if distance(first.x, first.y, second.x, second.y) > INTERACTION_RADIUS:
+            interrupted.add(conversation.id)
+    if not interrupted:
+        return event
+    return replace_event(
+        event,
+        conversations=[
+            conversation.model_copy(update={"open": False})
+            if conversation.id in interrupted
+            else conversation
+            for conversation in event.conversations
+        ],
+        npcs=[
+            replace_npc(npc, intent=None, activity="交谈已中断")
+            if npc.intent is not None
+            and npc.intent.status == "active"
+            and npc.intent.kind in {"speak", "respond"}
+            and npc.intent.target_id in interrupted
+            else npc
+            for npc in event.npcs
+        ],
         fact_version=event.fact_version + 1,
     )
 

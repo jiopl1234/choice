@@ -178,6 +178,18 @@ class SettlementRuntime:
                 )
                 for fact in facts_for_npc(event, npc)
             )
+            evidence += tuple(
+                Evidence(
+                    memory.id,
+                    memory.kind,
+                    memory.text,
+                    (npc.id,),
+                    memory.simulation_time_ms,
+                    False,
+                    tuple(dict.fromkeys([memory.source, *memory.evidence_ids])),
+                )
+                for memory in npc.memories
+            )
             candidates.append(
                 (
                     DetectionCandidate(

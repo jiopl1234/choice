@@ -18,7 +18,12 @@ from choice.npc_language import (
     language_request,
 )
 from choice.runtime_tasks import RuntimeTasks
-from choice.world import commit_reflection, commit_speech, execute_choice
+from choice.world import (
+    commit_reflection,
+    commit_speech,
+    execute_choice,
+    interrupt_unreachable_conversations,
+)
 
 if TYPE_CHECKING:
     from choice.session import GameSession
@@ -50,11 +55,18 @@ class NPCRuntime:
         session = self.authority
         if session.paused or session.state.closed or session.providers.mode == "unconfigured":
             return
-        for event in session.events.values():
+        for event in list(session.events.values()):
             if event.simulation_mode == "stopped":
                 continue
             if session.settlement.holds(event.event_id):
                 continue
+            candidate = interrupt_unreachable_conversations(event)
+            if candidate != event:
+                for npc, updated in zip(event.npcs, candidate.npcs, strict=True):
+                    if npc.intent is not None and updated.intent is None:
+                        self.next_decision[event.event_id, npc.id] = event.simulation_time_ms
+                session.commit([candidate], "conversation_interrupted")
+                event = candidate
             for npc in event.npcs:
                 task_key = f"{event.event_id}:npc:{npc.id}"
                 if task_key in self.tasks.pending:
