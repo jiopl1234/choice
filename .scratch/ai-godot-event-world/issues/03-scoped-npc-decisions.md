@@ -6,6 +6,8 @@
 
 **Status:** ready-for-agent
 
+**State:** in-progress
+
 **来源：** AI 驱动的 Godot 2D 事件世界规格；US36、US38、US40、US41、US42、US55、US57、US62；V06、V09、V11、V13；ADR-02、ADR-03、ADR-05。
 
 **决策前提：** 沿用 01 已定技术基线；真实供应商不可用时只报告未完成验证，不能把模型替身结果当成 AI 效果。

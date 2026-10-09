@@ -6,6 +6,8 @@
 
 **Status:** ready-for-agent
 
+**State:** in-progress
+
 **来源：** AI 驱动的 Godot 2D 事件世界规格；US17、US18、US19、US20、US21、US22；V02、V03、V11；ADR-01、ADR-03、ADR-06、ADR-07。
 
 **决策前提：** P2、P4、P7。P2 的 M 范围与模型分工、P4 的计分名单、P7 的结算等待方案须在影响对应行为前定案；同批识破与成功的优先级留给 09 处理 P3。

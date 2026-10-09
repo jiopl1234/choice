@@ -44,3 +44,21 @@ Python 包位于 backend/choice，Godot 项目位于 game。服务默认只监�
 供应商工厂为 `choice.ai.create_providers(AIConfig.from_env())`；应在服务生命周期内创建并关闭，不能按 NPC 每帧重建。只有显式 live 且两边配置完整时才建立真实适配器；fixture 明确独立。结果类型及接入示例见 `tests/providers/README.md`。
 
 以上是本段实际实施选择；不把接口存在解释为后续 NPC、管理员或裁判玩法已经完成。
+
+## 第二段扩展
+
+下列是第二段实现的客户端边界，验证结果单独登记到 `docs/acceptance.md`；真实 AI 质量仍待配置后测量。
+
+- `POST /v1/events/{id}/interventions` 使用原输入立即返回 `202` 与排队状态，不等待远程规划结束。未配置模型返回 `200/unavailable`；已归档事件拒绝新命令。
+- `POST /v1/events/{id}/interventions/{intervention_id}/cancel` 输入 `{request_id}`。这里的请求 ID 是本次取消操作的幂等标识，响应的 `request_id` 对应被取消的干预。已出货部分继续成为真实世界事实；取消不会回滚经历。
+- `interventions` 投影每个请求的 `request_id/status/message/alternatives/completed_steps/total_steps`，状态可为 queued、planning、executing、completed、rejected、cancelled、unavailable。
+- `supply_sources` 投影来源地点、物品库存与预留量；`deliveries` 投影来源、目的地、物品、数量、当前位置与出发/到达时间。配送状态为 in_transit、delivered 或 cancelled。位置采用事件逻辑坐标。
+- `facts` 是当前视图允许的来源记录；`dialogue` 保留有序的可读台词，`dialogue_turns` 补充发言人、轮次、上一轮引用、实际听者与模拟时间。完整模式另有 NPC 的 `needs/traits/intent` 和带来源的记忆。有限模式不会获得其他人物的私有记录。
+- `outcome_reason` 与 `archive` 随信息权限投影；有限模式的 M 理由由会话生成安全说明，完整模式可以查看显式裁判理由。切回有限模式时客户端立即清除私有面板和提示，不等待下一次网络响应。
+- `GET /v1/usage` 使用同一会话凭证，返回 `{calls: [...]}`。每条包含调用、事件和角色身份、供应商、模型、实际 token 数、尝试次数及故障分类；未知 token 为 `null`。这是维护记录，保存于档案之外，晚到但被丢弃的结果仍可记录真实用量。延迟、采用情况、限额和费用视图随调度工单扩展。
+
+NPC 的动作由 Jev 的 `choose` 提出，`npc_dialogue` 与 `npc_reflection` 由 LLM 提出。行政规划角色为 `administrator`，独立评分和识破核验分别为 `goodwill_judge`、`detection_verifier`。所有结果先校验再由会话单一提交；模型服务不持有世界存储。
+
+时钟刷新不等同于知识变化。NPC 结果绑定生命周期、自己的知识与相关行动前置条件；裁判使用冻结证据批次。同批识破核验未完成时保持最近有效 M，已有合法识破则可归 0 归档。成功提交后永久保留，普通失败保留实际分数。调用用量独立于档案内容记录。
+
+配送能力的类型和预检见 `docs/admin-contract.md`；M 与识破证据边界见 `docs/judging-contract.md`。更多日常能力、调度与内容生成按第三段契约继续扩展，不把第二段接口当作全部 23 张工单已完成。

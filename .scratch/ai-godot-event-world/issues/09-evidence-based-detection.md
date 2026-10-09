@@ -6,6 +6,8 @@
 
 **Status:** ready-for-agent
 
+**State:** in-progress
+
 **来源：** AI 驱动的 Godot 2D 事件世界规格；US22、US27、US28、US43；V03、V05、V08；ADR-01、ADR-04、ADR-05、ADR-06。
 
 **决策前提：** P3。P3 的同批次成功与识破优先级必须明确记录后执行；复用 07 已定的一致证据与等待方案，不能让 API 返回先后替代产品决定。

@@ -16,7 +16,7 @@ def test_public_snapshot_describes_the_whole_configured_region(tmp_path: Path, s
     scene["region"] = "可以完整观察的社区活动区"
     scene["width"] = side
     scene["height"] = side
-    for actor in scene["npcs"] + scene["props"]:
+    for actor in scene["npcs"] + scene["props"] + scene.get("supply_sources", []):
         actor["x"] = actor["x"] / 900.0 * side
         actor["y"] = actor["y"] / 600.0 * side
     scene["npcs"][0]["x"] = side

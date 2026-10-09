@@ -6,6 +6,8 @@
 
 **Status:** ready-for-agent
 
+**State:** in-progress
+
 **来源：** AI 驱动的 Godot 2D 事件世界规格；US32、US33、US34、US57、US58、US63；V10、V12、V13；ADR-01、ADR-07。
 
 **决策前提：** P5。P5 中手动暂停的作用范围在实现对应控制前定案；关闭游戏暂停全部事件是已确认规则，不受该待定项影响。

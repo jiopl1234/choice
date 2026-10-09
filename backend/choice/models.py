@@ -20,6 +20,7 @@ class Memory(ValueModel):
     text: Text
     source: Identifier
     simulation_time_ms: int = Field(ge=0)
+    evidence_ids: list[Identifier] = Field(default_factory=list)
 
 
 class Relation(ValueModel):
@@ -35,6 +36,17 @@ class Suspicion(ValueModel):
 class Observable(ValueModel):
     mood: Text
     detail: Text
+
+
+class Intent(ValueModel):
+    kind: Literal["wait", "move", "use", "speak", "respond"]
+    target_id: Identifier | None = None
+    status: Literal["active", "waiting", "completed"] = "active"
+    started_at_ms: int = Field(ge=0)
+    origin_x: Coordinate = 0.0
+    origin_y: Coordinate = 0.0
+    duration_ms: int = Field(default=0, ge=0)
+    elapsed_ms: int = Field(default=0, ge=0)
 
 
 class LimitedNPC(ValueModel):
@@ -53,6 +65,11 @@ class NPCState(LimitedNPC):
     goals: list[Text] = Field(default_factory=list)
     relations: dict[Identifier, Relation] = Field(default_factory=dict)
     suspicion: Suspicion = Field(default_factory=Suspicion)
+    needs: dict[str, Score] = Field(default_factory=dict)
+    traits: list[Text] = Field(default_factory=list)
+    intent: Intent | None = None
+    knowledge_version: int = Field(default=0, ge=0)
+    known_fact_ids: list[Identifier] = Field(default_factory=list)
 
 
 class Prop(ValueModel):
@@ -62,6 +79,116 @@ class Prop(ValueModel):
     x: Coordinate
     y: Coordinate
     capacity: int = Field(ge=1, le=1000)
+    occupants: list[Identifier] = Field(default_factory=list)
+    inventory: dict[Literal["tea", "bench"], Annotated[int, Field(ge=0, le=1000)]] = Field(
+        default_factory=dict
+    )
+    version: int = Field(default=0, ge=0)
+
+
+class WorldFact(ValueModel):
+    id: Identifier
+    kind: Identifier
+    text: Text
+    source: Identifier
+    npc_ids: list[Identifier] = Field(default_factory=list)
+    witnesses: list[Identifier] = Field(default_factory=list)
+    public: bool = True
+    simulation_time_ms: int = Field(ge=0)
+    evidence_ids: list[Identifier] = Field(default_factory=list)
+
+
+class SupplySource(ValueModel):
+    id: Identifier
+    name: Text
+    x: Coordinate
+    y: Coordinate
+    inventory: dict[Literal["tea", "bench"], Annotated[int, Field(ge=0, le=1000)]]
+    reserved: dict[Literal["tea", "bench"], Annotated[int, Field(ge=0, le=1000)]] = Field(
+        default_factory=dict
+    )
+    dispatch_delay_ms: int = Field(default=1000, ge=0, le=60000)
+    speed_pixels_per_second: float = Field(default=100.0, gt=0, le=1000, allow_inf_nan=False)
+
+
+class DeliveryStepState(ValueModel):
+    kind: Literal["delivery"] = "delivery"
+    source_id: Identifier
+    destination_id: Identifier
+    item_kind: Literal["tea", "bench"]
+    quantity: int = Field(ge=1, le=10)
+
+
+class InterventionState(ValueModel):
+    request_id: Identifier
+    status: Literal[
+        "queued", "planning", "executing", "completed", "rejected", "cancelled", "unavailable"
+    ]
+    message: Text
+    alternatives: list[str] = Field(default_factory=list)
+    completed_steps: int = Field(default=0, ge=0)
+    total_steps: int = Field(default=0, ge=0)
+    text: Text
+    epoch: int = Field(ge=1)
+    fact_version: int = Field(ge=0)
+    steps: list[DeliveryStepState] = Field(default_factory=list)
+    cancel_requested: bool = False
+
+
+class DeliveryState(ValueModel):
+    id: Identifier
+    request_id: Identifier
+    source_id: Identifier
+    destination_id: Identifier
+    item_kind: Literal["tea", "bench"]
+    quantity: int = Field(ge=1, le=10)
+    status: Literal["in_transit", "delivered", "cancelled"] = "in_transit"
+    x: Coordinate
+    y: Coordinate
+    origin_x: Coordinate
+    origin_y: Coordinate
+    target_x: Coordinate
+    target_y: Coordinate
+    departed_at_ms: int = Field(ge=0)
+    arrival_at_ms: int = Field(ge=0)
+    picked_up: bool = False
+    held_ms: int = Field(default=0, ge=0)
+    step_index: int = Field(ge=0)
+
+
+class DialogueTurn(ValueModel):
+    id: Identifier
+    conversation_id: Identifier
+    index: int = Field(ge=0)
+    speaker_id: Identifier
+    text: Text
+    reply_to_id: Identifier | None = None
+    listener_ids: list[Identifier]
+    simulation_time_ms: int = Field(ge=0)
+
+
+class Conversation(ValueModel):
+    id: Identifier
+    participants: list[Identifier] = Field(min_length=2, max_length=2)
+    turns: list[DialogueTurn] = Field(default_factory=list)
+    next_speaker_id: Identifier
+    open: bool = True
+
+
+class DetectionClaim(ValueModel):
+    id: Identifier
+    npc_id: Identifier
+    claim: Text
+    evidence_ids: list[Identifier] = Field(min_length=1)
+    explicit: bool = True
+
+
+class OutcomeRecord(ValueModel):
+    cause: Literal["success", "ordinary_failure", "manipulation_detected"]
+    reason: Text
+    simulation_time_ms: int = Field(ge=0)
+    batch_id: Identifier
+    evidence_ids: list[Identifier] = Field(default_factory=list)
 
 
 class Goodwill(ValueModel):
@@ -102,19 +229,109 @@ class EventState(ValueModel):
     npcs: list[NPCState]
     props: list[Prop]
     dialogue: list[str] = Field(default_factory=list)
+    fact_version: int = Field(default=0, ge=0)
+    scoring_npc_ids: list[Identifier] = Field(default_factory=list)
+    evaluated_fact_version: int = Field(default=-1, ge=-1)
+    facts: list[WorldFact] = Field(default_factory=list)
+    supply_sources: list[SupplySource] = Field(default_factory=list)
+    interventions: list[InterventionState] = Field(default_factory=list)
+    deliveries: list[DeliveryState] = Field(default_factory=list)
+    conversations: list[Conversation] = Field(default_factory=list)
+    detection_claims: list[DetectionClaim] = Field(default_factory=list)
+    settlement_policy: Literal["detection_first"] = "detection_first"
+    judgment_reason: str | None = None
+    archive: OutcomeRecord | None = None
+    success_record: OutcomeRecord | None = None
 
     @model_validator(mode="after")
     def isolated_and_valid_world(self) -> "EventState":
         npc_ids = {npc.id for npc in self.npcs}
         prop_ids = {prop.id for prop in self.props}
+        supply_ids = {source.id for source in self.supply_sources}
+        fact_ids = {fact.id for fact in self.facts}
+        memory_ids = {memory.id for npc in self.npcs for memory in npc.memories}
         if len(npc_ids) != len(self.npcs) or len(prop_ids) != len(self.props):
             raise ValueError("人物与设施的身份必须唯一。")
-        if npc_ids & prop_ids:
-            raise ValueError("人物与设施的身份不能重复。")
+        if len(supply_ids) != len(self.supply_sources) or len(fact_ids) != len(self.facts):
+            raise ValueError("供给点与事实的身份必须唯一。")
+        if npc_ids & prop_ids or supply_ids & (npc_ids | prop_ids):
+            raise ValueError("人物、设施与供给点的身份不能重复。")
+        if len(memory_ids) != sum(len(npc.memories) for npc in self.npcs):
+            raise ValueError("人物记忆的身份必须唯一。")
+        entity_ids = npc_ids | prop_ids | supply_ids
+        if not all(
+            identity.startswith(self.event_id + ":")
+            for identity in entity_ids | fact_ids | memory_ids
+        ):
+            raise ValueError("人物、设施与记录必须使用本事件独立的身份空间。")
+        if self.scoring_npc_ids and (
+            set(self.scoring_npc_ids) != npc_ids or len(self.scoring_npc_ids) != len(npc_ids)
+        ):
+            raise ValueError("计分名单必须完整且唯一地锁定本事件人物。")
+        sources = entity_ids | fact_ids | memory_ids
+        facts_by_id = {fact.id: fact for fact in self.facts}
         for npc in self.npcs:
             if not set(npc.relations) <= npc_ids - {npc.id}:
                 raise ValueError("关系只能引用本事件中的其他人物。")
-        items: list[LimitedNPC | Prop] = [*self.npcs, *self.props]
+            if not set(npc.known_fact_ids) <= fact_ids or any(
+                npc.id not in facts_by_id[identity].witnesses for identity in npc.known_fact_ids
+            ):
+                raise ValueError("人物认知只能包含自己实际获得的事实。")
+            for memory in npc.memories:
+                if memory.source not in sources or not set(memory.evidence_ids) <= sources:
+                    raise ValueError("记忆来源必须属于本事件已有记录。")
+            if not set(npc.suspicion.evidence_ids) <= set(npc.known_fact_ids) | {
+                memory.id for memory in npc.memories
+            }:
+                raise ValueError("怀疑只能引用人物自己的来源材料。")
+        for prop in self.props:
+            if (
+                not set(prop.occupants) <= npc_ids
+                or len(set(prop.occupants)) != len(prop.occupants)
+                or len(prop.occupants) > prop.capacity
+            ):
+                raise ValueError("设施占用必须是事件内人物，且不能超过容量。")
+        for source in self.supply_sources:
+            if any(
+                quantity > source.inventory.get(kind, 0)
+                for kind, quantity in source.reserved.items()
+            ):
+                raise ValueError("供给预留不能超过真实库存。")
+        for fact in self.facts:
+            if (
+                fact.source not in sources
+                or not set(fact.evidence_ids) <= sources
+                or not set(fact.npc_ids) <= npc_ids
+                or not set(fact.witnesses) <= npc_ids
+            ):
+                raise ValueError("事实来源与见证人物必须属于本事件。")
+        for conversation in self.conversations:
+            if (
+                len(set(conversation.participants)) != 2
+                or not set(conversation.participants) <= npc_ids
+                or conversation.next_speaker_id not in conversation.participants
+            ):
+                raise ValueError("交谈必须有本事件内两个不同人物。")
+            for index, turn in enumerate(conversation.turns):
+                previous = conversation.turns[index - 1] if index else None
+                if (
+                    turn.index != index
+                    or turn.conversation_id != conversation.id
+                    or turn.speaker_id not in conversation.participants
+                    or not set(turn.listener_ids) <= npc_ids
+                    or turn.reply_to_id != (previous.id if previous else None)
+                ):
+                    raise ValueError("发言必须引用实际发生的上一轮和听者。")
+        for claim in self.detection_claims:
+            if claim.npc_id not in npc_ids or not set(claim.evidence_ids) <= set(
+                next(npc for npc in self.npcs if npc.id == claim.npc_id).known_fact_ids
+            ):
+                raise ValueError("识破候选只能引用当事人物实际获得的证据。")
+        items: list[LimitedNPC | Prop | SupplySource] = [
+            *self.npcs,
+            *self.props,
+            *self.supply_sources,
+        ]
         for item in items:
             if item.x > self.width or item.y > self.height:
                 raise ValueError("人物与设施必须位于场景区域内。")
@@ -143,7 +360,15 @@ class EventSnapshot(ValueModel):
     npcs: list[NPCState | LimitedNPC]
     props: list[Prop]
     dialogue: list[str]
+    dialogue_turns: list[DialogueTurn] = Field(default_factory=list)
     ai_status: AIStatus
+    fact_version: int = 0
+    interventions: list[dict[str, object]] = Field(default_factory=list)
+    deliveries: list[dict[str, object]] = Field(default_factory=list)
+    supply_sources: list[dict[str, object]] = Field(default_factory=list)
+    facts: list[WorldFact] = Field(default_factory=list)
+    outcome_reason: str | None = None
+    archive: dict[str, object] | None = None
 
 
 class SessionState(ValueModel):
@@ -190,5 +415,23 @@ class InterventionCommand(ValueModel):
 
 class InterventionResponse(ValueModel):
     request_id: Identifier
-    status: Literal["unavailable"] = "unavailable"
+    status: Literal[
+        "queued", "planning", "executing", "completed", "rejected", "cancelled", "unavailable"
+    ] = "unavailable"
     message: Text
+    alternatives: list[str] = Field(default_factory=list)
+    completed_steps: int = 0
+    total_steps: int = 0
+
+
+class CancelInterventionCommand(ValueModel):
+    request_id: Identifier
+
+
+class ProposalStamp(ValueModel):
+    event_id: Identifier
+    epoch: int
+    npc_id: Identifier
+    knowledge_version: int
+    fact_version: int
+    expires_at_ms: int

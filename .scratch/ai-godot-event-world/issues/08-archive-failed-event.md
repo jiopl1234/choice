@@ -6,6 +6,8 @@
 
 **Status:** ready-for-agent
 
+**State:** in-progress
+
 **来源：** AI 驱动的 Godot 2D 事件世界规格；US25、US26、US29、US57、US58；V04、V12、V13；ADR-01、ADR-07。
 
 **决策前提：** 只读回顾沿用规格中的体验建议；失败不可重试与完整归档为已确认规则，不能为实现便利降低范围。

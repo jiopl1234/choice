@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import BinaryIO
 
+from choice.ai import ModelResult
 from choice.models import EventState, SessionState
 
 
@@ -46,6 +47,7 @@ def acquire_database_lease(path: Path) -> BinaryIO | None:
 
 class WorldStore:
     def __init__(self, path: Path) -> None:
+        self.closed = False
         self.lease_file = acquire_database_lease(path)
         try:
             self.connection = sqlite3.connect(str(path), isolation_level=None)
@@ -90,6 +92,12 @@ class WorldStore:
                 template_id TEXT PRIMARY KEY,
                 event_id TEXT NOT NULL UNIQUE REFERENCES events(event_id)
             );
+            CREATE TABLE IF NOT EXISTS model_usage (
+                call_id TEXT PRIMARY KEY,
+                event_id TEXT NOT NULL,
+                role TEXT NOT NULL,
+                details TEXT NOT NULL
+            );
             """
         )
 
@@ -102,6 +110,40 @@ class WorldStore:
         if len({event.template_id for event in events.values()}) != len(events):
             raise ValueError("存档包含重复的候选事件，不能作为同一挑战重新运行。")
         return events
+
+    def record_usage[T](
+        self, call_id: str, event_id: str, role: str, result: ModelResult[T]
+    ) -> None:
+        """Technical consumption is durable without modifying an archived world."""
+        if self.closed:
+            return
+        details = {
+            "provider": result.provider,
+            "model": result.model,
+            "input_tokens": result.usage.input_tokens,
+            "output_tokens": result.usage.output_tokens,
+            "total_tokens": result.usage.total_tokens,
+            "requests": result.usage.requests,
+            "failure": result.failure.code.value if result.failure else None,
+        }
+        self.connection.execute(
+            "INSERT INTO model_usage(call_id,event_id,role,details) VALUES (?,?,?,?)",
+            (call_id, event_id, role, json.dumps(details, ensure_ascii=False)),
+        )
+
+    def usage(self) -> list[dict[str, str | int | None]]:
+        calls = []
+        for call_id, event_id, role, details in self.connection.execute(
+            "SELECT call_id,event_id,role,details FROM model_usage ORDER BY rowid"
+        ):
+            entry: dict[str, str | int | None] = {
+                "call_id": call_id,
+                "event_id": event_id,
+                "role": role,
+                **json.loads(details),
+            }
+            calls.append(entry)
+        return calls
 
     def receipt(self, request_id: str) -> RequestReceipt | None:
         row = self.connection.execute(
@@ -165,6 +207,7 @@ class WorldStore:
 
     def close(self) -> None:
         try:
+            self.closed = True
             self.connection.close()
         finally:
             if self.lease_file is not None:

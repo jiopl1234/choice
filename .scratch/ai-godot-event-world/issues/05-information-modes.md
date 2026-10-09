@@ -6,6 +6,8 @@
 
 **Status:** ready-for-agent
 
+**State:** in-progress
+
 **来源：** AI 驱动的 Godot 2D 事件世界规格；US13、US14、US15、US16；V06；ADR-05。
 
 **决策前提：** 无新的产品决定；按已确认的两种模式与知识边界实施。

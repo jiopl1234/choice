@@ -160,13 +160,37 @@ def scene_check_catalog(directory: Path, variant: str) -> Path:
         scene["title"] = "庭院 · 场景范围验证 " + str(index + 1)
         scene["region"] = "社区庭院全景" if side > 1 else "小型共享空间"
         scene["width"] = scene["height"] = side
-        for actor in scene["npcs"] + scene["props"]:
+        for actor in scene["npcs"] + scene["props"] + scene.get("supply_sources", []):
             actor["x"] = actor["x"] / seed["width"] * side
             actor["y"] = actor["y"] / seed["height"] * side
         scene["npcs"][0]["x"] = side
         events.append(scene)
     path = directory / "scene-check.json"
     path.write_text(json.dumps({"events": events}, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def scenario_catalog(directory: Path) -> Path:
+    """A legal authored event; all later changes still go through the authority."""
+    source = ROOT / "backend" / "choice" / "data" / "ordinary_day.json"
+    scene = json.loads(source.read_text(encoding="utf-8"))["events"][0]
+    scene["template_id"] = "ui-lifecycle-scenario"
+    scene["title"] = "庭院里的普通下午 · 开发验证"
+    for npc, position in zip(
+        scene["npcs"], [(390.0, 350.0), (460.0, 350.0), (490.0, 420.0)], strict=True
+    ):
+        npc["x"], npc["y"] = position
+    scene["supply_sources"] = [
+        {
+            "id": "supply",
+            "name": "庭院物资点",
+            "x": 300.0,
+            "y": 380.0,
+            "inventory": {"tea": 8, "bench": 4},
+        }
+    ]
+    path = directory / "ui-scenario.json"
+    path.write_text(json.dumps({"events": [scene]}, ensure_ascii=False), encoding="utf-8")
     return path
 
 
@@ -177,6 +201,7 @@ def launch(
     port: int | None,
     capture: Path | None = None,
     scene_check: str | None = None,
+    scenario: str | None = None,
 ) -> int:
     import httpx
 
@@ -199,6 +224,9 @@ def launch(
                 environment["CHOICE_TEMPLATE_PATH"] = str(
                     scene_check_catalog(Path(str(temporary)), scene_check)
                 )
+            if scenario is not None:
+                environment["CHOICE_UI_SCENARIO"] = scenario
+                environment["CHOICE_TEMPLATE_PATH"] = str(scenario_catalog(Path(str(temporary))))
             # A smoke test must never spend money even when the user's .env is live.
             for key in tuple(environment):
                 if key.startswith(("CHOICE_JEV_", "CHOICE_LLM_")):
@@ -220,8 +248,11 @@ def launch(
                 trust_env=False,
             ) as client,
         ):
+            backend_command = [sys.executable, "-m", "choice"]
+            if scenario is not None:
+                backend_command = [sys.executable, str(ROOT / "tools" / "ui_scenario.py")]
             backend = subprocess.Popen(
-                [sys.executable, "-m", "choice"],
+                backend_command,
                 cwd=ROOT,
                 env=environment,
                 stdout=log,
@@ -235,12 +266,15 @@ def launch(
                     return 2
                 command = [str(godot), "--path", str(ROOT / "game")]
                 if smoke:
-                    command += ["--script", "res://tests/ui_smoke.gd"]
+                    script = "lifecycle_smoke.gd" if scenario is not None else "ui_smoke.gd"
+                    command += ["--script", "res://tests/" + script]
                     if capture is None:
                         command.append("--headless")
                 game_environment = client_environment(base_url, token)
                 if capture is not None:
                     game_environment["CHOICE_CAPTURE_PATH"] = str(capture.resolve())
+                if scenario is not None:
+                    game_environment["CHOICE_UI_SCENARIO"] = scenario
                 game = subprocess.Popen(
                     command,
                     cwd=ROOT,
@@ -299,6 +333,11 @@ def main() -> int:
         choices=("wide", "tiny"),
         help="Use two temporary region configurations during --smoke or --capture",
     )
+    parser.add_argument(
+        "--scenario",
+        choices=("success", "failure"),
+        help="Run a labeled offline model scenario through the real HTTP authority and UI",
+    )
     parser.add_argument("--port", type=int, help="Local service port (default: an available port)")
     args = parser.parse_args()
     if importlib.util.find_spec("dotenv") is not None:
@@ -322,6 +361,8 @@ def main() -> int:
         parser.error("--port must be between 1024 and 65535")
     if args.scene_check and not (args.smoke or args.capture):
         parser.error("--scene-check requires --smoke or --capture")
+    if args.scenario and (not (args.smoke or args.capture) or args.scene_check):
+        parser.error("--scenario requires --smoke or --capture, without --scene-check")
     if args.check:
         version = f"{sys.version_info.major}.{sys.version_info.minor}"
         print(f"Ready: Python {version}, Godot {godot.name}")
@@ -333,6 +374,7 @@ def main() -> int:
         port=args.port,
         capture=args.capture,
         scene_check=args.scene_check,
+        scenario=args.scenario,
     )
 
 

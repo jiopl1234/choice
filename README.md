@@ -31,6 +31,10 @@
 .\scripts\start.ps1 -Smoke
 # 可选：实际渲染窗口并保存本次界面截图（同样使用临时存档）
 .venv\Scripts\python.exe tools\run_game.py --capture artifacts/runtime/game.png
+# 完整配送、对话与结局联调：固定模型替身，绝不调用外部模型
+.venv\Scripts\python.exe tools\run_game.py --smoke --scenario success
+.venv\Scripts\python.exe tools\run_game.py --smoke --scenario failure
+# 也可把 --smoke 换为 --capture artifacts/runtime/lifecycle.png 查看真实渲染
 # 公开行为回归与静态检查
 .venv\Scripts\python.exe -m pytest tests\runtime\test_session.py
 .venv\Scripts\python.exe -m mypy
@@ -38,6 +42,8 @@
 ```
 
 主要回归通过公开游戏会话验证，不查询内部数据库表来代替玩家可见结果。真实中文判断质量、真实 API 费用与多事件长时间容量需要另行运行并记录，模拟响应通过不等于这些验证通过。
+
+配送请求会显示排队、规划、执行和完成状态；已发生的步骤不会因取消而回滚。场景内可查看设施的实际占用与库存。完整信息模式显示人物的显式记忆、来源、需要和关系，切回有限模式立即隐藏私有内容；它不是模型的隐藏思维链。
 
 ## 规则与设计
 

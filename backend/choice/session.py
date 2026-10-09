@@ -8,22 +8,30 @@ from dataclasses import dataclass
 from typing import Literal
 
 from choice.ai import AIProviders
+from choice.delivery_execution import advance as advance_deliveries
+from choice.delivery_execution import cancel as cancel_delivery
+from choice.interventions import InterventionRuntime
 from choice.models import (
     AIStatus,
+    CancelInterventionCommand,
     CreateEventCommand,
     EventSnapshot,
     EventState,
     FocusCommand,
     InterventionCommand,
     InterventionResponse,
+    InterventionState,
     LimitedNPC,
     NPCState,
     PauseCommand,
     SessionState,
     StreamNotification,
 )
+from choice.npc_runtime import NPCRuntime
+from choice.settlement import SettlementRuntime
 from choice.storage import RequestReceipt, WorldStore
 from choice.templates import EventTemplate
+from choice.world import advance_world, initialize_knowledge
 
 
 class SessionError(Exception):
@@ -50,7 +58,9 @@ class GameSession:
     ) -> None:
         self.store = store
         self.templates = templates
-        self.events = store.load_events()
+        self.events = {
+            key: initialize_knowledge(event) for key, event in store.load_events().items()
+        }
         saved_session = store.load_session()
         self.state = saved_session or SessionState()
         self.lock = asyncio.Lock()
@@ -60,6 +70,9 @@ class GameSession:
         self.last_tick = clock()
         self.lease_deadline: float | None = None
         self.providers = providers
+        self.npc_runtime = NPCRuntime(self)
+        self.settlement = SettlementRuntime(self)
+        self.intervention_runtime = InterventionRuntime(self)
         mode = providers.mode
         self.ai_status = AIStatus(
             mode=mode,
@@ -67,9 +80,9 @@ class GameSession:
             message=(
                 "尚未配置 AI 供应商；人物等待真实决策，干预尚不可用。"
                 if mode == "unconfigured"
-                else "开发验证模式；尚未启用人物决策与裁判，不代表真实 AI 质量。"
+                else "开发验证模式；人物等待模型决策，不代表真实 AI 质量。"
                 if mode == "fixture"
-                else "真实供应商已配置；人物决策与裁判尚未启用。"
+                else "真实供应商已配置；人物等待模型决策。"
             ),
         )
         if saved_session is not None or self.events:
@@ -84,6 +97,9 @@ class GameSession:
     @property
     def paused(self) -> bool:
         return self.state.paused
+
+    def set_ai_message(self, message: str) -> None:
+        self.ai_status = AIStatus(mode=self.providers.mode, status="waiting", message=message)
 
     def changed_event(self, event: EventState, **changes: object) -> EventState:
         return EventState.model_validate(
@@ -123,6 +139,14 @@ class GameSession:
             }
         )
         self.store.commit(events, kind, receipt, next_state)
+        for event in events:
+            previous = self.events.get(event.event_id)
+            if previous is not None and (
+                previous.epoch != event.epoch or event.outcome == "failure"
+            ):
+                self.npc_runtime.invalidate(event.event_id)
+                self.settlement.invalidate(event.event_id)
+                self.intervention_runtime.invalidate(event.event_id)
         self.events.update({event.event_id: event for event in events})
         self.state = next_state
         changed_ids = {event.event_id for event in events}
@@ -168,7 +192,7 @@ class GameSession:
             effective_now = min(now, self.lease_deadline)
             elapsed_ms = max(0, round((effective_now - self.last_tick) * 1000))
             events = [
-                self.changed_event(event, simulation_time_ms=event.simulation_time_ms + elapsed_ms)
+                self.advance_event(event, elapsed_ms)
                 for event in self.events.values()
                 if event.simulation_mode != "stopped" and elapsed_ms > 0
             ]
@@ -176,8 +200,7 @@ class GameSession:
                 by_id = {event.event_id: event for event in events}
                 events = [
                     self.changed_event(
-                        event,
-                        simulation_time_ms=by_id.get(event.event_id, event).simulation_time_ms,
+                        by_id.get(event.event_id, event),
                         epoch=event.epoch + 1,
                     )
                     for event in self.events.values()
@@ -192,6 +215,36 @@ class GameSession:
             elif events:
                 self.commit(events, "clock_advanced")
             self.last_tick = now
+            self.intervention_runtime.dispatch()
+            self.npc_runtime.dispatch()
+            self.settlement.dispatch()
+
+    def advance_event(self, event: EventState, elapsed_ms: int) -> EventState:
+        candidate = self.changed_event(
+            event, simulation_time_ms=event.simulation_time_ms + elapsed_ms
+        )
+        if self.settlement.holds(event.event_id):
+            # Clock revisions keep observers responsive while the semantic batch
+            # is frozen. Shipping deadlines shift; no catch-up fact is invented.
+            return self.changed_event(
+                candidate,
+                deliveries=[
+                    item.model_copy(
+                        update={
+                            **(
+                                {"held_ms": item.held_ms + elapsed_ms}
+                                if item.picked_up
+                                else {"departed_at_ms": item.departed_at_ms + elapsed_ms}
+                            ),
+                            "arrival_at_ms": item.arrival_at_ms + elapsed_ms,
+                        }
+                    )
+                    if item.status == "in_transit"
+                    else item
+                    for item in candidate.deliveries
+                ],
+            )
+        return advance_deliveries(advance_world(candidate, elapsed_ms))
 
     def snapshot(self, event_id: str, view: Literal["limited", "full"]) -> EventSnapshot:
         event = self.events.get(event_id)
@@ -205,13 +258,78 @@ class GameSession:
                 LimitedNPC.model_validate(npc.model_dump(include=set(LimitedNPC.model_fields)))
                 for npc in event.npcs
             ]
+        fields = set(EventSnapshot.model_fields) - {
+            "npcs",
+            "interventions",
+            "deliveries",
+            "supply_sources",
+            "facts",
+            "archive",
+        }
+        data = event.model_dump(include=fields)
+        if view == "full" and event.judgment_reason:
+            data["m"]["reason"] = event.judgment_reason
         return EventSnapshot(
-            **event.model_dump(exclude={"schema_version", "npcs"}),
+            **data,
             npcs=npcs,
             paused=self.paused,
             session_revision=self.state.revision,
             focus_event_id=self.state.focus_event_id,
             ai_status=self.ai_status,
+            interventions=[
+                item.model_dump(
+                    include={
+                        "request_id",
+                        "status",
+                        "message",
+                        "alternatives",
+                        "completed_steps",
+                        "total_steps",
+                    }
+                )
+                for item in event.interventions
+            ],
+            deliveries=[
+                item.model_dump(
+                    include={
+                        "id",
+                        "request_id",
+                        "source_id",
+                        "destination_id",
+                        "item_kind",
+                        "quantity",
+                        "status",
+                        "x",
+                        "y",
+                        "departed_at_ms",
+                        "arrival_at_ms",
+                    }
+                )
+                for item in event.deliveries
+            ],
+            supply_sources=[
+                item.model_dump(include={"id", "name", "x", "y", "inventory", "reserved"})
+                for item in event.supply_sources
+            ],
+            facts=[fact for fact in event.facts if view == "full" or fact.public],
+            dialogue_turns=[
+                turn for conversation in event.conversations for turn in conversation.turns
+            ],
+            outcome_reason=event.archive.reason
+            if view == "full" and event.archive
+            else "事件已失败归档。"
+            if event.archive
+            else None,
+            archive=event.archive.model_dump()
+            if view == "full" and event.archive
+            else {
+                "cause": event.archive.cause,
+                "reason": "事件已失败归档。",
+                "simulation_time_ms": event.archive.simulation_time_ms,
+                "batch_id": event.archive.batch_id,
+            }
+            if event.archive
+            else None,
         )
 
     def request_fingerprint(self, operation: str, payload: dict[str, str | bool]) -> str:
@@ -255,9 +373,9 @@ class GameSession:
             template = self.templates.get(command.template_id)
             if template is None:
                 raise SessionError(404, "事件模板不存在。")
-            event = template.instantiate()
+            event = initialize_knowledge(template.instantiate())
             events = [
-                self.changed_event(previous, simulation_mode="background", epoch=previous.epoch + 1)
+                self.changed_event(previous, simulation_mode="background")
                 for previous in self.events.values()
                 if previous.simulation_mode == "foreground"
             ]
@@ -303,9 +421,7 @@ class GameSession:
                 else "background"
             )
             if event.simulation_mode != mode:
-                events.append(
-                    self.changed_event(event, simulation_mode=mode, epoch=event.epoch + 1)
-                )
+                events.append(self.changed_event(event, simulation_mode=mode))
         state = SessionState(
             paused=self.paused,
             revision=self.state.revision + 1,
@@ -351,6 +467,11 @@ class GameSession:
             self.last_tick = self.clock()
             return {"saved": True}
 
+    async def close_tasks(self) -> None:
+        await asyncio.gather(
+            self.npc_runtime.aclose(), self.settlement.aclose(), self.intervention_runtime.aclose()
+        )
+
     async def heartbeat(self) -> dict[str, bool]:
         # Check an already expired lease before renewing it. A late reconnection
         # must never retroactively authorize its offline interval.
@@ -367,18 +488,92 @@ class GameSession:
                 "intervene", {"event_id": event_id, "text": command.text}
             )
             receipt = self.existing_receipt(command.request_id, fingerprint)
-            if receipt is None:
-                self.ensure_open()
-                if event_id not in self.events:
-                    raise SessionError(404, "事件不存在。")
+            event = self.events.get(event_id)
+            if event is None:
+                raise SessionError(404, "事件不存在。")
+            row = next(
+                (item for item in event.interventions if item.request_id == command.request_id),
+                None,
+            )
+            if receipt is not None:
+                if row is not None:
+                    return InterventionResponse.model_validate(
+                        row.model_dump(include=set(InterventionResponse.model_fields))
+                    )
+                return InterventionResponse(
+                    request_id=command.request_id,
+                    message="尚未配置管理员模型；此请求没有改变世界。",
+                )
+            self.ensure_open()
+            if event.outcome == "failure":
+                raise SessionError(409, "失败归档只供阅读，不能再接受干预。")
+            if self.providers.mode == "unconfigured":
                 self.commit(
                     [],
                     "intervention_unavailable",
                     receipt=RequestReceipt(command.request_id, fingerprint, event_id),
                 )
-            return InterventionResponse(
+                return InterventionResponse(
+                    request_id=command.request_id,
+                    message="尚未配置管理员模型；此请求没有改变世界。",
+                )
+            if sum(item.status in {"queued", "planning"} for item in event.interventions) >= 16:
+                raise SessionError(429, "此事件已有过多等待规划的请求，请等待或取消。")
+            row = InterventionState(
                 request_id=command.request_id,
-                message="管理员规划与因果执行尚未实现；此请求没有改变世界。",
+                status="queued",
+                message="已排队；管理员将检验有来源的配送能力。",
+                text=command.text,
+                epoch=event.epoch,
+                fact_version=event.fact_version,
+            )
+            candidate = self.changed_event(event, interventions=[*event.interventions, row])
+            self.commit(
+                [candidate],
+                "intervention_queued",
+                receipt=RequestReceipt(command.request_id, fingerprint, event_id),
+            )
+            return InterventionResponse(
+                request_id=command.request_id, status="queued", message=row.message
+            )
+
+    async def cancel_intervention(
+        self, event_id: str, intervention_id: str, command: CancelInterventionCommand
+    ) -> InterventionResponse:
+        async with self.lock:
+            fingerprint = self.request_fingerprint(
+                "cancel_intervention",
+                {
+                    "event_id": event_id,
+                    "intervention_id": intervention_id,
+                },
+            )
+            receipt = self.existing_receipt(command.request_id, fingerprint)
+            event = self.events.get(event_id)
+            if event is None:
+                raise SessionError(404, "事件不存在。")
+            row = next(
+                (item for item in event.interventions if item.request_id == intervention_id), None
+            )
+            if row is None:
+                raise SessionError(404, "管理员请求不存在。")
+            if receipt is None:
+                self.ensure_open()
+                if event.outcome == "failure":
+                    raise SessionError(409, "失败归档只供阅读，不能再取消或改变事实。")
+                candidate = cancel_delivery(event, intervention_id)
+                self.commit(
+                    [candidate] if candidate != event else [],
+                    "intervention_cancelled",
+                    receipt=RequestReceipt(command.request_id, fingerprint, event_id),
+                )
+                row = next(
+                    item
+                    for item in self.events[event_id].interventions
+                    if item.request_id == intervention_id
+                )
+            return InterventionResponse.model_validate(
+                row.model_dump(include=set(InterventionResponse.model_fields))
             )
 
     def list_events(self) -> list[dict[str, str | int | bool]]:

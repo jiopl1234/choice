@@ -6,11 +6,16 @@ const NPC_HIT_RADIUS: float = 24.0
 
 var _snapshot: Snapshot
 var _selected_id: String = ""
+var _hovered_id: String = ""
 var _world_rect := Rect2()
 var _scale: float = 1.0
 
 func _ready() -> void:
-	custom_minimum_size = Vector2(500, 345)
+	custom_minimum_size = Vector2(500, 290)
+	mouse_exited.connect(func() -> void:
+		_hovered_id = ""
+		queue_redraw()
+	)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -49,7 +54,17 @@ func render_observation() -> Dictionary:
 			if visible:
 				visible_count += 1
 			targets.append({"id": npc.id, "position": get_global_transform() * at, "radius": NPC_HIT_RADIUS, "visible": visible})
-	return {"npc_targets": targets, "visible_npc_count": visible_count, "all_npc_targets_visible": _snapshot != null and visible_count == _snapshot.npcs.size()}
+	return {"npc_targets": targets, "visible_npc_count": visible_count, "all_npc_targets_visible": _snapshot != null and visible_count == _snapshot.npcs.size(), "facility_text": _facility_text()}
+
+func _facility_text() -> String:
+	var lines := PackedStringArray()
+	if _snapshot != null:
+		for prop in _snapshot.props:
+			if prop.kind in ["bench", "seat", "seating"]:
+				lines.append("%s：%d/%d 席使用中" % [prop.name, prop.occupants.size(), prop.capacity])
+			if prop.inventory.has("tea"):
+				lines.append("%s：茶水 %d 份" % [prop.name, int(prop.inventory["tea"])])
+	return "  ·  ".join(lines)
 
 func _draw() -> void:
 	_update_geometry()
@@ -60,9 +75,15 @@ func _draw() -> void:
 		return
 	for prop in _snapshot.props:
 		_draw_prop(prop)
+	for source in _snapshot.supply_sources:
+		_draw_supply(source)
+	for delivery in _snapshot.deliveries:
+		if delivery["status"] == "in_transit":
+			_draw_delivery(delivery)
 	for npc in _snapshot.npcs:
 		_draw_npc(npc)
 	draw_set_transform(Vector2.ZERO)
+	_text(Vector2(12, 22), _facility_text(), 13, Style.MUTED, max(1.0, size.x - 24))
 
 func _relative_rect(x: float, y: float, width: float, height: float) -> Rect2:
 	return Rect2(_world_rect.position + _world_rect.size * Vector2(x, y), _world_rect.size * Vector2(width, height))
@@ -105,6 +126,19 @@ func _draw_prop(prop: Snapshot.PropData) -> void:
 	draw_set_transform(Vector2.ZERO)
 	_text(p + Vector2(-42, 36), prop.name, 12, Style.MUTED, 84)
 
+func _draw_supply(source: Dictionary) -> void:
+	var p := _map(Vector2(float(source["x"]), float(source["y"])))
+	draw_style_box(Style.box(Color("cebb92"), 4, Color("8c7955")), Rect2(p - Vector2(11, 10), Vector2(22, 20)))
+	draw_line(p + Vector2(-8, -4), p + Vector2(8, -4), Color("8c7955"), 2)
+	_text(p + Vector2(-42, 31), str(source["name"]), 12, Style.MUTED, 84)
+
+func _draw_delivery(delivery: Dictionary) -> void:
+	var p := _map(Vector2(float(delivery["x"]), float(delivery["y"])))
+	draw_rect(Rect2(p - Vector2(12, 8), Vector2(24, 16)), Color("748e9c"))
+	draw_circle(p + Vector2(-8, 10), 4, Style.INK)
+	draw_circle(p + Vector2(8, 10), 4, Style.INK)
+	_text(p + Vector2(-35, -17), "配送途中", 11, Style.MUTED, 70)
+
 func _draw_npc(npc: Snapshot.NPCData) -> void:
 	var p := _map(npc.position)
 	# Marker size and hit radius are screen pixels, independent of world extent.
@@ -118,13 +152,26 @@ func _draw_npc(npc: Snapshot.NPCData) -> void:
 	draw_circle(Vector2(-3, -13), 1, Style.INK)
 	draw_circle(Vector2(3, -13), 1, Style.INK)
 	draw_set_transform(Vector2.ZERO)
-	_text(p + Vector2(-42, 34), npc.name, 14, Style.INK, 84)
-	_text(p + Vector2(-46, 51), npc.activity.left(14), 11, Style.MUTED, 92)
+	if _snapshot.npcs.size() <= 8 or npc.id == _selected_id or npc.id == _hovered_id:
+		_text(p + Vector2(-42, 34), npc.name, 14, Style.INK, 84)
+	if npc.id == _selected_id or npc.id == _hovered_id:
+		_text(p + Vector2(-46, 51), npc.activity.left(14), 11, Style.MUTED, 92)
 
 func _text(at: Vector2, value: String, font_size: int, color: Color, width: float = -1) -> void:
 	draw_string(get_theme_default_font(), at, value, HORIZONTAL_ALIGNMENT_LEFT, width, font_size, color)
 
 func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and _snapshot != null:
+		_update_geometry()
+		var hovered: String = ""
+		for index in range(_snapshot.npcs.size() - 1, -1, -1):
+			var npc: Snapshot.NPCData = _snapshot.npcs[index]
+			if _map(npc.position).distance_to(event.position) <= NPC_HIT_RADIUS:
+				hovered = npc.id
+				break
+		if _hovered_id != hovered:
+			_hovered_id = hovered
+			queue_redraw()
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and _snapshot != null:
 		_update_geometry()
 		for index in range(_snapshot.npcs.size() - 1, -1, -1):

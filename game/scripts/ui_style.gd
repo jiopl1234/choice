@@ -28,6 +28,7 @@ static func build_theme() -> Theme:
 	theme.set_stylebox("normal", "TextEdit", box(Color("f6f7f1"), 8, LINE))
 	theme.set_color("font_color", "LineEdit", INK)
 	theme.set_color("font_color", "TextEdit", INK)
+	theme.set_color("font_placeholder_color", "TextEdit", MUTED)
 	theme.set_stylebox("background", "ProgressBar", box(Color("e4e9dd"), 7, Color(0, 0, 0, 0)))
 	theme.set_stylebox("fill", "ProgressBar", box(GREEN, 7, Color(0, 0, 0, 0)))
 	return theme

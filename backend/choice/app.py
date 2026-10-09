@@ -10,12 +10,21 @@ from pathlib import Path
 from time import monotonic
 from typing import Annotated, Literal, cast
 
-from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
+from fastapi import (
+    Depends,
+    FastAPI,
+    HTTPException,
+    Request,
+    Response,
+    WebSocket,
+    WebSocketDisconnect,
+)
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from choice.ai import AIConfig, AIProviders, create_providers
 from choice.models import (
+    CancelInterventionCommand,
     CreateEventCommand,
     EventSnapshot,
     FocusCommand,
@@ -96,8 +105,13 @@ def create_app(
                 try:
                     await game_session.shutdown()
                 finally:
-                    store.close()
-                    await model_providers.aclose()
+                    try:
+                        await model_providers.aclose()
+                    finally:
+                        try:
+                            await game_session.close_tasks()
+                        finally:
+                            store.close()
 
     app = FastAPI(title="Choice local session", version="0.1.0", lifespan=lifespan)
     app.state.shutdown_requested = False
@@ -144,6 +158,10 @@ def create_app(
     async def events(request: Request) -> dict[str, list[dict[str, str | int | bool]]]:
         return {"events": session(request).list_events()}
 
+    @app.get("/v1/usage", dependencies=[Depends(authorized)])
+    async def usage(request: Request) -> dict[str, list[dict[str, str | int | None]]]:
+        return {"calls": session(request).store.usage()}
+
     @app.post("/v1/events", dependencies=[Depends(authorized)], status_code=201)
     async def create_event(request: Request, command: CreateEventCommand) -> EventSnapshot:
         return await session(request).create_event(command)
@@ -174,9 +192,20 @@ def create_app(
 
     @app.post("/v1/events/{event_id}/interventions", dependencies=[Depends(authorized)])
     async def intervention(
-        request: Request, event_id: str, command: InterventionCommand
+        request: Request, response: Response, event_id: str, command: InterventionCommand
     ) -> InterventionResponse:
-        return await session(request).intervene(event_id, command)
+        result = await session(request).intervene(event_id, command)
+        response.status_code = 200 if result.status == "unavailable" else 202
+        return result
+
+    @app.post(
+        "/v1/events/{event_id}/interventions/{intervention_id}/cancel",
+        dependencies=[Depends(authorized)],
+    )
+    async def cancel_intervention(
+        request: Request, event_id: str, intervention_id: str, command: CancelInterventionCommand
+    ) -> InterventionResponse:
+        return await session(request).cancel_intervention(event_id, intervention_id, command)
 
     @app.websocket("/v1/stream")
     async def stream(websocket: WebSocket, view: Literal["limited", "full"] = "limited") -> None:

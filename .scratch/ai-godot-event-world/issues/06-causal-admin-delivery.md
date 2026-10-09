@@ -6,6 +6,8 @@
 
 **Status:** ready-for-agent
 
+**State:** in-progress
+
 **来源：** AI 驱动的 Godot 2D 事件世界规格；US05、US06、US07、US08、US09、US10、US11、US12、US56、US61；V07、V08、V12；ADR-03、ADR-04。
 
 **决策前提：** 仅使用既有能力白名单；不借此决定 P4 的计分名单政策。人物创建、删除等尚未提供的能力不能通过通用属性写入绕过。

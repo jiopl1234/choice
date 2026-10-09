@@ -6,6 +6,8 @@
 
 **Status:** ready-for-agent
 
+**State:** in-progress
+
 **来源：** AI 驱动的 Godot 2D 事件世界规格；US37、US39、US40、US41；V06、V09、V11；ADR-03、ADR-05。
 
 **决策前提：** 通用 LLM 供应商及具体模型仍未选定；本票先收敛适配契约并在真实接入前记录选择，不将之前的 Jev 接入视为自由文本生成能力。

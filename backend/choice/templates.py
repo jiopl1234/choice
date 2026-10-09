@@ -5,7 +5,17 @@ from uuid import uuid4
 
 from pydantic import Field, ValidationError, model_validator
 
-from choice.models import EventState, Goodwill, Identifier, Memory, NPCState, Prop, Text, ValueModel
+from choice.models import (
+    EventState,
+    Goodwill,
+    Identifier,
+    Memory,
+    NPCState,
+    Prop,
+    SupplySource,
+    Text,
+    ValueModel,
+)
 
 
 class EventTemplate(ValueModel):
@@ -20,12 +30,17 @@ class EventTemplate(ValueModel):
     loss_threshold: float = Field(ge=0, le=100, allow_inf_nan=False)
     npcs: list[NPCState] = Field(min_length=1, max_length=100)
     props: list[Prop] = Field(min_length=1, max_length=100)
+    supply_sources: list[SupplySource] = Field(default_factory=list, max_length=100)
 
     @model_validator(mode="after")
     def valid_initial_world(self) -> "EventTemplate":
         if not self.loss_threshold < self.initial_m < self.win_threshold:
             raise ValueError("初始 M 必须严格位于失败与胜利阈值之间。")
-        known_sources = {npc.id for npc in self.npcs} | {prop.id for prop in self.props}
+        known_sources = (
+            {npc.id for npc in self.npcs}
+            | {prop.id for prop in self.props}
+            | {source.id for source in self.supply_sources}
+        )
         memories = [memory for npc in self.npcs for memory in npc.memories]
         if len({memory.id for memory in memories}) != len(memories):
             raise ValueError("模板中的记忆身份必须唯一。")
@@ -34,6 +49,8 @@ class EventTemplate(ValueModel):
             if memory.source not in known_sources:
                 raise ValueError("记忆来源必须引用本事件内已有的人物、设施或记录。")
         for npc in self.npcs:
+            if npc.intent is not None or npc.known_fact_ids or npc.knowledge_version:
+                raise ValueError("初始人物不能包含运行时提议或认知版本。")
             if not set(npc.suspicion.evidence_ids) <= {memory.id for memory in npc.memories}:
                 raise ValueError("怀疑证据必须来自该人物自己的记忆。")
         # Use the same state invariants at the definition and durable-commit boundaries.
@@ -77,7 +94,13 @@ class EventTemplate(ValueModel):
                 )
             )
         props = [
-            Prop.model_validate({**prop.model_dump(), "id": f"{identity}:{prop.id}"})
+            Prop.model_validate(
+                {
+                    **prop.model_dump(),
+                    "id": f"{identity}:{prop.id}",
+                    "occupants": [identities.get(key, key) for key in prop.occupants],
+                }
+            )
             for prop in self.props
         ]
         return EventState(
@@ -97,6 +120,12 @@ class EventTemplate(ValueModel):
             ),
             npcs=npcs,
             props=props,
+            supply_sources=[
+                SupplySource.model_validate(
+                    {**source.model_dump(), "id": f"{identity}:{source.id}"}
+                )
+                for source in self.supply_sources
+            ],
         )
 
 

@@ -14,6 +14,9 @@ class NPCData:
 	var goals: Array = []
 	var relations: Dictionary = {}
 	var suspicion: Dictionary = {}
+	var needs: Dictionary = {}
+	var traits: Array = []
+	var intent: Dictionary = {}
 
 class PropData:
 	extends RefCounted
@@ -22,6 +25,8 @@ class PropData:
 	var name: String
 	var position: Vector2
 	var capacity: int
+	var occupants: Array = []
+	var inventory: Dictionary = {}
 
 var event_id: String
 var title: String
@@ -47,6 +52,12 @@ var props: Array[PropData] = []
 var dialogue: Array = []
 var ai_status: Dictionary = {}
 var full_view: bool = false
+var interventions: Array = []
+var deliveries: Array = []
+var supply_sources: Array = []
+var facts: Array = []
+var outcome_reason: String = ""
+var archive: Dictionary = {}
 
 static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 	for field in ["event_id", "title", "description", "region", "outcome", "simulation_mode"]:
@@ -89,6 +100,8 @@ static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 		return _invalid("模型可用状态无效")
 	if body["npcs"].size() > 200 or body["props"].size() > 500:
 		return _invalid("场景对象数量超出客户端边界")
+	if not _valid_lifecycle(body, width_value, height_value):
+		return _invalid("干预、配送或结局记录无效")
 	var snapshot := new()
 	snapshot.event_id = body["event_id"]
 	snapshot.title = body["title"]
@@ -112,6 +125,12 @@ static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 	snapshot.full_view = requested_full
 	snapshot.ai_status = body["ai_status"].duplicate(true)
 	snapshot.dialogue = body["dialogue"].duplicate(true)
+	snapshot.interventions = body.get("interventions", []).duplicate(true)
+	snapshot.deliveries = body.get("deliveries", []).duplicate(true)
+	snapshot.supply_sources = body.get("supply_sources", []).duplicate(true)
+	snapshot.facts = body.get("facts", []).duplicate(true)
+	snapshot.outcome_reason = str(body["outcome_reason"]) if body.get("outcome_reason") is String else ""
+	snapshot.archive = body["archive"].duplicate(true) if body.get("archive") is Dictionary else {}
 	var ids: Dictionary = {}
 	for raw in body["npcs"]:
 		if not raw is Dictionary or not _valid_actor(raw, width_value, height_value):
@@ -140,6 +159,9 @@ static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 			npc.goals = raw["goals"].duplicate(true)
 			npc.relations = raw["relations"].duplicate(true)
 			npc.suspicion = raw["suspicion"].duplicate(true)
+			npc.needs = raw.get("needs", {}).duplicate(true)
+			npc.traits = raw.get("traits", []).duplicate(true)
+			npc.intent = raw["intent"].duplicate(true) if raw.get("intent") is Dictionary else {}
 		snapshot.npcs.append(npc)
 	ids.clear()
 	for raw in body["props"]:
@@ -150,6 +172,11 @@ static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 				return _invalid("设施身份或类型无效")
 		if ids.has(raw["id"]) or not _position(raw, width_value, height_value) or not _integer(raw.get("capacity")) or float(raw["capacity"]) < 0:
 			return _invalid("设施坐标、身份或容量无效")
+		if not _strings(raw.get("occupants", [])) or not raw.get("inventory", {}) is Dictionary:
+			return _invalid("设施占用或库存无效")
+		for item in raw.get("inventory", {}):
+			if not item is String or not _integer(raw["inventory"][item]) or float(raw["inventory"][item]) < 0:
+				return _invalid("设施库存数量无效")
 		ids[raw["id"]] = true
 		var prop := PropData.new()
 		prop.id = raw["id"]
@@ -157,6 +184,8 @@ static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 		prop.kind = raw["kind"]
 		prop.position = Vector2(float(raw["x"]), float(raw["y"]))
 		prop.capacity = int(raw["capacity"])
+		prop.occupants = raw.get("occupants", []).duplicate()
+		prop.inventory = raw.get("inventory", {}).duplicate()
 		snapshot.props.append(prop)
 	return {"ok": true, "snapshot": snapshot}
 
@@ -195,6 +224,83 @@ static func _valid_private(raw: Dictionary) -> bool:
 		return false
 	for evidence_id in suspicion["evidence_ids"]:
 		if not evidence_id is String:
+			return false
+	if not raw.get("needs", {}) is Dictionary or not _strings(raw.get("traits", [])):
+		return false
+	for need in raw.get("needs", {}):
+		if not need is String or not _number(raw["needs"][need]) or float(raw["needs"][need]) < 0 or float(raw["needs"][need]) > 100:
+			return false
+	var intent: Variant = raw.get("intent")
+	if intent != null:
+		if not intent is Dictionary or not intent.get("kind") is String or not intent.get("status") in ["active", "waiting", "completed"]:
+			return false
+		if intent.get("target_id") != null and not intent.get("target_id") is String:
+			return false
+		if not _integer(intent.get("started_at_ms")) or float(intent["started_at_ms"]) < 0:
+			return false
+	return true
+
+static func _valid_lifecycle(body: Dictionary, width_value: float, height_value: float) -> bool:
+	if not body.get("facts", []) is Array:
+		return false
+	for fact in body.get("facts", []):
+		if not fact is Dictionary:
+			return false
+		for field in ["id", "kind", "text", "source"]:
+			if not fact.get(field) is String:
+				return false
+		if not _integer(fact.get("simulation_time_ms")) or float(fact["simulation_time_ms"]) < 0:
+			return false
+	for key in ["interventions", "deliveries", "supply_sources"]:
+		if not body.get(key, []) is Array or body.get(key, []).size() > 2000:
+			return false
+	for row in body.get("interventions", []):
+		if not row is Dictionary or not row.get("request_id") is String or not row.get("message") is String:
+			return false
+		if not row.get("status") in ["queued", "planning", "executing", "completed", "rejected", "cancelled", "unavailable"] or not _strings(row.get("alternatives", [])):
+			return false
+		for field in ["completed_steps", "total_steps"]:
+			if not _integer(row.get(field)) or float(row[field]) < 0:
+				return false
+		if float(row["completed_steps"]) > float(row["total_steps"]):
+			return false
+	for row in body.get("deliveries", []):
+		if not row is Dictionary or not _position(row, width_value, height_value):
+			return false
+		for field in ["id", "request_id", "source_id", "destination_id", "item_kind"]:
+			if not row.get(field) is String:
+				return false
+		if not row.get("status") in ["in_transit", "delivered", "cancelled"] or not _integer(row.get("quantity")) or float(row["quantity"]) < 1:
+			return false
+		for field in ["departed_at_ms", "arrival_at_ms"]:
+			if not _integer(row.get(field)) or float(row[field]) < 0:
+				return false
+		if float(row["arrival_at_ms"]) < float(row["departed_at_ms"]):
+			return false
+	for row in body.get("supply_sources", []):
+		if not row is Dictionary or not row.get("id") is String or not row.get("name") is String or not _position(row, width_value, height_value):
+			return false
+		for key in ["inventory", "reserved"]:
+			if not row.get(key) is Dictionary:
+				return false
+			for item in row[key]:
+				if not item is String or not _integer(row[key][item]) or float(row[key][item]) < 0:
+					return false
+	if body.get("outcome_reason") != null and not body.get("outcome_reason") is String:
+		return false
+	var record: Variant = body.get("archive")
+	if record != null:
+		if not record is Dictionary or not record.get("cause") in ["ordinary_failure", "manipulation_detected"] or not record.get("reason") is String:
+			return false
+		if not _integer(record.get("simulation_time_ms")) or float(record["simulation_time_ms"]) < 0 or not record.get("batch_id") is String:
+			return false
+	return true
+
+static func _strings(items: Variant) -> bool:
+	if not items is Array:
+		return false
+	for item in items:
+		if not item is String:
 			return false
 	return true
 

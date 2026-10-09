@@ -20,7 +20,9 @@ var _score_label: Label
 var _time_label: Label
 var _reason_label: Label
 var _dialogue_label: RichTextLabel
-var _admin_label: Label
+var _admin_label: RichTextLabel
+var _admin_selector: OptionButton
+var _admin_cancel: Button
 var _admin_input: TextEdit
 var _admin_button: Button
 var _pause_button: Button
@@ -46,6 +48,9 @@ var _admin_status: String = ""
 var _admin_request_id: String = ""
 var _last_admin_text: String = ""
 var _admin_retry: bool = false
+var _cancel_pending: bool = false
+var _cancel_request_id: String = ""
+var _intervention_ids: Array[String] = []
 var _shutdown_pending: bool = false
 var _shutdown_saved: bool = false
 var _quit_after_save: bool = false
@@ -115,6 +120,7 @@ func _build_ui() -> void:
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(center)
 	_title_label = Style.label("留一点时间，看看生活", 25)
+	_title_label.max_lines_visible = 2
 	center.add_child(_title_label)
 	_region_label = Style.label("选择事件后查看所在区域", 14, true)
 	_region_label.max_lines_visible = 1
@@ -123,6 +129,7 @@ func _build_ui() -> void:
 	_description_label.max_lines_visible = 3
 	center.add_child(_description_label)
 	var metrics := VBoxContainer.new()
+	metrics.add_theme_constant_override("separation", 8)
 	var metrics_row := HBoxContainer.new()
 	metrics.add_child(metrics_row)
 	_score_label = Style.label("M —  ·  入场后显示锁定阈值", 18)
@@ -163,7 +170,7 @@ func _build_ui() -> void:
 	var input_row := HBoxContainer.new()
 	admin.add_child(input_row)
 	_admin_input = TextEdit.new()
-	_admin_input.placeholder_text = "例如：让想聊天和想安静的人都有地方坐。"
+	_admin_input.placeholder_text = "例如：送来长椅，\n供邻居自行使用。"
 	_admin_input.custom_minimum_size.y = 66
 	_admin_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_admin_input.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
@@ -173,12 +180,32 @@ func _build_ui() -> void:
 	_admin_button.disabled = true
 	_admin_button.pressed.connect(func() -> void: submit_intervention(_admin_input.text))
 	input_row.add_child(_admin_button)
-	_admin_label = Style.label("进入事件后可提交；管理员会说明可用能力与真实执行状态。", 14, true)
+	_admin_selector = OptionButton.new()
+	_admin_selector.clip_text = true
+	_admin_selector.fit_to_longest_item = false
+	_admin_selector.visible = false
+	_admin_selector.item_selected.connect(func(index: int) -> void:
+		if index < _intervention_ids.size():
+			select_intervention(_intervention_ids[index])
+	)
+	admin.add_child(_admin_selector)
+	_admin_label = RichTextLabel.new()
+	_admin_label.bbcode_enabled = false
+	_admin_label.custom_minimum_size.y = 80
+	_admin_label.add_theme_font_size_override("normal_font_size", 14)
+	_admin_label.add_theme_color_override("default_color", Style.MUTED)
+	_admin_label.text = "进入事件后可提交；管理员会说明可用能力与真实执行状态。"
 	admin.add_child(_admin_label)
+	_admin_cancel = Button.new()
+	_admin_cancel.text = "取消尚未发生的步骤"
+	_admin_cancel.disabled = true
+	_admin_cancel.pressed.connect(cancel_intervention)
+	admin.add_child(_admin_cancel)
 	var right := VBoxContainer.new()
 	right.custom_minimum_size.x = 313
 	body.add_child(right)
 	_inspector = Inspector.new()
+	_inspector.npc_selected.connect(select_npc)
 	var inspector_panel := Style.panel(_inspector)
 	inspector_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	right.add_child(inspector_panel)
@@ -196,9 +223,9 @@ func reconnect_service() -> void:
 	_loading = false
 	_pause_pending = false
 	_admin_pending = false
+	_cancel_pending = false
 	_view_ready = false
-	if _snapshot != null:
-		_inspector.show_npc(_snapshot.find_npc(_selected_npc_id), false)
+	_clear_private_view()
 	if not _admin_request_id.is_empty() and not _admin_answered:
 		_admin_retry = true
 		_admin_label.text = "上次请求尚未确认，可重新提交同一意图；不会创建第二个请求。"
@@ -238,11 +265,18 @@ func _prepare_selection() -> void:
 	_view_ready = false
 	_selected_npc_id = ""
 	_inspector.clear("正在进入事件…")
+	_inspector.set_people([], "")
+	_reason_label.text = "正在读取事件的评价。"
+	_reason_label.tooltip_text = ""
 	_admin_label.text = "正在读取本次事件。"
 	_admin_status = ""
 	_admin_answered = false
 	_admin_request_id = ""
 	_admin_retry = false
+	_cancel_pending = false
+	_cancel_request_id = ""
+	_admin_selector.visible = false
+	_intervention_ids.clear()
 	_update_controls()
 
 func select_npc(npc_id: String) -> void:
@@ -259,9 +293,17 @@ func set_information_mode(full: bool) -> void:
 	_view_generation += 1
 	_view_ready = false
 	# Removing private text is synchronous; old full responses fail the view guard.
-	if _snapshot != null:
-		_inspector.show_npc(_snapshot.find_npc(_selected_npc_id), false)
-		_fetch_snapshot()
+	_clear_private_view()
+	_fetch_snapshot()
+
+func _clear_private_view() -> void:
+	if _snapshot == null:
+		return
+	_inspector.show_npc(_snapshot.find_npc(_selected_npc_id), false, _npc_names())
+	# Full M explanations can include explicit private motives. Clear them in the
+	# same synchronous transition as NPC fields, including their tooltip.
+	_reason_label.text = "正在读取当前信息范围内的评价。"
+	_reason_label.tooltip_text = ""
 
 func pause_session(paused: bool) -> void:
 	if not _connected or _pause_pending or _loading or _shutdown_pending:
@@ -273,7 +315,7 @@ func pause_session(paused: bool) -> void:
 	_send("pause", "/v1/session/pause", HTTPClient.METHOD_POST, {"paused": paused, "request_id": _request_id()})
 
 func submit_intervention(text: String) -> void:
-	if _snapshot == null or not _connected or _loading or _admin_pending or _shutdown_pending or _snapshot.outcome == "failure":
+	if _snapshot == null or not _connected or _loading or _admin_pending or _cancel_pending or _shutdown_pending or _snapshot.outcome == "failure":
 		return
 	text = text.strip_edges()
 	if text.is_empty() or text.length() > 4000:
@@ -286,9 +328,30 @@ func submit_intervention(text: String) -> void:
 	_admin_pending = true
 	_admin_answered = false
 	_admin_status = "pending"
+	_cancel_request_id = ""
 	_admin_label.text = "请求已发出，正在等待管理员确认…"
 	_update_controls()
 	_send("admin", "/v1/events/%s/interventions" % _snapshot.event_id.uri_encode(), HTTPClient.METHOD_POST, {"text": text, "request_id": _admin_request_id}, {"event_id": _snapshot.event_id, "admin_id": _admin_request_id})
+
+func select_intervention(request_id: String) -> void:
+	if _snapshot == null or _loading or _admin_pending or _cancel_pending:
+		return
+	for row in _snapshot.interventions:
+		if row["request_id"] == request_id:
+			_admin_request_id = request_id
+			_cancel_request_id = ""
+			_render_admin()
+			_update_controls()
+			return
+
+func cancel_intervention() -> void:
+	if _snapshot == null or not _connected or _loading or _cancel_pending or _admin_pending or _shutdown_pending or not _admin_status in ["queued", "planning", "executing"]:
+		return
+	if _cancel_request_id.is_empty():
+		_cancel_request_id = _request_id()
+	_cancel_pending = true
+	_update_controls()
+	_send("admin_cancel", "/v1/events/%s/interventions/%s/cancel" % [_snapshot.event_id.uri_encode(), _admin_request_id.uri_encode()], HTTPClient.METHOD_POST, {"request_id": _cancel_request_id}, {"event_id": _snapshot.event_id, "admin_id": _admin_request_id})
 
 func shutdown_session(quit_after_save: bool = false) -> void:
 	if _shutdown_pending:
@@ -312,6 +375,7 @@ func shutdown_session(quit_after_save: bool = false) -> void:
 	_heartbeat_inflight = false
 	_pause_pending = false
 	_admin_pending = false
+	_cancel_pending = false
 	_timer.stop()
 	_update_controls()
 	_connection_label.text = "正在暂停全部事件并保存…"
@@ -319,6 +383,11 @@ func shutdown_session(quit_after_save: bool = false) -> void:
 
 func get_ui_state() -> Dictionary:
 	var rendered: Dictionary = _courtyard.render_observation()
+	var visible_memory_count: int = 0
+	if _full_mode and _view_ready and _snapshot != null:
+		for npc in _snapshot.npcs:
+			if npc.id == _selected_npc_id:
+				visible_memory_count = npc.memories.size()
 	return {
 		"connected": _connected, "catalog_ready": _catalog_ready,
 		"event_ready": _snapshot != null and not _loading and _view_ready,
@@ -331,7 +400,9 @@ func get_ui_state() -> Dictionary:
 		"visible_npc_count": rendered["visible_npc_count"],
 		"all_npc_targets_visible": rendered["all_npc_targets_visible"],
 		"npc_targets": rendered["npc_targets"],
+		"facility_text": rendered["facility_text"],
 		"selected_npc_id": _selected_npc_id,
+		"selected_memory_count": visible_memory_count,
 		"npc_count": _snapshot.npcs.size() if _snapshot != null else 0,
 		"first_npc_id": _snapshot.npcs[0].id if _snapshot != null and not _snapshot.npcs.is_empty() else "",
 		"simulation_time_ms": _snapshot.simulation_time_ms if _snapshot != null else 0,
@@ -340,8 +411,16 @@ func get_ui_state() -> Dictionary:
 		"full_ready": _full_mode and _view_ready,
 		"limited_ready": not _full_mode and _view_ready,
 		"score_text": _score_label.text, "inspector_text": _inspector.display_text(),
+		"reason_text": _reason_label.text, "reason_tooltip": _reason_label.tooltip_text,
+		"dialogue_text": _dialogue_label.text,
+		"outcome": _snapshot.outcome if _snapshot != null else "",
+		"outcome_reason": _snapshot.outcome_reason if _snapshot != null else "",
+		"archive_read_only": _snapshot != null and _snapshot.outcome == "failure" and _admin_button.disabled,
+		"delivery_count": _snapshot.deliveries.size() if _snapshot != null else 0,
+		"intervention_count": _snapshot.interventions.size() if _snapshot != null else 0,
 		"layout_fits": _layout_fits(), "clock_one_line": _time_label.get_line_count() == 1,
 		"admin_status": _admin_status, "admin_answered": _admin_answered,
+		"admin_text": _admin_label.text, "can_cancel": not _admin_cancel.disabled,
 		"shutdown_saved": _shutdown_saved, "connection_text": _connection_label.text
 	}
 
@@ -372,7 +451,7 @@ func _on_completed(kind: String, context: Dictionary, body: Dictionary) -> void:
 		_poll_inflight = false
 	if kind == "heartbeat":
 		_heartbeat_inflight = false
-	if kind in ["create", "focus", "snapshot", "admin"] and int(context["selection"]) != _selection_generation:
+	if kind in ["create", "focus", "snapshot", "admin", "admin_cancel"] and int(context["selection"]) != _selection_generation:
 		return
 	match kind:
 		"health":
@@ -438,15 +517,20 @@ func _on_completed(kind: String, context: Dictionary, body: Dictionary) -> void:
 				return
 			_session_paused = body["paused"]
 			_fetch_snapshot()
-		"admin":
-			_admin_pending = false
+		"admin", "admin_cancel":
+			if kind == "admin":
+				_admin_pending = false
+			else:
+				_cancel_pending = false
 			if body.get("request_id") != context["admin_id"] or not body.get("status") is String or not body.get("message") is String:
 				_on_failed(kind, context, "管理员请求未得到有效确认。")
 				return
 			_admin_answered = true
 			_admin_status = body["status"]
-			var label: String = {"unavailable": "暂不可用", "pending": "待处理", "queued": "排队中", "planning": "规划中", "executing": "执行中", "completed": "已完成", "rejected": "未执行"}.get(_admin_status, _admin_status)
-			_admin_label.text = "%s：%s" % [label, body["message"]]
+			_admin_retry = false
+			_cancel_request_id = ""
+			_admin_label.text = "%s：%s" % [_status_name(_admin_status), body["message"]]
+			_fetch_snapshot()
 		"shutdown":
 			_shutdown_pending = false
 			if body.get("saved") != true:
@@ -469,7 +553,7 @@ func _on_failed(kind: String, context: Dictionary, message: String) -> void:
 		if int(context["view"]) != _view_generation:
 			_fetch_snapshot()
 			return
-	if kind in ["create", "focus", "snapshot", "admin"] and int(context["selection"]) != _selection_generation:
+	if kind in ["create", "focus", "snapshot", "admin", "admin_cancel"] and int(context["selection"]) != _selection_generation:
 		return
 	match kind:
 		"admin":
@@ -477,6 +561,9 @@ func _on_failed(kind: String, context: Dictionary, message: String) -> void:
 			_admin_retry = true
 			_admin_status = "unconfirmed"
 			_admin_label.text = message + " 可重新提交同一意图。"
+		"admin_cancel":
+			_cancel_pending = false
+			_admin_label.text = message + " 取消尚未确认，可重试取消。"
 		"pause":
 			_pause_pending = false
 			_connection_label.text = message
@@ -496,6 +583,7 @@ func _on_failed(kind: String, context: Dictionary, message: String) -> void:
 
 func _render_snapshot() -> void:
 	_title_label.text = _snapshot.title
+	_title_label.tooltip_text = _snapshot.title
 	_region_label.text = "区域：" + _snapshot.region
 	_region_label.tooltip_text = _snapshot.region
 	_description_label.text = _snapshot.description
@@ -507,13 +595,18 @@ func _render_snapshot() -> void:
 	var clock_status: String = "已归档" if _snapshot.simulation_mode == "stopped" else ("已暂停" if _snapshot.paused else "模拟中")
 	_time_label.text = "%02d:%02d:%02d · %s" % [int(seconds / 3600), int(seconds / 60) % 60, seconds % 60, clock_status]
 	var ai_message: String = str(_snapshot.ai_status.get("message", ""))
+	if not _snapshot.outcome_reason.is_empty():
+		ai_message = _snapshot.outcome_reason
 	var ai_mode: String = str(_snapshot.ai_status.get("mode", "unconfigured"))
-	_reason_label.text = "%s%s\n%s" % ["待评估 · 保留上次有效 M。 " if _snapshot.m_pending else "", _snapshot.m_reason, ai_message]
+	_reason_label.text = ("待评估 · 保留上次有效 M。 " if _snapshot.m_pending else "") + _snapshot.m_reason
+	if ai_message != _snapshot.m_reason:
+		_reason_label.text += "\n" + ai_message
 	if ai_mode == "fixture":
 		_reason_label.text += "\n开发验证模式：固定模型替身。"
 	_reason_label.tooltip_text = _reason_label.text
 	_courtyard.show_snapshot(_snapshot)
 	_courtyard.select_npc(_selected_npc_id)
+	_inspector.set_people(_snapshot.npcs, _selected_npc_id)
 	_inspector.show_npc(_snapshot.find_npc(_selected_npc_id), _full_mode and _view_ready and _snapshot.full_view, _npc_names())
 	var lines := PackedStringArray()
 	for entry in _snapshot.dialogue.slice(max(0, _snapshot.dialogue.size() - 3)):
@@ -522,7 +615,32 @@ func _render_snapshot() -> void:
 		elif entry is String:
 			lines.append(entry)
 	_dialogue_label.text = "\n".join(lines) if not lines.is_empty() else "还没有新的对话。"
-	if _admin_status.is_empty():
+	_render_admin()
+
+func _status_name(status: String) -> String:
+	return {"unavailable": "暂不可用", "pending": "待处理", "queued": "排队中", "planning": "规划中", "executing": "执行中", "completed": "已完成", "rejected": "未执行", "cancelled": "已取消"}.get(status, status)
+
+func _render_admin() -> void:
+	_intervention_ids.clear()
+	_admin_selector.clear()
+	for row in _snapshot.interventions:
+		_intervention_ids.append(row["request_id"])
+		_admin_selector.add_item("%d · %s · %s" % [_intervention_ids.size(), _status_name(row["status"]), str(row["message"]).left(28)])
+	_admin_selector.visible = _intervention_ids.size() > 1
+	if _admin_request_id.is_empty() and not _intervention_ids.is_empty():
+		_admin_request_id = _intervention_ids.back()
+	var index: int = _intervention_ids.find(_admin_request_id)
+	if index >= 0:
+		_admin_selector.select(index)
+		var row: Dictionary = _snapshot.interventions[index]
+		_admin_status = row["status"]
+		_admin_answered = true
+		_admin_retry = false
+		var progress: String = " · %d/%d 步" % [int(row["completed_steps"]), int(row["total_steps"])] if int(row["total_steps"]) > 0 else ""
+		_admin_label.text = "%s%s：%s" % [_status_name(_admin_status), progress, row["message"]]
+		for alternative in row.get("alternatives", []):
+			_admin_label.text += "\n可尝试：" + str(alternative)
+	elif _admin_status.is_empty():
 		_admin_label.text = "事件已归档，不能再干预。" if _snapshot.outcome == "failure" else "管理员会按真实能力说明当前状态。"
 
 func _update_controls() -> void:
@@ -530,8 +648,12 @@ func _update_controls() -> void:
 	_browser.set_busy(not can_act)
 	_pause_button.disabled = not can_act or _pause_pending
 	_pause_button.text = "等待确认…" if _pause_pending else ("继续全部事件" if _session_paused else "暂停全部事件")
-	_admin_button.disabled = not can_act or _snapshot == null or _admin_pending or (_snapshot != null and _snapshot.outcome == "failure")
+	_admin_button.disabled = not can_act or _snapshot == null or _admin_pending or _cancel_pending or (_snapshot != null and _snapshot.outcome == "failure")
 	_admin_button.text = "等待确认…" if _admin_pending else ("重试同一意图" if _admin_retry else "提交意图")
+	_admin_input.editable = can_act and _snapshot != null and _snapshot.outcome != "failure"
+	_admin_cancel.disabled = not can_act or _cancel_pending or _admin_pending or _snapshot == null or (_snapshot != null and _snapshot.outcome == "failure") or not _admin_status in ["queued", "planning", "executing"]
+	_admin_cancel.text = "正在取消…" if _cancel_pending else "取消尚未发生的步骤"
+	_admin_selector.disabled = not can_act or _admin_pending or _cancel_pending
 	_quit_button.disabled = _shutdown_pending
 	_quit_button.text = "正在保存…" if _shutdown_pending else "保存并退出"
 
@@ -558,11 +680,18 @@ func _npc_names() -> Dictionary:
 	if _snapshot != null:
 		for npc in _snapshot.npcs:
 			names[npc.id] = npc.name
+		for prop in _snapshot.props:
+			names[prop.id] = prop.name
+		for source in _snapshot.supply_sources:
+			names[source["id"]] = source["name"]
+		for fact in _snapshot.facts:
+			var seconds: int = int(fact["simulation_time_ms"] / 1000)
+			names[fact["id"]] = "来源记录 %02d:%02d · %s" % [int(seconds / 60), seconds % 60, str(fact["text"]).left(80)]
 	return names
 
 func _layout_fits() -> bool:
 	var visible_rect: Rect2 = get_viewport().get_visible_rect().grow(1.0)
-	for control in [_courtyard, _admin_input, _admin_button, _pause_button, _quit_button, _time_label]:
+	for control in [_courtyard, _admin_input, _admin_button, _admin_cancel, _pause_button, _quit_button, _time_label]:
 		if not visible_rect.encloses((control as Control).get_global_rect()):
 			return false
 	return true
