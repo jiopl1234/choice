@@ -82,6 +82,7 @@ class PreparationBoundary:
         self.calls: list[tuple[str, dict[str, Any]]] = []
         self.payload = ordinary_details()
         self.score = 56.0
+        self.reason = "邻居们拥有不同目标，也有问好和继续了解彼此的意愿。"
         self.ignore_cancellation = False
         self.usage = ModelUsage(80, 120, 200, 1)
         self.accounting = ModelAccounting(210, 200, 0)
@@ -112,7 +113,7 @@ class PreparationBoundary:
             await self.judge_gate.wait()
             payload = {
                 "value": self.score,
-                "reason": "邻居们拥有不同目标，也有问好和继续了解彼此的意愿。",
+                "reason": self.reason,
                 "evidence_ids": [state["members"][0]["memories"][0]["id"]],
                 "covered_npc_ids": state["scoring_npc_ids"],
             }
@@ -228,6 +229,10 @@ async def test_saved_generated_event_keeps_initial_evidence_private_and_reopens_
 ) -> None:
     database = tmp_path / "world.sqlite3"
     boundary = PreparationBoundary()
+    boundary.payload["npcs"][0]["memories"][0]["text"] = (
+        "私人记忆 PRIVATE_INITIAL：担心被邻居拒绝。"
+    )
+    boundary.reason = "PRIVATE_INITIAL 中的拒绝经历影响了这个人的信任，但其他人仍愿意交流。"
     boundary.generator_gate.set()
     boundary.judge_gate.set()
     command = {"template_id": CANDIDATE, "request_id": "prepare-persistent"}
@@ -245,9 +250,11 @@ async def test_saved_generated_event_keeps_initial_evidence_private_and_reopens_
         assert metadata["generator_call"]["model"] == "generator-fixture"
         assert metadata["judge_call"]["model"] == "judge-fixture"
         assert metadata["initial_evaluation"]["value"] == 56.0
+        assert metadata["initial_evaluation"]["reason"] == boundary.reason
         assert metadata["initial_evaluation"]["evidence_version"] == "initial-evidence-v1"
         assert metadata["initial_evaluation"]["evidence_snapshot"] == boundary.calls[1][1]
         limited = (await client.get(f"/v1/events/{identity}/snapshot")).json()
+        assert "PRIVATE_INITIAL" not in str(limited)
         assert limited["preparation"] == {
             "template_version": "1.0",
             "content_schema_version": 1,
@@ -268,6 +275,8 @@ async def test_saved_generated_event_keeps_initial_evidence_private_and_reopens_
         assert saved["preparation"] == metadata
         assert saved["npcs"] == full["npcs"]
         assert saved["m"]["value"] == 56.0
+        limited_saved = (await client.get(f"/v1/events/{identity}/snapshot")).json()
+        assert "PRIVATE_INITIAL" not in str(limited_saved)
         reopened = await client.post(
             "/v1/events", json={"template_id": CANDIDATE, "request_id": "revisit-persistent"}
         )
@@ -366,7 +375,7 @@ async def test_initial_judgment_at_either_entry_boundary_does_not_create_an_even
 
 async def wait_for_discarded_generator_usage(client: httpx.AsyncClient) -> dict[str, Any]:
     deadline = perf_counter() + 3.0
-    observed = []
+    observed: list[dict[str, Any]] = []
     while perf_counter() < deadline:
         observed = (await client.get("/v1/usage")).json()["calls"]
         for call in observed:

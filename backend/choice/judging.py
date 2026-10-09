@@ -181,6 +181,32 @@ def _evidence_state(evidence: Evidence) -> dict[str, Any]:
     }
 
 
+def evaluation_input(batch: EvaluationBatch) -> dict[str, Any]:
+    """The exact frozen input both sent to the judge and retained for review."""
+    return {
+        "batch_id": batch.batch_id,
+        "event_id": batch.event_id,
+        "epoch": batch.epoch,
+        "fact_version": batch.fact_version,
+        "scoring_npc_ids": list(batch.scoring_npc_ids),
+        "evidence": [_evidence_state(item) for item in batch.evidence],
+        "members": [
+            {
+                "npc_id": member.npc_id,
+                "name": member.name,
+                "goals": list(member.goals),
+                "memories": [_evidence_state(item) for item in member.memories],
+                "relations": {
+                    npc_id: {"trust": relation.trust, "description": relation.description}
+                    for npc_id, relation in member.relations.items()
+                },
+                "needs": dict(member.needs),
+            }
+            for member in batch.members
+        ],
+    }
+
+
 def _result[T](raw: ModelResult[dict[str, Any]], payload: T | None) -> ModelResult[T]:
     return ModelResult(payload, raw.provider, raw.model, raw.usage, raw.failure, raw.accounting)
 
@@ -221,30 +247,11 @@ class Judge:
             )
 
     async def evaluate(self, batch: EvaluationBatch) -> ModelResult[GoodwillJudgment]:
-        state = {
-            "batch_id": batch.batch_id,
-            "event_id": batch.event_id,
-            "epoch": batch.epoch,
-            "fact_version": batch.fact_version,
-            "scoring_npc_ids": list(batch.scoring_npc_ids),
-            "evidence": [_evidence_state(item) for item in batch.evidence],
-            "members": [
-                {
-                    "npc_id": member.npc_id,
-                    "name": member.name,
-                    "goals": list(member.goals),
-                    "memories": [_evidence_state(item) for item in member.memories],
-                    "relations": {
-                        npc_id: {"trust": relation.trust, "description": relation.description}
-                        for npc_id, relation in member.relations.items()
-                    },
-                    "needs": dict(member.needs),
-                }
-                for member in batch.members
-            ],
-        }
         raw = await self._complete(
-            GOODWILL_ROLE, state, GOODWILL_INSTRUCTIONS, _GoodwillPayload.model_json_schema()
+            GOODWILL_ROLE,
+            evaluation_input(batch),
+            GOODWILL_INSTRUCTIONS,
+            _GoodwillPayload.model_json_schema(),
         )
         if raw.failure is not None:
             return _result(raw, None)

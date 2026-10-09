@@ -64,7 +64,11 @@ func set_saved(events: Array) -> void:
 			button.text += "\n" + cadence
 			var lag: Variant = runtime.get("lag_ms")
 			if (lag is int or lag is float) and is_finite(float(lag)) and float(lag) >= 0:
-				button.text += " · %d 秒未更新" % int(float(lag) / 1000)
+				button.text += " · 模型等待 %d 秒" % int(float(lag) / 1000)
+			var last_update: Variant = runtime.get("last_semantic_update_ms")
+			var simulated: Variant = row.get("simulation_time_ms")
+			if (last_update is int or last_update is float) and (simulated is int or simulated is float) and is_finite(float(last_update)) and is_finite(float(simulated)):
+				button.text += "\n距上次生活变化 %d 秒" % int(max(0.0, float(simulated) - float(last_update)) / 1000)
 			if runtime.get("message") is String:
 				button.tooltip_text = cadence + " · " + runtime["message"]
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

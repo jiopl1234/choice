@@ -41,6 +41,8 @@ class NPCRuntime:
         self.reflected_version: dict[tuple[str, str], int] = {}
         self.next_language: dict[tuple[str, str, str], int] = {}
         self.admission_cursor = 0
+        self.last_admitted: dict[tuple[str, str], int] = {}
+        self.admission_sequence = 0
 
     def invalidate(self, event_id: str) -> None:
         self.tasks.invalidate(event_id)
@@ -59,6 +61,9 @@ class NPCRuntime:
         }
         self.next_language = {
             key: due for key, due in self.next_language.items() if key[0] != event_id
+        }
+        self.last_admitted = {
+            key: sequence for key, sequence in self.last_admitted.items() if key[0] != event_id
         }
 
     def dispatch(self) -> None:
@@ -85,12 +90,26 @@ class NPCRuntime:
         cursor = self.admission_cursor % len(events)
         self.admission_cursor = (cursor + 1) % len(events)
         events = events[cursor:] + events[:cursor]
+        members = {
+            event.event_id: sorted(
+                event.npcs,
+                key=lambda npc: self.last_admitted.get((event.event_id, npc.id), -1),
+            )
+            for event in events
+        }
         # Interleave admission by event and rotate the first chance. A full
         # queue cannot permanently hide an event from the fair selector.
         for index in range(max(len(event.npcs) for event in events)):
             for event in events:
                 if index < len(event.npcs):
-                    self.schedule_npc(event, event.npcs[index])
+                    self.schedule_npc(event, members[event.event_id][index])
+
+    def admitted(self, event_id: str, npc_id: str, role: str) -> None:
+        # Count successful admissions, not clock ticks or rejected submissions.
+        # A slow response cannot let an already served NPC hide the rest.
+        self.admission_sequence += 1
+        self.last_admitted[event_id, npc_id] = self.admission_sequence
+        self.authority.settlement.note_npc_admission(self.authority.events[event_id], npc_id, role)
 
     def schedule_npc(self, event: EventState, npc: NPCState) -> None:
         task_key = f"{event.event_id}:npc:{npc.id}"
@@ -104,6 +123,7 @@ class NPCRuntime:
         if (
             npc.knowledge_version > self.reflected_version.get(key, 0)
             and self.next_language.get((*key, "npc_reflection"), 0) <= event.simulation_time_ms
+            and self.authority.settlement.npc_admission_allowed(event, npc.id, "npc_reflection")
         ):
             reflection = language_request(event, npc)
             self.submit_language(task_key, "npc_reflection", reflection)
@@ -124,6 +144,7 @@ class NPCRuntime:
             if (
                 conversation
                 and self.next_language.get((*key, "npc_dialogue"), 0) <= event.simulation_time_ms
+                and self.authority.settlement.npc_admission_allowed(event, npc.id, "npc_dialogue")
             ):
                 self.submit_language(
                     task_key, "npc_dialogue", language_request(event, npc, conversation)
@@ -137,6 +158,8 @@ class NPCRuntime:
             return
         if self.next_decision.get(key, 0) > event.simulation_time_ms:
             return
+        if not self.authority.settlement.npc_admission_allowed(event, npc.id, "npc_decision"):
+            return
         request = decision_request(event, npc)
         if self.tasks.submit(
             task_key,
@@ -149,6 +172,7 @@ class NPCRuntime:
             self.next_decision[key] = event.simulation_time_ms + interval
             self.last_decision_at[key] = event.simulation_time_ms
             self.decision_cadence[key] = interval
+            self.admitted(event.event_id, npc.id, "npc_decision")
 
     async def choose(self, request: DecisionRequest) -> ModelResult[str]:
         try:
@@ -229,6 +253,7 @@ class NPCRuntime:
             self.next_language[request.stamp.event_id, request.stamp.npc_id, role] = request.state[
                 "simulation_time_ms"
             ] + language_interval_ms(self.authority.events[request.stamp.event_id])
+            self.admitted(request.stamp.event_id, request.stamp.npc_id, role)
 
     async def complete_language(
         self, role: str, request: LanguageRequest

@@ -25,6 +25,7 @@ from choice.judging import (
     Judge,
     JudgeNPCView,
     RelationView,
+    evaluation_input,
 )
 from choice.models import (
     EventState,
@@ -384,42 +385,6 @@ def _initial_batch(event: EventState, template: EventTemplate) -> EvaluationBatc
     )
 
 
-def _batch_snapshot(batch: EvaluationBatch) -> dict[str, Any]:
-    def item_snapshot(item: Evidence) -> dict[str, Any]:
-        return {
-            "id": item.id,
-            "kind": item.kind,
-            "text": item.text,
-            "npc_ids": list(item.npc_ids),
-            "simulation_time_ms": item.simulation_time_ms,
-            "public": item.public,
-            "source_ids": list(item.source_ids),
-        }
-
-    return {
-        "batch_id": batch.batch_id,
-        "event_id": batch.event_id,
-        "epoch": batch.epoch,
-        "fact_version": batch.fact_version,
-        "scoring_npc_ids": list(batch.scoring_npc_ids),
-        "evidence": [item_snapshot(item) for item in batch.evidence],
-        "members": [
-            {
-                "npc_id": member.npc_id,
-                "name": member.name,
-                "goals": list(member.goals),
-                "memories": [item_snapshot(item) for item in member.memories],
-                "relations": {
-                    target: {"trust": relation.trust, "description": relation.description}
-                    for target, relation in member.relations.items()
-                },
-                "needs": dict(member.needs),
-            }
-            for member in batch.members
-        ],
-    }
-
-
 class _RecordingJudgeProvider:
     """Retain actual boundary accounting even if Judge transforms its result."""
 
@@ -563,8 +528,8 @@ class EventGenerator:
             reason=judgment.reason,
             evidence_ids=list(judgment.evidence_ids),
             covered_npc_ids=list(judgment.covered_npc_ids),
-            evidence_digest=_digest(_batch_snapshot(batch)),
-            evidence_snapshot=_batch_snapshot(batch),
+            evidence_digest=_digest(evaluation_input(batch)),
+            evidence_snapshot=evaluation_input(batch),
         )
         metadata = metadata.model_copy(update={"initial_evaluation": initial_evaluation})
         if not template.loss_threshold < judgment.value < template.win_threshold:
@@ -582,7 +547,7 @@ class EventGenerator:
                     win_threshold=template.win_threshold,
                     loss_threshold=template.loss_threshold,
                     pending=False,
-                    reason=judgment.reason,
+                    reason="初始友善与信任已由独立 AI 根据人物处境和经历完成评价。",
                 ),
                 "evaluated_fact_version": event.fact_version,
                 "judgment_reason": judgment.reason,

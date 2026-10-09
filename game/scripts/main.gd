@@ -722,7 +722,8 @@ func _render_snapshot() -> void:
 	if not _snapshot.runtime.is_empty():
 		_runtime_label.text += " · " + str(_snapshot.runtime["message"])
 		var lag_seconds: int = int(_snapshot.runtime["lag_ms"] / 1000)
-		_runtime_label.text += " · 距上次生活变化 %d 秒" % lag_seconds
+		var unchanged_seconds: int = int(max(0, _snapshot.simulation_time_ms - int(_snapshot.runtime["last_semantic_update_ms"])) / 1000)
+		_runtime_label.text += " · 模型等待 %d 秒 · 距上次生活变化 %d 秒" % [lag_seconds, unchanged_seconds]
 	_runtime_label.tooltip_text = _runtime_label.text
 	_courtyard.show_snapshot(_snapshot)
 	_courtyard.select_npc(_selected_npc_id)

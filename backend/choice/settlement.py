@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from collections import Counter
 from dataclasses import dataclass, field
 from functools import partial
 from typing import TYPE_CHECKING
@@ -125,6 +126,7 @@ class SettlementRuntime:
         self.pending: dict[str, EvaluationBatch] = {}
         self.collections: dict[str, BatchCollection] = {}
         self.next_attempt: dict[str, int] = {}
+        self.draining: dict[str, Counter[tuple[str, str]]] = {}
 
     def holds(self, event_id: str) -> bool:
         return event_id in self.pending
@@ -138,6 +140,53 @@ class SettlementRuntime:
             self.report_collection(collection, False)
         self.pending.pop(event_id, None)
         self.next_attempt.pop(event_id, None)
+        self.draining.pop(event_id, None)
+
+    def evaluation_due(self, event: EventState) -> bool:
+        session = self.authority
+        return (
+            not session.paused
+            and not session.state.closed
+            and session.providers.mode != "unconfigured"
+            and event.simulation_mode != "stopped"
+            and not self.holds(event.event_id)
+            and self.next_attempt.get(event.event_id, 0) <= event.simulation_time_ms
+            and (event.evaluated_fact_version < event.fact_version or event.m.pending)
+            and set(event.scoring_npc_ids)
+            <= session.npc_runtime.initial_round.get(event.event_id, set())
+        )
+
+    def drain_round(self, event: EventState) -> Counter[tuple[str, str]] | None:
+        if not self.evaluation_due(event):
+            self.draining.pop(event.event_id, None)
+            return None
+        if event.event_id not in self.draining:
+            pending = self.authority.npc_runtime.tasks.pending
+            self.draining[event.event_id] = Counter(
+                (npc.id, job.role)
+                for npc in event.npcs
+                if (job := pending.get(f"{event.event_id}:npc:{npc.id}")) is not None
+                and job.role != "npc_decision"
+            )
+        return self.draining[event.event_id]
+
+    def npc_admission_allowed(self, event: EventState, npc_id: str, role: str) -> bool:
+        admitted = self.drain_round(event)
+        if admitted is None:
+            return True
+        # Preserve a bounded causal turn: one reflection and utterance, plus
+        # two social decisions per member. The second decision keeps an initial
+        # wait from denying a later end/move while a partner is still speaking.
+        # New facts do not restart this window or replenish its admission budget.
+        if role == "npc_decision" and not any(item.open for item in event.conversations):
+            return False
+        limit = 2 if role == "npc_decision" else 1
+        return admitted[npc_id, role] < limit
+
+    def note_npc_admission(self, event: EventState, npc_id: str, role: str) -> None:
+        admitted = self.drain_round(event)
+        if admitted is not None:
+            admitted[npc_id, role] += 1
 
     def dispatch(self) -> None:
         session = self.authority
@@ -146,19 +195,14 @@ class SettlementRuntime:
         for collection in list(self.collections.values()):
             self.queue_collection(collection)
         for event in list(session.events.values()):
-            if event.simulation_mode == "stopped" or self.holds(event.event_id):
-                continue
-            if self.next_attempt.get(event.event_id, 0) > event.simulation_time_ms:
-                continue
-            if event.evaluated_fact_version >= event.fact_version and not event.m.pending:
-                continue
-            ready = session.npc_runtime.initial_round.get(event.event_id, set())
-            if not set(event.scoring_npc_ids) <= ready:
+            if not self.evaluation_due(event):
+                self.draining.pop(event.event_id, None)
                 continue
             if any(
                 key.startswith(event.event_id + ":") for key in session.npc_runtime.tasks.pending
             ):
                 continue
+            self.draining.pop(event.event_id, None)
             batch = evaluation_batch(event)
             collection = BatchCollection(batch, self.detection_inputs(batch, event))
             self.pending[event.event_id] = batch
