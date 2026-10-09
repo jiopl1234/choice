@@ -166,7 +166,7 @@ life.public_view(state) -> LifePublicView
 
 ## 第一条公开 HTTP 红测试与后续垂直片
 
-第一条 tracer 用实际 `create_app`、现有会话/管理员/快照 HTTP：配置一个露天 NPC、一个无窗室内 NPC、可用遮蔽设施和真实天气来源；外部 LLM transport 返回 `TransitionWeatherStep`，外部 Jev transport 记录每个独立 state 并返回 wait，随后让露天人物自行选择 move。只控制模型 HTTP/SDK 与外部时钟，默认外网守卫，不直接修改 EventState 或调用私有推进函数完成验收。
+第一条 tracer 用实际 `create_app`、现有会话/管理员/快照 HTTP：配置一个露天 NPC、一个无窗室内 NPC、可用遮蔽设施和真实天气来源。`LifeModels.providers()` 创建实际 `JevDecisionProvider` 与 `LLMProvider`：分别由 `httpx2.MockTransport` 和 `httpx.MockTransport` 返回离线 HTTP 响应。管理员响应包含 `TransitionWeatherStep`；Jev 的实际 SDK 请求记录各人物 state，固定策略先返回 wait，再让露天人物选择 move。只替换外部模型 HTTP 与时钟，默认外网守卫，不直接修改 EventState 或调用私有推进函数完成验收。
 
 首片已按此路径红转绿：管理员 POST 快回 `202 queued`；合法自然过程开始；半程快照条件严格处于起终值之间；露天请求含实际观察，室内请求不含未知外部天气；只有后续有效 Jev move 才开始移动，真实进入区域后体感改变。原红点是严格模板尚无 `life` 与天气声明，接线后通过真实公开接口验收。
 
@@ -187,7 +187,7 @@ life.public_view(state) -> LifePublicView
 
 ## 第三段 b 实施记录
 
-2026-10-09，第一片从真实 `create_app` 与 HTTP 写 `test_life.py`：配置本地晴天到多云的渐变、一名露天人物、一名无窗室内人物和已有遮蔽长椅，模型外部 fixture 先等候再独立选择移动。实际 red 在模板入场处出现：当前生产模板拒绝 `life` 与天气声明，保留了严格能力边界；尚未把纯规则的类型检查称为 HTTP 验收通过。
+2026-10-09，第一片从真实 `create_app` 与 HTTP 写 `test_life.py`：配置本地晴天到多云的渐变、一名露天人物、一名无窗室内人物和已有遮蔽长椅，固定响应先等候再独立选择移动。实际 red 在模板入场处出现：当时生产模板拒绝 `life` 与天气声明，保留了严格能力边界；没有把纯规则的类型检查称为 HTTP 验收通过。
 
 初始生产分工是新 `life_types.py`、`life.py` 与公开 HTTP 测试；中央模板、库存、会话、认知和事实提交由核心接线。`life_types.py` 只依赖 `choice.values`，不 import `models`；`life.py` 可读取 `EventState`，不依赖 `world`、会话、存储或模型调用。各规则返回 `LifeDelta`，由唯一会话提交者应用公共 `values.FactProposal` 并创建知情记忆。事实始终给出实际 `time_ms` 与明确 `listener_ids`，室内无窗人物不作为天空见证人。
 
@@ -199,6 +199,8 @@ life.public_view(state) -> LifePublicView
 
 玩家投影为 `LifePublicView{weather,transition,shelters,rest_actions,season,plants,care_actions}`，不包含人物的私有知情缓存。NPC 只得到自己的 `LifeChoiceView`；封闭无窗时当前天气为 null，有窗可见云雨但不获得外部温暖度，植物只给本人已观察的外观/证据，不给土壤数字。休息与照料只在共用分配器实际授位且物理位置、意图用途、容量、资源均合法后开始。
 
-公开 HTTP 验收共 8 个用例：真实天气渐变与室内隔离、最后座位两人竞争、最后一份水唯一消费、按真实时间浇灌与远人知识隔离、天气开始前/后取消两个边界、FIFO 三秒租期恢复与原申请授位、裁判屏障/暂停/关闭/离线重开继续照料。生命周期用例确认 30 秒真实照料后土壤为 38，60 秒裁判等待和暂停/离线均不累积需要或浇灌；恢复剩余 30 秒后土壤为 56。全程只消费一份水、工具不消耗，旧开始与消耗事实不改写。这些具体数值来自明确测试模板的游戏速率。
+收尾 Standards 审查指出，最初直接注入 `AIProviders(models,models,"fixture")` 只验证公开程序路径，没有经过实际 SDK 适配器，与上述外部边界承诺不符。现在所有生活用例均经过真实 Jev SDK/LLM HTTP 适配器；FIFO 复用的 `SocialModels.providers()` 也使用相同边界。保留原选择和 completion 策略，实际 LLM 负责输出 schema 校验与结果解析；裁判门控位于 mock HTTP 响应处。未安排的角色返回固定 503，配置 `max_attempts=1` 防止隐式重试，模式标签仍为 `fixture`。测试额度与上下文上限是离线配置，不声称测量了供应商容量。
+
+迁移后先复验天气 tracer（1 passed），再定向运行整个 `test_life.py`（8 passed），不运行全仓测试或真实网络。公开 HTTP 验收共 8 个用例：真实天气渐变与室内隔离、最后座位两人竞争、最后一份水唯一消费、按真实时间浇灌与远人知识隔离、天气开始前/后取消两个边界、FIFO 三秒租期恢复与原申请授位、裁判屏障/暂停/关闭/离线重开继续照料。生命周期用例确认 30 秒真实照料后土壤为 38，60 秒裁判等待和暂停/离线均不累积需要或浇灌；恢复剩余 30 秒后土壤为 56。全程只消费一份水、工具不消耗，旧开始与消耗事实不改写。这些具体数值来自明确测试模板的游戏速率。
 
 默认目录保留原 4 authored 普通主题与 1 个可选 AI 候选，再添加 `life-garden`（3 人）、`social-courtyard`（3 人）、`social-reading-room`（6 人）、`narrow-path-tea`（2 人）。新增 14 人各有独立来源记忆、目标与方向关系；事件入场命名空间保持身份/记忆隔离。社会样本复用同一机制，窄路茶歇以容量 1 的真实通路提供工单 18 已实现能力的普通入口。目录公开入场与重开回归共 10 个用例，不改变原 33 名 authored NPC 的位置或内容。

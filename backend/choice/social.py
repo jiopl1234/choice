@@ -529,7 +529,11 @@ class SocialSystem:
         )
         occupancies: list[OccupancyPatch] = []
         intents: list[PhysicalIntentPatch] = []
-        for advance in (self._advance_commitments, self._advance_discussions, self._advance_seats):
+        for advance in (
+            lambda candidate: self._advance_commitments(candidate, facts),
+            self._advance_discussions,
+            self._advance_seats,
+        ):
             candidate = event.model_copy(update={"social": changed})
             delta = advance(candidate)
             if delta is not None:
@@ -623,11 +627,11 @@ class SocialSystem:
                         f"连续停留{profile.required_stay_ms / 1000:g}秒",
                         invitation.id,
                     )
-        for commitment in state.commitments:
-            if commitment.promisor_id != npc_id or commitment.status not in {
-                "promised",
-                "performing",
-            }:
+        for record in state.commitments:
+            if record.promisor_id != npc_id:
+                continue
+            commitment = self._perceived_commitment(event, record)
+            if commitment is None:
                 continue
             observations.append({**commitment.model_dump(), "kind": "own_commitment"})
             action(
@@ -797,6 +801,54 @@ class SocialSystem:
         return SocialChoiceView(observations=observations, actions=actions)
 
     @staticmethod
+    def _perceived_commitment(
+        event: "EventState",
+        commitment: CommitmentState,
+    ) -> CommitmentState | None:
+        """Project a person's own promise only from material they actually know."""
+        evidence = [
+            identity
+            for identity in commitment.evidence_ids
+            if known(event, commitment.promisor_id, identity)
+        ]
+        if commitment.status not in {"promised", "performing"}:
+            terminal_known = any(
+                fact.id in evidence
+                and fact.kind
+                in {
+                    "commitment_fulfilled",
+                    "commitment_withdrawn",
+                    "commitment_interrupted",
+                    "commitment_unfulfilled",
+                }
+                for fact in event.facts
+            )
+            cancellation_known = any(
+                notice.subject_id == commitment.invitation_id
+                and notice.kind == "cancellation"
+                and known(event, commitment.promisor_id, notice.published_fact_id)
+                for notice in event.social.notices
+            )
+            if (
+                terminal_known
+                or cancellation_known
+                or event.simulation_time_ms >= commitment.deadline_at_ms
+            ):
+                return None
+            return updated(
+                commitment,
+                status="performing" if commitment.performing_since_ms is not None else "promised",
+                ended_at_ms=None,
+                reason="",
+                last_progress_at_ms=max(
+                    [commitment.promised_at_ms]
+                    + [fact.simulation_time_ms for fact in event.facts if fact.id in evidence]
+                ),
+                evidence_ids=evidence,
+            )
+        return updated(commitment, evidence_ids=evidence)
+
+    @staticmethod
     def _using(event: "EventState", npc_id: str, resource_id: str) -> bool:
         npc = next(item for item in event.npcs if item.id == npc_id)
         prop = next((item for item in event.props if item.id == resource_id), None)
@@ -902,6 +954,9 @@ class SocialSystem:
             return SocialDelta(state=state)
         if kind == "withdraw_commitment":
             commitment = next(item for item in state.commitments if item.id == target)
+            perceived = self._perceived_commitment(event, commitment)
+            if perceived is None:
+                raise ValueError("本人没有尚未结束的已知承诺。")
             fact = proposal(
                 event,
                 kind="commitment_withdrawn",
@@ -911,7 +966,7 @@ class SocialSystem:
                 x=npc.x,
                 y=npc.y,
                 actor_ids=[npc_id],
-                evidence_ids=commitment.evidence_ids,
+                evidence_ids=perceived.evidence_ids,
             )
             delta = (
                 self.release_seat(event, npc_id, commitment.facility_id)
@@ -930,6 +985,8 @@ class SocialSystem:
                             reason="本人自主撤回。",
                             evidence_ids=[*item.evidence_ids, fact.id],
                         )
+                        if item.id == target and item.status in {"promised", "performing"}
+                        else updated(item, evidence_ids=[*item.evidence_ids, fact.id])
                         if item.id == target
                         else item
                         for item in delta.state.commitments
@@ -1580,7 +1637,52 @@ class SocialSystem:
         changed = updated(state, discussions=discussions, boards=boards)
         return None if changed == state and not facts else SocialDelta(state=changed, facts=facts)
 
-    def _advance_commitments(self, event: "EventState") -> SocialDelta | None:
+    def _stay_interval(
+        self,
+        event: "EventState",
+        commitment: CommitmentState,
+    ) -> tuple[int, int, bool] | None:
+        """Include a just-ended physical claim before its final interval is credited."""
+        npc = next(item for item in event.npcs if item.id == commitment.promisor_id)
+        claims = [
+            claim
+            for claim in event.social.seat_claims
+            if claim.npc_id == npc.id
+            and claim.resource_id == commitment.facility_id
+            and claim.started_at_ms is not None
+        ]
+        if self._using(event, npc.id, commitment.facility_id) and npc.intent is not None:
+            current = next((claim for claim in claims if claim.status == "using"), None)
+            end = min(
+                event.simulation_time_ms,
+                current.expires_at_ms
+                if current is not None and current.expires_at_ms is not None
+                else event.simulation_time_ms,
+            )
+            return (
+                npc.intent.started_at_ms,
+                end,
+                end < event.simulation_time_ms
+                or bool(current is not None and current.expires_at_ms == event.simulation_time_ms),
+            )
+        ended = [
+            claim
+            for claim in claims
+            if claim.ended_at_ms is not None
+            and claim.ended_at_ms > commitment.last_progress_at_ms
+            and claim.ended_at_ms >= commitment.starts_at_ms
+        ]
+        if not ended:
+            return None
+        claim = max(ended, key=lambda item: item.ended_at_ms or 0)
+        assert claim.started_at_ms is not None and claim.ended_at_ms is not None
+        return claim.started_at_ms, claim.ended_at_ms, True
+
+    def _advance_commitments(
+        self,
+        event: "EventState",
+        pending_facts: Sequence[FactProposal] = (),
+    ) -> SocialDelta | None:
         state, now = event.social, event.simulation_time_ms
         commitments = list(state.commitments)
         invitations = [
@@ -1623,71 +1725,103 @@ class SocialSystem:
             )
             item = commitment
             ended_at = now
-            if commitment.status == "performing" and not using:
-                status, reason = "interrupted", "实际占位已结束或人物改变了活动。"
-            else:
-                if using and npc.intent is not None:
-                    claim = next(
-                        (
-                            row
-                            for row in state.seat_claims
-                            if row.npc_id == npc.id
-                            and row.resource_id == prop.id
-                            and row.status == "using"
-                        ),
-                        None,
-                    )
-                    end = min(
-                        now,
-                        commitment.deadline_at_ms,
-                        claim.expires_at_ms if claim and claim.expires_at_ms is not None else now,
-                        cancelled_at if cancelled_at is not None else now,
-                    )
-                    start = max(
-                        commitment.last_progress_at_ms,
-                        commitment.starts_at_ms,
-                        npc.intent.started_at_ms,
-                    )
-                    elapsed = max(0, end - start)
-                    evidence = [
-                        row.id
-                        for row in event.facts
-                        if row.kind
-                        in {"activity", "seat_requested", "seat_granted", "rest_started"}
-                        and npc.id in row.npc_ids
-                        and row.simulation_time_ms >= npc.intent.started_at_ms
-                        and row.simulation_time_ms <= end
-                    ]
-                    if end >= commitment.starts_at_ms and evidence:
-                        item = updated(
-                            item,
-                            status="performing",
-                            performing_since_ms=commitment.performing_since_ms
-                            if commitment.performing_since_ms is not None
-                            else max(commitment.starts_at_ms, npc.intent.started_at_ms),
-                            progress_ms=min(
-                                commitment.required_stay_ms, commitment.progress_ms + elapsed
-                            ),
-                            last_progress_at_ms=now,
-                            evidence_ids=list(dict.fromkeys([*commitment.evidence_ids, *evidence])),
-                        )
-                if item.progress_ms >= item.required_stay_ms:
-                    status, reason = "fulfilled", "约定窗口内的连续真实占位达到承诺时长。"
-                    ended_at = start + max(0, commitment.required_stay_ms - commitment.progress_ms)
-                elif cancelled_at is not None:
-                    status, reason = "interrupted", "来源的撤回公告已实际送达，未来机会取消。"
-                    ended_at = cancelled_at
+            start = commitment.last_progress_at_ms
+            interval = self._stay_interval(event, commitment)
+            physical_end = None
+            cancelled_by_notice = False
+            if interval is not None:
+                began, actual_end, ended = interval
+                physical_end = actual_end if ended else None
+                end = min(
+                    actual_end,
+                    commitment.deadline_at_ms,
+                    cancelled_at if cancelled_at is not None else now,
+                )
+                start = max(commitment.last_progress_at_ms, commitment.starts_at_ms, began)
+                elapsed = max(0, end - start)
+                evidence = [
+                    row.id
+                    for row in event.facts
+                    if row.kind in {"activity", "seat_requested", "seat_granted", "rest_started"}
+                    and npc.id in row.npc_ids
+                    and began <= row.simulation_time_ms <= end
+                ]
+                if end >= commitment.starts_at_ms and evidence:
                     item = updated(
                         item,
-                        evidence_ids=list(
-                            dict.fromkeys([*item.evidence_ids, *invitation.evidence_ids])
+                        status="performing",
+                        performing_since_ms=commitment.performing_since_ms
+                        if commitment.performing_since_ms is not None
+                        else max(commitment.starts_at_ms, began),
+                        progress_ms=min(
+                            commitment.required_stay_ms, commitment.progress_ms + elapsed
                         ),
+                        last_progress_at_ms=now,
+                        evidence_ids=list(dict.fromkeys([*commitment.evidence_ids, *evidence])),
                     )
-                elif now >= item.deadline_at_ms:
-                    status, reason = "unfulfilled", "活动窗口结束，实际连续停留尚未达到承诺时长。"
+            if item.progress_ms >= item.required_stay_ms:
+                status, reason = "fulfilled", "约定窗口内的连续真实占位达到承诺时长。"
+                ended_at = start + max(0, commitment.required_stay_ms - commitment.progress_ms)
+            elif physical_end is not None or (commitment.status == "performing" and not using):
+                status, reason = "interrupted", "实际占位已结束或人物改变了活动。"
+                ended_at = physical_end if physical_end is not None else now
+            elif cancelled_at is not None:
+                cancelled_by_notice = True
+                status, reason = "interrupted", "来源的撤回公告已实际送达，未来机会取消。"
+                ended_at = cancelled_at
+                item = updated(
+                    item,
+                    evidence_ids=list(
+                        dict.fromkeys([*item.evidence_ids, *invitation.evidence_ids])
+                    ),
+                )
+            elif now >= item.deadline_at_ms:
+                status, reason = "unfulfilled", "活动窗口结束，实际连续停留尚未达到承诺时长。"
+            else:
+                commitments[index] = updated(item, last_progress_at_ms=now)
+                continue
+            source, x, y = npc.id, npc.x, npc.y
+            listeners = [npc.id] if ended_at != now else None
+            if cancelled_by_notice:
+                source, x, y = invitation.source_id, prop.x, prop.y
+                notice = (
+                    min(cancellations, key=lambda row: row.published_at_ms or 0)
+                    if cancellations
+                    else None
+                )
+                proposed = next(
+                    (
+                        fact
+                        for fact in pending_facts
+                        if notice is not None and fact.id == notice.published_fact_id
+                    ),
+                    None,
+                )
+                recorded = next(
+                    (
+                        fact
+                        for fact in event.facts
+                        if notice is not None and fact.id == notice.published_fact_id
+                    ),
+                    None,
+                )
+                if proposed is not None and proposed.listener_ids is not None:
+                    actual_witnesses = proposed.listener_ids
+                elif proposed is not None and proposed.time_ms == now:
+                    actual_witnesses = [
+                        person.id
+                        for person in event.npcs
+                        if hypot(person.x - prop.x, person.y - prop.y) <= 250
+                    ]
+                elif recorded is not None:
+                    actual_witnesses = recorded.witnesses
                 else:
-                    commitments[index] = updated(item, last_progress_at_ms=now)
-                    continue
+                    actual_witnesses = []
+                listeners = [
+                    identity
+                    for identity in actual_witnesses
+                    if known(event, identity, commitment.evidence_ids[0])
+                ]
             fact = proposal(
                 event,
                 kind=f"commitment_{status}",
@@ -1700,13 +1834,13 @@ class SocialSystem:
                     else "在期限内未完成"
                 )
                 + f"：{reason} 已发生的承诺和{item.progress_ms / 1000:g}秒停留保留。",
-                source=npc.id,
-                x=npc.x,
-                y=npc.y,
+                source=source,
+                x=x,
+                y=y,
                 actor_ids=[npc.id],
                 evidence_ids=item.evidence_ids,
                 at_ms=ended_at,
-                listener_ids=[npc.id] if ended_at != now else None,
+                listener_ids=listeners,
             )
             commitments[index] = updated(
                 item,

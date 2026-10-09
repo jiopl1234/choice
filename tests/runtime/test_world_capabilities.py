@@ -1,12 +1,9 @@
 """Combined mechanisms are observed through the public session authority."""
 
-from collections.abc import Mapping
+import json
 from pathlib import Path
-from typing import Any
 
 import httpx
-from choice.ai import AIProviders, ScriptedLLMProvider
-from choice.ai.types import ModelResult, State
 from choice.app import create_app
 from fastapi.testclient import TestClient
 from test_life import AUTH, TOKEN, LifeModels, ManualClock, wait_snapshot, weather_scene
@@ -23,12 +20,13 @@ from test_social import (
 
 
 class DeliveryAndWeather(LifeModels):
-    async def complete(
-        self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
-    ) -> ModelResult[dict[str, Any]]:
+    async def completion(self, request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        role = json.loads(body["messages"][0]["content"])["role"]
         if role != "administrator":
-            return await super().complete(role, state, instructions, schema)
-        assert isinstance(state, Mapping)
+            return await super().completion(request)
+        state = json.loads(body["messages"][1]["content"])
+        assert body["response_format"]["json_schema"]["strict"] is True
         identity = state["request"]["event_id"]
         payload = {
             "status": "accepted",
@@ -49,7 +47,19 @@ class DeliveryAndWeather(LifeModels):
                 },
             ],
         }
-        return await ScriptedLLMProvider([payload]).complete(role, state, instructions, schema)
+        return httpx.Response(
+            200,
+            json={
+                "model": "mixed-completion",
+                "usage": {"total_tokens": 30},
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {"content": json.dumps(payload, ensure_ascii=False)},
+                    }
+                ],
+            },
+        )
 
 
 async def test_mixed_plan_completes_only_after_every_real_step_has_finished(tmp_path: Path) -> None:
@@ -59,7 +69,7 @@ async def test_mixed_plan_completes_only_after_every_real_step_has_finished(tmp_
         session_token=TOKEN,
         template_path=weather_scene(tmp_path),
         clock=clock,
-        providers=AIProviders(models, models, "fixture"),
+        providers=models.providers(),
         tick_interval_seconds=0.005,
         heartbeat_timeout_seconds=3600,
     )

@@ -9,9 +9,10 @@ from time import perf_counter
 from typing import Any
 
 import httpx
+import httpx2
 import pytest
-from choice.ai import AIProviders, ScriptedLLMProvider
-from choice.ai.types import FailureCode, ModelFailure, ModelResult, State
+from choice.ai import AIProviders, JevDecisionProvider, LLMProvider, ProviderConfig
+from choice.ai.types import State
 from choice.app import create_app
 from choice.templates import load_templates
 from fastapi.testclient import TestClient
@@ -194,11 +195,13 @@ def garden_scene(tmp_path: Path, *, water: int = 2, tools: int = 1) -> Path:
 
 
 class LifeModels:
+    """Deterministic policies delivered through the real providers' HTTP boundaries."""
+
     def __init__(self) -> None:
         self.decisions: list[dict[str, Any]] = []
         self.move_outside = False
 
-    async def choose(self, state: State, question: str, options: Sequence[str]) -> ModelResult[str]:
+    async def choose(self, state: State, question: str, options: Sequence[str]) -> str:
         assert isinstance(state, Mapping)
         self.decisions.append(copy.deepcopy(dict(state)))
         assert question.strip()
@@ -207,12 +210,37 @@ class LifeModels:
         if self.move_outside and str(state["npc_id"]).endswith(":lin") and destination in options:
             choice = destination
         assert choice in options
-        return ModelResult(choice, "explicit-life-fixture", "life-decision-fixture")
+        return choice
 
-    async def complete(
-        self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
-    ) -> ModelResult[dict[str, Any]]:
+    async def decision(self, request: httpx2.Request) -> httpx2.Response:
+        body = json.loads(request.content)
+        state = body["state"]
+        question = body["questions"]["decision"]
+        options = list(question["criteria"])
+        choice = await self.choose(state, question["instructions"], options)
+        assert choice in options
+        return httpx2.Response(
+            200,
+            json={
+                "model": "life-decision",
+                "usage": {"input_tokens": 10, "output_tokens": 1},
+                "answers": {
+                    "decision": {
+                        "type": "choice",
+                        "choice": choice,
+                        "confidence": 1.0,
+                        "probabilities": {item: float(item == choice) for item in options},
+                    }
+                },
+            },
+        )
+
+    async def completion(self, request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        role = json.loads(body["messages"][0]["content"])["role"]
+        state = json.loads(body["messages"][1]["content"])
         assert isinstance(state, Mapping)
+        assert body["response_format"]["json_schema"]["strict"] is True
         payload: dict[str, Any]
         if role == "administrator":
             identity = state["request"]["event_id"]
@@ -236,16 +264,50 @@ class LifeModels:
                 "covered_npc_ids": state["scoring_npc_ids"],
             }
         else:
-            return ModelResult(
-                None,
-                "explicit-life-fixture",
-                "unused-life-role",
-                failure=ModelFailure(FailureCode.UNCONFIGURED, "未安排其他模型角色响应。"),
+            return httpx.Response(
+                503,
+                json={"error": {"message": "未安排其他模型角色响应。"}},
             )
-        return await ScriptedLLMProvider([payload]).complete(role, state, instructions, schema)
+        return httpx.Response(
+            200,
+            json={
+                "model": "life-completion",
+                "usage": {"prompt_tokens": 20, "completion_tokens": 10, "total_tokens": 30},
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {"content": json.dumps(payload, ensure_ascii=False)},
+                    }
+                ],
+            },
+        )
 
-    async def aclose(self) -> None:
-        pass
+    def providers(self) -> AIProviders:
+        return AIProviders(
+            JevDecisionProvider(
+                ProviderConfig(
+                    "offline-key",
+                    "https://life.invalid/v1",
+                    "life-decision",
+                    max_attempts=1,
+                    max_tokens_per_window=2_000_000,
+                    max_context_bytes=256_000,
+                ),
+                transport=httpx2.MockTransport(self.decision),
+            ),
+            LLMProvider(
+                ProviderConfig(
+                    "offline-key",
+                    "https://life.invalid/v1",
+                    "life-completion",
+                    max_attempts=1,
+                    max_tokens_per_window=2_000_000,
+                    max_context_bytes=256_000,
+                ),
+                transport=httpx.MockTransport(self.completion),
+            ),
+            "fixture",
+        )
 
 
 class RestModels(LifeModels):
@@ -253,7 +315,7 @@ class RestModels(LifeModels):
         super().__init__()
         self.requested: set[str] = set()
 
-    async def choose(self, state: State, question: str, options: Sequence[str]) -> ModelResult[str]:
+    async def choose(self, state: State, question: str, options: Sequence[str]) -> str:
         assert isinstance(state, Mapping)
         self.decisions.append(copy.deepcopy(dict(state)))
         assert question.strip()
@@ -266,7 +328,7 @@ class RestModels(LifeModels):
         elif request_rest is not None and npc_id not in self.requested:
             self.requested.add(npc_id)
             choice = request_rest
-        return ModelResult(choice, "explicit-life-fixture", "rest-decision-fixture")
+        return choice
 
 
 class DrinkModels(LifeModels):
@@ -275,11 +337,11 @@ class DrinkModels(LifeModels):
         state: State,
         question: str,
         options: Sequence[str],
-    ) -> ModelResult[str]:
+    ) -> str:
         assert isinstance(state, Mapping) and question.strip()
         self.decisions.append(copy.deepcopy(dict(state)))
         choice = next((code for code in options if code.startswith("drink_water:")), "wait")
-        return ModelResult(choice, "explicit-life-fixture", "drink-decision-fixture")
+        return choice
 
 
 class GardenModels(LifeModels):
@@ -293,7 +355,7 @@ class GardenModels(LifeModels):
         state: State,
         question: str,
         options: Sequence[str],
-    ) -> ModelResult[str]:
+    ) -> str:
         assert isinstance(state, Mapping) and question.strip()
         self.decisions.append(copy.deepcopy(dict(state)))
         choice = "wait"
@@ -306,7 +368,7 @@ class GardenModels(LifeModels):
                 self.requested = True
                 choice = request
         assert choice in options
-        return ModelResult(choice, "explicit-life-fixture", "garden-decision-fixture")
+        return choice
 
 
 class GatedGardenModels(GardenModels):
@@ -316,17 +378,13 @@ class GatedGardenModels(GardenModels):
         self.judge_started = asyncio.Event()
         self.release_judge = asyncio.Event()
 
-    async def complete(
-        self,
-        role: str,
-        state: State,
-        instructions: str,
-        schema: Mapping[str, Any],
-    ) -> ModelResult[dict[str, Any]]:
+    async def completion(self, request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        role = json.loads(body["messages"][0]["content"])["role"]
         if role == "goodwill_judge" and self.block_judge:
             self.judge_started.set()
             await self.release_judge.wait()
-        return await super().complete(role, state, instructions, schema)
+        return await super().completion(request)
 
 
 async def wait_snapshot(
@@ -354,7 +412,7 @@ async def test_weather_changes_gradually_and_only_visible_npcs_choose_a_shelter(
         session_token=TOKEN,
         template_path=weather_scene(tmp_path),
         clock=clock,
-        providers=AIProviders(models, models, "fixture"),
+        providers=models.providers(),
         tick_interval_seconds=0.005,
         heartbeat_timeout_seconds=3600,
     )
@@ -432,7 +490,7 @@ async def test_rest_recovers_only_one_actual_occupant_and_private_needs_follow_e
         session_token=TOKEN,
         template_path=needs_scene(tmp_path),
         clock=clock,
-        providers=AIProviders(models, models, "fixture"),
+        providers=models.providers(),
         tick_interval_seconds=0.005,
         heartbeat_timeout_seconds=3600,
     )
@@ -531,7 +589,7 @@ async def test_watering_and_needs_hold_during_judge_pause_and_offline_reopen(
         session_token=TOKEN,
         template_path=path,
         clock=clock,
-        providers=AIProviders(models, models, "fixture"),
+        providers=models.providers(),
         tick_interval_seconds=0.005,
         heartbeat_timeout_seconds=7200,
     )
@@ -609,7 +667,7 @@ async def test_watering_and_needs_hold_during_judge_pause_and_offline_reopen(
         session_token=TOKEN,
         template_path=path,
         clock=clock,
-        providers=AIProviders(reopened_models, reopened_models, "fixture"),
+        providers=reopened_models.providers(),
         tick_interval_seconds=0.005,
         heartbeat_timeout_seconds=7200,
     )
@@ -832,7 +890,7 @@ async def test_cancel_weather_stops_only_a_process_that_has_not_started(
         session_token=TOKEN,
         template_path=weather_scene(tmp_path),
         clock=clock,
-        providers=AIProviders(models, models, "fixture"),
+        providers=models.providers(),
         tick_interval_seconds=0.005,
         heartbeat_timeout_seconds=3600,
     )
@@ -912,7 +970,7 @@ async def test_two_npcs_can_consume_the_last_water_only_once_from_the_shared_inv
         session_token=TOKEN,
         template_path=drinks_scene(tmp_path),
         clock=clock,
-        providers=AIProviders(models, models, "fixture"),
+        providers=models.providers(),
         tick_interval_seconds=0.005,
         heartbeat_timeout_seconds=3600,
     )
@@ -957,7 +1015,7 @@ async def test_actual_watering_changes_soil_gradually_and_distant_npc_has_no_pla
         session_token=TOKEN,
         template_path=garden_scene(tmp_path),
         clock=clock,
-        providers=AIProviders(models, models, "fixture"),
+        providers=models.providers(),
         tick_interval_seconds=0.005,
         heartbeat_timeout_seconds=3600,
     )
