@@ -2,7 +2,9 @@
 
 2026-10-09. Tests exercise the public choose/complete calls through the official
 TypeSafe SDK's httpx2.MockTransport or the LLM adapter's httpx.MockTransport.
-The autouse socket/DNS guard prevents accidental external network requests.
+The shared tests/conftest.py autouse guard prevents accidental external requests
+at socket/DNS and urllib/httpx/httpx2 URL boundaries, including through a local
+proxy. It defaults CHOICE_AI_MODE to unconfigured for every test.
 
 The implementation used red/green slices for the wire request, unknown choices,
 safe HTTP failures/retry ownership, strict output validation, missing/partial
@@ -37,9 +39,16 @@ Jev's base URL is the API root (SDK appends /v1/systemone). The LLM's base URL
 includes its API prefix, conventionally /v1; the adapter appends chat/completions.
 It requires OpenAI-compatible strict json_schema response_format support.
 
-Completion schemas use JSON Schema 2020-12 with an object root, required object
-properties, additionalProperties=false and local JSON pointer refs. No remote
-schema resolution is allowed. Requests snapshot their supplied state/schema;
+Completion schemas use a JSON Schema 2020-12 subset with an object root, required
+object properties, additionalProperties=false and root-local JSON pointer refs.
+Only actual schema nodes are valid reference targets; annotations, enum/const
+values and ordinary strings cannot become schemas through a ref. Scope/dialect
+changes and dynamic references ($id, $dynamicRef, anchors, nested $schema and
+other unsupported keywords) are rejected before the provider request. Live and
+fixture validation share an explicit empty referencing.Registry whose default
+retriever refuses resources outside the in-memory root. Resolution failures are
+reported as safe structured failures. No remote schema resolution is allowed.
+Requests snapshot their supplied state/schema;
 there is no conversation history shared between calls. The session remains
 responsible for NPC knowledge views and for checking event epochs before commit.
 
@@ -67,3 +76,27 @@ Codebase-memory search/trace/snippet used the indexed project
 C-Users-Chinese-choice. Coverage checks reported metadata_changed after edits;
 the current source was therefore read directly instead of treating graph output
 as a freshness guarantee. No .codegraph directory was present in this segment.
+
+## Standards review correction
+
+The first implementation checked only $ref and traversed arbitrary dictionaries.
+Four new public complete+MockTransport tests first failed for a remote $dynamicRef,
+a nested $id changing the local-ref scope, a pointer to plain text and a pointer
+to an annotation dictionary. All four now reject the schema before any model
+request or urllib retrieval. Positive cases preserve $defs, nested root references,
+JSON pointer escaping, annotation data and reserved words used as property names.
+Scripted completions share the same restrictions and validation registry.
+
+The test network guard moved from tests/providers/conftest.py to tests/conftest.py;
+loopback and localhost remain available for Windows asyncio and local service
+tests. Default test mode is unconfigured, even when the user's process environment
+contains live settings. Explicit mapping configuration/MockTransport tests remain
+available; real model evaluation must run separately from pytest.
+
+Review correction verification: all 64 provider tests passed; the focused
+schema/config/network guard files passed 22 tests after final formatting.
+tests/runtime/test_session.py passed 16 tests and
+tests/launcher/test_live_service.py passed 2 local-service tests with the shared
+fixture. mypy passed 9 AI source files; ruff check and format-check passed the
+17 scoped Python files. The full project suite was deliberately left for the
+end of implementation as required by the parent workflow.

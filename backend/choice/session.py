@@ -206,7 +206,7 @@ class GameSession:
                 for npc in event.npcs
             ]
         return EventSnapshot(
-            **event.model_dump(exclude={"schema_version", "width", "height", "npcs"}),
+            **event.model_dump(exclude={"schema_version", "npcs"}),
             npcs=npcs,
             paused=self.paused,
             session_revision=self.state.revision,

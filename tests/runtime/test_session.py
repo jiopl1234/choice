@@ -573,5 +573,7 @@ def test_template_preflight_rejects_ids_that_cannot_fit_real_event_identity(tmp_
     configured.write_text(json.dumps(catalog, ensure_ascii=False), encoding="utf-8")
     with pytest.raises(ValueError, match="模板无效"):
         create_app(
-            db_path=tmp_path / "world.sqlite3", session_token=TOKEN, template_path=configured,
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            template_path=configured,
         )

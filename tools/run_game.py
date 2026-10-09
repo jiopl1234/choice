@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import json
 import os
 import secrets
 import shutil
@@ -47,9 +48,24 @@ def client_environment(base_url: str, token: str) -> dict[str, str]:
     # An allowlist also keeps unrelated API credentials inherited from the shell
     # out of the game process. Godot only needs ordinary operating-system context.
     allowed = {
-        "SYSTEMROOT", "WINDIR", "SYSTEMDRIVE", "COMSPEC", "PATH", "PATHEXT",
-        "USERPROFILE", "USERNAME", "APPDATA", "LOCALAPPDATA", "TEMP", "TMP",
-        "HOME", "DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR", "LANG", "LC_ALL",
+        "SYSTEMROOT",
+        "WINDIR",
+        "SYSTEMDRIVE",
+        "COMSPEC",
+        "PATH",
+        "PATHEXT",
+        "USERPROFILE",
+        "USERNAME",
+        "APPDATA",
+        "LOCALAPPDATA",
+        "TEMP",
+        "TMP",
+        "HOME",
+        "DISPLAY",
+        "WAYLAND_DISPLAY",
+        "XDG_RUNTIME_DIR",
+        "LANG",
+        "LC_ALL",
     }
     result = {key: value for key, value in os.environ.items() if key.upper() in allowed}
     result.update(CHOICE_API_URL=base_url, CHOICE_SESSION_TOKEN=token)
@@ -81,7 +97,10 @@ def terminate_owned_process(process: subprocess.Popen[Any]) -> None:
         # Scope termination to this live Popen process and its own descendants.
         subprocess.run(
             ["taskkill", "/PID", str(process.pid), "/T", "/F"],
-            capture_output=True, timeout=10, check=False, creationflags=NO_WINDOW,
+            capture_output=True,
+            timeout=10,
+            check=False,
+            creationflags=NO_WINDOW,
         )
     else:
         process.terminate()
@@ -129,7 +148,36 @@ def stop_backend(process: subprocess.Popen[Any], client: Any) -> None:
         terminate_owned_process(process)
 
 
-def launch(godot: Path, *, smoke: bool, port: int | None, capture: Path | None = None) -> int:
+def scene_check_catalog(directory: Path, variant: str) -> Path:
+    """Author ordinary configurations through the same template input as players."""
+    source = ROOT / "backend" / "choice" / "data" / "ordinary_day.json"
+    seed = json.loads(source.read_text(encoding="utf-8"))["events"][0]
+    sides = [1.0, 10000.0] if variant == "tiny" else [10000.0, 1.0]
+    events = []
+    for index, side in enumerate(sides):
+        scene = json.loads(json.dumps(seed))
+        scene["template_id"] = f"scene-check-{variant}-{index}"
+        scene["title"] = "庭院 · 场景范围验证 " + str(index + 1)
+        scene["region"] = "社区庭院全景" if side > 1 else "小型共享空间"
+        scene["width"] = scene["height"] = side
+        for actor in scene["npcs"] + scene["props"]:
+            actor["x"] = actor["x"] / seed["width"] * side
+            actor["y"] = actor["y"] / seed["height"] * side
+        scene["npcs"][0]["x"] = side
+        events.append(scene)
+    path = directory / "scene-check.json"
+    path.write_text(json.dumps({"events": events}, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def launch(
+    godot: Path,
+    *,
+    smoke: bool,
+    port: int | None,
+    capture: Path | None = None,
+    scene_check: str | None = None,
+) -> int:
     import httpx
 
     token = secrets.token_urlsafe(32)
@@ -147,6 +195,10 @@ def launch(godot: Path, *, smoke: bool, port: int | None, capture: Path | None =
         if smoke:
             environment["CHOICE_DB_PATH"] = str(Path(str(temporary)) / "smoke.sqlite3")
             environment["CHOICE_AI_MODE"] = "unconfigured"
+            if scene_check is not None:
+                environment["CHOICE_TEMPLATE_PATH"] = str(
+                    scene_check_catalog(Path(str(temporary)), scene_check)
+                )
             # A smoke test must never spend money even when the user's .env is live.
             for key in tuple(environment):
                 if key.startswith(("CHOICE_JEV_", "CHOICE_LLM_")):
@@ -158,17 +210,22 @@ def launch(godot: Path, *, smoke: bool, port: int | None, capture: Path | None =
         logs.mkdir(parents=True, exist_ok=True)
         log_path = logs / "backend.log"
         game_log_path = logs / "godot.log"
-        with log_path.open("w", encoding="utf-8") as log, game_log_path.open(
-            "w", encoding="utf-8"
-        ) as game_log, httpx.Client(
-            base_url=base_url,
-            headers={"Authorization": f"Bearer {token}"},
-            timeout=2,
-            trust_env=False,
-        ) as client:
+        with (
+            log_path.open("w", encoding="utf-8") as log,
+            game_log_path.open("w", encoding="utf-8") as game_log,
+            httpx.Client(
+                base_url=base_url,
+                headers={"Authorization": f"Bearer {token}"},
+                timeout=2,
+                trust_env=False,
+            ) as client,
+        ):
             backend = subprocess.Popen(
                 [sys.executable, "-m", "choice"],
-                cwd=ROOT, env=environment, stdout=log, stderr=subprocess.STDOUT,
+                cwd=ROOT,
+                env=environment,
+                stdout=log,
+                stderr=subprocess.STDOUT,
                 creationflags=NO_WINDOW,
             )
             game: subprocess.Popen[Any] | None = None
@@ -185,8 +242,11 @@ def launch(godot: Path, *, smoke: bool, port: int | None, capture: Path | None =
                 if capture is not None:
                     game_environment["CHOICE_CAPTURE_PATH"] = str(capture.resolve())
                 game = subprocess.Popen(
-                    command, cwd=ROOT, env=game_environment,
-                    stdout=game_log, stderr=subprocess.STDOUT,
+                    command,
+                    cwd=ROOT,
+                    env=game_environment,
+                    stdout=game_log,
+                    stderr=subprocess.STDOUT,
                     creationflags=NO_WINDOW if smoke else 0,
                 )
                 label = "Rendered UI check" if capture is not None else "Headless UI check"
@@ -230,8 +290,14 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="Check prerequisites without starting")
     parser.add_argument("--smoke", action="store_true", help="Headless check with a temporary save")
     parser.add_argument(
-        "--capture", type=Path,
+        "--capture",
+        type=Path,
         help="Run the UI smoke in a rendered window and save a viewport PNG",
+    )
+    parser.add_argument(
+        "--scene-check",
+        choices=("wide", "tiny"),
+        help="Use two temporary region configurations during --smoke or --capture",
     )
     parser.add_argument("--port", type=int, help="Local service port (default: an available port)")
     args = parser.parse_args()
@@ -244,7 +310,8 @@ def main() -> int:
         print("Godot executable not found. Set CHOICE_GODOT or use --godot.", file=sys.stderr)
         return 2
     missing = [
-        name for name in ("fastapi", "uvicorn", "httpx", "typesafe_sdk", "dotenv")
+        name
+        for name in ("fastapi", "uvicorn", "httpx", "typesafe_sdk", "dotenv")
         if importlib.util.find_spec(name) is None
     ]
     if missing:
@@ -253,13 +320,19 @@ def main() -> int:
         return 2
     if args.port is not None and not 1024 <= args.port <= 65535:
         parser.error("--port must be between 1024 and 65535")
+    if args.scene_check and not (args.smoke or args.capture):
+        parser.error("--scene-check requires --smoke or --capture")
     if args.check:
         version = f"{sys.version_info.major}.{sys.version_info.minor}"
         print(f"Ready: Python {version}, Godot {godot.name}")
         print("AI configuration values are not displayed. Use .env to configure providers.")
         return 0
     return launch(
-        godot, smoke=args.smoke or args.capture is not None, port=args.port, capture=args.capture,
+        godot,
+        smoke=args.smoke or args.capture is not None,
+        port=args.port,
+        capture=args.capture,
+        scene_check=args.scene_check,
     )
 
 

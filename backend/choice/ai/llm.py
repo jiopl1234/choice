@@ -5,10 +5,10 @@ from collections.abc import Mapping
 from typing import Any
 
 import httpx
-from jsonschema import Draft202012Validator, SchemaError, ValidationError
+from jsonschema import SchemaError, ValidationError
 
 from ._calls import Calls, Sleep, failed, http_failure
-from ._validation import check_schema, decode_json, snapshot_json
+from ._validation import check_schema, decode_json, snapshot_json, validate_output
 from .config import ProviderConfig
 from .types import FailureCode, ModelFailure, ModelResult, ModelUsage, State
 
@@ -161,7 +161,7 @@ class LLMProvider:
             if not isinstance(payload, dict):
                 raise ValueError("Expected an object.")
             payload = snapshot_json(payload, secret=self.config.api_key, max_bytes=2_000_000)
-            Draft202012Validator(schema).validate(payload)
+            validate_output(schema, payload)
         except (ValueError, TypeError, KeyError, IndexError, ValidationError, RecursionError):
             return failed(
                 "llm",

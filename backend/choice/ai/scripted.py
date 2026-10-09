@@ -4,10 +4,10 @@ from collections import deque
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from jsonschema import Draft202012Validator, SchemaError, ValidationError
+from jsonschema import SchemaError, ValidationError
 
 from ._calls import failed
-from ._validation import check_schema, snapshot_json
+from ._validation import check_schema, snapshot_json, validate_output
 from .types import FailureCode, ModelFailure, ModelResult, State
 
 
@@ -71,7 +71,7 @@ class ScriptedLLMProvider:
             return failed("fixture", "scripted-v1", output)
         try:
             output = snapshot_json(output)
-            Draft202012Validator(schema).validate(output)
+            validate_output(schema, output)
         except (ValueError, TypeError, ValidationError, RecursionError, OverflowError):
             return failed(
                 "fixture",

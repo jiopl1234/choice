@@ -26,6 +26,9 @@ class PropData:
 var event_id: String
 var title: String
 var description: String
+var region: String
+var width: float
+var height: float
 var outcome: String
 var simulation_mode: String
 var paused: bool
@@ -46,11 +49,16 @@ var ai_status: Dictionary = {}
 var full_view: bool = false
 
 static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
-	for field in ["event_id", "title", "description", "outcome", "simulation_mode"]:
+	for field in ["event_id", "title", "description", "region", "outcome", "simulation_mode"]:
 		if not body.get(field) is String:
 			return _invalid("事件字段 %s 缺失或类型不正确" % field)
 	if str(body["event_id"]).is_empty() or str(body["event_id"]).length() > 256:
 		return _invalid("事件身份无效")
+	for field in ["width", "height"]:
+		if not _number(body.get(field)) or float(body[field]) < 1 or float(body[field]) > 10000:
+			return _invalid("区域尺寸无效")
+	var width_value: float = float(body["width"])
+	var height_value: float = float(body["height"])
 	if not body["outcome"] in ["challenge", "success", "failure"]:
 		return _invalid("未知事件结果")
 	if not body["simulation_mode"] in ["foreground", "background", "stopped"]:
@@ -85,6 +93,9 @@ static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 	snapshot.event_id = body["event_id"]
 	snapshot.title = body["title"]
 	snapshot.description = body["description"]
+	snapshot.region = body["region"]
+	snapshot.width = width_value
+	snapshot.height = height_value
 	snapshot.outcome = body["outcome"]
 	snapshot.simulation_mode = body["simulation_mode"]
 	snapshot.paused = body["paused"]
@@ -103,7 +114,7 @@ static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 	snapshot.dialogue = body["dialogue"].duplicate(true)
 	var ids: Dictionary = {}
 	for raw in body["npcs"]:
-		if not raw is Dictionary or not _valid_actor(raw):
+		if not raw is Dictionary or not _valid_actor(raw, width_value, height_value):
 			return _invalid("人物信息或坐标无效")
 		if ids.has(raw["id"]):
 			return _invalid("人物身份重复")
@@ -137,7 +148,7 @@ static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 		for field in ["id", "name", "kind"]:
 			if not raw.get(field) is String or str(raw[field]).is_empty():
 				return _invalid("设施身份或类型无效")
-		if ids.has(raw["id"]) or not _position(raw) or not _integer(raw.get("capacity")) or float(raw["capacity"]) < 0:
+		if ids.has(raw["id"]) or not _position(raw, width_value, height_value) or not _integer(raw.get("capacity")) or float(raw["capacity"]) < 0:
 			return _invalid("设施坐标、身份或容量无效")
 		ids[raw["id"]] = true
 		var prop := PropData.new()
@@ -155,11 +166,11 @@ func find_npc(id: String) -> NPCData:
 			return npc
 	return null
 
-static func _valid_actor(raw: Dictionary) -> bool:
+static func _valid_actor(raw: Dictionary, width_value: float, height_value: float) -> bool:
 	for field in ["id", "name", "role", "activity", "color"]:
 		if not raw.get(field) is String:
 			return false
-	if str(raw["id"]).is_empty() or not _position(raw) or not raw.get("observable") is Dictionary:
+	if str(raw["id"]).is_empty() or not _position(raw, width_value, height_value) or not raw.get("observable") is Dictionary:
 		return false
 	return raw["observable"].get("mood") is String and raw["observable"].get("detail") is String
 
@@ -187,8 +198,8 @@ static func _valid_private(raw: Dictionary) -> bool:
 			return false
 	return true
 
-static func _position(raw: Dictionary) -> bool:
-	return _number(raw.get("x")) and _number(raw.get("y")) and abs(float(raw["x"])) < 10000 and abs(float(raw["y"])) < 10000
+static func _position(raw: Dictionary, width_value: float, height_value: float) -> bool:
+	return _number(raw.get("x")) and _number(raw.get("y")) and float(raw["x"]) >= 0 and float(raw["x"]) <= width_value and float(raw["y"]) >= 0 and float(raw["y"]) <= height_value
 
 static func _number(value: Variant) -> bool:
 	return (value is float or value is int) and is_finite(float(value))

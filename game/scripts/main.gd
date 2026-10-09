@@ -14,6 +14,7 @@ var _courtyard: Courtyard
 var _inspector: Inspector
 var _connection_label: Label
 var _title_label: Label
+var _region_label: Label
 var _description_label: Label
 var _score_label: Label
 var _time_label: Label
@@ -115,6 +116,9 @@ func _build_ui() -> void:
 	body.add_child(center)
 	_title_label = Style.label("留一点时间，看看生活", 25)
 	center.add_child(_title_label)
+	_region_label = Style.label("选择事件后查看所在区域", 14, true)
+	_region_label.max_lines_visible = 1
+	center.add_child(_region_label)
 	_description_label = Style.label("进入日常事件后，这里会显示当前人物、共同设施与发生的对话。", 15, true)
 	_description_label.max_lines_visible = 3
 	center.add_child(_description_label)
@@ -212,6 +216,10 @@ func enter_catalog_event(index: int) -> void:
 	if not _connected or _loading or index < 0 or index >= _catalogue.size():
 		return
 	var template_id: String = _catalogue[index]["template_id"]
+	# Choosing another candidate is a new intent, not a retry of an old receipt.
+	for unresolved_template in _create_ids.keys():
+		if unresolved_template != template_id:
+			_create_ids.erase(unresolved_template)
 	_prepare_selection()
 	if not _create_ids.has(template_id):
 		_create_ids[template_id] = _request_id()
@@ -220,6 +228,7 @@ func enter_catalog_event(index: int) -> void:
 func enter_saved_event(event_id: String) -> void:
 	if not _connected or _loading or event_id.is_empty():
 		return
+	_create_ids.clear()
 	_prepare_selection()
 	_send("focus", "/v1/focus", HTTPClient.METHOD_POST, {"event_id": event_id, "request_id": _request_id()}, {"event_id": event_id})
 
@@ -309,10 +318,20 @@ func shutdown_session(quit_after_save: bool = false) -> void:
 	_send("shutdown", "/v1/session/shutdown", HTTPClient.METHOD_POST)
 
 func get_ui_state() -> Dictionary:
+	var rendered: Dictionary = _courtyard.render_observation()
 	return {
 		"connected": _connected, "catalog_ready": _catalog_ready,
 		"event_ready": _snapshot != null and not _loading and _view_ready,
 		"event_id": _snapshot.event_id if _snapshot != null else "",
+		"focus_event_id": _snapshot.focus_event_id if _snapshot != null else "",
+		"catalogue_count": _catalogue.size(),
+		"region_text": _region_label.text if _snapshot != null else "",
+		"world_width": _snapshot.width if _snapshot != null else 0,
+		"world_height": _snapshot.height if _snapshot != null else 0,
+		"visible_npc_count": rendered["visible_npc_count"],
+		"all_npc_targets_visible": rendered["all_npc_targets_visible"],
+		"npc_targets": rendered["npc_targets"],
+		"selected_npc_id": _selected_npc_id,
 		"npc_count": _snapshot.npcs.size() if _snapshot != null else 0,
 		"first_npc_id": _snapshot.npcs[0].id if _snapshot != null and not _snapshot.npcs.is_empty() else "",
 		"simulation_time_ms": _snapshot.simulation_time_ms if _snapshot != null else 0,
@@ -400,6 +419,10 @@ func _on_completed(kind: String, context: Dictionary, body: Dictionary) -> void:
 				return
 			if kind != "snapshot":
 				_loading = false
+				if kind == "create":
+					# Only uncertain retries retain an id. A new confirmed entry must
+					# reach the authority again so its candidate binding also focuses it.
+					_create_ids.erase(context["template_id"])
 				_send("events", "/v1/events")
 			_snapshot = next
 			_session_revision = next.session_revision
@@ -473,6 +496,8 @@ func _on_failed(kind: String, context: Dictionary, message: String) -> void:
 
 func _render_snapshot() -> void:
 	_title_label.text = _snapshot.title
+	_region_label.text = "区域：" + _snapshot.region
+	_region_label.tooltip_text = _snapshot.region
 	_description_label.text = _snapshot.description
 	_description_label.tooltip_text = _snapshot.description
 	var result: String = {"challenge": "观察中", "success": "成功已锁定", "failure": "失败归档 · 只读"}[_snapshot.outcome]

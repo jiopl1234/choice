@@ -45,18 +45,33 @@ def running_authority(database: Path, log_path: Path) -> Iterator[RunningAuthori
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]
     environment = {key: value for key, value in os.environ.items() if not key.startswith("CHOICE_")}
-    environment.update({
-        "CHOICE_PORT": str(port), "CHOICE_HOST": "127.0.0.1",
-        "CHOICE_DB_PATH": str(database),
-        "CHOICE_SESSION_TOKEN": TOKEN, "CHOICE_AI_MODE": "unconfigured",
-        "PYTHONPATH": str(ROOT / "backend"), "PYTHONUTF8": "1",
-    })
-    with log_path.open("w", encoding="utf-8") as log, httpx.Client(
-        base_url=f"http://127.0.0.1:{port}", headers=AUTH, timeout=1, trust_env=False,
-    ) as client:
+    environment.update(
+        {
+            "CHOICE_PORT": str(port),
+            "CHOICE_HOST": "127.0.0.1",
+            "CHOICE_DB_PATH": str(database),
+            "CHOICE_SESSION_TOKEN": TOKEN,
+            "CHOICE_AI_MODE": "unconfigured",
+            "PYTHONPATH": str(ROOT / "backend"),
+            "PYTHONUTF8": "1",
+        }
+    )
+    with (
+        log_path.open("w", encoding="utf-8") as log,
+        httpx.Client(
+            base_url=f"http://127.0.0.1:{port}",
+            headers=AUTH,
+            timeout=1,
+            trust_env=False,
+        ) as client,
+    ):
         process = subprocess.Popen(
-            [sys.executable, "-m", "choice"], cwd=ROOT, env=environment,
-            stdout=log, stderr=subprocess.STDOUT, creationflags=NO_WINDOW,
+            [sys.executable, "-m", "choice"],
+            cwd=ROOT,
+            env=environment,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            creationflags=NO_WINDOW,
         )
         try:
             yield RunningAuthority(process, client, port)
@@ -69,7 +84,10 @@ def running_authority(database: Path, log_path: Path) -> Iterator[RunningAuthori
                     if os.name == "nt":
                         subprocess.run(
                             ["taskkill", "/PID", str(process.pid), "/T", "/F"],
-                            capture_output=True, timeout=10, check=False, creationflags=NO_WINDOW,
+                            capture_output=True,
+                            timeout=10,
+                            check=False,
+                            creationflags=NO_WINDOW,
                         )
                     else:
                         process.terminate()
@@ -80,11 +98,15 @@ def test_installed_server_streams_authority_and_exits_after_saved_close(tmp_path
     with running_authority(tmp_path / "session.sqlite3", tmp_path / "server.log") as server:
         server.wait_ready()
         event = server.client.post(
-            "/v1/events", json={"template_id": "ordinary-afternoon", "request_id": "ws-event"},
+            "/v1/events",
+            json={"template_id": "ordinary-afternoon", "request_id": "ws-event"},
         ).json()
         with connect(
-            f"ws://127.0.0.1:{server.port}/v1/stream", additional_headers=AUTH,
-            open_timeout=5, close_timeout=2, proxy=None,
+            f"ws://127.0.0.1:{server.port}/v1/stream",
+            additional_headers=AUTH,
+            open_timeout=5,
+            close_timeout=2,
+            proxy=None,
         ) as stream:
             update = json.loads(stream.recv(timeout=3))
             assert update["event_id"] == event["event_id"]
@@ -100,7 +122,8 @@ def test_second_launch_cannot_become_another_authority_for_the_same_save(tmp_pat
     with running_authority(database, tmp_path / "first.log") as first:
         first.wait_ready()
         event = first.client.post(
-            "/v1/events", json={"template_id": "ordinary-afternoon", "request_id": "original"},
+            "/v1/events",
+            json={"template_id": "ordinary-afternoon", "request_id": "original"},
         ).json()
         with running_authority(database, tmp_path / "second.log") as second:
             assert second.process.wait(timeout=4) != 0, "A second world authority must be rejected"

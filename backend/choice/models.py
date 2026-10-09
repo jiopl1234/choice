@@ -91,8 +91,8 @@ class EventState(ValueModel):
     title: Text
     description: Text
     region: Text
-    width: float = Field(gt=0, le=10000, allow_inf_nan=False)
-    height: float = Field(gt=0, le=10000, allow_inf_nan=False)
+    width: float = Field(ge=1, le=10000, allow_inf_nan=False)
+    height: float = Field(ge=1, le=10000, allow_inf_nan=False)
     outcome: Literal["challenge", "success", "failure"] = "challenge"
     simulation_mode: Literal["foreground", "background", "stopped"] = "foreground"
     simulation_time_ms: int = Field(default=0, ge=0)
@@ -129,6 +129,8 @@ class EventSnapshot(ValueModel):
     title: Text
     description: Text
     region: Text
+    width: float = Field(ge=1, le=10000, allow_inf_nan=False)
+    height: float = Field(ge=1, le=10000, allow_inf_nan=False)
     outcome: Literal["challenge", "success", "failure"]
     simulation_mode: Literal["foreground", "background", "stopped"]
     paused: bool

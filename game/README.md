@@ -14,6 +14,8 @@ token=""
 
 网络组件只在 Godot 主线程发起请求并处理信号。连接、事件选择和信息模式分别有请求代次；事件身份、会话版本、epoch 与 revision 防止旧快照覆盖当前视图。切回有限信息会立即移除私有详情。请求未确认时管理员重试使用相同 request_id。
 
+区域名称与尺寸读取权威快照；尺寸范围 1–10000，人物和设施坐标包含 0 与区域宽高的边界。区域按比例缩放到视图，人物标记保持屏幕尺寸，边缘留白保证可见和点击。目录新入场使用新命令，只有同一候选的未确认重试保留 request_id；实例身份由后端候选绑定保护。
+
 使用 Godot 4.x 稳定 API，最低目标 4.3；当前实际验证引擎为官方 Godot 4.7.2。
 
 ```powershell
@@ -23,5 +25,7 @@ token=""
 ```
 
 公开场景冒烟覆盖 HTTP 入场、人物面板、心理字段清理、暂停时钟、真实管理员状态、重连与正常保存。它不能代替真实模型质量评估。设置 `CHOICE_CAPTURE_PATH` 为绝对 PNG 路径并以非 headless 模式执行同一脚本，可保存实际渲染的入场画面。
+
+目录有第二候选时，冒烟还通过真实 A→B→A 入场验证身份与聚焦；区域断言覆盖显示名称、快照尺寸、标记可见边界和实际鼠标输入路径。
 
 HTTP 与 JSON 接口参考 [Godot 官方 HTTPRequest 文档](https://docs.godotengine.org/en/4.3/classes/class_httprequest.html)和 [Godot 官方 JSON 文档](https://docs.godotengine.org/en/4.3/classes/class_json.html)。

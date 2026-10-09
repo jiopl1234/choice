@@ -1,10 +1,52 @@
 """Validate JSON without accepting non-finite numbers or duplicate keys."""
 
 import json
+import re
 from collections.abc import Mapping
 from typing import Any
 
 from jsonschema import Draft202012Validator
+from referencing import Registry
+from referencing.exceptions import Unresolvable
+
+_SCHEMA_MAPS = {"$defs", "properties"}
+_SCHEMA_LISTS = {"allOf", "anyOf", "oneOf", "prefixItems"}
+_SCHEMA_SINGLE = {"items", "not", "additionalProperties"}
+_SCHEMA_KEYWORDS = (
+    _SCHEMA_MAPS
+    | _SCHEMA_LISTS
+    | _SCHEMA_SINGLE
+    | {
+        "$schema",
+        "$ref",
+        "type",
+        "required",
+        "title",
+        "description",
+        "default",
+        "examples",
+        "deprecated",
+        "readOnly",
+        "writeOnly",
+        "enum",
+        "const",
+        "minLength",
+        "maxLength",
+        "pattern",
+        "format",
+        "minimum",
+        "maximum",
+        "exclusiveMinimum",
+        "exclusiveMaximum",
+        "multipleOf",
+        "minItems",
+        "maxItems",
+        "uniqueItems",
+        "minProperties",
+        "maxProperties",
+    }
+)
+_DIALECT = "https://json-schema.org/draft/2020-12/schema"
 
 
 def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -53,26 +95,54 @@ def check_schema(schema: Mapping[str, Any]) -> None:
     if schema.get("type") != "object":
         raise ValueError("The response schema must have an object root.")
 
-    def visit(node: Any) -> None:
-        if isinstance(node, dict):
-            reference = node.get("$ref")
-            if isinstance(reference, str):
-                if reference != "#" and not reference.startswith("#/"):
-                    raise ValueError("Only local JSON pointer schema references are supported.")
-                target: Any = schema
-                if reference != "#":
-                    for part in reference[2:].split("/"):
-                        target = target[part.replace("~1", "/").replace("~0", "~")]
-            if node.get("type") == "object":
-                properties = node.get("properties", {})
-                if node.get("additionalProperties") is not False:
-                    raise ValueError("Strict objects must forbid additional properties.")
-                if set(node.get("required", [])) != set(properties):
-                    raise ValueError("Strict object properties must all be required.")
-            for value in node.values():
-                visit(value)
-        elif isinstance(node, list):
-            for item in node:
-                visit(item)
+    schema_paths: set[tuple[str, ...]] = set()
+    references: list[str] = []
 
-    visit(dict(schema))
+    def visit(node: Any, path: tuple[str, ...]) -> None:
+        if not isinstance(node, (dict, bool)):
+            raise ValueError("A schema node must be an object or boolean.")
+        schema_paths.add(path)
+        if isinstance(node, bool):
+            return
+        if set(node) - _SCHEMA_KEYWORDS:
+            raise ValueError("Unsupported response schema keyword.")
+        if "$schema" in node and (path or node["$schema"] != _DIALECT):
+            raise ValueError("Only a root JSON Schema 2020-12 dialect is supported.")
+        if "$ref" in node:
+            references.append(node["$ref"])
+        node_type = node.get("type")
+        if node_type == "object" or isinstance(node_type, list) and "object" in node_type:
+            if node.get("additionalProperties") is not False:
+                raise ValueError("Strict objects must forbid additional properties.")
+            if set(node.get("required", [])) != set(node.get("properties", {})):
+                raise ValueError("Strict object properties must all be required.")
+        # Only schema-bearing keywords are traversed; annotations and literal values are data.
+        for keyword in _SCHEMA_MAPS & node.keys():
+            for name, child in node[keyword].items():
+                visit(child, (*path, keyword, name))
+        for keyword in _SCHEMA_LISTS & node.keys():
+            for index, child in enumerate(node[keyword]):
+                visit(child, (*path, keyword, str(index)))
+        for keyword in _SCHEMA_SINGLE & node.keys():
+            visit(node[keyword], (*path, keyword))
+
+    visit(dict(schema), ())
+    for reference in references:
+        if (reference != "#" and not reference.startswith("#/")) or "%" in reference:
+            raise ValueError("Only root-local JSON pointer schema references are supported.")
+        parts = [] if reference == "#" else reference[2:].split("/")
+        if any(re.search(r"~(?![01])", part) for part in parts):
+            raise ValueError("Invalid JSON pointer escape.")
+        target = tuple(part.replace("~1", "/").replace("~0", "~") for part in parts)
+        if target not in schema_paths:
+            raise ValueError("A reference must identify a schema node in the root document.")
+
+
+def validate_output(schema: Mapping[str, Any], payload: Any) -> None:
+    """Resolve from the in-memory root only; retrieval never reads files or makes requests."""
+    try:
+        # An explicit empty Registry uses referencing's refusing default retriever,
+        # rather than jsonschema's omitted-registry HTTP retrieval compatibility path.
+        Draft202012Validator(schema, registry=Registry()).validate(payload)
+    except Unresolvable:
+        raise ValueError("The response schema reference could not be resolved locally.") from None

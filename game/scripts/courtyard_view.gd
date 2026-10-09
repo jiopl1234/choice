@@ -2,12 +2,12 @@ extends Control
 signal npc_selected(npc_id: String)
 const Snapshot = preload("res://scripts/event_snapshot.gd")
 const Style = preload("res://scripts/ui_style.gd")
-const WORLD_SIZE := Vector2(900, 600)
+const NPC_HIT_RADIUS: float = 24.0
 
 var _snapshot: Snapshot
 var _selected_id: String = ""
+var _world_rect := Rect2()
 var _scale: float = 1.0
-var _origin := Vector2.ZERO
 
 func _ready() -> void:
 	custom_minimum_size = Vector2(500, 345)
@@ -24,26 +24,39 @@ func select_npc(id: String) -> void:
 	_selected_id = id
 	queue_redraw()
 
+func _update_geometry() -> void:
+	var dimensions: Vector2 = Vector2(_snapshot.width, _snapshot.height) if _snapshot != null else Vector2(900, 600)
+	# Screen margins reserve room for fixed-size markers and their labels at the
+	# inclusive world boundaries. World coordinates retain a uniform scale.
+	var available := Vector2(max(1.0, size.x - 104.0), max(1.0, size.y - 116.0))
+	_scale = min(available.x / dimensions.x, available.y / dimensions.y)
+	var extent: Vector2 = dimensions * _scale
+	_world_rect = Rect2(Vector2(52, 50) + (available - extent) / 2.0, extent)
+
+func _map(position_in_world: Vector2) -> Vector2:
+	return _world_rect.position + position_in_world * _scale
+
+func render_observation() -> Dictionary:
+	_update_geometry()
+	var targets: Array = []
+	var visible_count: int = 0
+	if _snapshot != null:
+		var canvas := Rect2(Vector2.ZERO, size)
+		for npc in _snapshot.npcs:
+			var at := _map(npc.position)
+			var hit_rect := Rect2(at - Vector2.ONE * NPC_HIT_RADIUS, Vector2.ONE * NPC_HIT_RADIUS * 2.0)
+			var visible: bool = canvas.encloses(hit_rect)
+			if visible:
+				visible_count += 1
+			targets.append({"id": npc.id, "position": get_global_transform() * at, "radius": NPC_HIT_RADIUS, "visible": visible})
+	return {"npc_targets": targets, "visible_npc_count": visible_count, "all_npc_targets_visible": _snapshot != null and visible_count == _snapshot.npcs.size()}
+
 func _draw() -> void:
-	_scale = min(size.x / WORLD_SIZE.x, size.y / WORLD_SIZE.y)
-	_origin = (size - WORLD_SIZE * _scale) / 2.0
-	draw_set_transform(_origin, 0.0, Vector2.ONE * _scale)
-	draw_style_box(Style.box(Color("e5ecd8"), 20, Color("d3dec7")), Rect2(Vector2.ZERO, WORLD_SIZE))
-	# Architectural decoration; interactive props below all come from the service.
-	draw_rect(Rect2(45, 48, 810, 76), Color("e2d8c4"))
-	draw_rect(Rect2(45, 48, 810, 10), Color("b6b99a"))
-	for x in range(75, 850, 110):
-		draw_style_box(Style.box(Color("9cae9d"), 6, Color("839681")), Rect2(x, 69, 52, 34))
-	draw_style_box(Style.box(Color("f5f0dd"), 16, Color("d3cfb5")), Rect2(70, 275, 760, 120))
-	draw_style_box(Style.box(Color("f5f0dd"), 16, Color("d3cfb5")), Rect2(400, 132, 100, 420))
-	for point in [Vector2(110, 185), Vector2(780, 205), Vector2(135, 485), Vector2(785, 505)]:
-		draw_circle(point + Vector2(0, 18), 38, Color("c9d4b7"))
-		draw_rect(Rect2(point - Vector2(4, 0), Vector2(8, 30)), Color("8b8063"))
-		draw_circle(point - Vector2(0, 10), 34, Color("91b292"))
-		draw_circle(point - Vector2(15, 19), 20, Color("a9c49d"))
-	_text(Vector2(28, 30), "午间庭院", 19, Style.MUTED)
+	_update_geometry()
+	draw_style_box(Style.box(Color("e5ecd8"), 20, Color("d3dec7")), _world_rect)
+	_draw_decoration()
 	if _snapshot == null:
-		_text(Vector2(260, 325), "从左侧选择一个日常事件", 24, Style.MUTED)
+		_text(Vector2(90, size.y / 2), "从左侧选择一个日常事件", 22, Style.MUTED)
 		return
 	for prop in _snapshot.props:
 		_draw_prop(prop)
@@ -51,28 +64,51 @@ func _draw() -> void:
 		_draw_npc(npc)
 	draw_set_transform(Vector2.ZERO)
 
+func _relative_rect(x: float, y: float, width: float, height: float) -> Rect2:
+	return Rect2(_world_rect.position + _world_rect.size * Vector2(x, y), _world_rect.size * Vector2(width, height))
+
+func _draw_decoration() -> void:
+	# Decoration follows the displayed region; authority props retain their own
+	# positions. No decorative dimensions impose a second 900×600 world.
+	draw_rect(_relative_rect(0.05, 0.08, 0.9, 0.127), Color("e2d8c4"))
+	draw_rect(_relative_rect(0.05, 0.08, 0.9, 0.017), Color("b6b99a"))
+	for index in 7:
+		draw_style_box(Style.box(Color("9cae9d"), 5, Color("839681")), _relative_rect(0.085 + index * 0.12, 0.115, 0.06, 0.057))
+	draw_style_box(Style.box(Color("f5f0dd"), 14, Color("d3cfb5")), _relative_rect(0.08, 0.46, 0.84, 0.2))
+	draw_style_box(Style.box(Color("f5f0dd"), 14, Color("d3cfb5")), _relative_rect(0.444, 0.22, 0.111, 0.7))
+	var radius: float = clamp(min(_world_rect.size.x, _world_rect.size.y) * 0.065, 3.0, 28.0)
+	for fraction in [Vector2(0.122, 0.31), Vector2(0.867, 0.342), Vector2(0.15, 0.808), Vector2(0.872, 0.842)]:
+		var p: Vector2 = _world_rect.position + _world_rect.size * fraction
+		draw_circle(p + Vector2(0, radius * 0.5), radius * 1.1, Color("c9d4b7"))
+		draw_rect(Rect2(p - Vector2(radius * 0.1, 0), Vector2(radius * 0.2, radius)), Color("8b8063"))
+		draw_circle(p - Vector2(0, radius * 0.3), radius, Color("91b292"))
+		draw_circle(p - Vector2(radius * 0.45, radius * 0.6), radius * 0.6, Color("a9c49d"))
+
 func _draw_prop(prop: Snapshot.PropData) -> void:
-	var p := prop.position
+	var p := _map(prop.position)
+	draw_set_transform(p, 0.0, Vector2.ONE * 0.8)
 	match prop.kind:
 		"bench", "seat", "seating":
-			draw_rect(Rect2(p + Vector2(-27, -9), Vector2(54, 15)), Color("a48159"))
-			draw_line(p + Vector2(-26, -14), p + Vector2(26, -14), Color("7d674c"), 5)
-			draw_line(p + Vector2(-20, 5), p + Vector2(-20, 14), Color("7d674c"), 4)
-			draw_line(p + Vector2(20, 5), p + Vector2(20, 14), Color("7d674c"), 4)
+			draw_rect(Rect2(-27, -9, 54, 15), Color("a48159"))
+			draw_line(Vector2(-26, -14), Vector2(26, -14), Color("7d674c"), 5)
+			draw_line(Vector2(-20, 5), Vector2(-20, 14), Color("7d674c"), 4)
+			draw_line(Vector2(20, 5), Vector2(20, 14), Color("7d674c"), 4)
 		"garden", "planter", "flowerbed":
-			draw_style_box(Style.box(Color("b1c895"), 8, Color("9b855e"), 3), Rect2(p - Vector2(30, 16), Vector2(60, 32)))
+			draw_style_box(Style.box(Color("b1c895"), 8, Color("9b855e"), 3), Rect2(-30, -16, 60, 32))
 			for offset in [-18, 0, 18]:
-				draw_circle(p + Vector2(offset, -2), 6, Color("ddab87"))
+				draw_circle(Vector2(offset, -2), 6, Color("ddab87"))
 		"table":
-			draw_circle(p + Vector2(0, 5), 26, Color("c8b991"))
-			draw_circle(p, 26, Color("dfd0ab"))
+			draw_circle(Vector2(0, 5), 26, Color("c8b991"))
+			draw_circle(Vector2.ZERO, 26, Color("dfd0ab"))
 		_:
-			draw_style_box(Style.box(Color("c3ccbc"), 8, Color("9aac9b")), Rect2(p - Vector2(22, 20), Vector2(44, 40)))
-	_text(p + Vector2(-45, 36), prop.name, 14, Style.MUTED)
+			draw_style_box(Style.box(Color("c3ccbc"), 8, Color("9aac9b")), Rect2(-22, -20, 44, 40))
+	draw_set_transform(Vector2.ZERO)
+	_text(p + Vector2(-42, 36), prop.name, 12, Style.MUTED, 84)
 
 func _draw_npc(npc: Snapshot.NPCData) -> void:
-	var p := npc.position
-	draw_set_transform(_origin + p * _scale, 0.0, Vector2.ONE * _scale)
+	var p := _map(npc.position)
+	# Marker size and hit radius are screen pixels, independent of world extent.
+	draw_set_transform(p, 0.0, Vector2.ONE * 0.8)
 	draw_circle(Vector2(0, 15), 16, Color(0.3, 0.4, 0.27, 0.13))
 	if npc.id == _selected_id:
 		draw_arc(Vector2(0, 4), 26, 0, TAU, 32, Style.GREEN, 3)
@@ -81,19 +117,19 @@ func _draw_npc(npc: Snapshot.NPCData) -> void:
 	draw_arc(Vector2(0, -17), 10, PI, TAU, 16, Color("675a45"), 5)
 	draw_circle(Vector2(-3, -13), 1, Style.INK)
 	draw_circle(Vector2(3, -13), 1, Style.INK)
-	_text(Vector2(-38, 42), npc.name, 16, Style.INK)
-	_text(Vector2(-55, 62), npc.activity.left(14), 12, Style.MUTED)
-	draw_set_transform(_origin, 0.0, Vector2.ONE * _scale)
+	draw_set_transform(Vector2.ZERO)
+	_text(p + Vector2(-42, 34), npc.name, 14, Style.INK, 84)
+	_text(p + Vector2(-46, 51), npc.activity.left(14), 11, Style.MUTED, 92)
 
-func _text(at: Vector2, value: String, font_size: int, color: Color) -> void:
-	draw_string(get_theme_default_font(), at, value, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+func _text(at: Vector2, value: String, font_size: int, color: Color, width: float = -1) -> void:
+	draw_string(get_theme_default_font(), at, value, HORIZONTAL_ALIGNMENT_LEFT, width, font_size, color)
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed and _snapshot != null:
-		var local_position: Vector2 = (event.position - _origin) / _scale
+		_update_geometry()
 		for index in range(_snapshot.npcs.size() - 1, -1, -1):
 			var npc: Snapshot.NPCData = _snapshot.npcs[index]
-			if npc.position.distance_to(local_position) <= 30:
+			if _map(npc.position).distance_to(event.position) <= NPC_HIT_RADIUS:
 				npc_selected.emit(npc.id)
 				accept_event()
 				return

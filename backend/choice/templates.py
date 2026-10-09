@@ -13,8 +13,8 @@ class EventTemplate(ValueModel):
     title: Text
     description: Text
     region: Text
-    width: float = Field(gt=0, le=10000, allow_inf_nan=False)
-    height: float = Field(gt=0, le=10000, allow_inf_nan=False)
+    width: float = Field(ge=1, le=10000, allow_inf_nan=False)
+    height: float = Field(ge=1, le=10000, allow_inf_nan=False)
     initial_m: float = Field(ge=0, le=100, allow_inf_nan=False)
     win_threshold: float = Field(ge=0, le=100, allow_inf_nan=False)
     loss_threshold: float = Field(ge=0, le=100, allow_inf_nan=False)

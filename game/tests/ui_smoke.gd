@@ -31,6 +31,19 @@ func _run() -> void:
 		_finish()
 		return
 	var event_id: String = state["event_id"]
+	await _check_region_rendering()
+	if int(state.get("catalogue_count", 0)) > 1:
+		_app.enter_catalog_event(1)
+		await _wait_for("event_ready", 12.0)
+		_check(str(_app.get_ui_state()["event_id"]) != event_id, "Second candidate must be independently instantiated")
+		await _check_region_rendering()
+		_app.enter_catalog_event(0)
+		await _wait_for("event_ready", 12.0)
+		_check(str(_app.get_ui_state()["event_id"]) == event_id, "A→B→A must return the original candidate-bound event")
+		_check(str(_app.get_ui_state().get("focus_event_id", "")) == event_id, "Returning to A must actually focus A")
+		if not _errors.is_empty():
+			_finish()
+			return
 	_app.select_npc(str(state["first_npc_id"]))
 	_check(str(_app.get_ui_state()["inspector_text"]).contains("可观察"), "NPC inspection must show observable data")
 	await process_frame
@@ -77,6 +90,37 @@ func _wait_for(flag: String, seconds: float) -> void:
 			return
 		await process_frame
 	_fail("Timed out waiting for %s; UI: %s" % [flag, _app.get_ui_state()])
+
+func _check_region_rendering() -> void:
+	await process_frame
+	await process_frame
+	var state: Dictionary = _app.get_ui_state()
+	_check(not str(state.get("region_text", "")).is_empty(), "The authoritative region must be visibly displayed")
+	_check(int(state.get("world_width", 0)) >= 1 and int(state.get("world_height", 0)) >= 1, "Scene dimensions must come from the snapshot")
+	_check(bool(state.get("all_npc_targets_visible", false)), "All valid NPC positions must render reachable scene targets")
+	_check(int(state.get("visible_npc_count", -1)) == int(state["npc_count"]), "Large and small regions must not crop valid NPCs")
+	var targets: Array = state.get("npc_targets", [])
+	if not targets.is_empty():
+		# Exercise the public scene input path at the rendered marker, including in
+		# boundary-sized worlds. Pick the topmost marker if positions overlap.
+		var target: Dictionary = targets.back()
+		var press := InputEventMouseButton.new()
+		press.button_index = MOUSE_BUTTON_LEFT
+		press.button_mask = MOUSE_BUTTON_MASK_LEFT
+		press.pressed = true
+		press.position = target["position"]
+		press.global_position = target["position"]
+		# In headless mode the display server does not dispatch globally parsed
+		# mouse events to a Window. Feed the genuine event to the public viewport
+		# input pipeline, with the rendered target already in viewport coordinates.
+		root.push_input(press, true)
+		await process_frame
+		_check(str(_app.get_ui_state().get("selected_npc_id", "")) == str(target["id"]), "Rendered NPC marker must receive actual scene clicks")
+		var release := InputEventMouseButton.new()
+		release.button_index = MOUSE_BUTTON_LEFT
+		release.position = target["position"]
+		release.global_position = target["position"]
+		root.push_input(release, true)
 
 func _check(condition: bool, message: String) -> void:
 	if not condition:
