@@ -142,6 +142,8 @@ class LLMProvider:
                 },
             },
         }
+        if role_kind == "goodwill_grounding" and self.config.grounding_reasoning_effort is not None:
+            body["reasoning_effort"] = self.config.grounding_reasoning_effort
         try:
             snapshot_json(body, secret=self.config.api_key, max_bytes=self.config.max_context_bytes)
         except ContextLimitError:
