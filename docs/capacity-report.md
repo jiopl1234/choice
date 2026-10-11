@@ -1,6 +1,6 @@
 # 公开会话容量观测工具
 
-对应工单 [11](../.scratch/ai-godot-event-world/issues/11-twenty-npc-concurrency.md) 与 [23](../.scratch/ai-godot-event-world/issues/23-complete-event-validation.md)。本工具提供可复现的离线报告流程，以及用户以后配置模型后可显式执行的真实调用入口。离线 fixture 不证明真实 20 人自主质量、模型容量、费用、一小时稳定性或完整 V01–V15 验收；这些待办保持开放。
+对应工单 [11](../.scratch/ai-godot-event-world/issues/11-twenty-npc-concurrency.md) 与 [23](../.scratch/ai-godot-event-world/issues/23-complete-event-validation.md)。本工具提供可复现的离线报告流程，以及显式启用的真实调用入口；2026-10-11已配置接口并开始短时真实测量，详见 [验收记录](acceptance.md)。离线 fixture 不证明真实 20 人自主质量、模型容量、费用、一小时稳定性或完整 V01–V15 验收；这些待办保持开放。
 
 在仓库根目录使用已有虚拟环境：
 
@@ -38,7 +38,7 @@
 
 `/v1/diagnostics.jobs` 每次最多 100 条。本工具按 job_id 合并各次窗口，并保留原始连续采样；没有出现的短任务或更早窗口仍可能丢失，报告不声称拥有完整队列历史。持久 `/v1/usage` 没有这一 100 条窗口限制，可补全实际记录过的调用，但不能补造未采样任务的最终延迟。暂停/关闭前已经发生但供应商未报告 token 的请求仍记未知量。
 
-真实模式需要用户以后明确执行：
+真实模式需要显式启用：
 
 ```powershell
 .venv/Scripts/python.exe tools/capacity_report.py --live --output artifacts/runtime/capacity-live.json
@@ -46,6 +46,14 @@
 
 必须已经在调用环境中设置 `CHOICE_AI_MODE=live`，且 Jev/LLM 各自有效 API key、base URL、model 配置完整；使用应用的现有 `AIConfig` 有界参数与完整配置 guard。CLI 不自动读取 `.env`、不自动把 fixture 转成 live，也不输出凭证。缺少任何有效配置时生成 `not_run` 且不创建会话/外部请求。真实模式默认 3600 秒，须记录实际运行与中断；即使观测完成也不会自动宣称容量或中文质量通过。没有单价和已验证消费时不能给出真实费用结论。
 
-本次验证只运行 `tests/capacity/` 的短公开会话和一次 20 秒 fixture CLI。首 tracer 用畸形 ambient AI 参数证明显式 fixture 不解析 live 环境，真实 20+3 会话仍入场、显式聚焦、产生各事件技术账并保存。其余覆盖实际报告内容、429/未知用量、停止/timeout、缺 live 配置与 CLI 文件输出/非法时长。全部外部模型响应均由真实适配器的 mock HTTP 提供，没有调用真实 AI，也没有运行一小时 benchmark。
+最初的离线验证只运行 `tests/capacity/` 的短公开会话和一次 20 秒 fixture CLI。首 tracer 用畸形 ambient AI 参数证明显式 fixture 不解析 live 环境，真实 20+3 会话仍入场、显式聚焦、产生各事件技术账并保存。其余覆盖实际报告内容、429/未知用量、停止/timeout、缺 live 配置与 CLI 文件输出/非法时长。该批全部外部模型响应均由真实适配器的 mock HTTP 提供，没有调用真实 AI，也没有运行一小时 benchmark。
 
 2026-10-09 离线产物：[JSON](../artifacts/runtime/capacity-fixture.json)、[Markdown](../artifacts/runtime/capacity-fixture.md)。实测 wall 20 秒，四个事件各推进 20000 ms；记录 238 个技术调用记录、234 次实际 transport 请求，采用 230 条，停止时取消 8 条，其中 4 个已发送请求的 usage 未知。采样 active 峰值 8、queue 峰值 25；已观察完成任务延迟 p50/p95/max 为 110/141/157 ms，排队为 78/281/453 ms。开始于 Git `1eba39b0e6a50de41df10fc6ce26f201f0ad2a6d` 的 dirty 工作区，实际前台模板版本 1.2。环境为 Windows 11、Python 3.12.10、16 逻辑 CPU、34232713216 bytes 物理内存。这些数值仅是该次 fixture 的本机观测，不是供应商容量、延迟 SLA 或费用；暂停与保存收据均获得，结束时采样在途数为 0。定向验收为 13 passed；真实质量/一小时代表性负载/价格仍未运行或未知。
+
+## 2026-10-11 真实短时联调
+
+先后保留120秒、三次180秒报告，配置与代码版本均记录在各自JSON中，不能合并为同条件性能对照。中间发现并修复首轮反思饥饿、裁判输出预算和大请求配额饥饿；本机LLM有界profile见 [供应商限额](provider-limits.md)。真实报告及SHA256索引见 `fixtures/evaluation/live-integration-summary.json`。
+
+最终一轮 `artifacts/runtime/capacity-live-fairness-20261011T083503Z.json`：20人前台加3/6/4人后台，180秒，162次实际请求，126条采用，5次M采用，其中包含20人前台完整裁判。没有超时、上下文超限或无效输出；停止时8条取消，4次已发送usage未知。已报告总token584840，费用未知；p95调用21.110秒、排队30.187秒，后台采样最大滞后82.703秒。暂停/保存成功、最终在途0。
+
+该轮仅完成一条后台对话，前台未完成对话，所有事件仍处于challenge；6人后台评分在停止时未发送而取消。180秒不足以证明长期上下文能继续容纳增长证据、持续社交或完整事件结局，也未运行建议的一小时基准。报告保留capacity_verdict=not_assessed，相关工单不因此关闭。

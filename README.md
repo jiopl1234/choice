@@ -2,7 +2,7 @@
 
 一个用 Godot 展示、由本地 Python 服务维护权威状态的 2D 事件世界。玩家观察日常生活，通过自然语言请求改变现实条件；NPC 高层决定与 M 的语义评价由 Jev 和通用 LLM 负责。
 
-当前 20/23 张工单已完成程序验收与分段审查；11、22、23 仍等待真实接口配置后的中文质量、自主体验与容量测量。完整范围见 [产品规格](.scratch/ai-godot-event-world/spec.md) 和 [23 张工单](.scratch/ai-godot-event-world/tickets-proposal.md)，已取得的证据与未测事项见 [验收记录](docs/acceptance.md)。
+当前 20/23 张工单已完成程序验收与分段审查；11、22、23 已恢复真实接口联调，中文质量、自主体验与长时容量仍在验收。完整范围见 [产品规格](.scratch/ai-godot-event-world/spec.md) 和 [23 张工单](.scratch/ai-godot-event-world/tickets-proposal.md)，已取得的证据与未测事项见 [验收记录](docs/acceptance.md)。
 
 ## 在 Windows 启动
 
@@ -20,7 +20,7 @@
 
 首次读取受支持的旧格式存档时，服务先保存同目录的 `.pre-v2.sqlite3` 备份，再升级原记录。旧事件或无法核实的模型别名需要继续选择时，界面会显示“采用当前模型继续”；这只决定今后的调用，原人物、事实、M 和结局保持原记录。失败档案始终只读。升级范围、依赖缺失提示与恢复入口见 [版本与档案](docs/versioned-archives.md)。
 
-## 稍后配置 AI
+## 配置 AI
 
 复制 `.env.example` 为项目根目录的 `.env`，填写 Jev 密钥、通用 LLM API 地址、模型名称与密钥，再将 `CHOICE_AI_MODE` 改为 `live`。`.env` 已被 Git 忽略。LLM 地址须包含服务的 API 前缀（常见为 `/v1`），适配器会追加 `/chat/completions`，并要求支持严格 JSON schema 输出。具体服务必须通过结构化输出和错误处理联调后才算验收。
 
@@ -76,7 +76,7 @@
 .venv\Scripts\python.exe tools\capacity_report.py --fixture --duration 20
 ```
 
-见 [中文判定回放](docs/judge-quality.md)、[容量报告说明](docs/capacity-report.md)、[恢复故障记录](docs/recovery-contract.md) 和 [V01–V15 证据索引](docs/validation-matrix.md)。真实调用必须另行显式启用并配置；当前未运行真实中文质量评估或一小时负载测量。
+见 [中文判定回放](docs/judge-quality.md)、[容量报告说明](docs/capacity-report.md)、[恢复故障记录](docs/recovery-contract.md) 和 [V01–V15 证据索引](docs/validation-matrix.md)。真实调用必须另行显式启用并配置；已有小批真实裁判回放与短时多事件测量。上下文和持续调度、完整中文质量及一小时负载仍待验收。
 
 ## 规则与设计
 

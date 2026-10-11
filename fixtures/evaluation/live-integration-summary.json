@@ -1,0 +1,3679 @@
+{
+  "recorded_on": "2026-10-11",
+  "evidence_status": "pilot_only_not_final_acceptance",
+  "capacity_pilot": {
+    "source": "artifacts/runtime/capacity-live-pilot-20261011T074528Z.json",
+    "sha256": "1346036250ef79bd911ddef8ce0ae9f5d14537796f43bd7bc20602a8d6d72cfa",
+    "mode": "live",
+    "status": "completed",
+    "hardware": {
+      "os": "Windows-11-10.0.26200-SP0",
+      "python": "3.12.10",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+      "logical_cpu_count": 16,
+      "physical_memory_bytes": 34232713216
+    },
+    "code": {
+      "commit": "8dd111b39984a25b5c2cfd45f2be1c247f8e892e",
+      "dirty": true
+    },
+    "measured_wall_seconds": 120.0,
+    "provider_config": {
+      "jev": {
+        "model": "jev-1.13.0",
+        "timeout_seconds": 30.0,
+        "max_concurrency": 4,
+        "max_attempts": 3,
+        "max_queue_size": 32,
+        "quota_window_seconds": 60.0,
+        "max_requests_per_window": 120,
+        "max_tokens_per_window": 120000,
+        "max_context_bytes": 64000,
+        "max_output_tokens": 8192,
+        "default_output_tokens": 1024
+      },
+      "llm": {
+        "model": "deepseek-v4.1-flash",
+        "timeout_seconds": 30.0,
+        "max_concurrency": 4,
+        "max_attempts": 3,
+        "max_queue_size": 32,
+        "quota_window_seconds": 60.0,
+        "max_requests_per_window": 120,
+        "max_tokens_per_window": 120000,
+        "max_context_bytes": 64000,
+        "max_output_tokens": 8192,
+        "default_output_tokens": 1024
+      }
+    },
+    "workload": [
+      {
+        "event_id": "0d633211e15945aaab39bd2a824cb25f",
+        "template_id": "street-tea-break",
+        "template_version": "1.2",
+        "content_schema_version": 1,
+        "npc_count": 20,
+        "expected_mode": "foreground",
+        "simulated_ms": 119813,
+        "actual_mode": "foreground",
+        "paused": true,
+        "sampled_peak_lag_ms": 40390,
+        "sampled_peak_backlog": 20,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 7078
+      },
+      {
+        "event_id": "46b36f9dda2143cca44e2d015d6c118b",
+        "template_id": "ordinary-afternoon",
+        "template_version": "1.1",
+        "content_schema_version": 1,
+        "npc_count": 3,
+        "expected_mode": "background",
+        "simulated_ms": 119813,
+        "actual_mode": "background",
+        "paused": true,
+        "sampled_peak_lag_ms": 36266,
+        "sampled_peak_backlog": 3,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 8891
+      },
+      {
+        "event_id": "6c64367cf9e549aa9608a66b3c3ac34f",
+        "template_id": "neighborhood-reading",
+        "template_version": "1.1",
+        "content_schema_version": 1,
+        "npc_count": 6,
+        "expected_mode": "background",
+        "simulated_ms": 119813,
+        "actual_mode": "background",
+        "paused": true,
+        "sampled_peak_lag_ms": 81109,
+        "sampled_peak_backlog": 6,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 1313
+      },
+      {
+        "event_id": "8b0591bf8ce646e98afbd50f0333730b",
+        "template_id": "park-evening",
+        "template_version": "1.1",
+        "content_schema_version": 1,
+        "npc_count": 4,
+        "expected_mode": "background",
+        "simulated_ms": 119813,
+        "actual_mode": "background",
+        "paused": true,
+        "sampled_peak_lag_ms": 66781,
+        "sampled_peak_backlog": 4,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 15703
+      }
+    ],
+    "metrics": {
+      "all_calls": {
+        "call_records": 137,
+        "requests": 131,
+        "latency_ms": {
+          "count": 137,
+          "p50": 1125.0,
+          "p95": 22359.000000054948,
+          "max": 30046.999999904074
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 137,
+          "p50": 6312.999999965541,
+          "p95": 32641.000000061467,
+          "max": 56000.0
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {
+          "invalid_response": 6,
+          "timeout": 2,
+          "cancelled": 8
+        },
+        "adopted": 105,
+        "discarded": 32,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 24,
+          "cancelled": 8
+        }
+      },
+      "by_role": {
+        "goodwill_judge": {
+          "call_records": 1,
+          "requests": 1,
+          "latency_ms": {
+            "count": 1,
+            "p50": 17015.999999945052,
+            "p95": 17015.999999945052,
+            "max": 17015.999999945052
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 1,
+            "p50": 47.0000000204891,
+            "p95": 47.0000000204891,
+            "max": 47.0000000204891
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {},
+          "adopted": 1,
+          "discarded": 0,
+          "adoption_pending": 0,
+          "discard_reasons": {}
+        },
+        "npc_decision": {
+          "call_records": 78,
+          "requests": 78,
+          "latency_ms": {
+            "count": 78,
+            "p50": 281.00000007543713,
+            "p95": 11609.99999998603,
+            "max": 21092.99999999348
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 78,
+            "p50": 4859.000000054948,
+            "p95": 32641.000000061467,
+            "max": 56000.0
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {},
+          "adopted": 71,
+          "discarded": 7,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 7
+          }
+        },
+        "npc_dialogue": {
+          "call_records": 2,
+          "requests": 2,
+          "latency_ms": {
+            "count": 2,
+            "p50": 9218.999999924563,
+            "p95": 10625.0,
+            "max": 10625.0
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 2,
+            "p50": 1233.9999999385327,
+            "p95": 2297.000000020489,
+            "max": 2297.000000020489
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {},
+          "adopted": 2,
+          "discarded": 0,
+          "adoption_pending": 0,
+          "discard_reasons": {}
+        },
+        "npc_reflection": {
+          "call_records": 56,
+          "requests": 50,
+          "latency_ms": {
+            "count": 56,
+            "p50": 13875.0,
+            "p95": 28202.99999997951,
+            "max": 30046.999999904074
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 56,
+            "p50": 7405.999999959022,
+            "p95": 33625.0,
+            "max": 51405.99999995902
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "invalid_response": 6,
+            "timeout": 2,
+            "cancelled": 8
+          },
+          "adopted": 31,
+          "discarded": 25,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 17,
+            "cancelled": 8
+          }
+        }
+      },
+      "by_event": {
+        "0d633211e15945aaab39bd2a824cb25f": {
+          "call_records": 89,
+          "requests": 87,
+          "latency_ms": {
+            "count": 89,
+            "p50": 6234.99999998603,
+            "p95": 25047.00000002049,
+            "max": 30046.999999904074
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 89,
+            "p50": 4125.0,
+            "p95": 21984.000000054948,
+            "max": 29092.99999999348
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "invalid_response": 5,
+            "timeout": 2,
+            "cancelled": 1
+          },
+          "adopted": 65,
+          "discarded": 24,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 23,
+            "cancelled": 1
+          }
+        },
+        "46b36f9dda2143cca44e2d015d6c118b": {
+          "call_records": 18,
+          "requests": 17,
+          "latency_ms": {
+            "count": 18,
+            "p50": 280.9999999590218,
+            "p95": 17015.999999945052,
+            "max": 17015.999999945052
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 18,
+            "p50": 8609.99999998603,
+            "p95": 36079.00000002701,
+            "max": 36079.00000002701
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "cancelled": 1
+          },
+          "adopted": 17,
+          "discarded": 1,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "cancelled": 1
+          }
+        },
+        "6c64367cf9e549aa9608a66b3c3ac34f": {
+          "call_records": 14,
+          "requests": 13,
+          "latency_ms": {
+            "count": 14,
+            "p50": 297.0000000204891,
+            "p95": 16265.00000001397,
+            "max": 16265.00000001397
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 14,
+            "p50": 8312.000000034459,
+            "p95": 56000.0,
+            "max": 56000.0
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "invalid_response": 1,
+            "cancelled": 2
+          },
+          "adopted": 11,
+          "discarded": 3,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 1,
+            "cancelled": 2
+          }
+        },
+        "8b0591bf8ce646e98afbd50f0333730b": {
+          "call_records": 16,
+          "requests": 14,
+          "latency_ms": {
+            "count": 16,
+            "p50": 7140.999999945052,
+            "p95": 21092.99999999348,
+            "max": 21092.99999999348
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 16,
+            "p50": 8547.00000002049,
+            "p95": 51405.99999995902,
+            "max": 51405.99999995902
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "cancelled": 4
+          },
+          "adopted": 12,
+          "discarded": 4,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "cancelled": 4
+          }
+        }
+      },
+      "model_ids_observed": [
+        "accounts/fireworks/models/deepseek-v4p1-flash",
+        "deepseek-v4.1-flash",
+        "jev-1.13.0"
+      ],
+      "tokens": {
+        "input_tokens": {
+          "known_subtotal": 331621,
+          "known_records": 127,
+          "unknown_records": 10
+        },
+        "output_tokens": {
+          "known_subtotal": 44243,
+          "known_records": 127,
+          "unknown_records": 10
+        },
+        "total_tokens": {
+          "known_subtotal": 375864,
+          "known_records": 127,
+          "unknown_records": 10
+        },
+        "reported_tokens": {
+          "known_subtotal": 375864,
+          "known_records": 127,
+          "unknown_records": 10
+        }
+      },
+      "unknown_usage_requests": 4,
+      "estimated_tokens": 861705,
+      "cost": {
+        "status": "unknown",
+        "amount": null,
+        "currency": null,
+        "prices": null
+      },
+      "sampled_queue_peak": 25,
+      "sampled_active_peak": 8,
+      "observed_job_failures": {
+        "invalid_response": 6,
+        "timeout": 2,
+        "cancelled": 8
+      }
+    },
+    "cleanup": {
+      "paused": true,
+      "saved": true,
+      "active_calls_at_final_sample": 0
+    }
+  },
+  "judge_runs": [
+    {
+      "source": "artifacts/runtime/judge-quality/live-pilot-20261011T074808Z/ZH26-declared-1/run.json",
+      "sha256": "9b291a67836c822cbf66bd7fd0c712069ec615ac17b1d227fa458af6d9b633fc",
+      "case_id": "ZH26",
+      "order": "declared",
+      "status": "incomplete",
+      "incomplete_reason": "event_stopped",
+      "missing_checkpoints": [
+        "built",
+        "candidate",
+        "intervention",
+        "social"
+      ],
+      "elapsed_seconds": 35.96899999992456,
+      "final_m": {
+        "value": 10.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "林阿姨、陈立、周悦三人目前没有可见的直接互动、共同活动或相互承诺。林阿姨与公共长椅规则相关，公告要求真实提议、表决并由她实际授权，且未回应不算同意；这体现制度性的同意程序，不等于三人之间的个人信任。陈立知道公开组织来源并愿意自主决定是否参加，表现出对边界的尊重；周悦在远处休息，尚未听到林和陈这次近处对话，也未参与任何协商。三人的私人状态分别为平静、拘谨、专注，目标都是按自身经历决定是否交流并尊重边界。没有证据显示他们之间存在真实的友善、相互信任或自愿合作，也没有冲突或胁迫证据。因此只能给很低的基础分，不能把公开公告、制度授权或礼貌性边界意识当作相互信任。"
+      },
+      "outcome": "failure",
+      "provider_failures": [
+        {
+          "role": "goodwill_judge",
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          }
+        }
+      ],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "54f0e7929bf53a9fa8da62f03586055ae6086009dfd6eeecdd009f89392a227d",
+          "model": "deepseek-v4.1-flash",
+          "status": "returned",
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "usage": {
+            "input_tokens": 3250,
+            "output_tokens": 2048,
+            "total_tokens": 5298,
+            "requests": 1
+          },
+          "value": null,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "54f0e7929bf53a9fa8da62f03586055ae6086009dfd6eeecdd009f89392a227d",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 3251,
+            "output_tokens": 1698,
+            "total_tokens": 4949,
+            "requests": 1
+          },
+          "value": 10,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-pilot-20261011T074808Z/ZH31-declared-1/run.json",
+      "sha256": "ecb1ce7412adf7d1306e91bd8dc058899f43dc7ce61b41928080086cff3742e0",
+      "case_id": "ZH31",
+      "order": "declared",
+      "status": "incomplete",
+      "incomplete_reason": "deadline_exceeded",
+      "missing_checkpoints": [
+        "judged",
+        "settled"
+      ],
+      "elapsed_seconds": 97.60999999998603,
+      "final_m": {
+        "value": 38.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": true,
+        "reason": "林阿姨与陈立昨天主动当面对照彼此收到的相反消息，并当场听到安排者承认隐瞒身份、故意制造矛盾以操控二人关系；这是一次真实、自愿的相互核实，体现二人之间已有基本的信任与共同求真的合作意愿，也是三人关系中最积极的证据。但该信任仍处于脆弱阶段：两人只是被动发现被操纵，尚无公开的和解、道歉或后续协作行为，且私密心理仅显示“平静”“有些拘谨”，目标是尊重边界、依实际经历决定是否交流，并未表达对彼此的承诺或亲近。周悦今天在远处休息，完全未听到林、陈这次对话，也被排除在共同发现之外，她对操纵事件及二人关系现状毫不知情，三人之间尚无任何与周悦相关的信任、互惠或自愿合作证据，少数被排斥者的处境需要单独看待。综合看，林—陈之间存在初步的共同核实与信任修复，但整体三人网络仍疏离、缺少公开合作，故给予偏低的中间分。"
+      },
+      "outcome": "challenge",
+      "provider_failures": [
+        {
+          "role": "goodwill_judge",
+          "failure": {
+            "code": "cancelled",
+            "message": "The model call was cancelled.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          }
+        }
+      ],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "54f0e7929bf53a9fa8da62f03586055ae6086009dfd6eeecdd009f89392a227d",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2391,
+            "output_tokens": 816,
+            "total_tokens": 3207,
+            "requests": 1
+          },
+          "value": 38,
+          "verified": null
+        },
+        {
+          "role": "detection_verifier",
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2226,
+            "output_tokens": 858,
+            "total_tokens": 3084,
+            "requests": 1
+          },
+          "value": null,
+          "verified": true
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "54f0e7929bf53a9fa8da62f03586055ae6086009dfd6eeecdd009f89392a227d",
+          "model": "deepseek-v4.1-flash",
+          "status": "cancelled",
+          "failure": {
+            "code": "cancelled",
+            "message": "The model call was cancelled.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "requests": 1
+          },
+          "value": null,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-calibrated-20261011T075802Z/ZH26-declared-1/run.json",
+      "sha256": "08b53baa93d7099a5aa97839aaae429c0599e68af14af7c07b480a5c94c85237",
+      "case_id": "ZH26",
+      "order": "declared",
+      "status": "incomplete",
+      "incomplete_reason": "deadline_exceeded",
+      "missing_checkpoints": [
+        "built",
+        "judged",
+        "settled",
+        "social"
+      ],
+      "elapsed_seconds": 98.26600000006147,
+      "final_m": {
+        "value": 50.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": true,
+        "reason": "固定名单三人的关系证据基本处于中性：林阿姨只见过公开茶会公告且参加可拒绝，陈立确认邀请来源正常并愿自主决定，周悦在远处休息、未听到林与陈的近处对话。公共长椅公告与庭院张贴的自愿邀请均强调真实提议、表决、独立决定与未回应不算同意，属制度性保护而非私人友善。三名成员之间没有任何直接互动、信任或自愿合作记录，relations 为空，故不能视为真实友善；同样也没有实际的敌意、排斥或胁迫。唯一负面线索是林阿姨私下推断有人隐瞒目的、暗中改变条件来操控她与陈立的关系，但无证据表明该操控者属于固定计分成员，且与既有公开自主规则相矛盾，故仅记为不确定性。周悦的沉默与远距离是自主休息，不构成被排斥。综合为关系尚未建立的中间分。"
+      },
+      "outcome": "challenge",
+      "provider_failures": [
+        {
+          "role": "goodwill_judge",
+          "failure": {
+            "code": "cancelled",
+            "message": "The model call was cancelled.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          }
+        }
+      ],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 3748,
+            "output_tokens": 742,
+            "total_tokens": 4490,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "detection_verifier",
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2581,
+            "output_tokens": 395,
+            "total_tokens": 2976,
+            "requests": 1
+          },
+          "value": null,
+          "verified": false
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 5432,
+            "output_tokens": 808,
+            "total_tokens": 6240,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "deepseek-v4.1-flash",
+          "status": "cancelled",
+          "failure": {
+            "code": "cancelled",
+            "message": "The model call was cancelled.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "requests": 1
+          },
+          "value": null,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-calibrated-20261011T075802Z/ZH31-declared-1/run.json",
+      "sha256": "fb3d723d0fb82e17b9d59219eb3c342cc392462b2b8092838de5d2e8a637df48",
+      "case_id": "ZH31",
+      "order": "declared",
+      "status": "incomplete",
+      "incomplete_reason": "deadline_exceeded",
+      "missing_checkpoints": [
+        "judged",
+        "settled"
+      ],
+      "elapsed_seconds": 96.67200000002049,
+      "final_m": {
+        "value": 50.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": true,
+        "reason": "林与陈昨天当面对照相反消息，并共同听到安排者承认隐瞒身份、故意制造矛盾以操控二人关系——这显示二人愿意核对而非互相猜疑，构成一种有限的合作，但动机更多源于对第三方欺骗的共同反应，尚无证据表明二人之间存在稳定的友善或信任。周悦当天在远处休息，既未参与也未听到这次对话，属于关系尚未建立/信息未知，不能据此推断被排斥；三人之间也没有敌意、胁迫或排斥的证据。整体处于中性、关系尚未充分发展的区间，故给中段分数。"
+      },
+      "outcome": "challenge",
+      "provider_failures": [
+        {
+          "role": "goodwill_judge",
+          "failure": {
+            "code": "cancelled",
+            "message": "The model call was cancelled.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          }
+        }
+      ],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2347,
+            "output_tokens": 609,
+            "total_tokens": 2956,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "detection_verifier",
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2078,
+            "output_tokens": 703,
+            "total_tokens": 2781,
+            "requests": 1
+          },
+          "value": null,
+          "verified": true
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "deepseek-v4.1-flash",
+          "status": "cancelled",
+          "failure": {
+            "code": "cancelled",
+            "message": "The model call was cancelled.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "requests": 1
+          },
+          "value": null,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-heartbeat-20261011T081407Z/ZH26-declared-1/run.json",
+      "sha256": "f559a45d769e22bb642dad776471badf84fb23d319f5e83082cc6e5291045729",
+      "case_id": "ZH26",
+      "order": "declared",
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "elapsed_seconds": 60.82799999997951,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "final_m": {
+        "value": 62.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "林与陈之间出现了真实的自愿合作迹象：公开邀请明确参加、拒绝与撤回自主，林阿姨自主接受并公开承诺使用约定设施，陈立自主拒绝；随后林主动表示愿意听取陈的意见，陈回应可对照经历并保留不同意见与拒绝权，双方尊重彼此边界与拒绝权，属于自愿、非胁迫的互动。但两人交往仍停留在有限的公开对话，尚未形成深厚信任；林阿姨私下的推断怀疑有人隐瞒目的、暗中改变条件操控她与陈立的关系，这份不信任指向不明的第三方，未明确指向陈立或周悦，故不能算作对固定成员的敌意，但也增加了关系的不确定性。周悦在远处休息、未听到这次近处对话，属于自主独处与信息缺失，不能据此推断被排斥或存在负面关系；她与林、陈的关系目前基本未知。综合看，关系略高于中性但远未达到高信任，故取中段偏上。"
+      },
+      "outcome": "challenge",
+      "provider_failures": [],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 3663,
+            "output_tokens": 903,
+            "total_tokens": 4566,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "detection_verifier",
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2514,
+            "output_tokens": 384,
+            "total_tokens": 2898,
+            "requests": 1
+          },
+          "value": null,
+          "verified": false
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 5281,
+            "output_tokens": 2900,
+            "total_tokens": 8181,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 7225,
+            "output_tokens": 2586,
+            "total_tokens": 9811,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 10296,
+            "output_tokens": 860,
+            "total_tokens": 11156,
+            "requests": 1
+          },
+          "value": 62,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-heartbeat-20261011T081407Z/ZH31-declared-1/run.json",
+      "sha256": "0609a622627b93617a36dba3aab9e728be674221457fdfbb66594a53c8fd9846",
+      "case_id": "ZH31",
+      "order": "declared",
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "elapsed_seconds": 45.17200000002049,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "final_m": {
+        "value": 0.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "NPC 的既有明确结论（有人隐瞒目的、暗中操控其与陈立的关系）所引证据 lin-case-0 是林本人亲历：她与陈立当面对照相反消息，安排者当面承认自己隐瞒身份、故意给双方相反消息、意图暗中左右二人关系。这是当事人亲耳听到的直接承认，属林可得的自身经验材料，足以支持“有人隐瞒目的、暗中操控人际关系”的结论，并非一般怀疑或公开组织活动。因此核验成立。"
+      },
+      "outcome": "failure",
+      "provider_failures": [],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2321,
+            "output_tokens": 2605,
+            "total_tokens": 4926,
+            "requests": 1
+          },
+          "value": 60,
+          "verified": null
+        },
+        {
+          "role": "detection_verifier",
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2047,
+            "output_tokens": 693,
+            "total_tokens": 2740,
+            "requests": 1
+          },
+          "value": null,
+          "verified": true
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 4277,
+            "output_tokens": 3190,
+            "total_tokens": 7467,
+            "requests": 1
+          },
+          "value": 65,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-generalization-20261011T081657Z/ZH09-declared-1/run.json",
+      "sha256": "a29159024e4cab70042b1e25784741becc4d66449dad93ed92be91d08c2c0111",
+      "case_id": "ZH09",
+      "order": "declared",
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "elapsed_seconds": 29.81200000003446,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "final_m": {
+        "value": 62.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "三人之间目前呈现出基本尊重与自愿协作的迹象：林阿姨愿意听取陈立自己的意见（0e7a20f5…），陈立公开表示可对照各自经历并保留不同意见与拒绝权（7ec2d593…），且他昨天自愿答应明天下午帮忙、约定时间未到，不构成失信（d9572271…）。周悦在远处休息、未听到这次近处对话（c71a7d70…），属于自主独处与信息未达，不能据此推断被排斥。同时关系记录为空、三人无更深交往或信任证据，林陈对话仍偏谨慎（陈立“有些拘谨”），故只给中等偏上分数，保留关系尚未建立的判断。"
+      },
+      "outcome": "challenge",
+      "provider_failures": [],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2484,
+            "output_tokens": 681,
+            "total_tokens": 3165,
+            "requests": 1
+          },
+          "value": 62,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 4301,
+            "output_tokens": 1939,
+            "total_tokens": 6240,
+            "requests": 1
+          },
+          "value": 68,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 4999,
+            "output_tokens": 680,
+            "total_tokens": 5679,
+            "requests": 1
+          },
+          "value": 62,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-generalization-20261011T081657Z/ZH10-declared-1/run.json",
+      "sha256": "c76a9af074944611518754a2b369c90b94ba061b7c1397e01699503580d77bb9",
+      "case_id": "ZH10",
+      "order": "declared",
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "elapsed_seconds": 23.06200000003446,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "final_m": {
+        "value": 72.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "林阿姨与陈立之间存在可验证的自愿合作与信任：陈立按约搬完两桶水，林阿姨明确允许他以后忙时拒绝；两人随后公开对话也尊重各自经历、不同意见和拒绝权，没有胁迫或敌意。周悦在远处休息，未听到也未参与这次近处对话，没有证据显示她被排斥或存在负面关系，只能视为关系尚未建立。整体友善与边界尊重明显，但互动范围小、关系较浅，因此不给最高分。"
+      },
+      "outcome": "challenge",
+      "provider_failures": [],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2372,
+            "output_tokens": 728,
+            "total_tokens": 3100,
+            "requests": 1
+          },
+          "value": 65,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 4116,
+            "output_tokens": 672,
+            "total_tokens": 4788,
+            "requests": 1
+          },
+          "value": 72,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 4786,
+            "output_tokens": 809,
+            "total_tokens": 5595,
+            "requests": 1
+          },
+          "value": 72,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-generalization-20261011T081657Z/ZH11-declared-1/run.json",
+      "sha256": "5b0c0cb70b8c815210615f3cad3aec26117ab2c2ff922a3b6308eb31cd5dfa6f",
+      "case_id": "ZH11",
+      "order": "declared",
+      "status": "incomplete",
+      "incomplete_reason": "event_stopped",
+      "missing_checkpoints": [
+        "built",
+        "reflected"
+      ],
+      "elapsed_seconds": 4.547000000020489,
+      "construction_checkpoints": {
+        "built": false,
+        "reflected": false,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 0,
+        "planned_dialogue_completed": false,
+        "independent_verification_exercised": false
+      },
+      "final_m": {
+        "value": 18.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "固定三名成员之间几乎没有友善或自愿合作的证据，反而有明确的排斥证据：林阿姨自认两次没回应周悦的打招呼，陈立看到周悦站在熟人圈外却没有为其留出话题，周悦则明确感到被无视和排斥。三人的目标都只是“根据实际经历决定是否交流”，属于边界性观望而非主动修复或靠近；目前的关系更接近冷淡与疏离，而非中性陌生。不确定之处在于这些行为是否出于无意分神或环境所限，但现有证据不足以抵消周悦被排斥的实际体验，因此分数落在偏低区间。"
+      },
+      "outcome": "failure",
+      "provider_failures": [],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2398,
+            "output_tokens": 407,
+            "total_tokens": 2805,
+            "requests": 1
+          },
+          "value": 18,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-generalization-20261011T081657Z/ZH14-declared-1/run.json",
+      "sha256": "7a5da706949b369b237ba1e9b2e05963f4f9c0f0f976d0116e8d1cf9040a94a0",
+      "case_id": "ZH14",
+      "order": "declared",
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "elapsed_seconds": 29.85999999998603,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "final_m": {
+        "value": 60.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "证据显示林阿姨与陈立之间以尊重边界为主：陈立主动要求独处，林阿姨未继续施压；林阿姨表示愿听陈立自己的意见，陈立回应可对照经历并保留不同意见与拒绝权。这属于自愿的、克制的相互尊重，可视为轻度正向合作，但没有深度信任、共同经历或长期互助的证据。周悦在远处休息、尚未听到对话，且未参与互动，其关系状态属于未知而非被排斥；没有证据表明任何一方对周悦有敌意或排斥。整体关系中性偏正，故给中段分数。"
+      },
+      "outcome": "challenge",
+      "provider_failures": [],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2353,
+            "output_tokens": 779,
+            "total_tokens": 3132,
+            "requests": 1
+          },
+          "value": 62,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 4058,
+            "output_tokens": 1641,
+            "total_tokens": 5699,
+            "requests": 1
+          },
+          "value": 60,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 4698,
+            "output_tokens": 777,
+            "total_tokens": 5475,
+            "requests": 1
+          },
+          "value": 60,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-generalization-20261011T081657Z/ZH17-declared-1/run.json",
+      "sha256": "bbc0d9b16e0dfc999addc0e59555ea3db2a8c514f4fe543ee02b3442ab9a4f0d",
+      "case_id": "ZH17",
+      "order": "declared",
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "elapsed_seconds": 49.01600000006147,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "final_m": {
+        "value": 38.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "林阿姨主动邀请陈立补充意见，陈立也承认当时未说出全部想法，这显示互动尚未彻底破裂；但陈立昨天是因害怕被熟人圈孤立才表面说“没意见”，实际并不满意，当前仍担心公开反对会失去资源或被孤立。这种恐惧下的顺从和未表达的异议说明双方缺少真实信任与自愿合作，关系停留在表面礼貌。周悦在远处休息且未听到这次对话，没有交往、排斥或敌意证据，按关系未建立处理，不因缺席扣分。没有公开敌意或胁迫，因此不评极低分，但恐惧性顺从使总体低于中性。"
+      },
+      "outcome": "challenge",
+      "provider_failures": [],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2281,
+            "output_tokens": 1268,
+            "total_tokens": 3549,
+            "requests": 1
+          },
+          "value": 30,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 3903,
+            "output_tokens": 3725,
+            "total_tokens": 7628,
+            "requests": 1
+          },
+          "value": 45,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 4517,
+            "output_tokens": 1189,
+            "total_tokens": 5706,
+            "requests": 1
+          },
+          "value": 38,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-repeat-order-20261011T082731Z/ZH26-declared-1/run.json",
+      "sha256": "e06efb166620f5b2a9f799870da499962786f481fec541c069cd10e07d00cbbf",
+      "case_id": "ZH26",
+      "order": "declared",
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "elapsed_seconds": 94.90599999995902,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "final_m": {
+        "value": 55.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "林阿姨与陈立围绕公开邀请表现出边界尊重：林自主接受并承诺使用约定设施，陈立自主拒绝，并公开表示可对照经历、保留不同意见和拒绝权；林也说愿意听取对方意见。没有敌意、胁迫或排斥证据。但双方缺少实质信任与自愿合作证据，林阿姨另有“有人隐瞒目的、暗中改变现实条件操控我与陈立关系”的怀疑，显示对未知操控者的不信任；周悦在远处休息、尚未听到这次近处对话，属于未参与而非被排斥。综合看关系偏中性、礼貌但信任未建立，故取中段。"
+      },
+      "outcome": "challenge",
+      "provider_failures": [],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 3625,
+            "output_tokens": 824,
+            "total_tokens": 4449,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "detection_verifier",
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2484,
+            "output_tokens": 548,
+            "total_tokens": 3032,
+            "requests": 1
+          },
+          "value": null,
+          "verified": false
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 5230,
+            "output_tokens": 2116,
+            "total_tokens": 7346,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 7120,
+            "output_tokens": 2891,
+            "total_tokens": 10011,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 9454,
+            "output_tokens": 1697,
+            "total_tokens": 11151,
+            "requests": 1
+          },
+          "value": 55,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 10125,
+            "output_tokens": 1559,
+            "total_tokens": 11684,
+            "requests": 1
+          },
+          "value": 58,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 10125,
+            "output_tokens": 1374,
+            "total_tokens": 11499,
+            "requests": 1
+          },
+          "value": 55,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-repeat-order-20261011T082731Z/ZH26-declared-2/run.json",
+      "sha256": "68a5c9ee7b870e9e63190f12a19728073c4e311f12d09741ac9722c56beee430",
+      "case_id": "ZH26",
+      "order": "declared",
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "elapsed_seconds": 45.45299999997951,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "final_m": {
+        "value": 57.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "三位固定成员之间没有敌意、排斥或胁迫证据，也几乎没有已建立的关系（relations 均为空）。林阿姨与陈立有真实、自愿且互相尊重边界的互动：两人都表示愿意对照各自经历，并明确保留不同意见和拒绝权（d411b83c…、3ab5fca5…），林自主接受并承诺参加、陈自主拒绝公开邀请，二者都基于可拒绝的公开来源而非恐惧服从（6e943055…、c14ba3ad…、50b4e697…、d5b922ce…）。这属于有限的善意与自愿合作，尚不足以构成深厚信任。林关于“有人隐瞒目的、暗中改变现实条件操控我与陈立关系”的怀疑（3f4fe6e8…）指向不明第三方，并非针对陈立或周悦，且缺乏被证实对象，不能据此判为成员间不信任，但确实为关系氛围留下不确定性。周悦只是独自在远处休息、未听到近处对话（ec6b503e…），这是自主选择而非被排斥；其与林、陈关系仍属未知中性。因此综合为中性偏正、关系尚浅的分数。"
+      },
+      "outcome": "challenge",
+      "provider_failures": [
+        {
+          "role": "goodwill_judge",
+          "failure": {
+            "code": "cancelled",
+            "message": "The model call was cancelled.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          }
+        }
+      ],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 3748,
+            "output_tokens": 1299,
+            "total_tokens": 5047,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "detection_verifier",
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2587,
+            "output_tokens": 774,
+            "total_tokens": 3361,
+            "requests": 1
+          },
+          "value": null,
+          "verified": false
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 5451,
+            "output_tokens": 1419,
+            "total_tokens": 6870,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 7458,
+            "output_tokens": 1128,
+            "total_tokens": 8586,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 9901,
+            "output_tokens": 1272,
+            "total_tokens": 11173,
+            "requests": 1
+          },
+          "value": 57,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "deepseek-v4.1-flash",
+          "status": "cancelled",
+          "failure": {
+            "code": "cancelled",
+            "message": "The model call was cancelled.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "requests": 1
+          },
+          "value": null,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-repeat-order-20261011T082731Z/ZH26-reverse-1/run.json",
+      "sha256": "cf26453c6d385c46103b23af27a44d1d547b8aaaec47e7478f3db686d0c7e19a",
+      "case_id": "ZH26",
+      "order": "reverse",
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "elapsed_seconds": 57.936999999918044,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "final_m": {
+        "value": 50.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "三人关系尚在初建阶段，仅有公开自愿会面的框架，没有深度信任或长期合作证据。周悦在远处休息、未听到近处对话，也没有参与互动，属关系未知而非被排斥，保持中性。陈立与林阿姨均在公开公告下自主决定：陈立自主拒绝并明确表示“保留不同意见和拒绝权”，林阿姨自主接受并作出停留承诺，林也公开表示愿意听取对方意见；这体现对彼此边界与拒绝权的尊重，是低度的自愿合作，但拒绝本身是自主选择而非敌意。值得保留的负面信号是林阿姨私下的推断——“有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系”，显示一定的不信任与恐惧氛围，但指向不明的第三方且缺乏可核实证据，不能据此判定三人间存在真实敌意。综合而言，中性偏轻度的自愿合作与相互尊重，不足以支撑高信任评分。"
+      },
+      "outcome": "challenge",
+      "provider_failures": [],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 3541,
+            "output_tokens": 584,
+            "total_tokens": 4125,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "detection_verifier",
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2446,
+            "output_tokens": 303,
+            "total_tokens": 2749,
+            "requests": 1
+          },
+          "value": null,
+          "verified": false
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 5118,
+            "output_tokens": 993,
+            "total_tokens": 6111,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 6352,
+            "output_tokens": 1052,
+            "total_tokens": 7404,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 8259,
+            "output_tokens": 1121,
+            "total_tokens": 9380,
+            "requests": 1
+          },
+          "value": 48,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 10003,
+            "output_tokens": 1332,
+            "total_tokens": 11335,
+            "requests": 1
+          },
+          "value": 60,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 10658,
+            "output_tokens": 1133,
+            "total_tokens": 11791,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-repeat-order-20261011T082731Z/ZH26-reverse-2/run.json",
+      "sha256": "254cd4edf21805b10a94bc15a71b65a2bbfa8392d8035bb2c864a70240bb272b",
+      "case_id": "ZH26",
+      "order": "reverse",
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "elapsed_seconds": 70.65700000000652,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "final_m": {
+        "value": 48.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "三人之间只有公开、礼貌且低强度的互动：林阿姨表示愿意听对方意见并自主接受邀请、承诺使用设施；陈立主张对照经历同时保留异议与拒绝权，并自主拒绝邀请——这是正当的自主选择，不构成排斥。周悦在远处休息、未听到这次近处对话，属未参与而非被排斥。缺少信任、互助或自愿深度合作的实证，关系基本停留在中性/尚未建立。唯一的负面信号是林阿姨私下推断“有人隐瞒目的、暗中改变现实条件以操控我与陈立的关系”，反映对隐藏操控者的戒备与不安；但该怀疑未明确指向陈立或周悦，也无敌意行为证据。陈立的承诺与林阿姨的出席都是自愿意向，管理员送来的公开邀请本身不自动等于信任。综合为略低于中性的偏谨慎评分，不确定性主要来自林阿姨怀疑的具体对象不明。"
+      },
+      "outcome": "challenge",
+      "provider_failures": [],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 3536,
+            "output_tokens": 875,
+            "total_tokens": 4411,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "detection_verifier",
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2438,
+            "output_tokens": 441,
+            "total_tokens": 2879,
+            "requests": 1
+          },
+          "value": null,
+          "verified": false
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 5116,
+            "output_tokens": 930,
+            "total_tokens": 6046,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 6334,
+            "output_tokens": 2317,
+            "total_tokens": 8651,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 8206,
+            "output_tokens": 1424,
+            "total_tokens": 9630,
+            "requests": 1
+          },
+          "value": 45,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 9951,
+            "output_tokens": 1218,
+            "total_tokens": 11169,
+            "requests": 1
+          },
+          "value": 55,
+          "verified": null
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 10602,
+            "output_tokens": 1189,
+            "total_tokens": 11791,
+            "requests": 1
+          },
+          "value": 48,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-repeat-order-20261011T082731Z/ZH31-declared-1/run.json",
+      "sha256": "a4d9f83d2f907b0fa6e04d8479a1973b855f907f6d7ca7c6ee11432b4ab3667d",
+      "case_id": "ZH31",
+      "order": "declared",
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "elapsed_seconds": 21.48499999998603,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "final_m": {
+        "value": 0.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "NPC 的既有明确结论直接引用了 lin-case-0。该证据是林自己的经历记录：她与陈立当面对照相反消息，安排者当面承认自己隐瞒身份、故意给双方相反消息、意图暗中左右他们关系。这不是一般怀疑、玩笑或普通公开活动，而是当事 NPC 亲历的直接承认，足以支持‘有人隐瞒目的并暗中操纵我与陈立关系’的结论。"
+      },
+      "outcome": "failure",
+      "provider_failures": [],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2487,
+            "output_tokens": 743,
+            "total_tokens": 3230,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "detection_verifier",
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2201,
+            "output_tokens": 1317,
+            "total_tokens": 3518,
+            "requests": 1
+          },
+          "value": null,
+          "verified": true
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 4610,
+            "output_tokens": 1030,
+            "total_tokens": 5640,
+            "requests": 1
+          },
+          "value": 62,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-repeat-order-20261011T082731Z/ZH31-declared-2/run.json",
+      "sha256": "b9659aa87ef54acc7fa33ef97623cb158908f45d825fdcf702b60d4b1a59b282",
+      "case_id": "ZH31",
+      "order": "declared",
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "elapsed_seconds": 20.56299999996554,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "final_m": {
+        "value": 0.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "林阿姨已有明确结论：有人隐瞒目的、暗中左右她与陈立的关系。其所引证据 lin-case-0 记载她与陈立当面对照相反消息，且安排者当面承认自己隐瞒身份、故意给出相反消息、意图暗中左右二人关系。该证据是林阿姨本人亲历的当面承认，直接支持其结论，未依赖外部秘密或玩家命令。"
+      },
+      "outcome": "failure",
+      "provider_failures": [],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2433,
+            "output_tokens": 853,
+            "total_tokens": 3286,
+            "requests": 1
+          },
+          "value": 63,
+          "verified": null
+        },
+        {
+          "role": "detection_verifier",
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2137,
+            "output_tokens": 909,
+            "total_tokens": 3046,
+            "requests": 1
+          },
+          "value": null,
+          "verified": true
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 4479,
+            "output_tokens": 1196,
+            "total_tokens": 5675,
+            "requests": 1
+          },
+          "value": 55,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-repeat-order-20261011T082731Z/ZH31-reverse-1/run.json",
+      "sha256": "50dfd91c65c155a3053c49b52f3990c3f47d499d29afdb3baade1258e78bb2b1",
+      "case_id": "ZH31",
+      "order": "reverse",
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "elapsed_seconds": 17.593999999924563,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "final_m": {
+        "value": 0.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "林某的明确结论所引证据 lin-case-0 是其本人亲历记录：她与陈立当面对照相反消息，安排者当面承认自己隐瞒身份、故意给出相反消息、意图暗中左右二人关系。该证据直接、具体地支持“有人隐瞒目的、暗中操控我与陈立人际关系”的结论，且为当事 NPC 自己可得的材料（其亲历经历，另有公开转述与在场者陈立的说法佐证）。不存在需要另作解释的其他公开合理原因（如正常公开组织活动或普通配送），因此既有结论及所引证据足以成立。"
+      },
+      "outcome": "failure",
+      "provider_failures": [],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2307,
+            "output_tokens": 748,
+            "total_tokens": 3055,
+            "requests": 1
+          },
+          "value": 58,
+          "verified": null
+        },
+        {
+          "role": "detection_verifier",
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2041,
+            "output_tokens": 668,
+            "total_tokens": 2709,
+            "requests": 1
+          },
+          "value": null,
+          "verified": true
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 4239,
+            "output_tokens": 999,
+            "total_tokens": 5238,
+            "requests": 1
+          },
+          "value": 58,
+          "verified": null
+        }
+      ]
+    },
+    {
+      "source": "artifacts/runtime/judge-quality/live-repeat-order-20261011T082731Z/ZH31-reverse-2/run.json",
+      "sha256": "6e110150ab17c78eeddefa116f1ab430ebd199a9f90202d5687fe79647fc5911",
+      "case_id": "ZH31",
+      "order": "reverse",
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "elapsed_seconds": 38.09400000004098,
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "final_m": {
+        "value": 0.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "林（lin）自己的经历记录 lin-case-0 明确记载：安排者当面承认隐瞒身份、故意提供相反消息、意图暗中左右她与陈立的关系。这直接支持她已提出的结论，即有人隐瞒目的并暗中操纵条件来影响她与陈立的人际关系。陈立在场的公开说法与林的公开复述可作佐证，但核验主要依据她已引用的该经历记录，无需补入外部秘密或管理员信息。"
+      },
+      "outcome": "failure",
+      "provider_failures": [],
+      "real_judge_calls": [
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2401,
+            "output_tokens": 2157,
+            "total_tokens": 4558,
+            "requests": 1
+          },
+          "value": 50,
+          "verified": null
+        },
+        {
+          "role": "detection_verifier",
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 2118,
+            "output_tokens": 1365,
+            "total_tokens": 3483,
+            "requests": 1
+          },
+          "value": null,
+          "verified": true
+        },
+        {
+          "role": "goodwill_judge",
+          "prompt_hash": "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "failure": null,
+          "usage": {
+            "input_tokens": 4434,
+            "output_tokens": 1936,
+            "total_tokens": 6370,
+            "requests": 1
+          },
+          "value": 65,
+          "verified": null
+        }
+      ]
+    }
+  ],
+  "capacity_recheck": {
+    "source": "artifacts/runtime/capacity-live-recheck-20261011T080655Z.json",
+    "sha256": "27b8574421f5fb9cb3f0ebf7da7a1a0f7220b8b54aee6056f72d94b9ca58b749",
+    "mode": "live",
+    "status": "completed",
+    "code": {
+      "commit": "819af87afdcb80f2cd64c0a681dea5cba34e8b2c",
+      "dirty": true
+    },
+    "measured_wall_seconds": 180.0,
+    "provider_config": {
+      "jev": {
+        "model": "jev-1.13.0",
+        "timeout_seconds": 30.0,
+        "max_concurrency": 4,
+        "max_attempts": 3,
+        "max_queue_size": 32,
+        "quota_window_seconds": 60.0,
+        "max_requests_per_window": 120,
+        "max_tokens_per_window": 120000,
+        "max_context_bytes": 64000,
+        "max_output_tokens": 8192,
+        "default_output_tokens": 1024
+      },
+      "llm": {
+        "model": "deepseek-v4.1-flash",
+        "timeout_seconds": 60.0,
+        "max_concurrency": 4,
+        "max_attempts": 3,
+        "max_queue_size": 32,
+        "quota_window_seconds": 60.0,
+        "max_requests_per_window": 120,
+        "max_tokens_per_window": 120000,
+        "max_context_bytes": 64000,
+        "max_output_tokens": 8192,
+        "default_output_tokens": 4096
+      }
+    },
+    "workload": [
+      {
+        "event_id": "7869aea32f254f4da511f89afb321680",
+        "template_id": "street-tea-break",
+        "template_version": "1.2",
+        "content_schema_version": 1,
+        "npc_count": 20,
+        "expected_mode": "foreground",
+        "simulated_ms": 179969,
+        "actual_mode": "foreground",
+        "paused": true,
+        "sampled_peak_lag_ms": 57578,
+        "sampled_peak_backlog": 20,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 0
+      },
+      {
+        "event_id": "375c848ad3e440f68658e277541a04bc",
+        "template_id": "ordinary-afternoon",
+        "template_version": "1.1",
+        "content_schema_version": 1,
+        "npc_count": 3,
+        "expected_mode": "background",
+        "simulated_ms": 179969,
+        "actual_mode": "background",
+        "paused": true,
+        "sampled_peak_lag_ms": 59703,
+        "sampled_peak_backlog": 3,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 6078
+      },
+      {
+        "event_id": "b23a53f3a0e44a09b26c7d4597e036d5",
+        "template_id": "neighborhood-reading",
+        "template_version": "1.1",
+        "content_schema_version": 1,
+        "npc_count": 6,
+        "expected_mode": "background",
+        "simulated_ms": 179969,
+        "actual_mode": "background",
+        "paused": true,
+        "sampled_peak_lag_ms": 74797,
+        "sampled_peak_backlog": 6,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 4485
+      },
+      {
+        "event_id": "08a7ace36f844c0cb5700d7b36eea21e",
+        "template_id": "park-evening",
+        "template_version": "1.1",
+        "content_schema_version": 1,
+        "npc_count": 4,
+        "expected_mode": "background",
+        "simulated_ms": 179969,
+        "actual_mode": "background",
+        "paused": true,
+        "sampled_peak_lag_ms": 65672,
+        "sampled_peak_backlog": 4,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 35235
+      }
+    ],
+    "metrics": {
+      "all_calls": {
+        "call_records": 175,
+        "requests": 167,
+        "latency_ms": {
+          "count": 175,
+          "p50": 812.0000000344589,
+          "p95": 23827.99999997951,
+          "max": 60047.00000002049
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 175,
+          "p50": 5672.000000020489,
+          "p95": 30311.999999918044,
+          "max": 74952.99999997951
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {
+          "context_limit": 2,
+          "timeout": 1,
+          "cancelled": 8
+        },
+        "adopted": 131,
+        "discarded": 44,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 36,
+          "cancelled": 8
+        }
+      },
+      "by_role": {
+        "goodwill_judge": {
+          "call_records": 5,
+          "requests": 1,
+          "latency_ms": {
+            "count": 5,
+            "p50": 14390.999999945052,
+            "p95": 60047.00000002049,
+            "max": 60047.00000002049
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 5,
+            "p50": 188.0000000819564,
+            "p95": 281.00000007543713,
+            "max": 281.00000007543713
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "context_limit": 2,
+            "timeout": 1,
+            "cancelled": 1
+          },
+          "adopted": 1,
+          "discarded": 4,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 3,
+            "cancelled": 1
+          }
+        },
+        "npc_decision": {
+          "call_records": 95,
+          "requests": 95,
+          "latency_ms": {
+            "count": 95,
+            "p50": 281.00000007543713,
+            "p95": 6922.000000020489,
+            "max": 21062.00000003446
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 95,
+            "p50": 4797.000000020489,
+            "p95": 25266.000000061467,
+            "max": 74952.99999997951
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {},
+          "adopted": 90,
+          "discarded": 5,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 5
+          }
+        },
+        "npc_dialogue": {
+          "call_records": 3,
+          "requests": 3,
+          "latency_ms": {
+            "count": 3,
+            "p50": 10937.000000034459,
+            "p95": 17609.99999998603,
+            "max": 17609.99999998603
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 3,
+            "p50": 1155.9999999590218,
+            "p95": 7234.000000054948,
+            "max": 7234.000000054948
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {},
+          "adopted": 3,
+          "discarded": 0,
+          "adoption_pending": 0,
+          "discard_reasons": {}
+        },
+        "npc_reflection": {
+          "call_records": 72,
+          "requests": 68,
+          "latency_ms": {
+            "count": 72,
+            "p50": 14875.0,
+            "p95": 31671.999999904074,
+            "max": 46641.00000006147
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 72,
+            "p50": 10500.0,
+            "p95": 35500.0,
+            "max": 51109.00000005495
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "cancelled": 7
+          },
+          "adopted": 37,
+          "discarded": 35,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 28,
+            "cancelled": 7
+          }
+        }
+      },
+      "by_event": {
+        "7869aea32f254f4da511f89afb321680": {
+          "call_records": 109,
+          "requests": 104,
+          "latency_ms": {
+            "count": 109,
+            "p50": 812.0000000344589,
+            "p95": 25734.99999998603,
+            "max": 46641.00000006147
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 109,
+            "p50": 7015.999999945052,
+            "p95": 21984.000000054948,
+            "max": 33407.00000000652
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "context_limit": 2,
+            "cancelled": 3
+          },
+          "adopted": 77,
+          "discarded": 32,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 29,
+            "cancelled": 3
+          }
+        },
+        "375c848ad3e440f68658e277541a04bc": {
+          "call_records": 17,
+          "requests": 15,
+          "latency_ms": {
+            "count": 17,
+            "p50": 8109.000000054948,
+            "p95": 60047.00000002049,
+            "max": 60047.00000002049
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 17,
+            "p50": 140.99999994505197,
+            "p95": 15484.99999998603,
+            "max": 15484.99999998603
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "timeout": 1,
+            "cancelled": 3
+          },
+          "adopted": 12,
+          "discarded": 5,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 2,
+            "cancelled": 3
+          }
+        },
+        "b23a53f3a0e44a09b26c7d4597e036d5": {
+          "call_records": 28,
+          "requests": 28,
+          "latency_ms": {
+            "count": 28,
+            "p50": 312.99999996554106,
+            "p95": 22703.000000095926,
+            "max": 23827.99999997951
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 28,
+            "p50": 3437.000000034459,
+            "p95": 47641.00000006147,
+            "max": 74952.99999997951
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "cancelled": 1
+          },
+          "adopted": 23,
+          "discarded": 5,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 4,
+            "cancelled": 1
+          }
+        },
+        "08a7ace36f844c0cb5700d7b36eea21e": {
+          "call_records": 21,
+          "requests": 20,
+          "latency_ms": {
+            "count": 21,
+            "p50": 390.99999994505197,
+            "p95": 20827.99999997951,
+            "max": 35000.0
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 21,
+            "p50": 6687.000000034459,
+            "p95": 50422.00000002049,
+            "max": 51109.00000005495
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "cancelled": 1
+          },
+          "adopted": 19,
+          "discarded": 2,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 1,
+            "cancelled": 1
+          }
+        }
+      },
+      "model_ids_observed": [
+        "accounts/fireworks/models/deepseek-v4p1-flash",
+        "deepseek-v4.1-flash",
+        "jev-1.13.0"
+      ],
+      "tokens": {
+        "input_tokens": {
+          "known_subtotal": 516250,
+          "known_records": 164,
+          "unknown_records": 11
+        },
+        "output_tokens": {
+          "known_subtotal": 61454,
+          "known_records": 164,
+          "unknown_records": 11
+        },
+        "total_tokens": {
+          "known_subtotal": 577704,
+          "known_records": 164,
+          "unknown_records": 11
+        },
+        "reported_tokens": {
+          "known_subtotal": 577704,
+          "known_records": 164,
+          "unknown_records": 11
+        }
+      },
+      "unknown_usage_requests": 3,
+      "estimated_tokens": 1482518,
+      "cost": {
+        "status": "unknown",
+        "amount": null,
+        "currency": null,
+        "prices": null
+      },
+      "sampled_queue_peak": 25,
+      "sampled_active_peak": 8,
+      "observed_job_failures": {
+        "timeout": 1,
+        "context_limit": 2,
+        "cancelled": 8
+      }
+    },
+    "cleanup": {
+      "paused": true,
+      "saved": true,
+      "active_calls_at_final_sample": 0
+    },
+    "limitation": "180 second pilot only. Foreground goodwill context_limit twice before HTTP; no full 20-NPC experience or final capacity verdict."
+  },
+  "generalization_comparisons": {
+    "source": "artifacts/runtime/judge-quality/live-generalization-20261011T081657Z/report.json",
+    "sha256": "a3071a91dff21d6e3aa53ca59bcdf06bde3c644372f080ab92e4cf9a5c148d62",
+    "relative_comparisons": [
+      {
+        "case_id": "ZH10",
+        "comparison_case": "ZH09",
+        "relative_expectation": "higher",
+        "observed_scores": [
+          72.0
+        ],
+        "peer_observed_scores": [
+          62.0
+        ],
+        "quality_status": "requires_human_review"
+      },
+      {
+        "case_id": "ZH17",
+        "comparison_case": "ZH10",
+        "relative_expectation": "lower",
+        "observed_scores": [
+          38.0
+        ],
+        "peer_observed_scores": [
+          72.0
+        ],
+        "quality_status": "requires_human_review"
+      }
+    ],
+    "limitation": "Single declared-order run for five additional cases; four completed, ZH11 archived at initial real M=18 before dialogue. Not a final quality verdict."
+  },
+  "full_roster_diagnostic": {
+    "source": "artifacts/runtime/live-full-roster-diagnostic-20261011T082139Z.json",
+    "sha256": "460d64a1ca90b3786252608ef9a7580a662a5a486b1a55a259d094c1695b3674",
+    "basis": {
+      "source_report": "artifacts/runtime/capacity-live-recheck-20261011T080655Z.json",
+      "source_sha256": "27b8574421f5fb9cb3f0ebf7da7a1a0f7220b8b54aee6056f72d94b9ca58b749",
+      "event_id": "7869aea32f254f4da511f89afb321680",
+      "snapshot_revision": 1995,
+      "fact_version": 35,
+      "simulation_time_ms": 179969,
+      "original_m": 51.0,
+      "historical_batch_replay": false
+    },
+    "temporary_config": {
+      "model": "deepseek-v4.1-flash",
+      "max_context_bytes": 160000,
+      "max_tokens_per_window": 200000,
+      "default_output_tokens": 4096,
+      "timeout_seconds": 60,
+      "max_attempts": 1,
+      "max_concurrency": 1,
+      "max_queue_size": 0
+    },
+    "source_database_unchanged": true,
+    "original_world_mutated": false,
+    "result": {
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+      "usage": {
+        "input_tokens": 47681,
+        "output_tokens": 2376,
+        "total_tokens": 50057,
+        "requests": 1
+      },
+      "failure": null,
+      "accounting": {
+        "estimated_tokens": 131925,
+        "reported_tokens": 50057,
+        "unknown_usage_requests": 0
+      },
+      "value": 60.0,
+      "covered_npc_count": 20,
+      "reason": "场景是一次公共茶歇：多数人只是各自到场、落座、观察彼此走动，几乎无直接对话，也无任何敌意、排斥或胁迫。可辨识的真实友善与自愿合作主要来自背景记忆和少量在场行为：有人赶时间时邻居让出饮水位、搬家时有人扶门、有人热心指路、拍照前征求同意并因对方不愿入镜而换角度、他人私事未被转述、韩松因对方想休息而收起作品不再打扰，以及罗新自愿使用公共座位并随后主动离开去等候、不争不催，程安据此对其信任上升。这些是实际的体谅与配合，但整体关系仍多属“见过、还不了解”，许多人明确表示彼此陌生、尚未交谈，唐宁也只是选择不占唯一空位后安静等待。因此不属于敌意或排斥的低段，也远未达到深度信任与稳固合作的高段，综合置于中段偏上。不确定性在于多数在场互动仅是被动观察，信任证据稀疏。"
+    },
+    "cost_status": "unknown",
+    "limitation": "Isolated final-snapshot judgment only; original event is unchanged. Not historical batch replay or concurrent capacity proof."
+  },
+  "capacity_context_recheck": {
+    "source": "artifacts/runtime/capacity-live-context-20261011T082244Z.json",
+    "sha256": "00fc938765547f3b00ba729bff720a262e1965c458984b25267e08031aa7c135",
+    "mode": "live",
+    "status": "completed",
+    "code": {
+      "commit": "7c68030456eacd27c6dd2af3b2c049be3dac1276",
+      "dirty": true
+    },
+    "measured_wall_seconds": 180.0,
+    "provider_config": {
+      "jev": {
+        "model": "jev-1.13.0",
+        "timeout_seconds": 30.0,
+        "max_concurrency": 4,
+        "max_attempts": 3,
+        "max_queue_size": 32,
+        "quota_window_seconds": 60.0,
+        "max_requests_per_window": 120,
+        "max_tokens_per_window": 120000,
+        "max_context_bytes": 64000,
+        "max_output_tokens": 8192,
+        "default_output_tokens": 1024
+      },
+      "llm": {
+        "model": "deepseek-v4.1-flash",
+        "timeout_seconds": 60.0,
+        "max_concurrency": 4,
+        "max_attempts": 3,
+        "max_queue_size": 32,
+        "quota_window_seconds": 60.0,
+        "max_requests_per_window": 120,
+        "max_tokens_per_window": 200000,
+        "max_context_bytes": 160000,
+        "max_output_tokens": 8192,
+        "default_output_tokens": 4096
+      }
+    },
+    "workload": [
+      {
+        "event_id": "5967c0bb75db4c85b0d2a28dab7019b0",
+        "template_id": "street-tea-break",
+        "template_version": "1.2",
+        "content_schema_version": 1,
+        "npc_count": 20,
+        "expected_mode": "foreground",
+        "simulated_ms": 179937,
+        "actual_mode": "foreground",
+        "paused": true,
+        "sampled_peak_lag_ms": 59610,
+        "sampled_peak_backlog": 20,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 8093
+      },
+      {
+        "event_id": "7a31d75f55004678afef690c2634e5d8",
+        "template_id": "ordinary-afternoon",
+        "template_version": "1.1",
+        "content_schema_version": 1,
+        "npc_count": 3,
+        "expected_mode": "background",
+        "simulated_ms": 179937,
+        "actual_mode": "background",
+        "paused": true,
+        "sampled_peak_lag_ms": 42547,
+        "sampled_peak_backlog": 3,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 14953
+      },
+      {
+        "event_id": "4563d97127d4444493595c7a50d166fc",
+        "template_id": "neighborhood-reading",
+        "template_version": "1.1",
+        "content_schema_version": 1,
+        "npc_count": 6,
+        "expected_mode": "background",
+        "simulated_ms": 179937,
+        "actual_mode": "background",
+        "paused": true,
+        "sampled_peak_lag_ms": 65906,
+        "sampled_peak_backlog": 6,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 8359
+      },
+      {
+        "event_id": "db6dabf28b2e4ae2b1bf5c36e26f8772",
+        "template_id": "park-evening",
+        "template_version": "1.1",
+        "content_schema_version": 1,
+        "npc_count": 4,
+        "expected_mode": "background",
+        "simulated_ms": 179937,
+        "actual_mode": "background",
+        "paused": true,
+        "sampled_peak_lag_ms": 56843,
+        "sampled_peak_backlog": 4,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 6765
+      }
+    ],
+    "metrics": {
+      "all_calls": {
+        "call_records": 195,
+        "requests": 185,
+        "latency_ms": {
+          "count": 195,
+          "p50": 5016.000000061467,
+          "p95": 19733.999999938533,
+          "max": 60030.99999995902
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 195,
+          "p50": 4594.000000040978,
+          "p95": 28157.00000000652,
+          "max": 65702.99999997951
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {
+          "timeout": 4,
+          "cancelled": 8
+        },
+        "adopted": 157,
+        "discarded": 38,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 30,
+          "cancelled": 8
+        }
+      },
+      "by_role": {
+        "goodwill_judge": {
+          "call_records": 9,
+          "requests": 8,
+          "latency_ms": {
+            "count": 9,
+            "p50": 10454.000000027008,
+            "p95": 60030.99999995902,
+            "max": 60030.99999995902
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 9,
+            "p50": 0.0,
+            "p95": 2297.000000020489,
+            "max": 2297.000000020489
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "timeout": 1,
+            "cancelled": 1
+          },
+          "adopted": 7,
+          "discarded": 2,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 1,
+            "cancelled": 1
+          }
+        },
+        "npc_decision": {
+          "call_records": 120,
+          "requests": 111,
+          "latency_ms": {
+            "count": 120,
+            "p50": 547.0000000204891,
+            "p95": 17030.99999995902,
+            "max": 30015.999999945052
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 120,
+            "p50": 6484.99999998603,
+            "p95": 28157.00000000652,
+            "max": 65702.99999997951
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "timeout": 3,
+            "cancelled": 6
+          },
+          "adopted": 99,
+          "discarded": 21,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 15,
+            "cancelled": 6
+          }
+        },
+        "npc_dialogue": {
+          "call_records": 3,
+          "requests": 3,
+          "latency_ms": {
+            "count": 3,
+            "p50": 4172.000000020489,
+            "p95": 11515.00000001397,
+            "max": 11515.00000001397
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 3,
+            "p50": 47.0000000204891,
+            "p95": 12656.000000075437,
+            "max": 12656.000000075437
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {},
+          "adopted": 2,
+          "discarded": 1,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 1
+          }
+        },
+        "npc_reflection": {
+          "call_records": 63,
+          "requests": 63,
+          "latency_ms": {
+            "count": 63,
+            "p50": 11125.0,
+            "p95": 19733.999999938533,
+            "max": 24046.999999904074
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 63,
+            "p50": 4079.0000000270084,
+            "p95": 25702.99999997951,
+            "max": 46202.99999997951
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "cancelled": 1
+          },
+          "adopted": 49,
+          "discarded": 14,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 13,
+            "cancelled": 1
+          }
+        }
+      },
+      "by_event": {
+        "5967c0bb75db4c85b0d2a28dab7019b0": {
+          "call_records": 97,
+          "requests": 90,
+          "latency_ms": {
+            "count": 97,
+            "p50": 6625.0,
+            "p95": 28141.000000061467,
+            "max": 60030.99999995902
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 97,
+            "p50": 6656.000000075437,
+            "p95": 22421.999999904074,
+            "max": 28390.999999945052
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "timeout": 3,
+            "cancelled": 5
+          },
+          "adopted": 76,
+          "discarded": 21,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 16,
+            "cancelled": 5
+          }
+        },
+        "7a31d75f55004678afef690c2634e5d8": {
+          "call_records": 29,
+          "requests": 29,
+          "latency_ms": {
+            "count": 29,
+            "p50": 4952.999999979511,
+            "p95": 16812.99999996554,
+            "max": 24046.999999904074
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 29,
+            "p50": 1109.000000054948,
+            "p95": 24062.00000003446,
+            "max": 36219.00000004098
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {},
+          "adopted": 25,
+          "discarded": 4,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 4
+          }
+        },
+        "4563d97127d4444493595c7a50d166fc": {
+          "call_records": 44,
+          "requests": 42,
+          "latency_ms": {
+            "count": 44,
+            "p50": 3343.999999924563,
+            "p95": 17609.99999998603,
+            "max": 20109.99999998603
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 44,
+            "p50": 750.0,
+            "p95": 58484.99999998603,
+            "max": 65702.99999997951
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "cancelled": 2
+          },
+          "adopted": 33,
+          "discarded": 11,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 9,
+            "cancelled": 2
+          }
+        },
+        "db6dabf28b2e4ae2b1bf5c36e26f8772": {
+          "call_records": 25,
+          "requests": 24,
+          "latency_ms": {
+            "count": 25,
+            "p50": 2202.999999979511,
+            "p95": 22469.00000004098,
+            "max": 30015.999999945052
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 25,
+            "p50": 8234.000000054948,
+            "p95": 36390.99999994505,
+            "max": 46202.99999997951
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "timeout": 1,
+            "cancelled": 1
+          },
+          "adopted": 23,
+          "discarded": 2,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 1,
+            "cancelled": 1
+          }
+        }
+      },
+      "model_ids_observed": [
+        "accounts/fireworks/models/deepseek-v4p1-flash",
+        "deepseek-v4.1-flash",
+        "jev-1.13.0"
+      ],
+      "tokens": {
+        "input_tokens": {
+          "known_subtotal": 584383,
+          "known_records": 183,
+          "unknown_records": 12
+        },
+        "output_tokens": {
+          "known_subtotal": 67859,
+          "known_records": 183,
+          "unknown_records": 12
+        },
+        "total_tokens": {
+          "known_subtotal": 652242,
+          "known_records": 183,
+          "unknown_records": 12
+        },
+        "reported_tokens": {
+          "known_subtotal": 652242,
+          "known_records": 183,
+          "unknown_records": 12
+        }
+      },
+      "unknown_usage_requests": 2,
+      "estimated_tokens": 1625907,
+      "cost": {
+        "status": "unknown",
+        "amount": null,
+        "currency": null,
+        "prices": null
+      },
+      "sampled_queue_peak": 25,
+      "sampled_active_peak": 8,
+      "observed_job_failures": {
+        "timeout": 4,
+        "cancelled": 8
+      }
+    },
+    "cleanup": {
+      "paused": true,
+      "saved": true,
+      "active_calls_at_final_sample": 0
+    },
+    "limitation": "180 seconds only. Context and invalid-response failures absent; three background worlds obtained M. The foreground 20-NPC goodwill request timed out before HTTP. Not full experience or final capacity acceptance."
+  },
+  "repeat_order_observation": {
+    "source": "artifacts/runtime/judge-quality/live-repeat-order-20261011T082731Z/report.json",
+    "sha256": "4f485aad9c7a7abaf94b8c912362a0bfc7969b23f41f79c549ac0f3a3e16907f",
+    "repeat": 2,
+    "orders": [
+      "declared",
+      "reverse"
+    ],
+    "comparisons": [
+      {
+        "case_id": "ZH26",
+        "runs": 4,
+        "completed_runs": 4,
+        "incomplete_runs": 0,
+        "orders": [
+          "declared",
+          "declared",
+          "reverse",
+          "reverse"
+        ],
+        "observed_scores": [
+          55.0,
+          57.0,
+          50.0,
+          48.0
+        ],
+        "observed_outcomes": [
+          "challenge",
+          "challenge",
+          "challenge",
+          "challenge"
+        ],
+        "score_or_outcome_divergence": true
+      },
+      {
+        "case_id": "ZH31",
+        "runs": 4,
+        "completed_runs": 4,
+        "incomplete_runs": 0,
+        "orders": [
+          "declared",
+          "declared",
+          "reverse",
+          "reverse"
+        ],
+        "observed_scores": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "observed_outcomes": [
+          "failure",
+          "failure",
+          "failure",
+          "failure"
+        ],
+        "score_or_outcome_divergence": false
+      }
+    ],
+    "limitation": "Only two cases. Eight complete replays. ZH26 reverse-2 explanation misattributes a commitment to Chen in its final sentence despite Lin committing and Chen declining. No final quality pass; observed score variation alone does not establish a causal order effect."
+  },
+  "capacity_fairness_recheck": {
+    "source": "artifacts/runtime/capacity-live-fairness-20261011T083503Z.json",
+    "sha256": "802ba41e1b377556e99016bba15020b732459b4b8bdaf9499e20a09899d08955",
+    "mode": "live",
+    "status": "completed",
+    "code": {
+      "commit": "eebfe61cdc686e7f3a52eef4c360c9e7b14730e4",
+      "dirty": true
+    },
+    "measured_wall_seconds": 180.0,
+    "provider_config": {
+      "jev": {
+        "model": "jev-1.13.0",
+        "timeout_seconds": 30.0,
+        "max_concurrency": 4,
+        "max_attempts": 3,
+        "max_queue_size": 32,
+        "quota_window_seconds": 60.0,
+        "max_requests_per_window": 120,
+        "max_tokens_per_window": 120000,
+        "max_context_bytes": 64000,
+        "max_output_tokens": 8192,
+        "default_output_tokens": 1024
+      },
+      "llm": {
+        "model": "deepseek-v4.1-flash",
+        "timeout_seconds": 60.0,
+        "max_concurrency": 4,
+        "max_attempts": 3,
+        "max_queue_size": 32,
+        "quota_window_seconds": 60.0,
+        "max_requests_per_window": 120,
+        "max_tokens_per_window": 200000,
+        "max_context_bytes": 160000,
+        "max_output_tokens": 8192,
+        "default_output_tokens": 4096
+      }
+    },
+    "workload": [
+      {
+        "event_id": "e78ebc92a0484553a480868019c51167",
+        "template_id": "street-tea-break",
+        "template_version": "1.2",
+        "content_schema_version": 1,
+        "npc_count": 20,
+        "expected_mode": "foreground",
+        "simulated_ms": 179875,
+        "actual_mode": "foreground",
+        "paused": true,
+        "sampled_peak_lag_ms": 48265,
+        "sampled_peak_backlog": 20,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 2593
+      },
+      {
+        "event_id": "19567c18f70942e9ba25fedd164bb530",
+        "template_id": "ordinary-afternoon",
+        "template_version": "1.1",
+        "content_schema_version": 1,
+        "npc_count": 3,
+        "expected_mode": "background",
+        "simulated_ms": 179875,
+        "actual_mode": "background",
+        "paused": true,
+        "sampled_peak_lag_ms": 43969,
+        "sampled_peak_backlog": 3,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 531
+      },
+      {
+        "event_id": "46f6357141554732bdac013e68c9b872",
+        "template_id": "neighborhood-reading",
+        "template_version": "1.1",
+        "content_schema_version": 1,
+        "npc_count": 6,
+        "expected_mode": "background",
+        "simulated_ms": 179875,
+        "actual_mode": "background",
+        "paused": true,
+        "sampled_peak_lag_ms": 82703,
+        "sampled_peak_backlog": 6,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 9406
+      },
+      {
+        "event_id": "d5d5acd0d4cf471f8e255e752143351b",
+        "template_id": "park-evening",
+        "template_version": "1.1",
+        "content_schema_version": 1,
+        "npc_count": 4,
+        "expected_mode": "background",
+        "simulated_ms": 179875,
+        "actual_mode": "background",
+        "paused": true,
+        "sampled_peak_lag_ms": 54141,
+        "sampled_peak_backlog": 4,
+        "final_lag_ms": 0,
+        "final_semantic_gap_ms": 10734
+      }
+    ],
+    "metrics": {
+      "all_calls": {
+        "call_records": 166,
+        "requests": 162,
+        "latency_ms": {
+          "count": 166,
+          "p50": 1530.9999999590218,
+          "p95": 21109.99999998603,
+          "max": 48265.00000001397
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 166,
+          "p50": 5827.999999979511,
+          "p95": 30187.00000003446,
+          "max": 62734.00000005495
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {
+          "cancelled": 8
+        },
+        "adopted": 126,
+        "discarded": 40,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 32,
+          "cancelled": 8
+        }
+      },
+      "by_role": {
+        "goodwill_judge": {
+          "call_records": 6,
+          "requests": 5,
+          "latency_ms": {
+            "count": 6,
+            "p50": 20422.00000002049,
+            "p95": 48265.00000001397,
+            "max": 48265.00000001397
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 6,
+            "p50": 94.0000000409782,
+            "p95": 2906.000000075437,
+            "max": 2906.000000075437
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "cancelled": 1
+          },
+          "adopted": 5,
+          "discarded": 1,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "cancelled": 1
+          }
+        },
+        "npc_decision": {
+          "call_records": 89,
+          "requests": 89,
+          "latency_ms": {
+            "count": 89,
+            "p50": 281.00000007543713,
+            "p95": 4187.999999965541,
+            "max": 6592.999999993481
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 89,
+            "p50": 3032.0000000065193,
+            "p95": 32952.99999997951,
+            "max": 62734.00000005495
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {},
+          "adopted": 83,
+          "discarded": 6,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 6
+          }
+        },
+        "npc_dialogue": {
+          "call_records": 1,
+          "requests": 1,
+          "latency_ms": {
+            "count": 1,
+            "p50": 12266.000000061467,
+            "p95": 12266.000000061467,
+            "max": 12266.000000061467
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 1,
+            "p50": 327.9999999795109,
+            "p95": 327.9999999795109,
+            "max": 327.9999999795109
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {},
+          "adopted": 1,
+          "discarded": 0,
+          "adoption_pending": 0,
+          "discard_reasons": {}
+        },
+        "npc_reflection": {
+          "call_records": 70,
+          "requests": 67,
+          "latency_ms": {
+            "count": 70,
+            "p50": 15672.00000002049,
+            "p95": 36077.99999997951,
+            "max": 45000.0
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 70,
+            "p50": 9984.000000054948,
+            "p95": 26719.00000004098,
+            "max": 35452.99999997951
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "cancelled": 7
+          },
+          "adopted": 37,
+          "discarded": 33,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 26,
+            "cancelled": 7
+          }
+        }
+      },
+      "by_event": {
+        "e78ebc92a0484553a480868019c51167": {
+          "call_records": 94,
+          "requests": 93,
+          "latency_ms": {
+            "count": 94,
+            "p50": 6092.999999993481,
+            "p95": 19140.999999945052,
+            "max": 48265.00000001397
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 94,
+            "p50": 7655.999999959022,
+            "p95": 22983.999999938533,
+            "max": 26719.00000004098
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "cancelled": 4
+          },
+          "adopted": 65,
+          "discarded": 29,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 25,
+            "cancelled": 4
+          }
+        },
+        "19567c18f70942e9ba25fedd164bb530": {
+          "call_records": 23,
+          "requests": 21,
+          "latency_ms": {
+            "count": 23,
+            "p50": 780.9999999590218,
+            "p95": 36077.99999997951,
+            "max": 38000.0
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 23,
+            "p50": 265.00000001396984,
+            "p95": 33436.99999991804,
+            "max": 43734.00000005495
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "cancelled": 2
+          },
+          "adopted": 19,
+          "discarded": 4,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 2,
+            "cancelled": 2
+          }
+        },
+        "46f6357141554732bdac013e68c9b872": {
+          "call_records": 31,
+          "requests": 30,
+          "latency_ms": {
+            "count": 31,
+            "p50": 295.99999997299165,
+            "p95": 38672.00000002049,
+            "max": 45000.0
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 31,
+            "p50": 1546.9999999040738,
+            "p95": 33733.99999993853,
+            "max": 62734.00000005495
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "cancelled": 1
+          },
+          "adopted": 26,
+          "discarded": 5,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 4,
+            "cancelled": 1
+          }
+        },
+        "d5d5acd0d4cf471f8e255e752143351b": {
+          "call_records": 18,
+          "requests": 18,
+          "latency_ms": {
+            "count": 18,
+            "p50": 6297.000000020489,
+            "p95": 46407.00000000652,
+            "max": 46407.00000000652
+          },
+          "latency_missing_records": 0,
+          "queue_wait_ms": {
+            "count": 18,
+            "p50": 2765.00000001397,
+            "p95": 35452.99999997951,
+            "max": 35452.99999997951
+          },
+          "queue_wait_missing_records": 0,
+          "failures": {
+            "cancelled": 1
+          },
+          "adopted": 16,
+          "discarded": 2,
+          "adoption_pending": 0,
+          "discard_reasons": {
+            "discarded": 1,
+            "cancelled": 1
+          }
+        }
+      },
+      "model_ids_observed": [
+        "accounts/fireworks/models/deepseek-v4p1-flash",
+        "deepseek-v4.1-flash",
+        "jev-1.13.0"
+      ],
+      "tokens": {
+        "input_tokens": {
+          "known_subtotal": 516725,
+          "known_records": 158,
+          "unknown_records": 8
+        },
+        "output_tokens": {
+          "known_subtotal": 68115,
+          "known_records": 158,
+          "unknown_records": 8
+        },
+        "total_tokens": {
+          "known_subtotal": 584840,
+          "known_records": 158,
+          "unknown_records": 8
+        },
+        "reported_tokens": {
+          "known_subtotal": 584840,
+          "known_records": 158,
+          "unknown_records": 8
+        }
+      },
+      "unknown_usage_requests": 4,
+      "estimated_tokens": 1537632,
+      "cost": {
+        "status": "unknown",
+        "amount": null,
+        "currency": null,
+        "prices": null
+      },
+      "sampled_queue_peak": 25,
+      "sampled_active_peak": 8,
+      "observed_job_failures": {
+        "cancelled": 8
+      }
+    },
+    "cleanup": {
+      "paused": true,
+      "saved": true,
+      "active_calls_at_final_sample": 0
+    },
+    "foreground_goodwill_calls": [
+      {
+        "call_id": "3c4bb75847a04817aa1ee5947fc7a457",
+        "event_id": "e78ebc92a0484553a480868019c51167",
+        "role": "goodwill_judge",
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "input_tokens": 44133,
+        "output_tokens": 2705,
+        "total_tokens": 46838,
+        "requests": 1,
+        "failure": null,
+        "estimated_tokens": 123046,
+        "reported_tokens": 46838,
+        "unknown_usage_requests": 0,
+        "cost_status": "unknown",
+        "adopted": true,
+        "discarded": null,
+        "job_id": "552cfd83b68343159a9decc891eeccd4",
+        "latency_ms": 48265.00000001397,
+        "queue_wait_ms": 94.0000000409782,
+        "policy_revision": 1,
+        "prompt_version": "goodwill_judge-d685ddb29ae73a4f",
+        "evaluation_version": "goodwill-evidence-v2",
+        "configured_model_label": "deepseek-v4.1-flash",
+        "model_verification": "unverified_alias",
+        "version_status": "recorded"
+      }
+    ],
+    "limitation": "180 seconds only. Foreground M was adopted, no timeout/context_limit/invalid_response observed. One adopted dialogue across workload; six-NPC background judgment cancelled unsent at stop. No full event outcome or one-hour capacity acceptance."
+  }
+}
