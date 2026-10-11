@@ -20,6 +20,7 @@ from choice.archive_types import (
     PolicyRevision,
 )
 from choice.content_configuration import MODULE_DEPENDENCIES
+from choice.grounding_wire import wire_prompt as grounding_wire_prompt
 from choice.judge_wire import wire_prompt
 from choice.models import EventState, PreparationRecord, SessionState
 
@@ -39,7 +40,7 @@ def current_policy(
         "administrator": (Path(__file__).parent / "admin.py").read_text(encoding="utf-8")
         + (Path(__file__).parent / "social_admin.py").read_text(encoding="utf-8"),
         "goodwill_judge": wire_prompt(GOODWILL_INSTRUCTIONS),
-        "goodwill_grounding": GROUNDING_INSTRUCTIONS,
+        "goodwill_grounding": grounding_wire_prompt(GROUNDING_INSTRUCTIONS),
         "detection_verifier": DETECTION_INSTRUCTIONS,
         "npc_dialogue": SPEECH_INSTRUCTIONS,
         "npc_reflection": REFLECTION_INSTRUCTIONS,

@@ -139,11 +139,17 @@ async def test_http_boundary_shortens_complete_twenty_member_batch_and_restores_
         bodies.append(body)
         wire = json.loads(body["messages"][1]["content"])
         if json.loads(body["messages"][0]["content"])["role"] == GROUNDING_ROLE:
-            assert wire["canonical_input"] == canonical
-            assert wire["draft_reference_legend"] == dict(encode_goodwill(canonical).alias_to_id)
+            aliases = {
+                identity: alias
+                for alias, identity in encode_goodwill(canonical).alias_to_id.items()
+            }
+            assert encode_goodwill(canonical).restore_state(wire["canonical_input"]) == canonical
+            assert wire["draft_reference_legend"] == {
+                key: aliases[value] for key, value in encode_goodwill(canonical).alias_to_id.items()
+            }
             assert wire["draft"]["evidence_ids"] == [
-                original.evidence[0].id,
-                original.members[1].memories[0].id,
+                aliases[original.evidence[0].id],
+                aliases[original.members[1].memories[0].id],
             ]
             return response(grounding_reply(wire))
         assert wire["evidence"][0]["id"] != original.evidence[0].id

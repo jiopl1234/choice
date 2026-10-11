@@ -16,11 +16,13 @@ from typing import Any, Literal
 import httpx
 import httpx2
 from fastapi.testclient import TestClient
+from jsonschema import SchemaError
 from pydantic import Field, model_validator
 
 from choice.ai import AIConfig, AIProviders, JevDecisionProvider, LLMProvider, ProviderConfig
 from choice.ai.types import ModelCallCancelled, ModelResult, State
 from choice.app import create_app
+from choice.grounding_wire import uses_grounding_wire
 from choice.judge_wire import encode_goodwill, uses_goodwill_wire, wire_prompt
 from choice.templates import load_templates
 from choice.values import ValueModel
@@ -566,6 +568,19 @@ class ReplayBoundary:
                 # Audit reconstruction cannot preempt the adapter's budget,
                 # credential checks or typed result, even for oversized inputs.
                 record["wire_audit_status"] = "unavailable"
+        if isinstance(provider, LLMProvider) and uses_grounding_wire(role, state):
+            try:
+                prepared = provider.prepare_completion(role, state, instructions, schema)
+                record["grounding_wire"] = {
+                    **prepared.audit_manifest(),
+                    "input_reconstruction": "encode_grounding(input).wire_json",
+                    "status": "prepared_representation_not_transport_confirmation",
+                }
+                record["grounding_wire_audit_status"] = "prepared"
+            except (ValueError, TypeError, KeyError, SchemaError, RecursionError, OverflowError):
+                # Local preparation is an audit, never a send or an alternative
+                # decision about credentials, context limits or quota admission.
+                record["grounding_wire_audit_status"] = "unavailable"
         started = monotonic()
         try:
             result = await provider.complete(role, state, instructions, schema)
@@ -573,11 +588,12 @@ class ReplayBoundary:
             record["transport_status"] = (
                 "transport_attempted" if error.result.usage.requests else "not_sent"
             )
-            if "wire" in record:
-                record["wire"].update(
-                    status="transport_attempted" if error.result.usage.requests else "not_sent",
-                    request_attempts=error.result.usage.requests,
-                )
+            for profile in ("wire", "grounding_wire"):
+                if profile in record:
+                    record[profile].update(
+                        status="transport_attempted" if error.result.usage.requests else "not_sent",
+                        request_attempts=error.result.usage.requests,
+                    )
             record.update(
                 result_record(error.result),
                 status="cancelled",
@@ -585,11 +601,12 @@ class ReplayBoundary:
             )
             raise
         record["transport_status"] = "transport_attempted" if result.usage.requests else "not_sent"
-        if "wire" in record:
-            record["wire"].update(
-                status="transport_attempted" if result.usage.requests else "not_sent",
-                request_attempts=result.usage.requests,
-            )
+        for profile in ("wire", "grounding_wire"):
+            if profile in record:
+                record[profile].update(
+                    status="transport_attempted" if result.usage.requests else "not_sent",
+                    request_attempts=result.usage.requests,
+                )
         record.update(
             result_record(result),
             output=result.payload,

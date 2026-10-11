@@ -8,7 +8,14 @@ import httpx
 import pytest
 from choice.ai import FailureCode, LLMProvider, ProviderConfig
 from choice.ai.types import ModelResult
-from choice.grounding import FactGroundingReviewer, GroundingDraft, GroundingVerdict
+from choice.grounding import (
+    FactGroundingReviewer,
+    GroundingDraft,
+    GroundingVerdict,
+    grounding_input,
+)
+from choice.grounding_wire import encode_grounding
+from choice.judge_wire import encode_goodwill
 
 FIRST = "陈立还书，林阿姨道谢。\n"
 SECOND = "这次互动礼貌，但不足以判断长期信任。"
@@ -26,6 +33,7 @@ def canonical_input() -> dict[str, Any]:
                     "id": f"event:memory-{index}",
                     "text": f"来源 event:npc-{index}；我的私人经历{index}，不知道其他约定。",
                     "source_ids": [f"event:npc-{index}"],
+                    "npc_ids": [f"event:npc-{index}"],
                 }
             ],
         }
@@ -75,8 +83,17 @@ async def review_over_http(
 
     async def respond(request: httpx.Request) -> httpx.Response:
         sent.append(json.loads(request.content))
+        # Authored canonical replies use the actual request's typed transport IDs.
+        # Unknown/wrong IDs are retained so strict rejection tests remain meaningful.
+        assert canonical is not None
+        aliases = {
+            identity: alias for alias, identity in encode_goodwill(canonical).alias_to_id.items()
+        }
+        payload = deepcopy(response)
+        for field in ("evidence_ids", "covered_npc_ids"):
+            payload[field] = [aliases.get(identity, identity) for identity in payload[field]]
         body: dict[str, Any] = {
-            "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(response)}}]
+            "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(payload)}}]
         }
         if known_usage:
             body["usage"] = {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}
@@ -105,6 +122,25 @@ async def review_over_http(
     return result, sent
 
 
+def restored_input(
+    sent: list[dict[str, Any]],
+    canonical: dict[str, Any] | None = None,
+    legend: tuple[tuple[str, str], ...] | None = None,
+) -> dict[str, Any]:
+    canonical = canonical_input() if canonical is None else canonical
+    draft = GroundingDraft(
+        REASON,
+        ("event:fact-7",),
+        tuple(canonical["scoring_npc_ids"]),
+        (("n-batch7-1", "event:npc-0"), ("e-batch7-1", "event:fact-7"))
+        if legend is None
+        else legend,
+    )
+    return encode_grounding(grounding_input(canonical, draft)).restore_state(
+        json.loads(sent[0]["messages"][1]["content"])
+    )
+
+
 @pytest.mark.asyncio
 async def test_complete_fact_and_supported_relationship_evaluation_keep_full_http_input() -> None:
     result, sent = await review_over_http(reply())
@@ -112,7 +148,7 @@ async def test_complete_fact_and_supported_relationship_evaluation_keep_full_htt
     assert result.payload.verdict == "grounded"
     assert len(sent) == result.usage.requests == 1
     assert result.accounting.reported_tokens == 15
-    state = json.loads(sent[0]["messages"][1]["content"])
+    state = restored_input(sent)
     assert state["canonical_input"] == canonical_input()
     assert len(state["canonical_input"]["members"]) == 20
     assert state["draft"]["reason"] == REASON
@@ -139,6 +175,7 @@ async def test_member_navigation_uses_actual_aliases_and_preserves_reversed_twen
     for index, member in enumerate(canonical["members"]):
         member["npc_id"] = f"event:person-{index + 1:02d}"
         member["memories"][0]["source_ids"] = [member["npc_id"]]
+        member["memories"][0]["npc_ids"] = [member["npc_id"]]
         member["memories"][0]["text"] = f"来源 {member['npc_id']}；我不知道其他约定。"
     canonical["members"][10]["name"] = canonical["members"][11]["name"] = "同名邻居"
     canonical["evidence"][0]["npc_ids"] = ["event:person-01", "event:person-02"]
@@ -163,7 +200,7 @@ async def test_member_navigation_uses_actual_aliases_and_preserves_reversed_twen
     result, sent = await review_over_http(payload, canonical=canonical, legend=legend)
     assert result.ok
     assert len(sent) == result.usage.requests == 1
-    state = json.loads(sent[0]["messages"][1]["content"])
+    state = restored_input(sent, canonical, legend)
     rows = state.pop("member_reference_index")
     assert state == {
         "canonical_input": original,
@@ -219,7 +256,7 @@ async def test_source_navigation_covers_all_records_and_all_duplicate_id_locatio
     payload["covered_npc_ids"] = canonical["scoring_npc_ids"]
     result, sent = await review_over_http(payload, canonical=canonical)
     assert result.ok and len(sent) == result.usage.requests == 1
-    state = json.loads(sent[0]["messages"][1]["content"])
+    state = restored_input(sent, canonical)
     index = state["source_reference_index"]
     assert state["canonical_input"] == canonical == original
     assert state["draft"]["reason"] == REASON

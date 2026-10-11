@@ -120,6 +120,7 @@ print(json.dumps({"installed_package": str(Path(choice.__file__).parent.resolve(
         ),
         ("social_admin.py", "社会能力只创造机会，不代表人物选择。", "administrator"),
         ("judge_wire.py", "goodwill-wire-v1", "goodwill_judge"),
+        ("grounding_wire.py", "grounding-wire-v1", "goodwill_grounding"),
     ],
 )
 def test_changed_installed_role_prompt_requires_explicit_future_policy(

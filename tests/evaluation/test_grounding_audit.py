@@ -16,6 +16,7 @@ from choice.ai.config import AIConfig, ProviderConfig
 from choice.ai.llm import LLMProvider
 from choice.ai.types import ModelCallCancelled, ModelResult
 from choice.grounding import FactGroundingReviewer, GroundingDraft, GroundingVerdict
+from choice.grounding_wire import encode_grounding
 
 from tools import grounding_audit as audit
 
@@ -127,7 +128,9 @@ async def test_fixture_records_actual_prompts_without_scores_or_quality_claims(
         assert request["all_body_fields_captured"]
         assert request["headers_and_endpoint_recorded"] is False
         body = request["captured_body"]
-        assert json.loads(body["messages"][1]["content"]) == call["state"]
+        sent = json.loads(body["messages"][1]["content"])
+        assert encode_grounding(call["state"]).restore_state(sent) == call["state"]
+        assert sent["draft"]["reason"] == call["state"]["draft"]["reason"]
     encoded = json.dumps(report, ensure_ascii=False)
     assert "fixture-key" not in encoded
     assert "fixture.invalid" not in encoded
