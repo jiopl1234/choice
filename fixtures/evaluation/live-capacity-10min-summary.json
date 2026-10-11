@@ -1,0 +1,917 @@
+{
+  "summary_version": 1,
+  "recorded_on": "2026-10-11",
+  "status": "bounded_600_second_live_capacity_observation_not_final_acceptance",
+  "sources": [
+    {
+      "source": "artifacts/runtime/capacity-live-bounded-profile-20261011T095600Z.json",
+      "sha256": "bc271e08addc146876918b2bcbc4f3f9e39ce9bd4b1d0505322619a9be353ca6",
+      "bytes": 2391566
+    },
+    {
+      "source": "artifacts/runtime/capacity-live-bounded-profile-20261011T095600Z.md",
+      "sha256": "7911d87afaae933a0f34c83bdb5bb71c7509aba9efa1563cea492ab80143366d",
+      "bytes": 3736
+    },
+    {
+      "source": "artifacts/runtime/capacity-live-bounded-profile-20261011T095600Z-4d5e48f8dc9f4aaf9ab0bced53d6a5c1.sqlite3",
+      "sha256": "4aef69d3475cffb4c23d5dc00d6ba5fd5b28b3710599511978dbb255e137512f",
+      "bytes": 2265088
+    }
+  ],
+  "run": {
+    "report_version": 1,
+    "created_at_utc": "2026-10-11T09:55:53.962512+00:00",
+    "mode": "live",
+    "status": "completed",
+    "code": {
+      "commit": "6bcbf8d634005ece9e8dc44470e6cd324d73d111",
+      "dirty": true
+    },
+    "catalog_sha256": "01859c0b3b09f6b1a7b84268deabcc631456b19666f53c641fb8d563796a7e88",
+    "hardware": {
+      "os": "Windows-11-10.0.26200-SP0",
+      "python": "3.12.10",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+      "logical_cpu_count": 16,
+      "physical_memory_bytes": 34232713216
+    },
+    "requested_duration_seconds": 600.0,
+    "recorded_measured_wall_seconds": 600.0,
+    "sampled_wall_seconds_range": [
+      0.0,
+      600.047
+    ],
+    "sample_count": 300,
+    "recommendation_seconds": 3600,
+    "capacity_verdict": "not_assessed",
+    "quality_verdict": "not_run",
+    "cleanup": {
+      "paused": true,
+      "saved": true,
+      "active_calls_at_final_sample": 0
+    }
+  },
+  "workload": {
+    "foreground_events": 1,
+    "foreground_npcs": 20,
+    "background_events": 3,
+    "background_npcs": 13,
+    "total_npcs": 33
+  },
+  "process_provider_config": {
+    "jev": {
+      "model": "jev-1.13.0",
+      "timeout_seconds": 90.0,
+      "max_concurrency": 4,
+      "max_attempts": 3,
+      "max_queue_size": 32,
+      "quota_window_seconds": 60.0,
+      "max_requests_per_window": 180,
+      "max_tokens_per_window": 600000,
+      "max_context_bytes": 64000,
+      "max_output_tokens": 8192,
+      "default_output_tokens": 1024
+    },
+    "llm": {
+      "model": "deepseek-v4.1-flash",
+      "timeout_seconds": 90.0,
+      "max_concurrency": 4,
+      "max_attempts": 3,
+      "max_queue_size": 32,
+      "quota_window_seconds": 60.0,
+      "max_requests_per_window": 180,
+      "max_tokens_per_window": 2000000,
+      "max_context_bytes": 1500000,
+      "max_output_tokens": 8192,
+      "default_output_tokens": 4096
+    }
+  },
+  "actual_sent_call_versions": {
+    "goodwill_judge": {
+      "model": {
+        "accounts/fireworks/models/deepseek-v4p1-flash": 8
+      },
+      "configured_model_label": {
+        "deepseek-v4.1-flash": 8
+      },
+      "model_verification": {
+        "unverified_alias": 8
+      },
+      "prompt_version": {
+        "goodwill_judge-84d761fb5230dae9": 8
+      },
+      "evaluation_version": {
+        "goodwill-evidence-v2": 8
+      },
+      "policy_revision": {
+        "1": 8
+      },
+      "version_status": {
+        "recorded": 8
+      }
+    },
+    "npc_decision": {
+      "model": {
+        "jev-1.13.0": 729
+      },
+      "configured_model_label": {
+        "jev-1.13.0": 729
+      },
+      "model_verification": {
+        "unverified_alias": 729
+      },
+      "prompt_version": {
+        "npc_decision-fc898c5a77b351f2": 729
+      },
+      "evaluation_version": {
+        "goodwill-evidence-v2": 729
+      },
+      "policy_revision": {
+        "1": 729
+      },
+      "version_status": {
+        "recorded": 729
+      }
+    },
+    "npc_dialogue": {
+      "model": {
+        "accounts/fireworks/models/deepseek-v4p1-flash": 5
+      },
+      "configured_model_label": {
+        "deepseek-v4.1-flash": 5
+      },
+      "model_verification": {
+        "unverified_alias": 5
+      },
+      "prompt_version": {
+        "npc_dialogue-d48b2ed3b5566f9d": 5
+      },
+      "evaluation_version": {
+        "goodwill-evidence-v2": 5
+      },
+      "policy_revision": {
+        "1": 5
+      },
+      "version_status": {
+        "recorded": 5
+      }
+    },
+    "npc_reflection": {
+      "model": {
+        "accounts/fireworks/models/deepseek-v4p1-flash": 65
+      },
+      "configured_model_label": {
+        "deepseek-v4.1-flash": 65
+      },
+      "model_verification": {
+        "unverified_alias": 65
+      },
+      "prompt_version": {
+        "npc_reflection-eb3e6df81b78ccef": 65
+      },
+      "evaluation_version": {
+        "goodwill-evidence-v2": 65
+      },
+      "policy_revision": {
+        "1": 65
+      },
+      "version_status": {
+        "recorded": 65
+      }
+    }
+  },
+  "call_metrics": {
+    "timing_basis": "linked runtime_job durations, including work and commit, as in source metrics",
+    "all_records": {
+      "call_records": 815,
+      "requests": 807,
+      "failures": {
+        "cancelled": 8
+      },
+      "adopted": 785,
+      "discarded": 30,
+      "adoption_pending": 0,
+      "discard_reasons": {
+        "discarded": 22,
+        "cancelled": 8
+      },
+      "latency_ms": {
+        "count": 815,
+        "p50": 2859.0,
+        "p95": 15938.0,
+        "max": 23531.0
+      },
+      "latency_missing_records": 0,
+      "queue_wait_ms": {
+        "count": 815,
+        "p50": 9015.0,
+        "p95": 42328.0,
+        "max": 59750.0
+      },
+      "queue_wait_missing_records": 0
+    },
+    "by_role": {
+      "goodwill_judge": {
+        "call_records": 8,
+        "requests": 8,
+        "failures": {},
+        "adopted": 8,
+        "discarded": 0,
+        "adoption_pending": 0,
+        "discard_reasons": {},
+        "latency_ms": {
+          "count": 8,
+          "p50": 15594.0,
+          "p95": 21844.0,
+          "max": 21844.0
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 8,
+          "p50": 0.0,
+          "p95": 312.0,
+          "max": 312.0
+        },
+        "queue_wait_missing_records": 0
+      },
+      "npc_decision": {
+        "call_records": 737,
+        "requests": 729,
+        "failures": {
+          "cancelled": 8
+        },
+        "adopted": 724,
+        "discarded": 13,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 5,
+          "cancelled": 8
+        },
+        "latency_ms": {
+          "count": 737,
+          "p50": 1485.0,
+          "p95": 14109.0,
+          "max": 23531.0
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 737,
+          "p50": 11031.0,
+          "p95": 43859.0,
+          "max": 59750.0
+        },
+        "queue_wait_missing_records": 0
+      },
+      "npc_dialogue": {
+        "call_records": 5,
+        "requests": 5,
+        "failures": {},
+        "adopted": 5,
+        "discarded": 0,
+        "adoption_pending": 0,
+        "discard_reasons": {},
+        "latency_ms": {
+          "count": 5,
+          "p50": 9594.0,
+          "p95": 11000.0,
+          "max": 11000.0
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 5,
+          "p50": 140.0,
+          "p95": 6125.0,
+          "max": 6125.0
+        },
+        "queue_wait_missing_records": 0
+      },
+      "npc_reflection": {
+        "call_records": 65,
+        "requests": 65,
+        "failures": {},
+        "adopted": 48,
+        "discarded": 17,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 17
+        },
+        "latency_ms": {
+          "count": 65,
+          "p50": 14360.0,
+          "p95": 19203.0,
+          "max": 20875.0
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 65,
+          "p50": 6750.0,
+          "p95": 18640.0,
+          "max": 32969.0
+        },
+        "queue_wait_missing_records": 0
+      }
+    },
+    "sent_records_only": {
+      "call_records": 807,
+      "requests": 807,
+      "failures": {},
+      "adopted": 785,
+      "discarded": 22,
+      "adoption_pending": 0,
+      "discard_reasons": {
+        "discarded": 22
+      },
+      "latency_ms": {
+        "count": 807,
+        "p50": 2656.0,
+        "p95": 15938.0,
+        "max": 23531.0
+      },
+      "latency_missing_records": 0,
+      "queue_wait_ms": {
+        "count": 807,
+        "p50": 8687.0,
+        "p95": 42062.0,
+        "max": 59750.0
+      },
+      "queue_wait_missing_records": 0
+    },
+    "durable_call_field_latency_ms": {
+      "count": 815,
+      "p50": 2859.0,
+      "p95": 15938.0,
+      "max": 23515.0
+    }
+  },
+  "request_and_failure_accounting": {
+    "sent_request_records": 807,
+    "unsent_cancelled_call_records": 8,
+    "sent_failed_call_records": 0,
+    "other_call_failure_records": 0,
+    "successful_response_discarded_records": 22,
+    "cancelled_record_ids": [
+      "6ad95b453d474bb3afc3faaa72a1b2fd",
+      "377c165a1615453d9a96d97f746ee663",
+      "a5242ba345f740fcaca3fb953b6a5fef",
+      "c053618334014c489ad0ebdffb5f43d1",
+      "eb9f87a3860548e1b8297e3ae06bd121",
+      "04471868a03b495c8b96a67663504cdc",
+      "f838f1ea6bd54c6db43b22035b91e373",
+      "2fa62373fb19469fb92edbc8e1529a9c"
+    ],
+    "runtime_job_records": 868,
+    "runtime_job_statuses": {
+      "adopted": 785,
+      "discarded": 22,
+      "expired": 28,
+      "cancelled": 33
+    },
+    "jobs_with_call_records": 815,
+    "jobs_without_linked_call_records": {
+      "expired": 28,
+      "cancelled": 25
+    },
+    "job_records_without_calls_are_not_added_to_request_count": true
+  },
+  "usage": {
+    "tokens": {
+      "input_tokens": {
+        "known_subtotal": 5486139,
+        "known_records": 807,
+        "unknown_records": 8
+      },
+      "output_tokens": {
+        "known_subtotal": 272298,
+        "known_records": 807,
+        "unknown_records": 8
+      },
+      "total_tokens": {
+        "known_subtotal": 5758437,
+        "known_records": 807,
+        "unknown_records": 8
+      },
+      "reported_tokens": {
+        "known_subtotal": 5758437,
+        "known_records": 807,
+        "unknown_records": 8
+      }
+    },
+    "unknown_usage_requests": 0,
+    "estimated_reservation_tokens_not_actual_usage": 10087878,
+    "null_token_field_records_are_unsent_cancellations": true,
+    "cost": {
+      "status": "unknown",
+      "amount": null,
+      "currency": null,
+      "prices": null
+    }
+  },
+  "sampled_scheduler": {
+    "active_peak": 8,
+    "queue_peak": 25,
+    "provider_peaks": {
+      "jev": {
+        "active_calls": 4,
+        "queued": 4,
+        "waiting_for_quota": 4,
+        "window_requests": 101,
+        "window_tokens": 599559
+      },
+      "llm": {
+        "active_calls": 4,
+        "queued": 4,
+        "waiting_for_quota": 0,
+        "window_requests": 34,
+        "window_tokens": 290556
+      }
+    }
+  },
+  "events": [
+    {
+      "event_id": "882502f76b1848f998eae1c9d05fb119",
+      "template_id": "street-tea-break",
+      "template_version": "1.2",
+      "content_schema_version": 1,
+      "npc_count": 20,
+      "expected_mode": "foreground",
+      "simulated_ms": 600000,
+      "actual_mode": "foreground",
+      "paused": true,
+      "sampled_peak_lag_ms": 45547,
+      "sampled_peak_backlog": 20,
+      "final_lag_ms": 0,
+      "final_semantic_gap_ms": 8562,
+      "saved_event_schema_version": 2,
+      "saved_epoch": 4,
+      "outcome": "challenge",
+      "fact_version": 54,
+      "evaluated_fact_version": 54,
+      "final_m": {
+        "value": 56.0,
+        "pending": false,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0
+      },
+      "evaluation_settlements": [
+        {
+          "event_revision": 1102,
+          "observed_wall_seconds_interval": [
+            108.984,
+            111.0
+          ],
+          "historical_m_value": null
+        },
+        {
+          "event_revision": 1774,
+          "observed_wall_seconds_interval": [
+            171.609,
+            173.641
+          ],
+          "historical_m_value": null
+        },
+        {
+          "event_revision": 2745,
+          "observed_wall_seconds_interval": [
+            268.547,
+            270.563
+          ],
+          "historical_m_value": null
+        }
+      ],
+      "calls": {
+        "call_records": 514,
+        "requests": 508,
+        "failures": {
+          "cancelled": 6
+        },
+        "adopted": 486,
+        "discarded": 28,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 22,
+          "cancelled": 6
+        },
+        "latency_ms": {
+          "count": 514,
+          "p50": 4844.0,
+          "p95": 16734.0,
+          "max": 23531.0
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 514,
+          "p50": 9031.0,
+          "p95": 27594.0,
+          "max": 35281.0
+        },
+        "queue_wait_missing_records": 0
+      },
+      "adopted_roles_checked_against_event_log": {
+        "npc_decision": 441,
+        "npc_reflection": 38,
+        "goodwill_judge": 3,
+        "npc_dialogue": 4
+      },
+      "dialogue": {
+        "turn_count": 4,
+        "conversation_count": 3,
+        "open_conversations_at_save": 3,
+        "simulation_seconds": [
+          121.531,
+          141.453,
+          145.984,
+          147.578
+        ],
+        "minute_bins_0_to_10": [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "first_half_turns": 4,
+        "second_half_turns": 0
+      },
+      "active_sample_lag_ms": {
+        "count": 298,
+        "p50": 20188,
+        "p95": 36625,
+        "max": 45547
+      },
+      "active_sample_backlog": {
+        "count": 298,
+        "p50": 20,
+        "p95": 20,
+        "max": 20
+      },
+      "last_semantic_update_ms": 591438
+    },
+    {
+      "event_id": "f85ed4677d4b40eea6c26a8c5baba3aa",
+      "template_id": "ordinary-afternoon",
+      "template_version": "1.1",
+      "content_schema_version": 1,
+      "npc_count": 3,
+      "expected_mode": "background",
+      "simulated_ms": 600000,
+      "actual_mode": "background",
+      "paused": true,
+      "sampled_peak_lag_ms": 46141,
+      "sampled_peak_backlog": 3,
+      "final_lag_ms": 0,
+      "final_semantic_gap_ms": 13094,
+      "saved_event_schema_version": 2,
+      "saved_epoch": 4,
+      "outcome": "challenge",
+      "fact_version": 0,
+      "evaluated_fact_version": 0,
+      "final_m": {
+        "value": 56.0,
+        "pending": false,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0
+      },
+      "evaluation_settlements": [
+        {
+          "event_revision": 270,
+          "observed_wall_seconds_interval": [
+            20.172,
+            22.188
+          ],
+          "historical_m_value": null
+        }
+      ],
+      "calls": {
+        "call_records": 90,
+        "requests": 89,
+        "failures": {
+          "cancelled": 1
+        },
+        "adopted": 89,
+        "discarded": 1,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "cancelled": 1
+        },
+        "latency_ms": {
+          "count": 90,
+          "p50": 766.0,
+          "p95": 12891.0,
+          "max": 18641.0
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 90,
+          "p50": 8000.0,
+          "p95": 37172.0,
+          "max": 40453.0
+        },
+        "queue_wait_missing_records": 0
+      },
+      "adopted_roles_checked_against_event_log": {
+        "npc_decision": 88,
+        "goodwill_judge": 1
+      },
+      "dialogue": {
+        "turn_count": 0,
+        "conversation_count": 0,
+        "open_conversations_at_save": 0,
+        "simulation_seconds": [],
+        "minute_bins_0_to_10": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "first_half_turns": 0,
+        "second_half_turns": 0
+      },
+      "active_sample_lag_ms": {
+        "count": 298,
+        "p50": 17000,
+        "p95": 41000,
+        "max": 46141
+      },
+      "active_sample_backlog": {
+        "count": 298,
+        "p50": 3,
+        "p95": 3,
+        "max": 3
+      },
+      "last_semantic_update_ms": 586906
+    },
+    {
+      "event_id": "daec3aa36d5c4bf29cb0c43a8e670282",
+      "template_id": "neighborhood-reading",
+      "template_version": "1.1",
+      "content_schema_version": 1,
+      "npc_count": 6,
+      "expected_mode": "background",
+      "simulated_ms": 600000,
+      "actual_mode": "background",
+      "paused": true,
+      "sampled_peak_lag_ms": 69765,
+      "sampled_peak_backlog": 6,
+      "final_lag_ms": 0,
+      "final_semantic_gap_ms": 21891,
+      "saved_event_schema_version": 2,
+      "saved_epoch": 4,
+      "outcome": "challenge",
+      "fact_version": 3,
+      "evaluated_fact_version": 3,
+      "final_m": {
+        "value": 55.0,
+        "pending": false,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0
+      },
+      "evaluation_settlements": [
+        {
+          "event_revision": 905,
+          "observed_wall_seconds_interval": [
+            94.859,
+            96.875
+          ],
+          "historical_m_value": null
+        }
+      ],
+      "calls": {
+        "call_records": 123,
+        "requests": 122,
+        "failures": {
+          "cancelled": 1
+        },
+        "adopted": 122,
+        "discarded": 1,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "cancelled": 1
+        },
+        "latency_ms": {
+          "count": 123,
+          "p50": 844.0,
+          "p95": 14031.0,
+          "max": 20547.0
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 123,
+          "p50": 5750.0,
+          "p95": 59407.0,
+          "max": 59750.0
+        },
+        "queue_wait_missing_records": 0
+      },
+      "adopted_roles_checked_against_event_log": {
+        "npc_decision": 118,
+        "npc_dialogue": 1,
+        "npc_reflection": 2,
+        "goodwill_judge": 1
+      },
+      "dialogue": {
+        "turn_count": 1,
+        "conversation_count": 1,
+        "open_conversations_at_save": 1,
+        "simulation_seconds": [
+          25.672
+        ],
+        "minute_bins_0_to_10": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "first_half_turns": 1,
+        "second_half_turns": 0
+      },
+      "active_sample_lag_ms": {
+        "count": 298,
+        "p50": 46438,
+        "p95": 63703,
+        "max": 69765
+      },
+      "active_sample_backlog": {
+        "count": 298,
+        "p50": 6,
+        "p95": 6,
+        "max": 6
+      },
+      "last_semantic_update_ms": 578109
+    },
+    {
+      "event_id": "e7073ce9cf32468b9a4bfe84a3a87f30",
+      "template_id": "park-evening",
+      "template_version": "1.1",
+      "content_schema_version": 1,
+      "npc_count": 4,
+      "expected_mode": "background",
+      "simulated_ms": 600000,
+      "actual_mode": "background",
+      "paused": true,
+      "sampled_peak_lag_ms": 56563,
+      "sampled_peak_backlog": 4,
+      "final_lag_ms": 0,
+      "final_semantic_gap_ms": 9109,
+      "saved_event_schema_version": 2,
+      "saved_epoch": 4,
+      "outcome": "challenge",
+      "fact_version": 12,
+      "evaluated_fact_version": 12,
+      "final_m": {
+        "value": 57.0,
+        "pending": false,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0
+      },
+      "evaluation_settlements": [
+        {
+          "event_revision": 885,
+          "observed_wall_seconds_interval": [
+            94.859,
+            96.875
+          ],
+          "historical_m_value": null
+        },
+        {
+          "event_revision": 1075,
+          "observed_wall_seconds_interval": [
+            113.031,
+            115.047
+          ],
+          "historical_m_value": null
+        },
+        {
+          "event_revision": 1506,
+          "observed_wall_seconds_interval": [
+            157.469,
+            159.5
+          ],
+          "historical_m_value": null
+        }
+      ],
+      "calls": {
+        "call_records": 88,
+        "requests": 88,
+        "failures": {},
+        "adopted": 88,
+        "discarded": 0,
+        "adoption_pending": 0,
+        "discard_reasons": {},
+        "latency_ms": {
+          "count": 88,
+          "p50": 2265.0,
+          "p95": 14140.0,
+          "max": 17703.0
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 88,
+          "p50": 12672.0,
+          "p95": 43859.0,
+          "max": 52875.0
+        },
+        "queue_wait_missing_records": 0
+      },
+      "adopted_roles_checked_against_event_log": {
+        "npc_decision": 77,
+        "npc_reflection": 8,
+        "goodwill_judge": 3
+      },
+      "dialogue": {
+        "turn_count": 0,
+        "conversation_count": 0,
+        "open_conversations_at_save": 0,
+        "simulation_seconds": [],
+        "minute_bins_0_to_10": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "first_half_turns": 0,
+        "second_half_turns": 0
+      },
+      "active_sample_lag_ms": {
+        "count": 298,
+        "p50": 27172,
+        "p95": 50156,
+        "max": 56563
+      },
+      "active_sample_backlog": {
+        "count": 298,
+        "p50": 4,
+        "p95": 4,
+        "max": 4
+      },
+      "last_semantic_update_ms": 590891
+    }
+  ],
+  "dialogue_continuity": {
+    "turns": 5,
+    "first_300_simulation_seconds_turns": 5,
+    "last_300_simulation_seconds_turns": 0,
+    "last_dialogue_simulation_seconds": 147.578,
+    "simulation_seconds_without_new_dialogue_until_end": 452.422,
+    "call_volume_does_not_establish_continuous_social_dialogue": true
+  },
+  "database": {
+    "access": "SQLite URI mode=ro",
+    "quick_check": "ok",
+    "sha256_before": "4aef69d3475cffb4c23d5dc00d6ba5fd5b28b3710599511978dbb255e137512f",
+    "sha256_after": "4aef69d3475cffb4c23d5dc00d6ba5fd5b28b3710599511978dbb255e137512f",
+    "unchanged_by_analysis": true,
+    "session": {
+      "paused": true,
+      "closed": true,
+      "revision": 9,
+      "sequence": 3348,
+      "focus_event_id": "882502f76b1848f998eae1c9d05fb119",
+      "preparation_epoch": 5
+    },
+    "event_log_records": 10959
+  },
+  "checks": {
+    "source_files_unchanged": true,
+    "report_calls_equal_durable_database_calls": true,
+    "report_jobs_equal_durable_database_jobs": true,
+    "all_call_role_event_metrics_recomputed_and_matched": true,
+    "token_subtotals_recomputed_and_matched": true,
+    "adoption_counts_match_event_log_commit_counts": true,
+    "dialogue_counts_match_saved_turns_and_adopted_calls": true,
+    "all_events_reached_600000_simulation_ms": true
+  },
+  "measurement_limits": [
+    "Code commit is recorded with dirty=true; a clean exact-commit run is not established.",
+    "Provider model IDs are returned labels with unverified_alias, not verified identities.",
+    "Source metric latency uses linked runtime_job work-and-commit durations, not durable call-field durations; unsent cancelled records are included in all-record distributions; neither is isolated network RTT.",
+    "Sampled peaks may miss between-sample bursts; diagnostics windows were sampled.",
+    "Settlement wall-time intervals are bounded by sampled event revisions, not exact timestamps; historical M scores are not recorded.",
+    "Final lag_ms=0 is from the paused final sample; final semantic gaps remain reported separately.",
+    "This 600-second process configuration does not establish one-hour capacity, long-term growth, continuous social dialogue, AI semantic quality, or price/cost limits."
+  ]
+}
