@@ -25,8 +25,8 @@ from choice.judge_wire import encode_goodwill, uses_goodwill_wire, wire_prompt
 from choice.templates import load_templates
 from choice.values import ValueModel
 
-EVALUATION_VERSION = "chinese-public-replay-6"
-RUNNER_VERSION = "construct-then-audit-drain-2"
+EVALUATION_VERSION = "chinese-public-replay-7"
+RUNNER_VERSION = "construct-then-audit-drain-3"
 SCRIPT_VERSION = "authored-experience-transport-2"
 TOKEN = "evaluation-local-fixture-credential"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
@@ -712,14 +712,21 @@ def replay_case(
     phase_timeout_seconds: float | None = None,
 ) -> dict[str, Any]:
     phase_limit = 90.0 if live_config else 5.0
-    phase_timeout = phase_limit if phase_timeout_seconds is None else phase_timeout_seconds
-    drain_timeout = (
-        max(phase_limit, 2 * live_config.timeout_seconds + 5)
-        if live_config and phase_timeout_seconds is None
-        else phase_timeout
-    )
-    if not math.isfinite(phase_timeout) or not 0 < phase_timeout <= phase_limit:
+    if phase_timeout_seconds is not None and (
+        not math.isfinite(phase_timeout_seconds) or not 0 < phase_timeout_seconds <= phase_limit
+    ):
         raise ValueError("Replay phase timeout must be positive and within the default limit.")
+    initial_timeout = max(60.0, 2 * live_config.timeout_seconds + 5) if live_config else 3.0
+    # Both later phases may observe a sequential draft and grounding request.
+    # This finite observation budget does not guarantee all world actions or a
+    # technical recovery; drain still leaves the external simulation clock fixed.
+    default_phase_timeout = (
+        max(phase_limit, 2 * live_config.timeout_seconds + 5) if live_config else phase_limit
+    )
+    phase_timeout = (
+        default_phase_timeout if phase_timeout_seconds is None else phase_timeout_seconds
+    )
+    drain_timeout = phase_timeout
     directory.mkdir(parents=True, exist_ok=True)
     template = directory / "template.json"
     write_template(case, template, reverse=reverse)
@@ -745,6 +752,7 @@ def replay_case(
         "template_hash": fingerprint(json.loads(template.read_text(encoding="utf-8"))),
         "replay_protocol": {
             "version": RUNNER_VERSION,
+            "initial_timeout_seconds": initial_timeout,
             "construction_timeout_seconds": phase_timeout,
             "drain_timeout_seconds": drain_timeout,
             "scoring_stages": ["goodwill_judge", "goodwill_grounding"],
@@ -795,9 +803,7 @@ def replay_case(
         )
         report["snapshots"].append({"stage": "admitted", "snapshot": initial})
         # Get an initial real judgment before activating scripted ordinary actions.
-        deadline = monotonic() + (
-            max(60, 2 * live_config.timeout_seconds + 5) if live_config else 3
-        )
+        deadline = monotonic() + initial_timeout
         current = initial
         while monotonic() < deadline:
             client.post("/v1/session/heartbeat", headers=AUTH).raise_for_status()

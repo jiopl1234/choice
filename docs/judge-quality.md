@@ -126,3 +126,15 @@ v3 本地检查：最终两条回归在隔离进程去掉续租后仍重现 2 fa
 首次完整评价与 wire 定向集为 32 passed / 1 failed：ZH26 的初始反思已有计划文本，但后续候选尚未生成；在 4600ms 冻结后，下一次反思未到期，实际 `missing_checkpoints=[candidate]`。新增减小外部时钟步长的公开反例先重现失败，再将既有 candidate 检查点纳入切阶段门槛后通过；没有强制反思或提前返回核验。隔离临时副本移除心跳后，原两条租约回归仍为 2 failed（8.50 秒），没有把无心跳实现写回共享源码。
 
 v5 最终定向集为 34 passed（26.68 秒），覆盖完整 40 例 fixture、原租约回归、提前归档、顺序/重复、v4 类型化审计失败及 wire codec。评价源码 mypy、两个 Python 文件的 Ruff check/format 与三文件 diff 检查通过。本次未调用真实 API；真实 ZH30、全语料语义、负载和费用复测仍须独立执行与审查。
+
+## 两阶段裁判的有限回放预算（v7）
+
+`chinese-public-replay-7` / `construct-then-audit-drain-3` 将构造阶段的默认现实时间预算与一次顺序草稿、事实审校所需的观察预算对齐。设实际裁判 provider 的单请求期限为 `T` 秒：初评默认 `max(60, 2*T+5)`，构造和构造后的等待分别默认 `max(90, 2*T+5)`；离线 fixture 仍分别为 3、5、5 秒。每次回放在 `replay_protocol` 记录实际 `initial_timeout_seconds`、`construction_timeout_seconds` 和 `drain_timeout_seconds`，旧报告及其版本、失败状态和用量不回填。脚本构造版本保持不变。
+
+公开 Python 入口的显式 `phase_timeout_seconds` 继续只允许正数、有限且不超过原 90 秒真实路由 / 5 秒 fixture 上限，覆盖构造和等待两阶段；初评不受该参数影响。CLI 仍使用上述按实际 provider 期限计算的默认值。阶段预算有限，不保证所有世界行动、调度排队、供应商 Retry-After 等待或同批两轮技术恢复都能完成；它也不延长 provider 自身的单请求期限。
+
+本次只修复预算兼容性，检查点及 `judged` / `settled` 定义保持原样。当前版本把对应事实批次的首次评分流程技术失败记作已观察到的失败，因而可能得到 `replayed` 同时保留 M/pending 与实际失败；这不证明同批唯一恢复已执行或最终技术 gate 已关闭。构造完成后的等待仍冻结外部模拟时钟，不能靠延长现实预算跨过恢复所需的未来模拟时间。判断采用、拒绝、失败及恢复情况须分别核对原始调用、工作记录和最终 pending，不能仅据 `replayed` 推断成功结算或真实质量通过。
+
+公开入口与 HTTP 替身回归先重现旧构造 90 秒期限：`T=120`、已有对话后的合法审校在可控现实时间 91 秒返回前被取消，ZH30 保留 `missing_checkpoints=[judged, settled, social]`。改后该回放完成；新的 245 秒期限真正耗尽及显式 1 秒期限耗尽仍记录 `incomplete/deadline_exceeded`、构造阶段、缺失检查点和原始 pending。所有已发送请求照常记账，取消审校保留未知用量。这些固定响应只验证时间预算和记录机制，不构成真实 AI 语义或负载证据。
+
+v7 评价回放定向集为 18 passed（35.14 秒），包含完整 40 例 fixture、原公开租约回归、固定时钟等待以及上述三种预算边界。评价源码 mypy、两个 Python 文件的 Ruff check/format 与 diff 检查通过；本次未调用真实 API。

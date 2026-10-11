@@ -150,8 +150,11 @@ def test_chinese_case_replays_public_dialogue_reflection_and_production_judge(
     assert judged["schema"]["additionalProperties"] is False
     assert judged["usage"]["total_tokens"] is not None
     assert judged["cost_status"] == "unknown"
-    assert report["evaluation_version"] == "chinese-public-replay-6"
-    assert report["runner_version"] == "construct-then-audit-drain-2"
+    assert report["evaluation_version"] == "chinese-public-replay-7"
+    assert report["runner_version"] == "construct-then-audit-drain-3"
+    assert replay["replay_protocol"]["initial_timeout_seconds"] == 3.0
+    assert replay["replay_protocol"]["construction_timeout_seconds"] == 5.0
+    assert replay["replay_protocol"]["drain_timeout_seconds"] == 5.0
     assert judged["input_representation"] == "canonical_provider_argument"
     assert judged["wire"]["codec_version"] == CODEC_VERSION
     assert judged["wire"]["prompt_hash"] == evaluation_cases.fingerprint(
@@ -456,6 +459,107 @@ def test_constructed_replay_waits_for_external_judge_without_advancing_world_tim
         assert any(
             call["failure"]["code"] == "cancelled" for call in run["calls"] if call["failure"]
         )
+    assert run["evidence_chain"]["valid"]
+    assert run["quality_preconditions"]["real_model_quality_executed"] is False
+
+
+@pytest.mark.parametrize(
+    ("final_wall_time", "phase_timeout", "expected_status"),
+    [(91.0, None, "replayed"), (246.0, None, "incomplete"), (1.1, 1.0, "incomplete")],
+)
+def test_live_construction_budget_observes_sequential_grounding_and_retains_sent_usage(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    final_wall_time: float,
+    phase_timeout: float | None,
+    expected_status: str,
+) -> None:
+    wall_time = [0.0]
+    monkeypatch.setattr(evaluation_cases, "monotonic", lambda: wall_time[0])
+    sent_roles: list[str] = []
+    delayed = False
+
+    async def reply(request: httpx.Request) -> httpx.Response:
+        nonlocal delayed
+        body = json.loads(request.content)
+        role = json.loads(body["messages"][0]["content"])["role"]
+        state = json.loads(body["messages"][1]["content"])
+        sent_roles.append(role)
+        if role == "goodwill_grounding":
+            # Initial grading is immediate. Delay an actual post-dialogue review
+            # while construction still needs its social checkpoint.
+            if not delayed and any(
+                item["kind"] == "utterance" for item in state["canonical_input"]["evidence"]
+            ):
+                delayed = True
+                await asyncio.sleep(0.04)
+                wall_time[0] = final_wall_time
+                await asyncio.sleep(0.15)
+            return authored_grounding_response(state, "construction-budget-test")
+        assert role == "goodwill_judge"
+        return httpx.Response(
+            200,
+            json={
+                "model": "construction-budget-test",
+                "usage": {"total_tokens": 17},
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "value": 63.0,
+                                    "reason": "离线响应只验证阶段预算。",
+                                    "evidence_ids": [state["evidence"][0]["id"]],
+                                    "covered_npc_ids": state["scoring_npc_ids"],
+                                },
+                                ensure_ascii=False,
+                            )
+                        },
+                    }
+                ],
+            },
+        )
+
+    report = run_evaluation(
+        CORPUS,
+        tmp_path,
+        case_ids=["ZH30"],
+        live=True,
+        environ={
+            "CHOICE_AI_MODE": "live",
+            "CHOICE_LLM_API_KEY": "offline-test-key",
+            "CHOICE_LLM_BASE_URL": "https://evaluation.invalid/v1",
+            "CHOICE_LLM_MODEL": "construction-budget-test",
+            "CHOICE_LLM_TIMEOUT_SECONDS": "120",
+        },
+        live_transport=httpx.MockTransport(reply),
+        phase_timeout_seconds=phase_timeout,
+    )
+    run = report["runs"][0]
+    assert delayed
+    assert run["status"] == expected_status, run.get("missing_checkpoints")
+    assert run["replay_protocol"]["initial_timeout_seconds"] == 245.0
+    expected_phase_budget = 245.0 if phase_timeout is None else phase_timeout
+    assert run["replay_protocol"]["construction_timeout_seconds"] == expected_phase_budget
+    assert run["replay_protocol"]["drain_timeout_seconds"] == expected_phase_budget
+    sent_calls = [call for call in run["calls"] if call["role"] in evaluation_cases.JUDGE_ROLES]
+    assert sum(call["usage"]["requests"] for call in sent_calls) == len(sent_roles)
+    final = run["snapshots"][-1]["snapshot"]
+    if expected_status == "replayed":
+        assert run["missing_checkpoints"] == []
+        assert final["m"]["pending"] is False
+    else:
+        assert run["incomplete_reason"] == "deadline_exceeded"
+        assert run["incomplete_phase"] == "construction"
+        assert {"judged", "settled", "social"} <= set(run["missing_checkpoints"])
+        assert final["m"]["pending"] is True
+        cancelled = [call for call in sent_calls if call["status"] == "cancelled"]
+        assert any(call["role"] == "goodwill_grounding" for call in cancelled)
+        assert all(call["transport_status"] == "transport_attempted" for call in cancelled)
+        assert all(call["usage"]["requests"] == 1 for call in cancelled)
+        assert all(call["accounting"]["unknown_usage_requests"] == 1 for call in cancelled)
+        assert run["usage_summary"]["goodwill_grounding"]["unknown_usage_requests"] == 1
     assert run["evidence_chain"]["valid"]
     assert run["quality_preconditions"]["real_model_quality_executed"] is False
 
