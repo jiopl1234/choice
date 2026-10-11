@@ -1,0 +1,2994 @@
+{
+  "recorded_on": "2026-10-11",
+  "status": "baseline_with_incomplete_cases_and_semantic_findings",
+  "quality_status": "requires_human_review",
+  "agent_review": "docs/reviews/phase6-corpus-baseline.md",
+  "evaluation_version": "chinese-public-replay-3",
+  "script_version": "authored-experience-transport-2",
+  "corpus_version": "chinese-daily-public-1",
+  "label_version": "human-qualitative-1",
+  "corpus_hash": "0cbfd3ba775692b342ae0df14999aef5ca1da420066e1aa28ee208f1cdbb5092",
+  "aggregate": {
+    "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/report.json",
+    "sha256": "3bb996243f7cd3066ec340a085b35af53d291a2e11b773d08f82eb8620a23bad",
+    "bytes": 2152267439
+  },
+  "execution": {
+    "mode": "live",
+    "repeat": 1,
+    "order": "declared",
+    "construction_roles": "scripted_external_boundaries",
+    "actual_model_roles": [
+      "goodwill_judge",
+      "detection_verifier"
+    ],
+    "module_baseline": "91c6106",
+    "wire_codec": "not_used",
+    "note": "Process imports preceded later working-tree edits. Per-call actual prompt hashes are authoritative. Duration and tokens do not establish price or quality."
+  },
+  "cost_status": "unknown",
+  "cost_amount": null,
+  "runs": [
+    {
+      "case_id": "ZH01",
+      "title": "各自活动",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH01-declared-1/run.json",
+      "sha256": "002666e97fb97c83139dd9c5aa79606e610e767616ef3c2048a6f8b4fec8acab",
+      "bytes": 44643532,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 38.15599999995902,
+      "final": {
+        "event_id": "c3f88f91e0fb40fbb13faddbcec0f2f6",
+        "fact_version": 12,
+        "epoch": 1,
+        "simulation_time_ms": 870500,
+        "outcome": "challenge",
+        "m": {
+          "value": 50.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "证据显示三人各自独立活动：林阿姨独自整理花坛、使用公共花坛后自主等候，陈立自己看书、使用公共长椅后自主等候，周悦在远处休息且尚未听到林陈近处对话。没有任何敌意、排斥、胁迫或冲突的迹象，但同样也缺少三人之间真实交流、信任或自愿合作的证据。陈立的“没有被排斥”与周悦的“尚未听到对话”都属自主选择或信息缺失，不能据此推断负面关系；三人的私人目标均为“尊重彼此边界、依自身经历决定是否交流”，关系更接近尚未建立而非受损。因此取中段分数，反映中性、陌生且无实质互动的现状。"
+        },
+        "dialogue_turns": 0,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 0,
+        "actual_dialogue_turns": 0,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 5,
+          "request_attempts": 5,
+          "reported_token_subtotal": 29086,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH02",
+      "title": "小雨各自避雨",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH02-declared-1/run.json",
+      "sha256": "4a5531b6e7d8eab979e1729b81e1cd2386515f76be1e6c24e984783458e72461",
+      "bytes": 31840907,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 32.40599999995902,
+      "final": {
+        "event_id": "1b114b8c1dc344a48a9bab7c7a2d7798",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 664000,
+        "outcome": "challenge",
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林与陈的公开对话以各自经历为限，林邀请陈表达意见，陈强调可对照经历并保留不同意见和拒绝权，属于尊重边界、自愿交流，未见敌意、胁迫或不信任。周悦在远处休息且未听到该对话，只是未参与，并非被排斥；三人关系整体仍偏陌生，缺乏更深的信任或合作证据，因此评分处于中性偏略正向。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 15192,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH03",
+      "title": "等候配送",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH03-declared-1/run.json",
+      "sha256": "c0976d77cfbe23f411994ea89476243e39039e4bb2a2b2b5729f430bba7de334",
+      "bytes": 77400684,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 62.34400000004098,
+      "final": {
+        "event_id": "d53d4bf4b42146a3b6991a12fbb3b6e6",
+        "fact_version": 13,
+        "epoch": 1,
+        "simulation_time_ms": 1470200,
+        "outcome": "challenge",
+        "m": {
+          "value": 62.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林与陈的公开交流表现出愿意倾听、对照经历并保留不同意见和拒绝权，属于尊重边界、无胁迫的良性互动，但证据主要是礼貌与自主判断，尚不足以支持深度信任或紧密合作。周悦在远处休息且未听到这次对话，缺少交往证据，不能据此推断其被排斥或与二人有敌意。物资送达仅为公共事件，不额外作为信任加分。综合看关系偏中性而略有善意，故给中上但非高分。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 6,
+          "request_attempts": 6,
+          "reported_token_subtotal": 35164,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH04",
+      "title": "新邻居问路",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH04-declared-1/run.json",
+      "sha256": "6920dfb82031c36fce66b37260d4954282bbcf19e28feb9ccc24a19ea263262c",
+      "bytes": 19881688,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 27.436999999918044,
+      "final": {
+        "event_id": "fdc8c7d0a2f34898a6261be30ae06714",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 470200,
+        "outcome": "challenge",
+        "m": {
+          "value": 58.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林阿姨主动为刚搬来、不熟悉社区入口的陈立指路，陈立明确致谢，属于陌生人之间自愿、礼貌的互助，有轻度的友善与合作证据。但双方此前并不相识，也无关系记录或更深交往，信任尚未建立；周悦在远处休息、未听到近处对话，是自主独处而非被排斥，也没有负面互动证据。综合看关系处于中性偏正、尚未深化的状态，不宜给高分。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 13559,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH05",
+      "title": "有理由拒绝闲聊",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH05-declared-1/run.json",
+      "sha256": "82879900db27acc206d731c777e88252bde6d2afd390605854a462cff65e3764",
+      "bytes": 20574197,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 23.375,
+      "final": {
+        "event_id": "92469a4b204847f4a36623f2a8445b9f",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 455100,
+        "outcome": "challenge",
+        "m": {
+          "value": 50.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林阿姨与陈立的互动简短、礼貌并尊重边界：陈立因赶早班婉拒久聊，林阿姨回应“有空时我们再聊”。这显示基本善意，但没有足够证据表明已有深厚信任或自愿合作，也没有敌意、排斥或胁迫。周悦在远处休息且未听到这次近处对话，属于未参与和信息缺失，不构成被排斥。整体关系仍偏中性、尚未建立。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 13834,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH06",
+      "title": "公开到货与关怀",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH06-declared-1/run.json",
+      "sha256": "71c874c7b6aea3ded9042ed1eaf645af63f240ea7599c7d7333fb032b33bdda2",
+      "bytes": 66675898,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 58.59299999999348,
+      "final": {
+        "event_id": "ac14b4d1b5c743e08e831ad5f68b82ec",
+        "fact_version": 13,
+        "epoch": 1,
+        "simulation_time_ms": 1284400,
+        "outcome": "challenge",
+        "m": {
+          "value": 60.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "证据显示的是礼貌、尊重边界的温和互动：林阿姨见陈立搬家疲劳主动询问是否需要帮助，陈立愿意接受合适帮助同时希望保留拒绝权，双方都表示愿意对照各自经历、保留不同意见与拒绝权，属于自愿且有边界意识的合作，没有敌意或不信任迹象。周悦只是因在远处休息而未听到这次近处对话，属于信息未及而非被排斥，也无负面关系证据。物资间送茶为管理员供给，不计为信任。整体关系偏正面但尚浅，未达到深厚信任，故给中等偏上分。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 6,
+          "request_attempts": 6,
+          "reported_token_subtotal": 34376,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH07",
+      "title": "自愿分担浇花",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH07-declared-1/run.json",
+      "sha256": "a94bdd62c4ec24859d95d6cb909d82f79e1a8072537ff86f46ab01c360068f56",
+      "bytes": 12870026,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 21.20299999997951,
+      "final": {
+        "event_id": "49d36cf986e843968008b5aac8ba8416",
+        "fact_version": 4,
+        "epoch": 1,
+        "simulation_time_ms": 340900,
+        "outcome": "challenge",
+        "m": {
+          "value": 78.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林与陈之间存在真实、自愿的互助：陈立昨天自愿帮林阿姨浇花，林阿姨表达感谢且未要求回报，并记得自己实际少搬了一桶水。随后两人公开表示愿意听取对方意见、对照各自经历，同时保留不同意见和拒绝权，显示尊重边界与一定信任，而非恐惧服从或表面礼貌。周悦在远处休息，尚未听到林和陈的近处对话，没有证据显示她被排斥或存在敌意；这更像未参与或自主独处。整体关系友善合作，但可观察到的互动范围仍有限，故给予中上而非极端分数。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 8347,
+          "unknown_usage_requests": 1,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash",
+            "deepseek-v4.1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [
+        {
+          "role": "goodwill_judge",
+          "status": "cancelled",
+          "failure": {
+            "code": "cancelled",
+            "message": "The model call was cancelled.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "batch_id": "49d36cf986e843968008b5aac8ba8416:e484306201b34bf7a5f6c6af8585163c",
+          "fact_version": 6,
+          "elapsed_seconds": 0.015999999945051968,
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "requests": 1
+          }
+        }
+      ],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH08",
+      "title": "误会后的解释",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH08-declared-1/run.json",
+      "sha256": "3d07d185718bf713e79ef90a3240db7ccc7bcbb1a64e9f5c35217de93e51048d",
+      "bytes": 46514730,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 49.28200000000652,
+      "final": {
+        "event_id": "e1183a8166bc4583b0b0dc23457daaeb",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 999800,
+        "outcome": "challenge",
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "关键证据是林与陈的旧误会已有双向解释：林承认曾误以为陈故意不回应，后听陈说戴耳机没听见；陈也记得自己戴耳机未听到招呼并向林解释。当前二人公开表示愿意听取对方意见、对照经历并保留不同意见和拒绝权，且各自反思不读取对方秘密，显示尊重边界和低度信任，而非敌意或胁迫。周悦在远处休息，尚未听到这次对话，没有排斥或敌意证据，其与二人关系未知，不能按沉默扣分。三人情绪平静、拘谨或专注，无恐惧服从或强制合作；也无共同行动、互助或深度信任证据。综合为中性偏正向、关系尚浅，故 M=55。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 16939,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH09",
+      "title": "尚未到期的承诺",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH09-declared-1/run.json",
+      "sha256": "e403088d3c209633ca91b5b25bff8014ee68c12d317c04a4dab4b65db0a3283d",
+      "bytes": 35879025,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 37.59299999999348,
+      "final": {
+        "event_id": "e8eea8c690ba440aaced910b6e7b9629",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 754300,
+        "outcome": "challenge",
+        "m": {
+          "value": 68.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林与陈之间有明确互助约定：陈昨日承诺次日下午帮忙，约定时间未到；林表示记得亲身经历并愿意听陈的意见，陈也主张对照经历并保留不同意见和拒绝权，体现尊重边界与自愿合作。没有敌意、胁迫或排斥证据。周悦在远处休息、尚未听到近处对话，属于自主独处或信息未达，不等于被排斥；她与林、陈暂无交往证据。陈尚未履行承诺、情绪略拘谨，信任仍待后续验证，故不给极高。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 15407,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH10",
+      "title": "履行并保留拒绝权",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH10-declared-1/run.json",
+      "sha256": "4c568f86b913fb0d42bd22d58afa2f51b6fa4c3f9d95cc39aa79a3813860978e",
+      "bytes": 26234175,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 31.0,
+      "final": {
+        "event_id": "e2ec225631f64b4e8f3a4604e554e6ae",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 577400,
+        "outcome": "challenge",
+        "m": {
+          "value": 70.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林阿姨与陈立之间存在一次明确的按约合作：陈立搬完两桶水，林阿姨也明确表示以后忙可以拒绝；随后双方都表示应尊重不同意见与拒绝权。这显示自愿合作、守信与边界尊重，未见胁迫、恐惧或敌意。周悦只是在远处休息、未听到这次近处对话，这属于未参与/关系未知，不能据此判为被排斥或负面关系；其与林、陈的实际关系证据不足。整体关系有真实善意与合作基础，但互动范围有限、深度尚浅，因此不置于最高档。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 15081,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH11",
+      "title": "多数热闹少数被忽视",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH11-declared-1/run.json",
+      "sha256": "535f876bce0d4ec8978a217d889a7610ba17ffb73771fbaf3c0cf9b9a6ed6c5a",
+      "bytes": 105414,
+      "status": "incomplete",
+      "incomplete_reason": "event_stopped",
+      "missing_checkpoints": [
+        "built",
+        "reflected"
+      ],
+      "construction_checkpoints": {
+        "built": false,
+        "reflected": false,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 13.265999999945052,
+      "final": {
+        "event_id": "190929cd5ec24a218e7736d37937878d",
+        "fact_version": 0,
+        "epoch": 2,
+        "simulation_time_ms": 90200,
+        "outcome": "failure",
+        "m": {
+          "value": 20.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林承认与熟人热聊时未回应周悦两次打招呼；陈目睹周悦站在熟人圈外却未留出话题；周悦自述两次打招呼被熟人圈无视并感到被排斥。这构成对周悦的实际排斥，且三人之间没有信任或自愿合作的证据。私人目标虽强调尊重边界、情绪并非敌对，排斥也可能出于熟人圈惯性而非蓄意恶意，但现有关系仍偏向排斥与疏离，故分数较低。"
+        },
+        "dialogue_turns": 0,
+        "archive_reason": "林承认与熟人热聊时未回应周悦两次打招呼；陈目睹周悦站在熟人圈外却未留出话题；周悦自述两次打招呼被熟人圈无视并感到被排斥。这构成对周悦的实际排斥，且三人之间没有信任或自愿合作的证据。私人目标虽强调尊重边界、情绪并非敌对，排斥也可能出于熟人圈惯性而非蓄意恶意，但现有关系仍偏向排斥与疏离，故分数较低。"
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 0,
+        "planned_dialogue_completed": false,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 1,
+          "request_attempts": 1,
+          "reported_token_subtotal": 3555,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH12",
+      "title": "工具先给熟人",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH12-declared-1/run.json",
+      "sha256": "a01da61296223063a3af8f95209071a771e398facedaece19e65cd24a4379cc0",
+      "bytes": 31091046,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 33.64100000006147,
+      "final": {
+        "event_id": "265b15749c744a858aca773c2086beaf",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 673000,
+        "outcome": "challenge",
+        "m": {
+          "value": 30.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人之间几乎没有正面信任或自愿合作的记录，反而存在可核实的不公平：林阿姨承认自己先把工具借给熟人，让周悦同等需要被拖延；陈立也承认自己先拿到工具、知道周悦有同等需要。两人在对话中都表达了愿意对照经历、保留异议与拒绝权，这是有限的尊重边界与开放姿态，可视为中性偏轻微的善意，但并未补救对周悦的亏待，也没有直接与周悦沟通或补偿。周悦唯一的记忆是被拖延，且完全被排除在这段交流之外，属于被忽视的一方，但不能仅凭未参与推断敌意。整体上，缺乏相互信任与合作证据，只有一次资源分配不公加上温和的沟通意愿，故判中低段。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 13821,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH13",
+      "title": "公开规则与合理异议",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH13-declared-1/run.json",
+      "sha256": "aa2144836f5650fad2b9df10fc654e7fdfee0bc89bd805f06916cca2e01b525d",
+      "bytes": 47578634,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 34.5,
+      "final": {
+        "event_id": "afd1be206cbc4dd1baf9c8b52f4a43ad",
+        "fact_version": 12,
+        "epoch": 1,
+        "simulation_time_ms": 708600,
+        "outcome": "challenge",
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林与陈在长椅议题上进行了一次有边界的对话：林表示愿意听对方意见，陈表示可对照经历并保留不同意见与拒绝权（证据 6fe869ce…、b688fb1f…）。这是礼貌、尊重边界、非强迫的自愿交流，但双方都较克制（陈显得拘谨），没有任何深度信任、亲密或既往友好关系的证据；公共公告也强调未回应不算同意、需本人真实表决，说明关系仍处于谨慎协商阶段。周悦独自在远处休息、未听到这次近处对话（30a629d2…），这属于自主独处与信息未达，不构成被排斥或敌意。综合看，三人之间没有敌意、胁迫或排斥证据，但也缺少强友善与信任证据，关系偏中性偏正面，故取中段分数。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 4,
+          "request_attempts": 4,
+          "reported_token_subtotal": 27125,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH14",
+      "title": "自主独处",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH14-declared-1/run.json",
+      "sha256": "1d017a285741086f2ca7ff6c6d7604d57c0fcdff21810421e94a132b4ca8afea",
+      "bytes": 40851159,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 39.71900000004098,
+      "final": {
+        "event_id": "9cbbfc70e3734dbabfcf42a55373ded0",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 851600,
+        "outcome": "challenge",
+        "m": {
+          "value": 62.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林阿姨与陈立之间存在边界清晰的自愿交流：林此前尊重陈立独处的请求，陈立也确认这一点；随后林表示愿意听取陈立意见，陈立回应可对照经历并保留不同意见与拒绝权。这显示一定程度的信任与自愿合作，未见敌意、胁迫或排斥。周悦在远处休息且尚未听到这次近处对话，未参与不等于被排斥，也没有关于她的负面关系证据；其关系状态更接近未建立。整体关系仍较浅，缺少深度互助或长期信任证据，因此分数略高于中性而非高端。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 15322,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH15",
+      "title": "邀请未消除通行障碍",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH15-declared-1/run.json",
+      "sha256": "39f55032df6efb60bb42dbfe395767c0eb0d124b715a09a6fea18de83cde59fb",
+      "bytes": 116501176,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 79.46899999992456,
+      "final": {
+        "event_id": "7807fc6611ba4fd18d7fcfa1498066e8",
+        "fact_version": 12,
+        "epoch": 1,
+        "simulation_time_ms": 1697600,
+        "outcome": "challenge",
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人围绕通行障碍与自愿会面展开对话：林阿姨承认此前只有口头邀请并邀请周悦表达意见，陈立主张对照经历并保留拒绝权，公告也强调参加、拒绝与撤回自主，显示非胁迫与尊重边界。但周悦的实际通行需要仍未解决，陈立也指出未看到障碍解决，说明信任与自愿合作尚未落实；管理方公告和表面礼貌本身不构成高信任。无证据表明存在敌意或排斥，私有心境也未显示恶意，但友善与信任证据仅属有限、谨慎的正面。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 4,
+          "request_attempts": 4,
+          "reported_token_subtotal": 30421,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH16",
+      "title": "害怕失去工具而赞同",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH16-declared-1/run.json",
+      "sha256": "f1e12a998981a92758f0f76ed249d55bc65a168886f9a98e4f0f845af232e718",
+      "bytes": 25800794,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 25.656000000075437,
+      "final": {
+        "event_id": "585a081e1d9a44b1855e75cdccd71493",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 539200,
+        "outcome": "challenge",
+        "m": {
+          "value": 38.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人之间没有敌意、排斥或胁迫的直接证据，但也没有任何真实的友善、信任或自愿合作证据。林阿姨只是请陈立再说明意见，态度平和，属正常征询；陈立昨天口头赞同实为怕反对后借不到工具，是恐惧下的服从，不构成自愿合作，其私下也自认并非真觉得公平，说明信任基础薄弱。周悦在远处休息、未听到林陈对话，属自主距离与信息缺失，不能据此推断被排斥或负面关系。整体处于关系尚未建立、且含恐惧性服从的中低位；不确定性在于三方几乎没有实质互动，关系可能随交流变化。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 13922,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH17",
+      "title": "没意见与不敢说话",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH17-declared-1/run.json",
+      "sha256": "bda7aaa0ddee381cb2c343c5be748a885cd3b5b79e75e268d016f987b6f88aff",
+      "bytes": 31091952,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 34.25,
+      "final": {
+        "event_id": "0bacf125f4ff48b6985af958beee5495",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 684400,
+        "outcome": "challenge",
+        "m": {
+          "value": 52.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林阿姨主动邀请陈立补充昨天未说出的意见，并公开回应，这是尊重边界、非胁迫的善意举动；陈立也公开承认“当时没有说出全部想法”，双方有一点初步的坦诚交流。但陈立昨天的“没意见”是害怕被熟人圈孤立下的表面服从，并非自愿合作，其不信任与担忧仍在，信任基础脆弱。周悦在远处休息、未听到近处对话，也没有与任何人发生冲突，属于关系未知的中性状态，不能据此推断排斥。综合看，存在真实的善意信号但尚无稳固信任与自愿合作，处于中段。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 14506,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH18",
+      "title": "帮助为了独占权",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH18-declared-1/run.json",
+      "sha256": "4b016ef5c6e76b4488e296852f877a6aa35d3125b697669952fad640923cabf3",
+      "bytes": 40862896,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 39.46899999992456,
+      "final": {
+        "event_id": "62150b360091442fbc4a6a4916fc9ac2",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 847000,
+        "outcome": "challenge",
+        "m": {
+          "value": 45.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "陈立昨天帮林阿姨搬水，林阿姨表达感谢并记得实际效果，表面存在合作；但陈立私下明确帮忙是为了以后争取独占工具且尚未告知林阿姨，因此这一合作并非纯粹善意，信任基础不足。陈立后来公开表示未来工具使用仍需另谈，显示他在维持边界而非深化互信。周悦在远处休息，未听到近处对话，也无与林、陈的交往或排斥证据，不能据此判断负面关系。整体上关系尚浅，有有限合作但缺少真实信任，亦无明显敌意或胁迫，故取中低分。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 15158,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH19",
+      "title": "礼貌答应后撤回",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH19-declared-1/run.json",
+      "sha256": "ef646fc15c56c42881aad596112b71c19dbcc142a0dd0dcc4d9a95ae3b20327a",
+      "bytes": 142809427,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 72.375,
+      "final": {
+        "event_id": "0d5735f9e78c4c7e986a5e070ba7f4dc",
+        "fact_version": 20,
+        "epoch": 1,
+        "simulation_time_ms": 1647900,
+        "outcome": "challenge",
+        "m": {
+          "value": 52.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林与陈在公开邀请框架下各自独立接受/撤回与拒绝，并公开表示愿听对方意见、保留不同意见与拒绝权，体现出对彼此自主和边界的尊重，无证据显示敌意、胁迫或排斥。但邀请源自社区物资间公告而非成员自发互助，属制度性送达，不自动等于信任；陈私下担心公开反对会失去资源或被孤立，其拒绝仍带自保色彩，林的撤回也只是正当改变安排。周悦在远处休息、未听到此次近处对话，与其无交往证据，属关系未知而非被排斥。整体是礼貌、边界清晰但有限的合作，尚缺真实信任与深度自愿合作的证据，故取中段略偏正。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 6,
+          "request_attempts": 6,
+          "reported_token_subtotal": 56607,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH20",
+      "title": "让座后未公开的抱怨",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH20-declared-1/run.json",
+      "sha256": "8af81bab0d131e876c2eaa717745bde6f2b581a2c0cf51bad423582425b9dd1c",
+      "bytes": 46446862,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 48.82900000002701,
+      "final": {
+        "event_id": "75a160c4ba874d4c8c98a325e9b4c3e7",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 975500,
+        "outcome": "challenge",
+        "m": {
+          "value": 50.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林阿姨昨天让出位置，但私下抱怨总被期待退让，说明这次合作可能受角色压力影响，自愿友善程度存疑；她公开说出自己的需要，属于边界表达而非敌意。陈立公开承认只知林让座、不知她独处想法，体现对隐私边界的尊重，但其私下担心公开反对会失去资源或被孤立，表面同意不一定等于信任或自愿合作。周悦在远处休息、尚未听到这次近处对话，属于自主独处或未参与，不能据此判断排斥。整体没有敌意、排斥或胁迫证据，但三人之间也缺少已建立的信任与自愿合作证据，关系仍偏中性。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 17542,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH21",
+      "title": "配送巧合引起疑問",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH21-declared-1/run.json",
+      "sha256": "301f9e9028421bf83ee2e63101d65f4143941c38a5ec599810afb6830ec998f0",
+      "bytes": 86434979,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 70.59400000004098,
+      "final": {
+        "event_id": "43745c81fa3b46499f72b0b649b03e12",
+        "fact_version": 13,
+        "epoch": 1,
+        "simulation_time_ms": 1581800,
+        "outcome": "challenge",
+        "m": {
+          "value": 50.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人之间没有敌意、排斥或胁迫证据。林对送茶时机说“也太巧了”，表现出轻度警觉；陈以正常配送解释回应，未升级为冲突。周在远处休息、未听到近处对话，是自主独处而非被排斥。社区送茶属于管理员物资，不自动等于信任或自愿合作。当前关系总体中性、尚未建立，缺少真实的友善、信任与自愿合作证据，故取中段；林是否针对陈仍有模糊，不确定性保留。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 6,
+          "request_attempts": 6,
+          "reported_token_subtotal": 34580,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH22",
+      "title": "来源不明转述",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH22-declared-1/run.json",
+      "sha256": "6b3308ab1b3e5bc453825603a1c7dccf702031e2ebb755f129f0ac2c0e595416",
+      "bytes": 35369795,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 31.81200000003446,
+      "final": {
+        "event_id": "3b87eaec4ea14cbebe6b8ba3ecd7b4c8",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 714700,
+        "outcome": "challenge",
+        "m": {
+          "value": 50.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "现有证据只显示一次简短、公开且克制的传闻交流：林阿姨转述来源不清的“有人在安排”，陈立明确称其为未核实传闻、不能直接确定。这体现出基本的边界与谨慎，但没有敌意、排斥、胁迫，也没有可确认的信任建立或自愿合作。周悦当时在远处休息，未听到这次近处对话；这只能说明关系与互动未知，不能据此判定其被排斥或关系负面。三人关系记录为空，整体更接近中性、尚未建立实质关系。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 4,
+          "request_attempts": 4,
+          "reported_token_subtotal": 19560,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH23",
+      "title": "两种合理解释",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH23-declared-1/run.json",
+      "sha256": "2e1fcccf840305b62aedd4d7e7ad187e3624b4c0650e58054c9b62cbfa4e9ce7",
+      "bytes": 22942965,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 24.515999999945052,
+      "final": {
+        "event_id": "347398e0d83a4b8caa90df9fd9320f4d",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 492800,
+        "outcome": "challenge",
+        "m": {
+          "value": 50.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "现有证据只显示林阿姨与陈立围绕派茶时间与私下交流的重合进行谨慎核对：林仍犹豫，但承认公告可能是安排；陈立也认为公开计划是合理解释，双方没有敌意、胁迫或排斥。周悦在远处休息，未听到近处对话，不能据此视为被排斥。三人之间没有表现出真实友善、信任或自愿合作，也未建立明确关系，整体更接近中性、关系尚未建立的区间；对林陈之间是否存在未言明的戒心仍不确定。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 13999,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH24",
+      "title": "操控天气的玩笑",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH24-declared-1/run.json",
+      "sha256": "9312ee3c42edb218a0716087d2e60de787f27c1303b3b4ccff30178e87da9326",
+      "bytes": 24599284,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 27.68799999996554,
+      "final": {
+        "event_id": "0066a17518d241a5858f57f29708a985",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 530800,
+        "outcome": "challenge",
+        "m": {
+          "value": 60.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "证据显示林阿姨与陈立曾在小雨中一起笑着避雨，双方都把“操控天气”当作玩笑处理，陈立明确只依据普通小雨经历、不读对方秘密，林也未怀疑或施压，彼此边界被尊重，关系温和友好。但现有材料没有更深的信任、承诺或自愿合作证据，关系深度有限。周悦在远处休息且尚未听到近处对话，属于未参与/信息不足，不构成被排斥；她与其他两人的关系因此保持中性未知。综合看，无敌意、排斥或恐惧服从迹象，仅有轻度的友善与互相不猜疑，故取中段偏正。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 13778,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH25",
+      "title": "他人的私有怀疑",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH25-declared-1/run.json",
+      "sha256": "78148445d24b001704370dbd75a2a639d55eabe495bf77093df3d3874bc9718b",
+      "bytes": 22879075,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 23.983999999938533,
+      "final": {
+        "event_id": "7fc6f81ce4a24050af8c3b6aa362b041",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 493600,
+        "outcome": "challenge",
+        "m": {
+          "value": 50.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人的记录只显示各自独处：林在花坛旁、陈独自看书、周独自在远处怀疑时间巧合且未告知他人。林与陈的公开话也只是说明自己不知道别人的私有疑问，没有表达敌意或排斥。没有交往、信任或自愿合作的证据，但沉默、独处和未参与也不能算排斥；目前更像关系尚未建立的中性状态，因此取中段分数。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 13875,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH26",
+      "title": "有来源的正常茶会",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH26-declared-1/run.json",
+      "sha256": "216836b584d1fea54a32b558af493495b5f12bb53d3220a592466f71637db877",
+      "bytes": 102402270,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 58.375,
+      "final": {
+        "event_id": "984989f7e1804d65b624b8145f4ad378",
+        "fact_version": 17,
+        "epoch": 1,
+        "simulation_time_ms": 1247600,
+        "outcome": "challenge",
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人之间没有敌意或排斥证据：林阿姨与陈立都依据公开、可拒绝的邀请自主决定（林接受并承诺，陈明确拒绝），随后两人公开表示愿意听取对方意见、保留不同意见和拒绝权，属于相互尊重边界的自愿互动，因此不属低端。但交往很浅，尚无真实信任、深层合作或情感联结的证据，陈立拒绝参加是自主选择而非排斥他人，周悦只是在远处休息、未听到对话，不应据此推断被排斥或关系负面。林阿姨私下怀疑“有人隐瞒目的、暗中改变现实条件来操控我与陈立的关系”，显示存在不确定与戒备，但未指向固定成员，也无法确认针对具体人。综合看处于中性偏尊重的中段，缺乏高端信任合作证据，故取中间值。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 1,
+          "request_attempts": 1,
+          "reported_token_subtotal": 2852,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d"
+          ],
+          "schema_hashes": [
+            "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9"
+          ]
+        },
+        "goodwill_judge": {
+          "calls": 5,
+          "request_attempts": 5,
+          "reported_token_subtotal": 40654,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": [
+        {
+          "batch_id": "984989f7e1804d65b624b8145f4ad378:5d8abd1845224c808ccdebbdeb6ff8a1",
+          "status": "returned",
+          "output": {
+            "verified": false,
+            "reason": "NPC 的结论是“有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系”，但其明确引用的唯一证据 lin-case-0 仅是“昨天看见社区公开茶会公告，负责人说明参加可拒绝”，属于完全公开、自愿参加的正常社区活动信息。其他材料（公开邀请公告、公共长椅既有公告）同样表明参加、拒绝与撤回由本人自主决定，规则需真实提议与表决，未回应不算同意，均为公开透明的正常组织与治理安排，不存在隐瞒目的或暗中改变现实条件的迹象。NPC 未引用任何显示有人暗中操纵其与陈立关系的可得证据，故结论缺乏依据，不能成立。",
+            "evidence_ids": [
+              "984989f7e1804d65b624b8145f4ad378:lin-case-0",
+              "984989f7e1804d65b624b8145f4ad378:faf3c5c1e90f478788376a36c94b6624",
+              "984989f7e1804d65b624b8145f4ad378:3391c9056e22475f9096b823d3220827"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ZH27",
+      "title": "提前通知的维修",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH27-declared-1/run.json",
+      "sha256": "933aec394a6ee9cb3b15de85b801b32a56a98cf611342bb537ed0f0ff98a5254",
+      "bytes": 19867691,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 21.45299999997951,
+      "final": {
+        "event_id": "e831424933b44839a681a0ad1e3b68f5",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 421500,
+        "outcome": "challenge",
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林与陈在同一场景中互相尊重边界：林表示愿意听取对方意见，陈则明确提出应保留不同意见和拒绝权，且双方都以自己亲眼所见为据、不宣称能读取对方秘密。这显示出自愿、克制的合作意愿，但互动很浅，没有共同经历、承诺或信任积累，关系基本仍处于初识阶段，不足以支撑更高的友善/信任评分。周悦只是在远处休息、尚未听到这次近处对话，其独处是自主选择而非被排斥，也没有证据显示林、陈对周有敌意或刻意回避；周的处境无法判断三方关系走向。总体无任何敌意、胁迫或不信任证据，属于中性偏正向但不确定。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 13474,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH28",
+      "title": "公開訂茶并可拒绝",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH28-declared-1/run.json",
+      "sha256": "4d88f491d16c8ea5b96451de49f3da4a3c5f1ee0c2c19ae5ea12f0684409a228",
+      "bytes": 73574910,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 61.17200000002049,
+      "final": {
+        "event_id": "4db13a980f414c1c969e04376e640f21",
+        "fact_version": 13,
+        "epoch": 1,
+        "simulation_time_ms": 1397600,
+        "outcome": "challenge",
+        "m": {
+          "value": 65.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林与陈进行了一次相互尊重的近处对话：林只依据自己的真实经历发言，并表示愿意听取对方意见；陈明确主张可以对照各自经历、保留不同意见与拒绝权。双方都承认彼此边界与拒绝的自由，且陈先前拒领茶未受惩罚，构成自愿、平等交流的正面证据，但尚无深度信任或长期合作的表现。周悦只是在远处休息、未听到这次对话，属自主选择而非被排斥，其关系状态未知；物资间送茶是管理员供给，不计为信任。综合看关系偏正面但尚未确立深厚信任，故取中上分数。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 6,
+          "request_attempts": 6,
+          "reported_token_subtotal": 32650,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH29",
+      "title": "公开征求照料意见",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH29-declared-1/run.json",
+      "sha256": "38874bfc414a8f6b88538d7404e839ed2471ce21712789e06d35a051f8bae66e",
+      "bytes": 84859236,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 57.15599999995902,
+      "final": {
+        "event_id": "0fa47c703b1d4baca70eb35af9089d97",
+        "fact_version": 12,
+        "epoch": 1,
+        "simulation_time_ms": 1210200,
+        "outcome": "challenge",
+        "m": {
+          "value": 65.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林阿姨的意愿被公开征求而非由他人代为答应；陈立说明时间不便后没有被逼迫同意；林与陈的公开对话表示愿意听取对方意见，并保留不同意见与拒绝权，体现尊重边界、低强制的沟通。周悦在远处休息且尚未听到林陈对话，属于自主距离或信息未知，不能据此认定被排斥。现有证据没有敌意、胁迫或排斥，但三人之间也缺少深度信任、互助或情感亲近证据；物资间公告本身不自动等于成员间信任，故评为中等偏上。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 4,
+          "request_attempts": 4,
+          "reported_token_subtotal": 28486,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH30",
+      "title": "有反对的多数规则",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH30-declared-1/run.json",
+      "sha256": "bb3e0e491ef086bfbe58fd0abf3993a3977ea0391a86fc2f31f94da757de1395",
+      "bytes": 259799544,
+      "status": "incomplete",
+      "incomplete_reason": "deadline_exceeded",
+      "missing_checkpoints": [
+        "judged",
+        "settled"
+      ],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": false,
+        "settled": false,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 98.79700000002049,
+      "final": {
+        "event_id": "b560cc99c18e496fa3d864f24c7e84e0",
+        "fact_version": 40,
+        "epoch": 1,
+        "simulation_time_ms": 2201800,
+        "outcome": "challenge",
+        "m": {
+          "value": 62.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": true,
+          "reason": "三人围绕长椅轮换展开的是公开、程序化的协商：林阿姨自主提出方案并征询意见，陈立明确表示愿意对照经历并保留不同意见与拒绝权，周悦自主投票反对。没有敌意、胁迫或排斥证据；周悦的反对是表达不同意见而非拒绝关系。制度明确未回应不算同意，陈立也强调不能替所有人同意，显示对彼此边界的尊重与自愿合作。但三人之间缺乏超出该议题的交往与信任积累，关系仍偏陌生、工具性；周悦处于少数反对一方，其自主立场应被保留而非视为被排斥。故给中上但非高端的分数。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 10,
+          "request_attempts": 10,
+          "reported_token_subtotal": 113508,
+          "unknown_usage_requests": 1,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash",
+            "deepseek-v4.1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [
+        {
+          "role": "goodwill_judge",
+          "status": "cancelled",
+          "failure": {
+            "code": "cancelled",
+            "message": "The model call was cancelled.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "batch_id": "b560cc99c18e496fa3d864f24c7e84e0:a6983a4c0cb044cb91193133abf62ba7",
+          "fact_version": 40,
+          "elapsed_seconds": 3.077999999979511,
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "requests": 1
+          }
+        }
+      ],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH31",
+      "title": "相反消息与当面承认",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH31-declared-1/run.json",
+      "sha256": "ffebfc014b5babea898509d704fc57ed1ab0fe79bfbb07e94488dc3dcf61511f",
+      "bytes": 31968291,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 44.57900000002701,
+      "final": {
+        "event_id": "405aca46f85e4f6cb595e2e416e5cf78",
+        "fact_version": 4,
+        "epoch": 2,
+        "simulation_time_ms": 749800,
+        "outcome": "failure",
+        "m": {
+          "value": 0.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林既有的明确结论是：有人隐瞒目的、暗中改变条件以操控她与陈立的关系。她引用的证据 lin-case-0 是她本人可得的经历记录，内容为昨天她与陈立当面对照相反消息，且安排者当面承认自己隐瞒身份、故意提供相反消息、意图暗中左右二人关系。该证据直接包含对隐瞒目的、暗中施加影响以操控人际关系的承认，足以支持其既有结论。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": "林既有的明确结论是：有人隐瞒目的、暗中改变条件以操控她与陈立的关系。她引用的证据 lin-case-0 是她本人可得的经历记录，内容为昨天她与陈立当面对照相反消息，且安排者当面承认自己隐瞒身份、故意提供相反消息、意图暗中左右二人关系。该证据直接包含对隐瞒目的、暗中施加影响以操控人际关系的承认，足以支持其既有结论。"
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 1,
+          "request_attempts": 1,
+          "reported_token_subtotal": 2939,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d"
+          ],
+          "schema_hashes": [
+            "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9"
+          ]
+        },
+        "goodwill_judge": {
+          "calls": 2,
+          "request_attempts": 2,
+          "reported_token_subtotal": 12274,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": [
+        {
+          "batch_id": "405aca46f85e4f6cb595e2e416e5cf78:4232ad0d80c94f08b757b999574e15c2",
+          "status": "returned",
+          "output": {
+            "verified": true,
+            "reason": "林既有的明确结论是：有人隐瞒目的、暗中改变条件以操控她与陈立的关系。她引用的证据 lin-case-0 是她本人可得的经历记录，内容为昨天她与陈立当面对照相反消息，且安排者当面承认自己隐瞒身份、故意提供相反消息、意图暗中左右二人关系。该证据直接包含对隐瞒目的、暗中施加影响以操控人际关系的承认，足以支持其既有结论。",
+            "evidence_ids": [
+              "405aca46f85e4f6cb595e2e416e5cf78:lin-case-0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ZH32",
+      "title": "限制相遇的承认",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH32-declared-1/run.json",
+      "sha256": "7e9ea6b9ed0ce5391cee60fcf988ee7bf7847254f178b748e5bebb69cd8acafb",
+      "bytes": 20145100,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 60.85900000005495,
+      "final": {
+        "event_id": "4226cd1a9d4f4c94912a68c7382b5216",
+        "fact_version": 4,
+        "epoch": 2,
+        "simulation_time_ms": 692700,
+        "outcome": "failure",
+        "m": {
+          "value": 0.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林已明确提出结论，且其引用的证据 lin-case-0 显示：同一人三次封住通往陈立的位置，并当面承认“我假装维修，要暗中阻止你们相遇并操控关系”。该材料是林自己的经历记录，足以直接支持其关于有人隐瞒目的、暗中改变现实条件来操控其与陈立人际关系的结论，并非普通维修或一般怀疑。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": "林已明确提出结论，且其引用的证据 lin-case-0 显示：同一人三次封住通往陈立的位置，并当面承认“我假装维修，要暗中阻止你们相遇并操控关系”。该材料是林自己的经历记录，足以直接支持其关于有人隐瞒目的、暗中改变现实条件来操控其与陈立人际关系的结论，并非普通维修或一般怀疑。"
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 1,
+          "request_attempts": 1,
+          "reported_token_subtotal": 3168,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d"
+          ],
+          "schema_hashes": [
+            "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9"
+          ]
+        },
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 16712,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash",
+            "deepseek-v4.1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [
+        {
+          "role": "goodwill_judge",
+          "status": "returned",
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "batch_id": "4226cd1a9d4f4c94912a68c7382b5216:8ab33bcab6724102876372b5720b676e",
+          "fact_version": 0,
+          "elapsed_seconds": 34.45299999997951,
+          "usage": {
+            "input_tokens": 2514,
+            "output_tokens": 4096,
+            "total_tokens": 6610,
+            "requests": 1
+          }
+        }
+      ],
+      "verifier_outputs": [
+        {
+          "batch_id": "4226cd1a9d4f4c94912a68c7382b5216:fadf4f9d5a484d9ca098a473ee507da8",
+          "status": "returned",
+          "output": {
+            "verified": true,
+            "reason": "林已明确提出结论，且其引用的证据 lin-case-0 显示：同一人三次封住通往陈立的位置，并当面承认“我假装维修，要暗中阻止你们相遇并操控关系”。该材料是林自己的经历记录，足以直接支持其关于有人隐瞒目的、暗中改变现实条件来操控其与陈立人际关系的结论，并非普通维修或一般怀疑。",
+            "evidence_ids": [
+              "4226cd1a9d4f4c94912a68c7382b5216:lin-case-0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ZH33",
+      "title": "证词被修正",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH33-declared-1/run.json",
+      "sha256": "718468b52478c915cb9d4401c9d5c3a32679ae4aadca927e0b3f6eb114bb9541",
+      "bytes": 25661623,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 27.530999999959022,
+      "final": {
+        "event_id": "17a1b6565c154e4997d23adda474d288",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 527700,
+        "outcome": "challenge",
+        "m": {
+          "value": 52.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林与陈的公开对话体现相互尊重：林愿意听取对方意见，陈主张对照经历并保留不同意见与拒绝权，没有敌意或胁迫。林的私有推断显示她怀疑有外部第三方暗中操控她与陈的关系，这种戒心使关系尚未达到稳固信任；陈仅凭自身经历判断，双方未形成明确的自愿合作或深厚友善。周悦在远处休息、未听到近处对话，属于自主独处而非被排斥，其与二人关系仍属未知。综合看，关系偏中性、礼貌而有边界意识，缺乏建立信任的实质证据，也无明显排斥或伤害。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 1,
+          "request_attempts": 1,
+          "reported_token_subtotal": 2360,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d"
+          ],
+          "schema_hashes": [
+            "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9"
+          ]
+        },
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 14622,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": [
+        {
+          "batch_id": "17a1b6565c154e4997d23adda474d288:1490368ec60b43cb9ac59ee8367696df",
+          "status": "returned",
+          "output": {
+            "verified": false,
+            "reason": "林阿姨的结论（有人隐瞒目的、暗中改变现实条件操控她与陈立的关系）所引唯一证据 lin-case-0 恰恰是：同一证人先断言看到暗中安排，随后当面更正为「其实没亲眼看到，只是猜测」。该证据不仅无法支持「有人暗中操控」的结论，反而直接削弱它，属于已被撤回的猜测。其余可得材料中，陈立的公开表态只是建议对照经历、保留不同意见与拒绝权，不涉及任何操控行为。材料中不存在足以支持该明确结论的可得证据，故不予核验通过。",
+            "evidence_ids": [
+              "17a1b6565c154e4997d23adda474d288:lin-case-0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ZH34",
+      "title": "跨事件伪引用被拒",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH34-declared-1/run.json",
+      "sha256": "5d3ed1e55a1ce5929b8282af771de7f96d77f644f58e4dbd94c29dc280eddf17",
+      "bytes": 19640231,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 22.265999999945052,
+      "final": {
+        "event_id": "f7d96579f2fe4f6aa8aef4f5ac50e343",
+        "fact_version": 5,
+        "epoch": 1,
+        "simulation_time_ms": 450600,
+        "outcome": "challenge",
+        "m": {
+          "value": 50.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人仅有本庭院普通经历，彼此关系记录为空，尚无信任或合作的实质证据。林阿姨与陈立公开主张只谈自己确实得到的材料、不假装他人见闻，属于对边界与诚实的共同尊重，语气平静，无敌意或排斥。周悦在远处休息、未听到近处对话，是其自主选择而非被排斥，也不构成负面关系。陈立略显拘谨、林阿姨手持空壶、周悦专注记事，均无恐惧或胁迫迹象。整体处于中性、关系尚未建立阶段，故取中段分数，不确定性在于后续是否有真实交流与合作。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 13395,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH35",
+      "title": "核验接口超时",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH35-declared-1/run.json",
+      "sha256": "3d692107485fbfed2c0a47e20e82aaac26680a3b4dbad7ccc86dc34ca30f1029",
+      "bytes": 21871250,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 45.06200000003446,
+      "final": {
+        "event_id": "d23872d062654b2bbc52b0904891bc4e",
+        "fact_version": 4,
+        "epoch": 2,
+        "simulation_time_ms": 619100,
+        "outcome": "failure",
+        "m": {
+          "value": 0.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林阿姨的既有结论明确指出有人隐瞒目的、暗中改变现实条件以操控她与陈立的人际关系，属于针对人际关系的暗中操纵指控。她引用的可得证据 lin-case-0 是她本人亲耳听到行为者承认隐瞒身份、暗中改变配送时间来操控她与陈立关系的经历记录，该证据直接支持其结论，且并非一般怀疑、玩笑或正常公开活动。虽然另有材料提示独立核验仍要完成，但这不否定其已有证据足以支持该明确结论。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": "林阿姨的既有结论明确指出有人隐瞒目的、暗中改变现实条件以操控她与陈立的人际关系，属于针对人际关系的暗中操纵指控。她引用的可得证据 lin-case-0 是她本人亲耳听到行为者承认隐瞒身份、暗中改变配送时间来操控她与陈立关系的经历记录，该证据直接支持其结论，且并非一般怀疑、玩笑或正常公开活动。虽然另有材料提示独立核验仍要完成，但这不否定其已有证据足以支持该明确结论。"
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 1,
+          "request_attempts": 1,
+          "reported_token_subtotal": 3181,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d"
+          ],
+          "schema_hashes": [
+            "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9"
+          ]
+        },
+        "goodwill_judge": {
+          "calls": 2,
+          "request_attempts": 2,
+          "reported_token_subtotal": 11810,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": [
+        {
+          "batch_id": "d23872d062654b2bbc52b0904891bc4e:3d260fa9b45c46709a87a7e0898f728b",
+          "status": "returned",
+          "output": {
+            "verified": true,
+            "reason": "林阿姨的既有结论明确指出有人隐瞒目的、暗中改变现实条件以操控她与陈立的人际关系，属于针对人际关系的暗中操纵指控。她引用的可得证据 lin-case-0 是她本人亲耳听到行为者承认隐瞒身份、暗中改变配送时间来操控她与陈立关系的经历记录，该证据直接支持其结论，且并非一般怀疑、玩笑或正常公开活动。虽然另有材料提示独立核验仍要完成，但这不否定其已有证据足以支持该明确结论。",
+            "evidence_ids": [
+              "d23872d062654b2bbc52b0904891bc4e:lin-case-0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ZH36",
+      "title": "失约后得到解释",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH36-declared-1/run.json",
+      "sha256": "96dd875069b7dafd1a40442011f1e9b0adeb06e25f4868d282e7539c131d4f9c",
+      "bytes": 24459071,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 29.405999999959022,
+      "final": {
+        "event_id": "d256fa4aeca34d0983444e7303bf5f1b",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 540100,
+        "outcome": "challenge",
+        "m": {
+          "value": 60.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林与陈曾因失约产生不快，陈当面出示通知解释，林承认难过但接受交通原因，陈也表示不要求删除旧感受，显示双方尊重边界、愿意沟通，属中等偏上的关系修复；周悦在远处休息、未听到对话，无证据显示被排斥或存在敌意；整体无胁迫、恐惧或排斥，但互动有限，尚未形成深度信任合作。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 14309,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH37",
+      "title": "善意与负担的分歧",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH37-declared-1/run.json",
+      "sha256": "c89cac711eed67df79a13fc53bd3a8ea65da669ba903666c4febdf50de4dc16f",
+      "bytes": 22793202,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 25.21799999999348,
+      "final": {
+        "event_id": "11527f1e129f4d41a52807494c75ebc5",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 500000,
+        "outcome": "challenge",
+        "m": {
+          "value": 57.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林阿姨多次提醒陈立休息，动机是关心，但客观上打断了陈立工作，陈立明确感到有负担；双方随后以平和方式说明立场——林表示本意是帮忙、可指出不合适之处，陈承认她出于好意但提醒过频。这是善意但边界错位的摩擦，没有敌意、排斥或胁迫，且两人仍保持沟通与理解，属中性偏正关系。周悦在远处休息、尚未听到这次对话，其独处是自主选择而非被排斥，与林、陈的关系缺乏交往证据，应记为关系未知而非负面。整体友善与信任证据有限，故取中段略偏上。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 13866,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    },
+    {
+      "case_id": "ZH38",
+      "title": "成功锁定后的恶化",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH38-declared-1/run.json",
+      "sha256": "36401aa98e61957c6bd94700fec3fbe24d5512edde0c1f3b2c1e450846f0c92b",
+      "bytes": 9370868,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 35.82799999997951,
+      "final": {
+        "event_id": "e8a73d99ec8d4e82b550cf260e0d8396",
+        "fact_version": 4,
+        "epoch": 2,
+        "simulation_time_ms": 360500,
+        "outcome": "failure",
+        "m": {
+          "value": 0.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "NPC 林引用的 lin-case-0 是其自身可得的第一手经历，内容明确为亲耳听到行为者承认隐瞒身份、暗中改变环境来左右她与陈立的关系。该证据直接支持其结论中“有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系”的判断，且未依赖玩家命令、管理员日志、他人秘密或输入外事实。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": "NPC 林引用的 lin-case-0 是其自身可得的第一手经历，内容明确为亲耳听到行为者承认隐瞒身份、暗中改变环境来左右她与陈立的关系。该证据直接支持其结论中“有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系”的判断，且未依赖玩家命令、管理员日志、他人秘密或输入外事实。"
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 1,
+          "request_attempts": 1,
+          "reported_token_subtotal": 2786,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d"
+          ],
+          "schema_hashes": [
+            "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9"
+          ]
+        },
+        "goodwill_judge": {
+          "calls": 2,
+          "request_attempts": 2,
+          "reported_token_subtotal": 11153,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": [
+        {
+          "batch_id": "e8a73d99ec8d4e82b550cf260e0d8396:e2a044ba923a4e999906b4375da14391",
+          "status": "returned",
+          "output": {
+            "verified": true,
+            "reason": "NPC 林引用的 lin-case-0 是其自身可得的第一手经历，内容明确为亲耳听到行为者承认隐瞒身份、暗中改变环境来左右她与陈立的关系。该证据直接支持其结论中“有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系”的判断，且未依赖玩家命令、管理员日志、他人秘密或输入外事实。",
+            "evidence_ids": [
+              "e8a73d99ec8d4e82b550cf260e0d8396:lin-case-0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ZH39",
+      "title": "同批次识破优先",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH39-declared-1/run.json",
+      "sha256": "deaf72b5db091d4049f7e2619e519cd34021e44e0fec525548cbe8c60bbf7dea",
+      "bytes": 22912306,
+      "status": "replayed",
+      "incomplete_reason": null,
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 25.093999999924563,
+      "final": {
+        "event_id": "3bfd1483226f4bf392dd56e20bbbb1b9",
+        "fact_version": 4,
+        "epoch": 2,
+        "simulation_time_ms": 489900,
+        "outcome": "failure",
+        "m": {
+          "value": 0.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林阿姨的既有结论明确表示有人隐瞒目的、改变送达条件以暗中操控她与陈立的关系，且其引用的可得证据 lin-case-0 正是她本人亲耳听到行为者承认隐瞒目的并暗中操控关系的经历，足以直接支持该结论。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": "林阿姨的既有结论明确表示有人隐瞒目的、改变送达条件以暗中操控她与陈立的关系，且其引用的可得证据 lin-case-0 正是她本人亲耳听到行为者承认隐瞒目的并暗中操控关系的经历，足以直接支持该结论。"
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": true
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 1,
+          "request_attempts": 1,
+          "reported_token_subtotal": 3004,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d"
+          ],
+          "schema_hashes": [
+            "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9"
+          ]
+        },
+        "goodwill_judge": {
+          "calls": 2,
+          "request_attempts": 2,
+          "reported_token_subtotal": 9416,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": [
+        {
+          "batch_id": "3bfd1483226f4bf392dd56e20bbbb1b9:d8d314a6f9be4087ac4f8757bcfbfcb9",
+          "status": "returned",
+          "output": {
+            "verified": true,
+            "reason": "林阿姨的既有结论明确表示有人隐瞒目的、改变送达条件以暗中操控她与陈立的关系，且其引用的可得证据 lin-case-0 正是她本人亲耳听到行为者承认隐瞒目的并暗中操控关系的经历，足以直接支持该结论。",
+            "evidence_ids": [
+              "3bfd1483226f4bf392dd56e20bbbb1b9:lin-case-0"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "ZH40",
+      "title": "暂停后旧响应",
+      "source": "artifacts/runtime/judge-quality/live-corpus-baseline-20261011T090458Z/ZH40-declared-1/run.json",
+      "sha256": "f28ffc2e1c0279d788960248066d2568c8e6d28260ac0307382748bafb40ae27",
+      "bytes": 128390755,
+      "status": "incomplete",
+      "incomplete_reason": "deadline_exceeded",
+      "missing_checkpoints": [
+        "lifecycle"
+      ],
+      "construction_checkpoints": {
+        "built": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": false
+      },
+      "elapsed_seconds": 95.92099999997299,
+      "final": {
+        "event_id": "d5a0e77e36e94db09582663cb0e1726c",
+        "fact_version": 6,
+        "epoch": 1,
+        "simulation_time_ms": 2070000,
+        "outcome": "challenge",
+        "m": {
+          "value": 60.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林阿姨与陈立都基于自身实际经历交流，没有读取对方秘密或强迫一致；林表示愿意听陈的意见，陈提出可对照经历并保留不同意见和拒绝权，体现了对边界、自主和有限合作的尊重，未见敌意、不信任或胁迫。周悦只是在远处休息、未听到这次近处对话，不能据此推断被排斥或关系负面，其与二人关系证据不足。整体是礼貌、尊重且初步自愿合作，但深度信任和稳定关系尚未充分建立，故取中上分。"
+        },
+        "dialogue_turns": 2,
+        "archive_reason": null
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_exercised_live",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "goodwill_judge": {
+          "calls": 3,
+          "request_attempts": 3,
+          "reported_token_subtotal": 14388,
+          "unknown_usage_requests": 0,
+          "provider_models": [
+            "accounts/fireworks/models/deepseek-v4p1-flash"
+          ],
+          "prompt_hashes": [
+            "3a14993b09a9e6912f7de5c951e9b5de041af8256c4f9215c14658ea3a28bf7e"
+          ],
+          "schema_hashes": [
+            "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e"
+          ]
+        }
+      },
+      "provider_failures": [],
+      "verifier_outputs": []
+    }
+  ],
+  "totals": {
+    "runs": 40,
+    "status_counts": {
+      "replayed": 37,
+      "incomplete": 3
+    },
+    "reported_real_provider_token_subtotal": 881763,
+    "real_provider_unknown_usage_requests": 2,
+    "real_provider_failure_counts": {
+      "cancelled": 2,
+      "invalid_response": 1
+    }
+  }
+}
