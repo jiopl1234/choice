@@ -353,7 +353,7 @@ class GameSession:
             "social",
         }
         data = event.model_dump(include=fields)
-        if event.evaluated_fact_version < event.fact_version:
+        if event.outcome != "failure" and event.evaluated_fact_version < event.fact_version:
             data["m"]["pending"] = True
         if view == "full" and event.judgment_reason:
             data["m"]["reason"] = event.judgment_reason

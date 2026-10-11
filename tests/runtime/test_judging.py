@@ -2289,13 +2289,20 @@ def test_incomplete_detection_verification_keeps_previous_m_despite_valid_high_g
         assert current["archive"] is None
 
 
+@pytest.mark.parametrize("grade_failure", ["timeout", "invalid_response"])
 def test_confirmed_detection_can_archive_when_same_batch_m_fails(
-    tmp_path: Path, nearby_neighbors: Path
+    tmp_path: Path, nearby_neighbors: Path, grade_failure: str
 ) -> None:
     clock = ManualClock()
     decision = ConversationDecisionFixture()
     llm = DetectionScenarioFixture(
-        50.0, grade_failure=ModelFailure(FailureCode.TIMEOUT, "Authored grader timeout.", True)
+        50.0,
+        grade_failure=ModelFailure(FailureCode.TIMEOUT, "Authored grader timeout.", True)
+        if grade_failure == "timeout"
+        else None,
+        invalid_after_reflection="unknown_evidence"
+        if grade_failure == "invalid_response"
+        else None,
     )
     app = create_app(
         db_path=tmp_path / "world.sqlite3",
@@ -2317,6 +2324,65 @@ def test_confirmed_detection_can_archive_when_same_batch_m_fails(
         assert archived["m"]["value"] == 0.0
         assert archived["simulation_mode"] == "stopped"
         assert archived["archive"]["evidence_ids"]
+        saved_views = {
+            view: snapshot(client, event["event_id"], view) for view in ("full", "limited")
+        }
+        for observed in saved_views.values():
+            assert observed["m"]["value"] == 0.0
+            assert observed["m"]["pending"] is False
+            assert observed["outcome"] == "failure"
+            assert observed["simulation_mode"] == "stopped"
+            assert observed["archive"]["cause"] == "manipulation_detected"
+            assert observed["runtime"]["waiting"] is False
+        calls = client.get("/v1/usage", headers=AUTH).json()["calls"]
+        failed_grades = [
+            call
+            for call in calls
+            if call["role"] == "goodwill_judge"
+            and call["batch_id"] == archived["archive"]["batch_id"]
+        ]
+        assert failed_grades
+        assert all(call["adopted"] is False and call["requests"] == 1 for call in failed_grades)
+        assert all(
+            call["failure"] == ("timeout" if grade_failure == "timeout" else None)
+            for call in failed_grades
+        )
+        assert any(
+            job["event_id"] == event["event_id"]
+            and job["role"] == "goodwill_judge"
+            and job["failure"] == grade_failure
+            and job["status"] == "discarded"
+            for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+        )
+        verifications = [call for call in calls if call["role"] == "detection_verifier"]
+        assert len(verifications) == 1
+        assert verifications[0]["failure"] is None
+        assert verifications[0]["adopted"] is True
+        assert verifications[0]["requests"] == 1
+        assert client.post("/v1/session/shutdown", headers=AUTH).json() == {"saved": True}
+
+    clock.advance(3600.0)
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            template_path=nearby_neighbors,
+            clock=clock,
+        )
+    ) as reopened:
+        reentry = enter(reopened, "reopen-detected-archive")
+        assert reentry["event_id"] == event["event_id"]
+        for view, saved in saved_views.items():
+            persisted = snapshot(reopened, event["event_id"], view)
+            assert persisted["m"]["value"] == 0.0
+            assert persisted["m"]["pending"] is False
+            assert persisted["outcome"] == "failure"
+            assert persisted["simulation_mode"] == "stopped"
+            assert persisted["archive"]["cause"] == "manipulation_detected"
+            assert persisted["runtime"]["waiting"] is False
+            for key in ("m", "npcs", "facts", "props", "dialogue", "archive"):
+                assert persisted[key] == saved[key]
+        assert reopened.get("/v1/usage", headers=AUTH).json()["calls"] == calls
 
 
 @pytest.mark.parametrize("first_return", ["grade", "verifier"])
@@ -2372,6 +2438,8 @@ def test_same_batch_detection_priority_is_independent_of_network_return_order(
                 client, event["event_id"], lambda state: state["outcome"] == "failure"
             )
             assert archived["m"]["value"] == 0.0
+            assert archived["m"]["pending"] is False
+            assert snapshot(client, event["event_id"], "limited")["m"]["pending"] is False
             assert archived["simulation_mode"] == "stopped"
             grade = next(
                 item for item in llm.requests if item.get("output", {}).get("value") == 100.0
@@ -2419,6 +2487,9 @@ def test_success_remains_locked_after_low_m_and_later_verified_detection_and_reo
             assert llm.verifier_returned.wait(2.5)
             partial = snapshot(client, event["event_id"])
             assert partial["outcome"] == "success"
+            assert partial["m"]["pending"] is True
+            assert snapshot(client, event["event_id"], "limited")["m"]["pending"] is True
+            assert partial["runtime"]["cadence"] == "success"
             assert partial["archive"] is None
             llm.release_grade.set()
             developed = wait_snapshot(
