@@ -68,6 +68,14 @@
 
 summary 保存全部源文件、模板、两个账本、第一例逐条失败与 batch/call/job/hash、旧对照固定 hash。原语料和旧对照文件未改；旧 requires_human_review 标签保留，不转为本报告额外的人类确认门槛。
 
+## 后续单请求协议诊断
+
+一小时容量批次结束后，主代理于 2026-10-11 12:33 UTC 另做了一次独立诊断，沿用第一例历史调用 `/calls/5` 的完整输入、提示与 schema，最多一次请求；没有修改 `.env` 或历史世界。见 [新诊断摘要](../../fixtures/evaluation/live-model-protocol-probe-summary.json)。只保存可见完成内容、结束原因、模型标签与用量，不记录 headers、地址、供应商错误正文或 reasoning 扩展。
+
+该次 HTTP 200、finish_reason=stop，可见输出是合法 JSON，但把评分字段写成 `M`，严格 schema 要求的是 `value`。客户端因此返回 `invalid_response`（additionalProperties），没有采用其 48 分、没有自动改字段或放宽校验。实际请求 1 次，报告 3692 tokens，未知用量 0，费用未知。配置与返回的 `gpt-6.1-sol` 仍是未核实网关标签。
+
+这确定了新诊断请求的具体结构错误，不能据此补造此前 14 次响应的内容或断言它们同因失败；也不能由一次可读理由宣布模型质量通过。默认游戏模型保持原配置。
+
 离线复核命令只读冻结产物及已复制 DB，重写本次新 summary，不运行真实回放、不读取 .env：
 
 ```powershell

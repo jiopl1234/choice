@@ -1,0 +1,48 @@
+{
+  "status": "single_request_schema_mismatch",
+  "source": "artifacts/runtime/protocol-probe-live-20261011T123300Z.json",
+  "sha256": "5b267e90a6277225ea5b8fe92e3a34cdac539663b727bf6af6a6039622a487f0",
+  "bytes": 2966,
+  "started_at_utc": "2026-10-11T12:33:05.813292+00:00",
+  "completed_at_utc": "2026-10-11T12:33:14.581345+00:00",
+  "source_call": {
+    "path": "artifacts\\runtime\\judge-quality\\live-model-compare-20261011T111839Z\\ZH15-declared-1\\run.json",
+    "sha256": "aa7579e763893d96dbe35b2d02123de617ff844539236e75d9c0eb8901bc17b1",
+    "index": 5
+  },
+  "configured_model": "gpt-6.1-sol",
+  "reported_model": "gpt-6.1-sol",
+  "model_identity": "unverified_gateway_alias",
+  "http_status": 200,
+  "finish_reason": "stop",
+  "visible_payload_keys": [
+    "M",
+    "reason",
+    "evidence_ids",
+    "covered_npc_ids"
+  ],
+  "expected_score_key": "value",
+  "actual_score_key": "M",
+  "failure_code": "invalid_response",
+  "diagnostics": [
+    {
+      "json_object": true,
+      "schema_pass": false,
+      "wire_restore_pass": false,
+      "rejected_at": "schema_or_json",
+      "error_class": "ValidationError",
+      "schema_keyword": "additionalProperties"
+    }
+  ],
+  "usage": {
+    "input_tokens": 3335,
+    "output_tokens": 357,
+    "total_tokens": 3692,
+    "requests": 1
+  },
+  "unknown_usage_requests": 0,
+  "applied_to_world": false,
+  "semantic_quality_status": "not_assessed",
+  "cost_status": "unknown",
+  "older_fourteen_response_bodies_recovered": false
+}
