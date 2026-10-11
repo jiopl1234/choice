@@ -11,3 +11,7 @@ Godot 4.7.2 Windows实际渲染，观察300秒，进程总计305.938秒。公开
 `entered.png`、`middle.png`、`final-limited.png` 已由主代理查看。中途界面显示配送完成及真实台词，最终有限视图清除了私有心理，但仍显示英文适配器超时说明，这是需修正的玩家文案。完整M理由还包含模型自行写入的短编号；该现象保留在原图和文本中，不通过改写历史掩盖。
 
 独立SQLite保存于 `artifacts/runtime/live-ui-20261011T094520Z/world.sqlite3`，SHA256 `cdf17766ca92ef935a6815af27a13fc2b698869a1945e3dca9f88ed1aa1577bd`。摘要前后哈希相同，session paused=true、closed=true。它没有重启推进或用于重试失败事件。待后续更充分的真实流程与代表性负载结果后，再决定工单11/23验收。
+
+## 玩家错误提示修复
+
+随后仅在 `npc_runtime.py` 两个完成入口按已有13种失败代码生成中文原因，区分人物决策、对话与思考，保留原意图并等待；不把原始英文诊断呈现给玩家。技术调用仍按原结果记账。现有npc_actions/lifecycle_ai/npc_fairness/scheduling/conversation共27项通过，mypy、Ruff与格式检查通过。临时公开HTTP场景用外部模型连接失败与超时验证有限快照中文提示，原failure code、请求数和token记录保持，意图/位置、M50及challenge未变；它是故障处理验证，不是真实外网测量。原截图保留，未重绘或追改。
