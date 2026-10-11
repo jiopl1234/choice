@@ -53,7 +53,8 @@ class ObservedScenarioModels(ScenarioModels):
 def full_snapshot(client: TestClient, identity: str) -> dict[str, Any]:
     response = client.get(f"/v1/events/{identity}/snapshot?view=full", headers=AUTH)
     response.raise_for_status()
-    return response.json()
+    snapshot: dict[str, Any] = response.json()
+    return snapshot
 
 
 def await_snapshot(
