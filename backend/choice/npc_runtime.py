@@ -29,6 +29,28 @@ if TYPE_CHECKING:
     from choice.session import GameSession
 
 
+_FAILURE_MESSAGES = {
+    FailureCode.UNCONFIGURED: "模型尚未配置",
+    FailureCode.AUTHENTICATION: "模型凭证或权限未通过验证",
+    FailureCode.INVALID_REQUEST: "请求未通过验证",
+    FailureCode.INVALID_RESPONSE: "未获得有效回应",
+    FailureCode.CONTEXT_LIMIT: "本次材料超过处理上限",
+    FailureCode.QUEUE_FULL: "等待请求过多",
+    FailureCode.RATE_LIMIT: "调用额度受限",
+    FailureCode.OVERLOADED: "模型服务繁忙",
+    FailureCode.TIMEOUT: "等待回应超时",
+    FailureCode.CANCELLED: "请求已取消",
+    FailureCode.CONNECTION: "暂时无法连接模型服务",
+    FailureCode.REFUSED: "模型未接受本次请求",
+    FailureCode.PROVIDER_ERROR: "模型服务暂不可用",
+}
+
+
+def _player_failure_message(activity: str, failure: ModelFailure | None) -> str:
+    reason = _FAILURE_MESSAGES[failure.code] if failure else "未获得有效回应"
+    return f"{activity}未完成：{reason}；保持已有意图并等待。"
+
+
 class NPCRuntime:
     def __init__(self, authority: "GameSession") -> None:
         self.authority = authority
@@ -232,9 +254,7 @@ class NPCRuntime:
                     self.next_decision[event.event_id, npc.id] = event.simulation_time_ms
                 return False
             if result.failure is not None or result.payload is None:
-                session.set_ai_message(
-                    result.failure.message if result.failure else "人物未返回合法决策；等待。"
-                )
+                session.set_ai_message(_player_failure_message("人物决策", result.failure))
                 return False
             if (
                 result.payload not in request.options
@@ -354,7 +374,9 @@ class NPCRuntime:
             event, npc = current
             if not result.ok:
                 session.set_ai_message(
-                    result.failure.message if result.failure else "人物没有返回有效语言提议；等待。"
+                    _player_failure_message(
+                        "人物对话" if role == "npc_dialogue" else "人物思考", result.failure
+                    )
                 )
                 return False
             try:
