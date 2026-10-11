@@ -24,12 +24,13 @@ from choice.judge_wire import wire_prompt
 from choice.models import EventState, PreparationRecord, SessionState
 
 FORMAT_VERSION = 2
-RUNTIME_VERSION = "choice-runtime-v2"
+RUNTIME_VERSION = "choice-runtime-v3"
 
 
 def current_policy(
     providers: AIProviders, event: EventState, *, request_id: str | None = None
 ) -> PolicyRevision:
+    from choice.grounding import GROUNDING_INSTRUCTIONS
     from choice.judging import DETECTION_INSTRUCTIONS, GOODWILL_INSTRUCTIONS
     from choice.npc_language import REFLECTION_INSTRUCTIONS, SPEECH_INSTRUCTIONS
 
@@ -38,6 +39,7 @@ def current_policy(
         "administrator": (Path(__file__).parent / "admin.py").read_text(encoding="utf-8")
         + (Path(__file__).parent / "social_admin.py").read_text(encoding="utf-8"),
         "goodwill_judge": wire_prompt(GOODWILL_INSTRUCTIONS),
+        "goodwill_grounding": GROUNDING_INSTRUCTIONS,
         "detection_verifier": DETECTION_INSTRUCTIONS,
         "npc_dialogue": SPEECH_INSTRUCTIONS,
         "npc_reflection": REFLECTION_INSTRUCTIONS,
@@ -71,7 +73,7 @@ def current_policy(
             role: role + "-" + hashlib.sha256(prompt.encode()).hexdigest()[:16]
             for role, prompt in prompts.items()
         },
-        evaluation_version="goodwill-evidence-v2",
+        evaluation_version="goodwill-evidence-v3",
         request_id=request_id,
         simulation_time_ms=event.simulation_time_ms,
         event_epoch=event.epoch + int(request_id is not None),
@@ -83,7 +85,11 @@ def new_provenance(event: EventState, providers: AIProviders) -> ArchiveProvenan
     policy = current_policy(providers, event)
     prepared_calls = {
         role: call
-        for role, key in (("event_generator", "generator_call"), ("goodwill_judge", "judge_call"))
+        for role, key in (
+            ("event_generator", "generator_call"),
+            ("goodwill_judge", "judge_call"),
+            ("goodwill_grounding", "grounding_call"),
+        )
         if isinstance(call := event.preparation_metadata.get(key), dict)
     }
     reported = {role: call["model"] for role, call in prepared_calls.items() if call.get("model")}

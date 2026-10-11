@@ -36,6 +36,8 @@ class PreparationAuthority(Protocol):
         role: str,
         result: ModelResult[Any],
         latency_ms: float | None = None,
+        *,
+        judge_audit: dict[str, Any] | None = None,
     ) -> None: ...
 
 
@@ -51,6 +53,10 @@ _FAILURE_MESSAGES = {
     FailureCode.INVALID_RESPONSE: (
         "生成内容或初始评价未通过校验，候选尚未创建事件；检查说明后可重新准备。"
     ),
+    FailureCode.UNGROUNDED_RESPONSE: (
+        "初始评价理由没有通过事实核对，候选尚未创建事件；原准备结果与消耗已保留。"
+    ),
+    FailureCode.CANCELLED: "内容准备已经取消，候选尚未创建事件。",
     FailureCode.CONTEXT_LIMIT: (
         "生成材料超过模型上下文限制，候选尚未创建事件；调整模板或模型配置后可重新准备。"
     ),
@@ -98,7 +104,18 @@ class _ObservedCompletion:
             )
         started = perf_counter()
         raw = await self.provider.complete(role, state, instructions, schema)
-        await self.runtime.observe_call(self.record, role, raw, (perf_counter() - started) * 1000)
+        audit = (
+            {
+                "input": state,
+                "output": raw.payload,
+                "output_reference_legend": list(raw.output_reference_legend),
+            }
+            if role in {"goodwill_judge", "goodwill_grounding"}
+            else None
+        )
+        await self.runtime.observe_call(
+            self.record, role, raw, (perf_counter() - started) * 1000, audit
+        )
         if not self.runtime.is_current(self.record):
             # A cancellation-resistant provider can still return a billable
             # response. Retain it above, then prevent a second model call.
@@ -142,9 +159,12 @@ class PreparationRuntime:
         role: str,
         raw: ModelResult[dict[str, Any]],
         latency_ms: float,
+        judge_audit: dict[str, Any] | None = None,
     ) -> None:
         task = asyncio.create_task(
-            self.authority.record_model_call(record.reserved_event_id, role, raw, latency_ms),
+            self.authority.record_model_call(
+                record.reserved_event_id, role, raw, latency_ms, judge_audit=judge_audit
+            ),
             name=f"choice-preparation-usage-{record.job_id}",
         )
         self.accounting_tasks.add(task)

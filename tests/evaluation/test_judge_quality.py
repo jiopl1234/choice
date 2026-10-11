@@ -31,6 +31,34 @@ from choice.templates import load_templates
 CORPUS = Path(__file__).resolve().parents[2] / "fixtures/evaluation/chinese_daily_cases.json"
 
 
+def authored_grounding_response(state: dict[str, object], model: str) -> httpx.Response:
+    canonical = state["canonical_input"]
+    assert isinstance(canonical, dict)
+    return httpx.Response(
+        200,
+        json={
+            "model": model,
+            "usage": {"total_tokens": 17},
+            "choices": [
+                {
+                    "finish_reason": "stop",
+                    "message": {
+                        "content": json.dumps(
+                            {
+                                "verdict": "grounded",
+                                "reason": "核对替身只验证管线。",
+                                "evidence_ids": [canonical["evidence"][0]["id"]],
+                                "covered_npc_ids": canonical["scoring_npc_ids"],
+                                "evidence_paths": [],
+                            }
+                        )
+                    },
+                }
+            ],
+        },
+    )
+
+
 @pytest.fixture
 def oversized_batch() -> EvaluationBatch:
     event = load_templates()["ordinary-afternoon"].instantiate("audit-large-batch")
@@ -113,8 +141,8 @@ def test_chinese_case_replays_public_dialogue_reflection_and_production_judge(
     assert judged["schema"]["additionalProperties"] is False
     assert judged["usage"]["total_tokens"] is not None
     assert judged["cost_status"] == "unknown"
-    assert report["evaluation_version"] == "chinese-public-replay-5"
-    assert report["runner_version"] == "construct-then-drain-1"
+    assert report["evaluation_version"] == "chinese-public-replay-6"
+    assert report["runner_version"] == "construct-then-audit-drain-2"
     assert judged["input_representation"] == "canonical_provider_argument"
     assert judged["wire"]["codec_version"] == CODEC_VERSION
     assert judged["wire"]["prompt_hash"] == evaluation_cases.fingerprint(
@@ -231,6 +259,8 @@ def test_live_route_calls_only_judge_roles_through_injected_external_http(tmp_pa
         role = json.loads(body["messages"][0]["content"])["role"]
         observed_roles.append(role)
         state = json.loads(body["messages"][1]["content"])
+        if role == "goodwill_grounding":
+            return authored_grounding_response(state, "external-judge-test")
         evidence = [record for member in state["members"] for record in member["memories"]]
         return httpx.Response(
             200,
@@ -271,13 +301,29 @@ def test_live_route_calls_only_judge_roles_through_injected_external_http(tmp_pa
     )
     assert report["mode"] == "live_mock"
     assert report["quality_status"] == "not_assessed_fixture"
-    assert set(observed_roles) == {"goodwill_judge"}
+    assert set(observed_roles) == {"goodwill_judge", "goodwill_grounding"}
     run = report["runs"][0]
     assert run["snapshots"][-1]["snapshot"]["m"]["value"] == 76.0
     assert run["quality_preconditions"]["real_model_quality_executed"] is False
     calls = [call for call in run["calls"] if call["role"] == "goodwill_judge"]
-    assert len(calls) == len(observed_bodies)
-    for call, body in zip(calls, observed_bodies, strict=True):
+    draft_bodies = []
+    for body in observed_bodies:
+        messages = body["messages"]
+        assert isinstance(messages, list)
+        if json.loads(messages[0]["content"])["role"] == "goodwill_judge":
+            draft_bodies.append(body)
+    assert len(calls) == len(draft_bodies)
+    reviews = [call for call in run["calls"] if call["role"] == "goodwill_grounding"]
+    assert reviews and all(call["usage_origin"] == "test_transport_fixture" for call in reviews)
+    assert all("value" not in call["input"]["draft"] for call in reviews)
+    for review in reviews:
+        draft = next(
+            call
+            for call in calls
+            if call["input"]["batch_id"] == review["input"]["canonical_input"]["batch_id"]
+        )
+        assert review["input"]["draft_reference_legend"] == draft["wire"]["alias_to_id"]
+    for call, body in zip(calls, draft_bodies, strict=True):
         assert call["input_representation"] == "canonical_provider_argument"
         assert call["instructions_representation"] == "canonical_provider_argument"
         codec = encode_goodwill(call["input"])
@@ -320,7 +366,11 @@ def test_constructed_replay_waits_for_external_judge_without_advancing_world_tim
 
     async def reply(request: httpx.Request) -> httpx.Response:
         nonlocal delayed
-        state = json.loads(json.loads(request.content)["messages"][1]["content"])
+        body = json.loads(request.content)
+        role = json.loads(body["messages"][0]["content"])["role"]
+        state = json.loads(body["messages"][1]["content"])
+        if role == "goodwill_grounding":
+            return authored_grounding_response(state, "drain-judge-test")
         memories = [memory for member in state["members"] for memory in member["memories"]]
         constructed = sum(item["kind"] == "utterance" for item in state["evidence"]) == 2 and all(
             any(case.reflection[seed] in item["text"] for item in memories)
@@ -407,7 +457,11 @@ def test_slow_rule_replay_retains_semantic_transitions_and_all_provider_calls(
     observed_batches: list[dict[str, object]] = []
 
     async def reply(request: httpx.Request) -> httpx.Response:
-        state = json.loads(json.loads(request.content)["messages"][1]["content"])
+        body = json.loads(request.content)
+        role = json.loads(body["messages"][0]["content"])["role"]
+        state = json.loads(body["messages"][1]["content"])
+        if role == "goodwill_grounding":
+            return authored_grounding_response(state, "sampled-judge-test")
         observed_batches.append(state)
         await asyncio.sleep(0.12)
         return httpx.Response(
@@ -530,6 +584,8 @@ def test_active_public_replay_completes_after_the_original_heartbeat_lease(
         body = json.loads(request.content)
         role = json.loads(body["messages"][0]["content"])["role"]
         state = json.loads(body["messages"][1]["content"])
+        if role == "goodwill_grounding":
+            return authored_grounding_response(state, "heartbeat-judge-test")
         if role == "goodwill_judge":
             goodwill_calls += 1
             delayed_call = 1 if delayed_phase == "initial" else 2
@@ -633,6 +689,9 @@ def test_early_live_judgment_archive_preserves_history_and_reports_incomplete_co
     def reply(request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
         state = json.loads(body["messages"][1]["content"])
+        role = json.loads(body["messages"][0]["content"])["role"]
+        if role == "goodwill_grounding":
+            return authored_grounding_response(state, "early-archive-judge-test")
         evidence = [record for member in state["members"] for record in member["memories"]]
         return httpx.Response(
             200,

@@ -1,14 +1,18 @@
 """Coalesced, immutable judge batches with one order-independent settlement."""
 
+import asyncio
 import hashlib
 import json
 from collections import Counter
-from dataclasses import dataclass, field
+from collections.abc import Mapping
+from dataclasses import asdict, dataclass, field, replace
 from functools import partial
-from typing import TYPE_CHECKING
+from time import perf_counter
+from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
 from choice.ai import ModelResult
+from choice.ai.types import CompletionProvider, FailureCode, ModelCallCancelled, ModelFailure, State
 from choice.cognition import facts_for_npc
 from choice.judging import (
     DetectionCandidate,
@@ -21,7 +25,7 @@ from choice.judging import (
     NPCDetectionView,
     RelationView,
 )
-from choice.models import EventState, Goodwill, OutcomeRecord
+from choice.models import EvaluationGate, EventState, Goodwill, OutcomeRecord
 from choice.runtime_tasks import RuntimeTasks
 from choice.scheduling import ScheduledJob, current_job
 from choice.world import replace_event
@@ -34,6 +38,9 @@ if TYPE_CHECKING:
 class BatchResult:
     judgment: ModelResult[GoodwillJudgment]
     detections: tuple[ModelResult[DetectionVerdict], ...]
+    draft_call_id: str | None = None
+    reuse_job_id: str | None = None
+    candidates: tuple[tuple[DetectionCandidate, NPCDetectionView], ...] = ()
 
 
 @dataclass
@@ -43,6 +50,175 @@ class BatchCollection:
     judgment: ModelResult[GoodwillJudgment] | None = None
     detections: dict[int, ModelResult[DetectionVerdict]] = field(default_factory=dict)
     jobs: dict[str, ScheduledJob] = field(default_factory=dict)
+    draft_call_id: str | None = None
+    draft_result: ModelResult[dict[str, Any]] | None = None
+    retained_workflow: bool = False
+
+
+_TRANSIENT = {
+    FailureCode.TIMEOUT,
+    FailureCode.CONNECTION,
+    FailureCode.RATE_LIMIT,
+    FailureCode.OVERLOADED,
+    FailureCode.QUEUE_FULL,
+    FailureCode.PROVIDER_ERROR,
+}
+_MAX_DRAFT_AUDIT_BYTES = 2 * 1024 * 1024 + 128 * 1024
+
+
+def _policy_revision(event: EventState) -> int:
+    return event.provenance.policies[-1].revision if event.provenance else 1
+
+
+def _batch_from_input(state: Mapping[str, Any]) -> EvaluationBatch:
+    def evidence(item: dict[str, Any]) -> Evidence:
+        return Evidence(
+            item["id"],
+            item["kind"],
+            item["text"],
+            tuple(item["npc_ids"]),
+            item["simulation_time_ms"],
+            item["public"],
+            tuple(item["source_ids"]),
+        )
+
+    return EvaluationBatch(
+        state["batch_id"],
+        state["event_id"],
+        state["epoch"],
+        state["fact_version"],
+        tuple(state["scoring_npc_ids"]),
+        tuple(evidence(i) for i in state["evidence"]),
+        tuple(
+            JudgeNPCView(
+                m["npc_id"],
+                m["name"],
+                tuple(m["goals"]),
+                tuple(evidence(i) for i in m["memories"]),
+                {n: RelationView(**r) for n, r in m["relations"].items()},
+                m["needs"],
+            )
+            for m in state["members"]
+        ),
+    )
+
+
+def _retained_result[T](saved: dict[str, Any], payload_type: type[T]) -> ModelResult[T]:
+    payload = payload_type(**saved["payload"]) if saved["payload"] is not None else None
+    failure = (
+        ModelFailure(FailureCode(saved["failure"]), "原冻结判断未通过，保留该结果。")
+        if saved["failure"]
+        else None
+    )
+    return ModelResult(payload, "retained", "", failure=failure)
+
+
+def _save_result(result: ModelResult[Any]) -> dict[str, Any]:
+    return {
+        "payload": asdict(result.payload) if result.payload is not None else None,
+        "failure": result.failure.code.value if result.failure else None,
+    }
+
+
+def _retained_candidates(
+    saved: list[dict[str, Any]],
+) -> tuple[tuple[DetectionCandidate, NPCDetectionView], ...]:
+    return tuple(
+        (
+            DetectionCandidate(**item["candidate"]),
+            NPCDetectionView(
+                item["view"]["batch_id"],
+                item["view"]["event_id"],
+                item["view"]["epoch"],
+                item["view"]["fact_version"],
+                item["view"]["npc_id"],
+                tuple(Evidence(**evidence) for evidence in item["view"]["evidence"]),
+            ),
+        )
+        for item in saved
+    )
+
+
+class _ObservedJudgeProvider:
+    """Persist each actual stage before the next stage or cancellation can erase it."""
+
+    def __init__(self, runtime: "SettlementRuntime", collection: BatchCollection) -> None:
+        self.runtime, self.collection = runtime, collection
+        self.provider: CompletionProvider = runtime.authority.providers.llm
+
+    async def complete(
+        self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
+    ) -> ModelResult[dict[str, Any]]:
+        if not self.runtime.collection_current(self.collection):
+            return ModelResult(
+                None,
+                "local",
+                "",
+                failure=ModelFailure(FailureCode.INVALID_REQUEST, "本批评估已经失效。"),
+            )
+        started = perf_counter()
+        try:
+            raw = await self.provider.complete(role, state, instructions, schema)
+        except ModelCallCancelled as error:
+            await self.observe(role, state, error.result, started)
+            # Already recorded: the scheduler must not manufacture a duplicate call.
+            raise asyncio.CancelledError from error
+        except TimeoutError:
+            raw = ModelResult(
+                None,
+                "llm",
+                "",
+                failure=ModelFailure(FailureCode.TIMEOUT, "裁判请求超时；等待评估。", True),
+            )
+        except Exception:
+            raw = ModelResult(
+                None,
+                "llm",
+                "",
+                failure=ModelFailure(FailureCode.PROVIDER_ERROR, "裁判暂不可用；等待评估。"),
+            )
+        accepted = await self.observe(role, state, raw, started)
+        if not accepted or not self.runtime.collection_current(self.collection):
+            return replace(
+                raw,
+                payload=None,
+                failure=ModelFailure(FailureCode.INVALID_REQUEST, "本批评估已经失效。"),
+            )
+        return raw
+
+    async def observe(
+        self, role: str, state: State, raw: ModelResult[dict[str, Any]], started: float
+    ) -> bool:
+        call_id = uuid4().hex
+        audit = {
+            "batch_id": self.collection.batch.batch_id,
+            "input": state,
+            "output": raw.payload,
+            "output_reference_legend": list(raw.output_reference_legend),
+        }
+
+        async def record() -> bool:
+            async with self.runtime.authority.lock:
+                return self.runtime.authority.record_model_result(
+                    self.collection.batch.event_id,
+                    role,
+                    raw,
+                    self.collection.batch.epoch,
+                    call_id=call_id,
+                    latency_ms=(perf_counter() - started) * 1000,
+                    judge_audit=audit,
+                )
+
+        task = asyncio.create_task(record())
+        self.runtime.accounting_tasks.add(task)
+        task.add_done_callback(self.runtime.accounting_tasks.discard)
+        accepted = await asyncio.shield(task)
+        if role == "goodwill_judge":
+            self.collection.draft_call_id = call_id
+        return accepted
+
+    async def aclose(self) -> None:
+        pass
 
 
 def evaluation_batch(event: EventState) -> EvaluationBatch:
@@ -127,6 +303,7 @@ class SettlementRuntime:
         self.collections: dict[str, BatchCollection] = {}
         self.next_attempt: dict[str, int] = {}
         self.draining: dict[str, Counter[tuple[str, str]]] = {}
+        self.accounting_tasks: set[asyncio.Task[bool]] = set()
 
     def holds(self, event_id: str) -> bool:
         return event_id in self.pending
@@ -150,11 +327,28 @@ class SettlementRuntime:
             and session.providers.mode != "unconfigured"
             and event.simulation_mode != "stopped"
             and session.model_policy_ready(event)
+            and self.gate_allows(event)
             and not self.holds(event.event_id)
             and self.next_attempt.get(event.event_id, 0) <= event.simulation_time_ms
             and (event.evaluated_fact_version < event.fact_version or event.m.pending)
             and set(event.scoring_npc_ids)
             <= session.npc_runtime.initial_round.get(event.event_id, set())
+        )
+
+    def gate_allows(self, event: EventState) -> bool:
+        gate = event.evaluation_gate
+        return (
+            gate is None
+            or (
+                gate.fact_version != event.fact_version
+                or gate.policy_revision != _policy_revision(event)
+            )
+            or (
+                gate.status == "retry"
+                and gate.attempts < 2
+                and gate.epoch == event.epoch
+                and gate.next_attempt_ms <= event.simulation_time_ms
+            )
         )
 
     def drain_round(self, event: EventState) -> Counter[tuple[str, str]] | None:
@@ -204,13 +398,81 @@ class SettlementRuntime:
             ):
                 continue
             self.draining.pop(event.event_id, None)
+            gate = event.evaluation_gate
+            same_gate = (
+                gate is not None
+                and gate.fact_version == event.fact_version
+                and gate.policy_revision == _policy_revision(event)
+            )
             batch = evaluation_batch(event)
-            collection = BatchCollection(batch, self.detection_inputs(batch, event))
+            draft_result = None
+            recovery_data = None
+            if same_gate and gate is not None and gate.draft_call_id is not None:
+                audit = session.store.judge_audit(gate.draft_call_id, event.event_id)
+                if audit is None or len(json.dumps(audit).encode()) > _MAX_DRAFT_AUDIT_BYTES:
+                    session.commit(
+                        [
+                            replace_event(
+                                event, evaluation_gate=gate.model_copy(update={"status": "closed"})
+                            )
+                        ],
+                        "evaluation_recovery_unavailable",
+                    )
+                    continue
+                batch = _batch_from_input(audit["input"])
+                if batch.epoch != event.epoch or batch.fact_version != event.fact_version:
+                    session.commit(
+                        [
+                            replace_event(
+                                event, evaluation_gate=gate.model_copy(update={"status": "closed"})
+                            )
+                        ],
+                        "evaluation_recovery_unavailable",
+                    )
+                    continue
+                recovery_data = audit.get("recovery")
+                if audit["output"] is not None:
+                    draft_result = ModelResult(
+                        audit["output"],
+                        "retained",
+                        "",
+                        output_reference_legend=tuple(
+                            tuple(pair) for pair in audit["output_reference_legend"]
+                        ),
+                    )
+            candidates = (
+                _retained_candidates(recovery_data["candidates"])
+                if recovery_data
+                else self.detection_inputs(batch, event)
+            )
+            collection = BatchCollection(batch, candidates)
+            if recovery_data and gate is not None:
+                collection.retained_workflow = True
+                if gate.recovery_kind == "verification":
+                    collection.judgment = _retained_result(
+                        recovery_data["judgment"], GoodwillJudgment
+                    )
+                    draft_result = None
+                collection.detections = {
+                    index: _retained_result(saved, DetectionVerdict)
+                    for index, saved in enumerate(recovery_data["detections"])
+                    if saved["failure"] not in {code.value for code in _TRANSIENT}
+                }
+            collection.draft_result = draft_result
+            collection.draft_call_id = gate.draft_call_id if same_gate and gate else None
             self.pending[event.event_id] = batch
             self.collections[event.event_id] = collection
             self.next_attempt[event.event_id] = event.simulation_time_ms + 5000
             candidate = replace_event(
                 event,
+                evaluation_gate=EvaluationGate(
+                    fact_version=event.fact_version,
+                    policy_revision=_policy_revision(event),
+                    epoch=event.epoch,
+                    attempts=gate.attempts + 1 if same_gate and gate else 1,
+                    status="active",
+                    draft_call_id=collection.draft_call_id,
+                ),
                 m=Goodwill.model_validate(
                     {
                         **event.m.model_dump(),
@@ -275,17 +537,19 @@ class SettlementRuntime:
 
     def queue_collection(self, collection: BatchCollection) -> None:
         batch = collection.batch
-        if "grade" not in collection.jobs:
+        if collection.judgment is None and "grade" not in collection.jobs:
             key = f"{batch.event_id}:judgment:{batch.batch_id}"
             if self.tasks.submit(
                 key,
-                partial(self.judge.evaluate, batch),
+                partial(self.evaluate_grade, collection),
                 partial(self.complete_grade, collection),
                 role="goodwill_judge",
                 valid=partial(self.collection_current, collection),
             ):
                 collection.jobs["grade"] = self.tasks.pending[key]
         for index, (candidate, view) in enumerate(collection.candidates):
+            if index in collection.detections:
+                continue
             identity = f"detection:{index}"
             if identity in collection.jobs:
                 continue
@@ -298,6 +562,11 @@ class SettlementRuntime:
                 valid=partial(self.collection_current, collection),
             ):
                 collection.jobs[identity] = self.tasks.pending[key]
+
+    async def evaluate_grade(self, collection: BatchCollection) -> ModelResult[GoodwillJudgment]:
+        return await Judge(_ObservedJudgeProvider(self, collection)).evaluate(
+            collection.batch, draft_result=collection.draft_result
+        )
 
     def collection_current(self, collection: BatchCollection) -> bool:
         session = self.authority
@@ -316,11 +585,7 @@ class SettlementRuntime:
         self, collection: BatchCollection, result: ModelResult[GoodwillJudgment]
     ) -> bool | None:
         async with self.authority.lock:
-            if not self.authority.record_model_result(
-                collection.batch.event_id, "goodwill_judge", result, collection.batch.epoch
-            ):
-                return False
-            if self.collections.get(collection.batch.event_id) is not collection:
+            if not self.collection_current(collection):
                 return False
             collection.judgment = result
             return self.finish_collection(collection)
@@ -356,6 +621,9 @@ class SettlementRuntime:
         result = BatchResult(
             collection.judgment,
             tuple(collection.detections[index] for index in range(len(collection.candidates))),
+            collection.draft_call_id,
+            next(iter(collection.jobs.values())).job_id if collection.retained_workflow else None,
+            collection.candidates,
         )
         adopted = self.settle(collection.batch, result)
         self.report_collection(collection, adopted)
@@ -384,6 +652,56 @@ class SettlementRuntime:
         confirmed = next((verdict for verdict in verdicts if verdict and verdict.verified), None)
         valid = grade is not None and complete_detection
         self.next_attempt[batch.event_id] = 0 if valid else event.simulation_time_ms + 5000
+        gate = event.evaluation_gate
+        failure = result.judgment.failure or next(
+            (item.failure for item in result.detections if item.failure), None
+        )
+        grade_retry = (
+            result.judgment.failure is not None and result.judgment.failure.code in _TRANSIENT
+        )
+        verification_retry = any(
+            item.failure is not None and item.failure.code in _TRANSIENT
+            for item in result.detections
+        )
+        recovery = (
+            not valid
+            and (grade_retry or verification_retry)
+            and gate is not None
+            and gate.attempts < 2
+        )
+        recovery_kind = (
+            "both"
+            if grade_retry and verification_retry
+            else "grade"
+            if grade_retry
+            else "verification"
+        )
+        # Only a draft which actually reached review can be reused. Invalid
+        # drafts never get a second draw under the same evidence/policy key.
+        collection_id = result.draft_call_id
+        audit = session.store.judge_audit(collection_id, batch.event_id) if collection_id else None
+        recovery_data = {
+            "judgment": _save_result(result.judgment),
+            "detections": [_save_result(item) for item in result.detections],
+            "candidates": [
+                {"candidate": asdict(candidate), "view": asdict(view)}
+                for candidate, view in result.candidates
+            ],
+        }
+        if (
+            recovery
+            and audit is not None
+            and collection_id is not None
+            and len(json.dumps({**audit, "recovery": recovery_data}).encode())
+            <= _MAX_DRAFT_AUDIT_BYTES
+        ):
+            session.store.retain_judge_recovery(collection_id, batch.event_id, recovery_data)
+        else:
+            recovery = False
+        if result.reuse_job_id is not None and collection_id is not None:
+            session.store.record_judge_reuse(
+                collection_id, batch.event_id, batch.batch_id, result.reuse_job_id, valid
+            )
         m = Goodwill.model_validate(
             {
                 **event.m.model_dump(),
@@ -398,6 +716,17 @@ class SettlementRuntime:
             "m": m,
             "judgment_reason": grade.reason if valid and grade else event.judgment_reason,
             "evaluated_fact_version": batch.fact_version if valid else event.evaluated_fact_version,
+            "evaluation_gate": gate.model_copy(
+                update={
+                    "status": "retry" if recovery else "closed",
+                    "next_attempt_ms": event.simulation_time_ms + 5000,
+                    "failure_code": failure.code.value if failure else None,
+                    "draft_call_id": collection_id if recovery else None,
+                    "recovery_kind": recovery_kind if recovery else None,
+                }
+            )
+            if gate is not None
+            else None,
         }
         if event.outcome != "success":
             if confirmed is not None:
@@ -457,3 +786,5 @@ class SettlementRuntime:
 
     async def aclose(self) -> None:
         await self.tasks.aclose()
+        if self.accounting_tasks:
+            await asyncio.gather(*self.accounting_tasks, return_exceptions=True)

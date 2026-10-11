@@ -9,9 +9,17 @@ from threading import Event, Lock
 from time import monotonic, sleep
 from typing import Any
 
+import httpx
 import pytest
-from choice.ai import AIProviders
-from choice.ai.types import FailureCode, ModelFailure, ModelResult, ModelUsage, State
+from choice.ai import AIProviders, LLMProvider, ProviderConfig
+from choice.ai.types import (
+    FailureCode,
+    ModelAccounting,
+    ModelFailure,
+    ModelResult,
+    ModelUsage,
+    State,
+)
 from choice.app import create_app
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -75,6 +83,20 @@ class JudgingFixture:
         request = {"role": role, "state": deepcopy(dict(state)), "schema": deepcopy(dict(schema))}
         with self.lock:
             self.requests.append(request)
+        if role == "goodwill_grounding":
+            canonical = state["canonical_input"]
+            return ModelResult(
+                {
+                    "verdict": "grounded",
+                    "reason": "作者提供的核对回复支持此理由。",
+                    "evidence_ids": [canonical["evidence"][0]["id"]],
+                    "covered_npc_ids": list(canonical["scoring_npc_ids"]),
+                    "evidence_paths": [],
+                },
+                "fixture",
+                "judging-v1",
+                ModelUsage(requests=1),
+            )
         if role != "goodwill_judge":
             return ModelResult(
                 None,
@@ -122,16 +144,17 @@ class JudgingFixture:
 class HeldJudgingFixture(JudgingFixture):
     """An external response may still arrive after cancellation was requested."""
 
-    def __init__(self, value: float) -> None:
+    def __init__(self, value: float, stage: str = "goodwill_judge") -> None:
         super().__init__(value)
         self.started = Event()
         self.release = Event()
         self.returned = Event()
+        self.stage = stage
 
     async def complete(
         self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
     ) -> ModelResult[dict[str, Any]]:
-        if role == "goodwill_judge":
+        if role == self.stage:
             self.started.set()
             while not self.release.is_set():
                 try:
@@ -241,6 +264,8 @@ class DetectionScenarioFixture(JudgingFixture):
         self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
     ) -> ModelResult[dict[str, Any]]:
         assert isinstance(state, Mapping)
+        if role == "goodwill_grounding":
+            return await super().complete(role, state, instructions, schema)
         if role == "goodwill_judge":
             if self.grade_failure is not None and self.has_reflection(state):
                 with self.lock:
@@ -329,11 +354,32 @@ class OrderedDetectionFixture(DetectionScenarioFixture):
         self.release_verifier = Event()
         self.grade_returned = Event()
         self.verifier_returned = Event()
+        self.reject_grounding = False
 
     async def complete(
         self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
     ) -> ModelResult[dict[str, Any]]:
         assert isinstance(state, Mapping)
+        if (
+            role == "goodwill_grounding"
+            and self.reject_grounding
+            and self.has_reflection(state["canonical_input"])
+        ):
+            with self.lock:
+                self.requests.append({"role": role, "state": deepcopy(dict(state))})
+            canonical = state["canonical_input"]
+            return ModelResult(
+                {
+                    "verdict": "unsupported",
+                    "reason": "理由包含无依据的共同表态。",
+                    "evidence_ids": [canonical["evidence"][0]["id"]],
+                    "covered_npc_ids": canonical["scoring_npc_ids"],
+                    "evidence_paths": [],
+                },
+                "fixture",
+                "judging-v1",
+                ModelUsage(requests=1),
+            )
         gate: Event | None = None
         returned: Event | None = None
         if role == "goodwill_judge" and self.has_reflection(state):
@@ -348,6 +394,132 @@ class OrderedDetectionFixture(DetectionScenarioFixture):
         if returned is not None:
             returned.set()
         return result
+
+
+class RecoveringVerificationFixture(OrderedDetectionFixture):
+    def __init__(self, *, rejected_grade: bool, final_verification: str) -> None:
+        super().__init__(50.0, 100.0 if rejected_grade else 60.0)
+        self.reject_grounding = rejected_grade
+        self.final_verification = final_verification
+        self.verification_attempts = 0
+
+    async def complete(
+        self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
+    ) -> ModelResult[dict[str, Any]]:
+        result = await super().complete(role, state, instructions, schema)
+        if role != "detection_verifier":
+            return result
+        self.verification_attempts += 1
+        if self.verification_attempts == 1 or self.final_verification == "timeout":
+            return ModelResult(
+                None,
+                result.provider,
+                result.model,
+                ModelUsage(requests=1),
+                ModelFailure(FailureCode.TIMEOUT, "核验暂时超时。", True),
+                ModelAccounting(20, None, 1),
+            )
+        assert result.payload is not None
+        return ModelResult(
+            {**result.payload, "verified": self.final_verification == "true"},
+            result.provider,
+            result.model,
+            result.usage,
+        )
+
+
+@pytest.mark.parametrize("first_return", ["grade", "verifier"])
+@pytest.mark.parametrize("rejected_grade", [False, True])
+@pytest.mark.parametrize("final_verification", ["true", "false", "timeout"])
+def test_verification_recovers_once_with_original_grade_without_redrawing_either_stage(
+    tmp_path: Path,
+    nearby_neighbors: Path,
+    first_return: str,
+    rejected_grade: bool,
+    final_verification: str,
+) -> None:
+    clock = ManualClock()
+    decision = ConversationDecisionFixture()
+    llm = RecoveringVerificationFixture(
+        rejected_grade=rejected_grade, final_verification=final_verification
+    )
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            template_path=nearby_neighbors,
+            clock=clock,
+            providers=AIProviders(decision, llm, "fixture"),
+            tick_interval_seconds=0.005,
+            heartbeat_timeout_seconds=300,
+        )
+    ) as client:
+        try:
+            event = enter(client)
+            wait_snapshot(client, event["event_id"], lambda item: not item["m"]["pending"])
+            decision.activate.set()
+            drive_until(
+                clock,
+                client,
+                event["event_id"],
+                lambda _: llm.grade_started.is_set() and llm.verifier_started.is_set(),
+            )
+            if first_return == "grade":
+                llm.release_grade.set()
+                assert llm.grade_returned.wait(2.5)
+            else:
+                llm.release_verifier.set()
+                assert llm.verifier_returned.wait(2.5)
+            sleep(0.02)
+            partial = snapshot(client, event["event_id"])
+            assert partial["m"]["value"] == 50 and partial["m"]["pending"]
+            llm.release_grade.set()
+            llm.release_verifier.set()
+            wait_snapshot(
+                client,
+                event["event_id"],
+                lambda _: any(
+                    job["role"] == "detection_verifier" and job["status"] == "discarded"
+                    for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+                ),
+            )
+            stage_counts = {
+                role: sum(r["role"] == role for r in llm.requests)
+                for role in ("goodwill_judge", "goodwill_grounding")
+            }
+            first_view = next(r["state"] for r in llm.requests if r["role"] == "detection_verifier")
+            clock.advance(6)
+            wait_snapshot(client, event["event_id"], lambda _: llm.verification_attempts == 2)
+            sleep(0.03)
+            final = snapshot(client, event["event_id"])
+            assert stage_counts == {
+                role: sum(r["role"] == role for r in llm.requests) for role in stage_counts
+            }
+            views = [r["state"] for r in llm.requests if r["role"] == "detection_verifier"]
+            assert views == [first_view, first_view]
+            if final_verification == "true":
+                assert final["outcome"] == "failure" and final["m"]["value"] == 0
+            elif not rejected_grade and final_verification == "false":
+                assert final["outcome"] == "challenge" and final["m"]["value"] == 60
+                assert final["m"]["pending"] is False
+            else:
+                assert final["outcome"] == "challenge" and final["m"]["value"] == 50
+                assert final["m"]["pending"] is True
+                clock.advance(20)
+                sleep(0.03)
+                assert llm.verification_attempts == 2
+            calls = [
+                c
+                for c in client.get("/v1/usage", headers=AUTH).json()["calls"]
+                if c["role"] == "detection_verifier"
+            ]
+            assert len(calls) == 2 and sum(c["requests"] for c in calls) == 2
+            assert sum(c["unknown_usage_requests"] for c in calls) == (
+                2 if final_verification == "timeout" else 1
+            )
+        finally:
+            llm.release_grade.set()
+            llm.release_verifier.set()
 
 
 def enter(client: TestClient, request_id: str = "enter-judging") -> dict[str, Any]:
@@ -392,6 +564,435 @@ def fixture_app(tmp_path: Path, clock: ManualClock, llm: JudgingFixture) -> Fast
         tick_interval_seconds=0.005,
         heartbeat_timeout_seconds=300.0,
     )
+
+
+class RejectedGroundingFixture(JudgingFixture):
+    def __init__(self, value: float, verdict: str = "unsupported") -> None:
+        super().__init__(value)
+        self.verdict = verdict
+
+    async def complete(
+        self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
+    ) -> ModelResult[dict[str, Any]]:
+        if role != "goodwill_grounding":
+            return await super().complete(role, state, instructions, schema)
+        assert isinstance(state, Mapping)
+        with self.lock:
+            self.requests.append({"role": role, "state": deepcopy(dict(state))})
+        canonical = state["canonical_input"]
+        return ModelResult(
+            {
+                "verdict": self.verdict,
+                "reason": "理由将没有记载的共同表态写成已发生。",
+                "evidence_ids": [canonical["evidence"][0]["id"]],
+                "covered_npc_ids": list(canonical["scoring_npc_ids"]),
+                "evidence_paths": ["/members"],
+            },
+            "fixture",
+            "judging-v1",
+            ModelUsage(10, 3, 13, 1),
+        )
+
+
+@pytest.mark.parametrize("verdict", ["unsupported", "uncertain"])
+def test_grounding_rejection_keeps_old_m_and_stops_same_evidence_rerolls(
+    tmp_path: Path, verdict: str
+) -> None:
+    clock = ManualClock()
+    llm = RejectedGroundingFixture(100.0, verdict)
+    with TestClient(fixture_app(tmp_path, clock, llm)) as client:
+        initial = enter(client)
+        event_id = initial["event_id"]
+        pending = wait_snapshot(
+            client,
+            event_id,
+            lambda item: (
+                len([r for r in llm.requests if r["role"] == "goodwill_grounding"]) == 1
+                and item["m"]["pending"]
+            ),
+        )
+        assert pending["m"]["value"] == initial["m"]["value"]
+        assert pending["outcome"] == "challenge"
+        review = next(r["state"] for r in llm.requests if r["role"] == "goodwill_grounding")
+        assert "value" not in review["draft"]
+        assert "m" not in review["canonical_input"]
+        clock.advance(20)
+        sleep(0.05)
+        assert [r["role"] for r in llm.requests] == ["goodwill_judge", "goodwill_grounding"]
+        usage = client.get("/v1/usage", headers=AUTH).json()["calls"]
+        calls = [call for call in usage if call["role"] in {"goodwill_judge", "goodwill_grounding"}]
+        assert len(calls) == 2
+        assert sum(call["requests"] for call in calls) == 2
+        assert all(call["adopted"] is False for call in calls)
+
+
+class TransientGroundingFixture(JudgingFixture):
+    def __init__(self, recovery_succeeds: bool = True) -> None:
+        super().__init__(63.0)
+        self.failed = False
+        self.recovery_succeeds = recovery_succeeds
+
+    async def complete(
+        self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
+    ) -> ModelResult[dict[str, Any]]:
+        if role == "goodwill_grounding" and (not self.failed or not self.recovery_succeeds):
+            self.failed = True
+            assert isinstance(state, Mapping)
+            with self.lock:
+                self.requests.append({"role": role, "state": deepcopy(dict(state))})
+            return ModelResult(
+                None,
+                "fixture",
+                "judging-v1",
+                ModelUsage(requests=1),
+                ModelFailure(FailureCode.TIMEOUT, "暂时超时。", True),
+                ModelAccounting(30, None, 1),
+            )
+        return await super().complete(role, state, instructions, schema)
+
+
+@pytest.mark.parametrize("recovery_succeeds", [True, False])
+def test_one_technical_recovery_reuses_the_exact_frozen_draft_and_input(
+    tmp_path: Path, recovery_succeeds: bool
+) -> None:
+    clock = ManualClock()
+    llm = TransientGroundingFixture(recovery_succeeds)
+    with TestClient(fixture_app(tmp_path, clock, llm)) as client:
+        event = enter(client)
+        event_id = event["event_id"]
+        wait_snapshot(
+            client,
+            event_id,
+            lambda item: any(
+                job["failure"] == "timeout" and job["status"] == "discarded"
+                for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+            ),
+        )
+        clock.advance(6)
+        result = wait_snapshot(
+            client,
+            event_id,
+            lambda item: (
+                len([r for r in llm.requests if r["role"] == "goodwill_grounding"]) == 2
+                and any(
+                    job["status"] in {"adopted", "discarded"}
+                    for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+                )
+            ),
+        )
+        if recovery_succeeds:
+            result = wait_snapshot(client, event_id, lambda item: not item["m"]["pending"])
+            assert result["m"]["value"] == 63
+        else:
+            clock.advance(20)
+            sleep(0.03)
+            result = snapshot(client, event_id)
+            assert result["m"]["value"] == event["m"]["value"] and result["m"]["pending"]
+        assert [r["role"] for r in llm.requests] == [
+            "goodwill_judge",
+            "goodwill_grounding",
+            "goodwill_grounding",
+        ]
+        reviews = [r["state"] for r in llm.requests if r["role"] == "goodwill_grounding"]
+        assert reviews[0] == reviews[1]
+        calls = [
+            c
+            for c in client.get("/v1/usage", headers=AUTH).json()["calls"]
+            if c["role"] in {"goodwill_judge", "goodwill_grounding"}
+        ]
+        assert len(calls) == 3 and sum(c["requests"] for c in calls) == 3
+        assert sum(c["unknown_usage_requests"] for c in calls) == (1 if recovery_succeeds else 2)
+        assert sum(c["adopted"] is True for c in calls) == (1 if recovery_succeeds else 0)
+
+
+class NewFactsAfterRejectionFixture(DetectionScenarioFixture):
+    async def complete(
+        self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
+    ) -> ModelResult[dict[str, Any]]:
+        assert isinstance(state, Mapping)
+        if role == "goodwill_grounding" and state["canonical_input"]["fact_version"] == 0:
+            canonical = state["canonical_input"]
+            with self.lock:
+                self.requests.append({"role": role, "state": deepcopy(dict(state))})
+            return ModelResult(
+                {
+                    "verdict": "unsupported",
+                    "reason": "初稿有未被材料支持的断言。",
+                    "evidence_ids": [canonical["evidence"][0]["id"]],
+                    "covered_npc_ids": canonical["scoring_npc_ids"],
+                    "evidence_paths": [],
+                },
+                "fixture",
+                "judging-v1",
+                ModelUsage(requests=1),
+            )
+        return await super().complete(role, state, instructions, schema)
+
+
+def test_rejected_grade_releases_world_and_real_npc_evidence_unlocks_new_work(
+    tmp_path: Path, nearby_neighbors: Path
+) -> None:
+    clock = ManualClock()
+    decision = ConversationDecisionFixture()
+    llm = NewFactsAfterRejectionFixture(60.0, explicit=False, verified=False)
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            template_path=nearby_neighbors,
+            clock=clock,
+            providers=AIProviders(decision, llm, "fixture"),
+            tick_interval_seconds=0.005,
+            heartbeat_timeout_seconds=300,
+        )
+    ) as client:
+        event = enter(client)
+        wait_snapshot(
+            client,
+            event["event_id"],
+            lambda _: any(
+                job["failure"] == "ungrounded_response" and job["status"] == "discarded"
+                for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+            ),
+        )
+        decision.activate.set()
+        developed = drive_until(
+            clock,
+            client,
+            event["event_id"],
+            lambda item: item["fact_version"] > 0 and not item["m"]["pending"],
+        )
+        assert developed["dialogue_turns"] and developed["m"]["value"] == 60
+        reviews = [
+            r["state"]["canonical_input"] for r in llm.requests if r["role"] == "goodwill_grounding"
+        ]
+        assert reviews[0]["fact_version"] == 0
+        assert any(r["fact_version"] > 0 for r in reviews[1:])
+        assert "evaluation_gate" not in json.dumps(developed)
+
+
+def test_sent_grounding_cancellation_keeps_both_calls_once_and_no_pause_reroll(
+    tmp_path: Path,
+) -> None:
+    sent = Event()
+    roles: list[str] = []
+
+    async def reply(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        role = json.loads(body["messages"][0]["content"])["role"]
+        roles.append(role)
+        state = json.loads(body["messages"][1]["content"])
+        if role == "goodwill_grounding":
+            sent.set()
+            await asyncio.Event().wait()
+        return httpx.Response(
+            200,
+            json={
+                "model": "accounting-grounding-test",
+                "usage": {"total_tokens": 7},
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "value": 100.0,
+                                    "reason": "待独立核对的作者回复。",
+                                    "evidence_ids": [state["evidence"][0]["id"]],
+                                    "covered_npc_ids": state["scoring_npc_ids"],
+                                }
+                            )
+                        },
+                    }
+                ],
+            },
+        )
+
+    provider = LLMProvider(
+        ProviderConfig("fixture", "https://test.invalid/v1", "grounding-test"),
+        transport=httpx.MockTransport(reply),
+    )
+    clock = ManualClock()
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            clock=clock,
+            providers=AIProviders(WaitingDecisionFixture(), provider, "fixture"),
+            tick_interval_seconds=0.005,
+            heartbeat_timeout_seconds=300,
+        )
+    ) as client:
+        event = enter(client)
+        assert sent.wait(2.5)
+        client.post(
+            "/v1/session/pause", headers=AUTH, json={"paused": True, "request_id": "pause-audit"}
+        ).raise_for_status()
+        wait_snapshot(
+            client,
+            event["event_id"],
+            lambda _: (
+                len(
+                    [
+                        c
+                        for c in client.get("/v1/usage", headers=AUTH).json()["calls"]
+                        if c["role"] in {"goodwill_judge", "goodwill_grounding"}
+                    ]
+                )
+                == 2
+            ),
+        )
+        calls = [
+            c
+            for c in client.get("/v1/usage", headers=AUTH).json()["calls"]
+            if c["role"] in {"goodwill_judge", "goodwill_grounding"}
+        ]
+        assert len(calls) == 2 and sum(c["requests"] for c in calls) == 2
+        assert sum(c["unknown_usage_requests"] for c in calls) == 1
+        assert all(c["adopted"] is False for c in calls)
+        assert {c["role"] for c in calls} == {"goodwill_judge", "goodwill_grounding"}
+        assert "judge_audit" not in json.dumps(calls)
+        client.post(
+            "/v1/session/pause", headers=AUTH, json={"paused": False, "request_id": "resume-audit"}
+        ).raise_for_status()
+        clock.advance(10)
+        sleep(0.03)
+        result = snapshot(client, event["event_id"])
+        assert result["m"]["value"] == event["m"]["value"] and result["m"]["pending"]
+        assert roles == ["goodwill_judge", "goodwill_grounding"]
+    reopened_provider = LLMProvider(
+        ProviderConfig("fixture", "https://test.invalid/v1", "grounding-test"),
+        transport=httpx.MockTransport(reply),
+    )
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            clock=clock,
+            providers=AIProviders(WaitingDecisionFixture(), reopened_provider, "fixture"),
+            tick_interval_seconds=0.005,
+            heartbeat_timeout_seconds=300,
+        )
+    ) as reopened:
+        reopened.post(
+            "/v1/session/pause",
+            headers=AUTH,
+            json={"paused": False, "request_id": "reconnect-audit"},
+        ).raise_for_status()
+        clock.advance(10)
+        sleep(0.04)
+        result = snapshot(reopened, event["event_id"])
+        assert result["archive_versioning"]["continuation_status"] == "ready"
+        assert result["m"]["value"] == event["m"]["value"] and result["m"]["pending"]
+        assert roles == ["goodwill_judge", "goodwill_grounding"]
+
+
+class InvalidGroundingFixture(RejectedGroundingFixture):
+    def __init__(self, issue: str) -> None:
+        super().__init__(100.0, "grounded")
+        self.issue = issue
+
+    async def complete(
+        self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
+    ) -> ModelResult[dict[str, Any]]:
+        result = await super().complete(role, state, instructions, schema)
+        if role == "goodwill_grounding":
+            assert result.payload is not None
+            if self.issue == "extra_score":
+                result.payload["value"] = 100.0
+            elif self.issue == "foreign_pointer":
+                result.payload["evidence_paths"] = ["/members/999/name"]
+            elif self.issue == "foreign_evidence":
+                result.payload["evidence_ids"] = ["other-event:secret"]
+            else:
+                result.payload["covered_npc_ids"] = result.payload["covered_npc_ids"][:-1]
+        return result
+
+
+@pytest.mark.parametrize(
+    "issue", ["extra_score", "foreign_pointer", "foreign_evidence", "missing_member"]
+)
+def test_invalid_review_closes_safely_without_losing_actual_usage(
+    tmp_path: Path, issue: str
+) -> None:
+    clock = ManualClock()
+    llm = InvalidGroundingFixture(issue)
+    with TestClient(fixture_app(tmp_path, clock, llm)) as client:
+        event = enter(client)
+        wait_snapshot(
+            client,
+            event["event_id"],
+            lambda _: any(
+                job["failure"] == "invalid_response" and job["status"] == "discarded"
+                for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+            ),
+        )
+        clock.advance(20)
+        sleep(0.03)
+        result = snapshot(client, event["event_id"])
+        assert result["outcome"] == "challenge" and result["m"]["pending"]
+        assert result["m"]["value"] == event["m"]["value"]
+        assert [r["role"] for r in llm.requests] == ["goodwill_judge", "goodwill_grounding"]
+        calls = [
+            c
+            for c in client.get("/v1/usage", headers=AUTH).json()["calls"]
+            if c["role"] in {"goodwill_judge", "goodwill_grounding"}
+        ]
+        assert len(calls) == 2 and sum(c["requests"] for c in calls) == 2
+        assert next(c for c in calls if c["role"] == "goodwill_grounding")["total_tokens"] == 13
+
+
+def test_scheduler_allows_two_separately_bounded_provider_stages(tmp_path: Path) -> None:
+    async def reply(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        role = json.loads(body["messages"][0]["content"])["role"]
+        state = json.loads(body["messages"][1]["content"])
+        await asyncio.sleep(0.09)
+        if role == "goodwill_grounding":
+            canonical = state["canonical_input"]
+            output = {
+                "verdict": "grounded",
+                "reason": "核对的作者回复。",
+                "evidence_ids": [canonical["evidence"][0]["id"]],
+                "covered_npc_ids": canonical["scoring_npc_ids"],
+                "evidence_paths": [],
+            }
+        else:
+            output = {
+                "value": 61.0,
+                "reason": "初稿的作者回复。",
+                "evidence_ids": [state["evidence"][0]["id"]],
+                "covered_npc_ids": state["scoring_npc_ids"],
+            }
+        return httpx.Response(
+            200,
+            json={
+                "model": "two-stage-test",
+                "usage": {"total_tokens": 7},
+                "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(output)}}],
+            },
+        )
+
+    provider = LLMProvider(
+        ProviderConfig(
+            "fixture", "https://test.invalid/v1", "two-stage-test", timeout_seconds=0.15
+        ),
+        transport=httpx.MockTransport(reply),
+    )
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            clock=ManualClock(),
+            providers=AIProviders(WaitingDecisionFixture(), provider, "fixture"),
+            tick_interval_seconds=0.005,
+        )
+    ) as client:
+        event = enter(client)
+        result = wait_snapshot(client, event["event_id"], lambda item: not item["m"]["pending"])
+        assert result["m"]["value"] == 61
+        jobs = client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+        assert next(j for j in jobs if j["role"] == "goodwill_judge")["latency_ms"] > 150
 
 
 @pytest.fixture
@@ -590,11 +1191,12 @@ def test_ordinary_failure_at_exact_threshold_archives_everyone_and_reopens_read_
 
 
 @pytest.mark.parametrize("operation", ["pause", "shutdown"])
+@pytest.mark.parametrize("stage", ["goodwill_judge", "goodwill_grounding"])
 def test_late_high_score_after_lifecycle_change_cannot_commit_an_outcome(
-    tmp_path: Path, operation: str
+    tmp_path: Path, operation: str, stage: str
 ) -> None:
     clock = ManualClock()
-    llm = HeldJudgingFixture(100.0)
+    llm = HeldJudgingFixture(100.0, stage)
     with TestClient(fixture_app(tmp_path, clock, llm)) as client:
         try:
             event = enter(client)
@@ -791,12 +1393,14 @@ def test_confirmed_detection_can_archive_when_same_batch_m_fails(
 
 
 @pytest.mark.parametrize("first_return", ["grade", "verifier"])
+@pytest.mark.parametrize("reject_grounding", [False, True])
 def test_same_batch_detection_priority_is_independent_of_network_return_order(
-    tmp_path: Path, nearby_neighbors: Path, first_return: str
+    tmp_path: Path, nearby_neighbors: Path, first_return: str, reject_grounding: bool
 ) -> None:
     clock = ManualClock()
     decision = ConversationDecisionFixture()
     llm = OrderedDetectionFixture()
+    llm.reject_grounding = reject_grounding
     app = create_app(
         db_path=tmp_path / "world.sqlite3",
         session_token=TOKEN,
@@ -829,6 +1433,9 @@ def test_same_batch_detection_priority_is_independent_of_network_return_order(
                 assert llm.verifier_returned.wait(2.5)
             sleep(0.02)
             partial = snapshot(client, event["event_id"])
+            clock.advance(10)
+            sleep(0.02)
+            assert snapshot(client, event["event_id"])["fact_version"] == partial["fact_version"]
             assert partial["outcome"] == "challenge"
             assert partial["m"]["value"] == 50.0
             assert partial["m"]["pending"] is True
@@ -1045,6 +1652,17 @@ def test_late_response_from_invalidated_batch_cannot_rewrite_a_new_archive(tmp_p
                     "/v1/session/pause",
                     headers=AUTH,
                     json={"paused": False, "request_id": "start-new-epoch"},
+                ).status_code
+                == 200
+            )
+            clock.advance(10)
+            sleep(0.03)
+            assert snapshot(client, event["event_id"])["m"]["pending"] is True
+            assert (
+                client.post(
+                    f"/v1/events/{event['event_id']}/version-policy",
+                    headers=AUTH,
+                    json={"request_id": "explicit-future-policy", "decision": "use_current_models"},
                 ).status_code
                 == 200
             )

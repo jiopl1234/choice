@@ -137,6 +137,7 @@ class WorldStore:
         *,
         latency_ms: float | None = None,
         version_context: dict[str, Any] | None = None,
+        judge_audit: dict[str, Any] | None = None,
     ) -> None:
         """Technical consumption is durable without modifying an archived world."""
         if self.closed:
@@ -165,6 +166,8 @@ class WorldStore:
             details["latency_ms"] = latency_ms
         if version_context:
             details.update(version_context)
+        if judge_audit is not None:
+            details["judge_audit"] = judge_audit
         self.connection.execute(
             "INSERT INTO model_usage(call_id,event_id,role,details) VALUES (?,?,?,?)",
             (call_id, event_id, role, json.dumps(details, ensure_ascii=False)),
@@ -220,8 +223,44 @@ class WorldStore:
                 "role": role,
                 **json.loads(details),
             }
+            entry.pop("judge_audit", None)
             calls.append(entry)
         return calls
+
+    def judge_audit(self, call_id: str, event_id: str) -> dict[str, Any] | None:
+        row = self.connection.execute(
+            "SELECT details FROM model_usage WHERE call_id=? AND event_id=? AND role=?",
+            (call_id, event_id, "goodwill_judge"),
+        ).fetchone()
+        return json.loads(row[0]).get("judge_audit") if row else None
+
+    def record_judge_reuse(
+        self, call_id: str, event_id: str, batch_id: str, job_id: str, adopted: bool
+    ) -> None:
+        row = self.connection.execute(
+            "SELECT details FROM model_usage WHERE call_id=? AND event_id=?", (call_id, event_id)
+        ).fetchone()
+        if row is not None:
+            details = json.loads(row[0])
+            # A single bounded recovery: preserve the original disposition and
+            # identify its later use without another request or another charge.
+            details["draft_reuse"] = {"batch_id": batch_id, "job_id": job_id, "adopted": adopted}
+            self.connection.execute(
+                "UPDATE model_usage SET details=? WHERE call_id=?",
+                (json.dumps(details, ensure_ascii=False), call_id),
+            )
+
+    def retain_judge_recovery(self, call_id: str, event_id: str, recovery: dict[str, Any]) -> None:
+        row = self.connection.execute(
+            "SELECT details FROM model_usage WHERE call_id=? AND event_id=?", (call_id, event_id)
+        ).fetchone()
+        if row is not None:
+            details = json.loads(row[0])
+            details["judge_audit"]["recovery"] = recovery
+            self.connection.execute(
+                "UPDATE model_usage SET details=? WHERE call_id=?",
+                (json.dumps(details, ensure_ascii=False), call_id),
+            )
 
     def receipt(self, request_id: str) -> RequestReceipt | None:
         row = self.connection.execute(

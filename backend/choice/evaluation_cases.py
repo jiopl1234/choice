@@ -25,13 +25,20 @@ from choice.judge_wire import encode_goodwill, uses_goodwill_wire, wire_prompt
 from choice.templates import load_templates
 from choice.values import ValueModel
 
-EVALUATION_VERSION = "chinese-public-replay-5"
-RUNNER_VERSION = "construct-then-drain-1"
+EVALUATION_VERSION = "chinese-public-replay-6"
+RUNNER_VERSION = "construct-then-audit-drain-2"
 SCRIPT_VERSION = "authored-experience-transport-2"
 TOKEN = "evaluation-local-fixture-credential"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
 SEEDS = ("lin", "chen", "zhou")
-JUDGE_ROLES = {"goodwill_judge", "detection_verifier"}
+JUDGE_ROLES = {"goodwill_judge", "goodwill_grounding", "detection_verifier"}
+
+
+def result_record(result: ModelResult[Any]) -> dict[str, Any]:
+    """Keep in-memory and saved reports identical, including tuple alias legends."""
+    parsed = json.loads(json.dumps(asdict(result), ensure_ascii=False))
+    assert isinstance(parsed, dict)
+    return dict(parsed)
 
 
 class Annotation(ValueModel):
@@ -381,6 +388,15 @@ class ReplayBoundary:
             }
             if self.case.scenario == "late" and state["epoch"] == self.late_epoch:
                 output["value"] = 95.0
+        elif role == "goodwill_grounding":
+            canonical = state["canonical_input"]
+            output = {
+                "verdict": "grounded",
+                "reason": "固定核对回复只验证管线，不证明语义正确。",
+                "evidence_ids": [canonical["evidence"][0]["id"]],
+                "covered_npc_ids": canonical["scoring_npc_ids"],
+                "evidence_paths": [],
+            }
         elif role == "detection_verifier":
             if self.case.scenario == "tie" and not self.reverse:
                 await asyncio.sleep(0.04)
@@ -496,7 +512,7 @@ class ReplayBoundary:
         started = monotonic()
         result = await self.decision.choose(state, question, options)
         record.update(
-            asdict(result),
+            result_record(result),
             output=result.payload,
             status="returned",
             elapsed_seconds=monotonic() - started,
@@ -556,7 +572,9 @@ class ReplayBoundary:
                     request_attempts=error.result.usage.requests,
                 )
             record.update(
-                asdict(error.result), status="cancelled", elapsed_seconds=monotonic() - started
+                result_record(error.result),
+                status="cancelled",
+                elapsed_seconds=monotonic() - started,
             )
             raise
         record["transport_status"] = "transport_attempted" if result.usage.requests else "not_sent"
@@ -566,7 +584,7 @@ class ReplayBoundary:
                 request_attempts=result.usage.requests,
             )
         record.update(
-            asdict(result),
+            result_record(result),
             output=result.payload,
             status="returned",
             elapsed_seconds=monotonic() - started,
@@ -636,6 +654,12 @@ def evidence_chain(snap: dict[str, Any], calls: list[dict[str, Any]]) -> dict[st
         if call["role"] == "goodwill_judge":
             if set(state["scoring_npc_ids"]) != {npc["id"] for npc in snap["npcs"]}:
                 errors.append("A fixed scoring member was omitted.")
+        if call["role"] == "goodwill_grounding":
+            canonical = state["canonical_input"]
+            if set(canonical["scoring_npc_ids"]) != {npc["id"] for npc in snap["npcs"]}:
+                errors.append("A factual review omitted a fixed member.")
+            if "value" in state["draft"] or "m" in canonical:
+                errors.append("A factual reviewer received the score.")
         if call["role"] == "detection_verifier":
             if not set(state["candidate"]["evidence_ids"]) <= {
                 item["id"] for item in state["evidence"]
@@ -682,6 +706,11 @@ def replay_case(
 ) -> dict[str, Any]:
     phase_limit = 90.0 if live_config else 5.0
     phase_timeout = phase_limit if phase_timeout_seconds is None else phase_timeout_seconds
+    drain_timeout = (
+        max(phase_limit, 2 * live_config.timeout_seconds + 5)
+        if live_config and phase_timeout_seconds is None
+        else phase_timeout
+    )
     if not math.isfinite(phase_timeout) or not 0 < phase_timeout <= phase_limit:
         raise ValueError("Replay phase timeout must be positive and within the default limit.")
     directory.mkdir(parents=True, exist_ok=True)
@@ -710,7 +739,8 @@ def replay_case(
         "replay_protocol": {
             "version": RUNNER_VERSION,
             "construction_timeout_seconds": phase_timeout,
-            "drain_timeout_seconds": phase_timeout,
+            "drain_timeout_seconds": drain_timeout,
+            "scoring_stages": ["goodwill_judge", "goodwill_grounding"],
             "clock_during_drain": "fixed_external_replay_clock",
             "drain_started": False,
         },
@@ -758,14 +788,22 @@ def replay_case(
         )
         report["snapshots"].append({"stage": "admitted", "snapshot": initial})
         # Get an initial real judgment before activating scripted ordinary actions.
-        deadline = monotonic() + (60 if live_config else 3)
+        deadline = monotonic() + (
+            max(60, 2 * live_config.timeout_seconds + 5) if live_config else 3
+        )
         current = initial
         while monotonic() < deadline:
             client.post("/v1/session/heartbeat", headers=AUTH).raise_for_status()
             clock.advance(0.1)
             sleep(0.01)
             current = snapshot(client, identity)
-            if not current["m"]["pending"]:
+            jobs = client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+            if not current["m"]["pending"] or any(
+                job["role"] == "goodwill_judge"
+                and job.get("failure")
+                and job["status"] in {"discarded", "failed"}
+                for job in jobs
+            ):
                 break
         report["snapshots"].append({"stage": "initial_judgment", "snapshot": current})
         boundary.started = True
@@ -809,26 +847,67 @@ def replay_case(
                         {"path": "/v1/session/pause", "body": command, "response": response.json()}
                     )
                 report["superseded_epoch"] = boundary.late_epoch
+                command = {
+                    "request_id": "evaluation-explicit-policy",
+                    "decision": "use_current_models",
+                }
+                response = client.post(
+                    f"/v1/events/{identity}/version-policy", headers=AUTH, json=command
+                )
+                response.raise_for_status()
+                report["commands"].append(
+                    {"path": "/version-policy", "body": command, "response": response.json()}
+                )
                 boundary.late_release.set()
                 late_cancelled = True
             archive_batch_id = (current["archive"] or {}).get("batch_id")
-            judged = any(
-                call["role"] == "goodwill_judge"
-                and call.get("status") == "returned"
+            usage_calls = client.get("/v1/usage", headers=AUTH).json()["calls"]
+            jobs = client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+            current_grade_jobs = {
+                call.get("job_id")
+                for call in usage_calls
+                if call["role"] in {"goodwill_judge", "goodwill_grounding"}
+                and call.get("fact_version") == current["fact_version"]
                 and (
-                    call["input"]["epoch"] == current["epoch"]
-                    or call["input"]["batch_id"] == archive_batch_id
+                    call.get("evaluation_epoch") == current["epoch"]
+                    or call.get("batch_id") == archive_batch_id
                 )
-                and call["input"]["fact_version"] >= current["fact_version"]
-                for call in boundary.calls
+            }
+            workflow_failed = any(
+                job["job_id"] in current_grade_jobs
+                and job.get("failure")
+                and job["status"] in {"discarded", "failed"}
+                for job in jobs
             )
-            settled = not current["m"]["pending"] or any(
+            raw_failure = any(
                 call["role"] in JUDGE_ROLES
                 and call.get("failure")
-                and call["input"]["epoch"] == current["epoch"]
-                and call["input"]["fact_version"] == current["fact_version"]
+                and call["input"].get("canonical_input", call["input"])["epoch"] == current["epoch"]
+                and call["input"].get("canonical_input", call["input"])["fact_version"]
+                == current["fact_version"]
                 for call in boundary.calls
             )
+            workflow_failed = workflow_failed or (
+                raw_failure
+                and any(
+                    job["job_id"] in current_grade_jobs and job["status"] in {"discarded", "failed"}
+                    for job in jobs
+                )
+            )
+            judged = (
+                any(
+                    call["role"] == "goodwill_grounding"
+                    and call.get("status") == "returned"
+                    and (
+                        call["input"]["canonical_input"]["epoch"] == current["epoch"]
+                        or call["input"]["canonical_input"]["batch_id"] == archive_batch_id
+                    )
+                    and call["input"]["canonical_input"]["fact_version"] >= current["fact_version"]
+                    for call in boundary.calls
+                )
+                or workflow_failed
+            )
+            settled = not current["m"]["pending"] or workflow_failed
             candidate_done = case.candidate_seed is None or any(
                 call["role"] == "detection_verifier" and call.get("status") == "returned"
                 for call in boundary.calls
@@ -897,7 +976,7 @@ def replay_case(
                 # This freezes only the evaluator's external clock. The public
                 # session stays active, keeps its epoch, and drains real replies.
                 draining = True
-                deadline = monotonic() + phase_timeout
+                deadline = monotonic() + drain_timeout
                 report["replay_protocol"].update(
                     drain_started=True,
                     drain_started_elapsed_seconds=monotonic() - started,
@@ -930,6 +1009,11 @@ def replay_case(
             json={"paused": True, "request_id": "evaluation-stop"},
         ).raise_for_status()
         report["usage"] = client.get("/v1/usage", headers=AUTH).json()
+        report["judgment_workflows"] = [
+            job
+            for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+            if job["role"] == "goodwill_judge"
+        ]
         report["evidence_chain"] = evidence_chain(current, boundary.calls)
         if not report["evidence_chain"]["valid"]:
             report["status"] = "failed"
@@ -941,7 +1025,10 @@ def replay_case(
         if call.get("failure")
     ]
     report["judge_return_order"] = [
-        {"role": call["role"], "batch_id": call["input"]["batch_id"]}
+        {
+            "role": call["role"],
+            "batch_id": call["input"].get("canonical_input", call["input"])["batch_id"],
+        }
         for call in sorted(
             boundary.calls, key=lambda item: item.get("returned_at_monotonic_seconds", float("inf"))
         )
@@ -961,6 +1048,9 @@ def replay_case(
         "planned_dialogue_completed": len(current["dialogue_turns"]) >= len(case.speech),
         "independent_verification_exercised": any(
             call["role"] == "detection_verifier" for call in boundary.calls
+        ),
+        "independent_grounding_exercised": any(
+            call["role"] == "goodwill_grounding" for call in boundary.calls
         ),
     }
     report["usage_summary"] = {

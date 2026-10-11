@@ -7,7 +7,14 @@ from typing import Annotated, Any
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
-from choice.ai.types import CompletionProvider, FailureCode, ModelFailure, ModelResult
+from choice.ai.types import (
+    CompletionProvider,
+    FailureCode,
+    ModelAccounting,
+    ModelFailure,
+    ModelResult,
+    ModelUsage,
+)
 
 GOODWILL_ROLE = "goodwill_judge"
 DETECTION_ROLE = "detection_verifier"
@@ -230,7 +237,15 @@ def evaluation_input(batch: EvaluationBatch) -> dict[str, Any]:
 
 
 def _result[T](raw: ModelResult[dict[str, Any]], payload: T | None) -> ModelResult[T]:
-    return ModelResult(payload, raw.provider, raw.model, raw.usage, raw.failure, raw.accounting)
+    return ModelResult(
+        payload,
+        raw.provider,
+        raw.model,
+        raw.usage,
+        raw.failure,
+        raw.accounting,
+        raw.output_reference_legend,
+    )
 
 
 def _invalid[T](raw: ModelResult[dict[str, Any]], message: str) -> ModelResult[T]:
@@ -241,6 +256,46 @@ def _invalid[T](raw: ModelResult[dict[str, Any]], message: str) -> ModelResult[T
         raw.usage,
         ModelFailure(FailureCode.INVALID_RESPONSE, message),
         raw.accounting,
+        raw.output_reference_legend,
+    )
+
+
+def _workflow_result[T](
+    draft: ModelResult[Any],
+    review: ModelResult[Any],
+    payload: T | None,
+    failure: ModelFailure | None = None,
+) -> ModelResult[T]:
+    """Aggregate a workflow for its caller; this is never a third ledger call."""
+
+    def total(field: str) -> int | None:
+        values = [
+            getattr(call.usage, field) if call.usage.requests else 0 for call in (draft, review)
+        ]
+        return None if any(value is None for value in values) else sum(values)
+
+    reported = [
+        call.accounting.reported_tokens
+        for call in (draft, review)
+        if call.accounting.reported_tokens is not None
+    ]
+    return ModelResult(
+        payload,
+        review.provider,
+        review.model,
+        ModelUsage(
+            total("input_tokens"),
+            total("output_tokens"),
+            total("total_tokens"),
+            draft.usage.requests + review.usage.requests,
+        ),
+        failure,
+        ModelAccounting(
+            draft.accounting.estimated_tokens + review.accounting.estimated_tokens,
+            sum(reported) if reported else None,
+            draft.accounting.unknown_usage_requests + review.accounting.unknown_usage_requests,
+        ),
+        draft.output_reference_legend,
     )
 
 
@@ -268,8 +323,10 @@ class Judge:
                 failure=ModelFailure(FailureCode.PROVIDER_ERROR, "裁判暂不可用；等待评估。"),
             )
 
-    async def evaluate(self, batch: EvaluationBatch) -> ModelResult[GoodwillJudgment]:
-        raw = await self._complete(
+    async def evaluate(
+        self, batch: EvaluationBatch, *, draft_result: ModelResult[dict[str, Any]] | None = None
+    ) -> ModelResult[GoodwillJudgment]:
+        raw = draft_result or await self._complete(
             GOODWILL_ROLE,
             evaluation_input(batch),
             GOODWILL_INSTRUCTIONS,
@@ -291,19 +348,39 @@ class Judge:
             or set(output.covered_npc_ids) != set(batch.scoring_npc_ids)
         ):
             return _invalid(raw, "关系评估引用了不存在的证据或没有覆盖固定名单；等待评估。")
-        return _result(
-            raw,
-            GoodwillJudgment(
-                batch.batch_id,
-                batch.event_id,
-                batch.epoch,
-                batch.fact_version,
-                output.value,
-                output.reason,
-                tuple(output.evidence_ids),
-                tuple(output.covered_npc_ids),
+        judgment = GoodwillJudgment(
+            batch.batch_id,
+            batch.event_id,
+            batch.epoch,
+            batch.fact_version,
+            output.value,
+            output.reason,
+            tuple(output.evidence_ids),
+            tuple(output.covered_npc_ids),
+        )
+        from choice.grounding import FactGroundingReviewer, GroundingDraft
+
+        review = await FactGroundingReviewer(self.provider).review(
+            evaluation_input(batch),
+            GroundingDraft(
+                judgment.reason,
+                judgment.evidence_ids,
+                judgment.covered_npc_ids,
+                raw.output_reference_legend,
             ),
         )
+        if review.failure is not None:
+            return _workflow_result(raw, review, None, review.failure)
+        if review.payload is None or review.payload.verdict != "grounded":
+            return _workflow_result(
+                raw,
+                review,
+                None,
+                ModelFailure(
+                    FailureCode.UNGROUNDED_RESPONSE, "理由没有通过事实核对；保留最近有效 M。"
+                ),
+            )
+        return _workflow_result(raw, review, judgment)
 
     async def verify_detection(
         self, candidate: DetectionCandidate, view: NPCDetectionView

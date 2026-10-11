@@ -310,6 +310,16 @@ class VersionedModels:
                 "evidence_ids": [state["evidence"][0]["id"]],
                 "covered_npc_ids": state["scoring_npc_ids"],
             }
+        elif role == "goodwill_grounding":
+            canonical = state["canonical_input"]
+            model = "grounding-fixed-1"
+            payload = {
+                "verdict": "grounded",
+                "reason": "作者的独立核对响应。",
+                "evidence_ids": [canonical["evidence"][0]["id"]],
+                "covered_npc_ids": canonical["scoring_npc_ids"],
+                "evidence_paths": [],
+            }
         elif role == "administrator":
             payload = {
                 "status": "accepted",

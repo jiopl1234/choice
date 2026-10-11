@@ -77,6 +77,9 @@ class PreparationBoundary:
     def __init__(self) -> None:
         self.generator_gate = asyncio.Event()
         self.judge_gate = asyncio.Event()
+        self.grounding_gate = asyncio.Event()
+        self.grounding_gate.set()
+        self.grounding_verdict = "grounded"
         self.generator_started = asyncio.Event()
         self.judge_started = asyncio.Event()
         self.calls: list[tuple[str, dict[str, Any]]] = []
@@ -91,7 +94,7 @@ class PreparationBoundary:
         self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
     ) -> ModelResult[dict[str, Any]]:
         assert isinstance(state, Mapping)
-        if role not in {"event_generator", "goodwill_judge"}:
+        if role not in {"event_generator", "goodwill_judge", "goodwill_grounding"}:
             return ModelResult(
                 None,
                 "explicit-preparation-fixture",
@@ -108,7 +111,7 @@ class PreparationBoundary:
                     raise
                 await self.generator_gate.wait()
             payload = self.payload
-        else:
+        elif role == "goodwill_judge":
             self.judge_started.set()
             await self.judge_gate.wait()
             payload = {
@@ -117,12 +120,26 @@ class PreparationBoundary:
                 "evidence_ids": [state["members"][0]["memories"][0]["id"]],
                 "covered_npc_ids": state["scoring_npc_ids"],
             }
+        else:
+            await self.grounding_gate.wait()
+            canonical = state["canonical_input"]
+            payload = {
+                "verdict": self.grounding_verdict,
+                "reason": "独立作者核对回复。",
+                "evidence_ids": [canonical["members"][0]["memories"][0]["id"]],
+                "covered_npc_ids": canonical["scoring_npc_ids"],
+                "evidence_paths": [],
+            }
         adapter = ScriptedLLMProvider([payload])
         result = await adapter.complete(role, state, instructions, schema)
         return ModelResult(
             result.payload,
             "explicit-preparation-fixture",
-            "generator-fixture" if role == "event_generator" else "judge-fixture",
+            "generator-fixture"
+            if role == "event_generator"
+            else "judge-fixture"
+            if role == "goodwill_judge"
+            else "grounding-fixture",
             self.usage,
             result.failure,
             self.accounting,
@@ -202,7 +219,11 @@ async def test_player_prepares_one_candidate_and_concurrent_requests_share_the_j
         ready = await wait_for_status(client, "prepare-one", "ready")
         alias_ready = await wait_for_status(client, "prepare-alias", "ready")
         assert ready["event_id"] == alias_ready["event_id"]
-        assert [role for role, _ in boundary.calls] == ["event_generator", "goodwill_judge"]
+        assert [role for role, _ in boundary.calls] == [
+            "event_generator",
+            "goodwill_judge",
+            "goodwill_grounding",
+        ]
         assert len((await client.get("/v1/events")).json()["events"]) == 1
         snapshot = (await client.get(f"/v1/events/{ready['event_id']}/snapshot?view=full")).json()
         assert snapshot["title"] == "庭院里的新茶歇"
@@ -218,10 +239,40 @@ async def test_player_prepares_one_candidate_and_concurrent_requests_share_the_j
         assert bound.json()["event_id"] == ready["event_id"]
         usage = (await client.get("/v1/usage")).json()["calls"]
         preparation_usage = [
-            call for call in usage if call["role"] in {"event_generator", "goodwill_judge"}
+            call
+            for call in usage
+            if call["role"] in {"event_generator", "goodwill_judge", "goodwill_grounding"}
         ]
-        assert len(preparation_usage) == 2
+        assert len(preparation_usage) == 3
         assert all(call["total_tokens"] == 200 for call in preparation_usage)
+
+
+@pytest.mark.parametrize("verdict", ["unsupported", "uncertain"])
+async def test_initial_reason_rejection_never_admits_candidate_and_keeps_three_calls(
+    tmp_path: Path, verdict: str
+) -> None:
+    boundary = PreparationBoundary()
+    boundary.generator_gate.set()
+    boundary.judge_gate.set()
+    boundary.grounding_verdict = verdict
+    async with runtime_client(tmp_path / "world.sqlite3", boundary) as client:
+        response = await client.post(
+            "/v1/events", json={"template_id": CANDIDATE, "request_id": "prepare-ungrounded"}
+        )
+        assert response.status_code == 202
+        failed = await wait_for_status(client, "prepare-ungrounded", "failed")
+        assert failed["event_id"] is None and "理由没有通过事实核对" in failed["message"]
+        assert (await client.get("/v1/events")).json()["events"] == []
+        assert [role for role, _ in boundary.calls] == [
+            "event_generator",
+            "goodwill_judge",
+            "goodwill_grounding",
+        ]
+        calls = (await client.get("/v1/usage")).json()["calls"]
+        assert len(calls) == 3 and sum(c["requests"] for c in calls) == 3
+        assert all(c["adopted"] is False for c in calls)
+        assert calls[-1]["prompt_version"].startswith("goodwill_grounding-")
+        assert "judge_audit" not in str(calls)
 
 
 async def test_saved_generated_event_keeps_initial_evidence_private_and_reopens_without_sampling(
@@ -249,6 +300,7 @@ async def test_saved_generated_event_keeps_initial_evidence_private_and_reopens_
         assert metadata["generator_prompt_version"] == "event-generator-v2"
         assert metadata["generator_call"]["model"] == "generator-fixture"
         assert metadata["judge_call"]["model"] == "judge-fixture"
+        assert metadata["grounding_call"]["model"] == "grounding-fixture"
         assert metadata["initial_evaluation"]["value"] == 56.0
         assert metadata["initial_evaluation"]["reason"] == boundary.reason
         assert metadata["initial_evaluation"]["evidence_version"] == "initial-evidence-v1"
@@ -322,6 +374,7 @@ async def test_invalid_preparation_can_be_reprepared_before_any_challenge_exists
             "event_generator",
             "event_generator",
             "goodwill_judge",
+            "goodwill_grounding",
         ]
 
 
@@ -367,9 +420,13 @@ async def test_initial_judgment_at_either_entry_boundary_does_not_create_an_even
         assert failed["event_id"] is None
         assert "入场有效区间" in failed["message"]
         assert (await client.get("/v1/events")).json()["events"] == []
-        assert [role for role, _ in boundary.calls] == ["event_generator", "goodwill_judge"]
+        assert [role for role, _ in boundary.calls] == [
+            "event_generator",
+            "goodwill_judge",
+            "goodwill_grounding",
+        ]
         calls = (await client.get("/v1/usage")).json()["calls"]
-        assert len(calls) == 2
+        assert len(calls) == 3
         assert all(call["total_tokens"] == 200 for call in calls)
 
 
@@ -446,8 +503,10 @@ async def test_cancelling_preparation_keeps_late_usage_and_stops_the_initial_jud
         assert len((await client.get("/v1/events")).json()["events"]) == 1
         calls = (await client.get("/v1/usage")).json()["calls"]
         preparation_calls = [
-            call for call in calls if call["role"] in {"event_generator", "goodwill_judge"}
+            call
+            for call in calls
+            if call["role"] in {"event_generator", "goodwill_judge", "goodwill_grounding"}
         ]
-        assert len(preparation_calls) == 3
+        assert len(preparation_calls) == 4
         late = next(call for call in preparation_calls if call["discarded"] == "cancelled")
         assert late["total_tokens"] is None and late["estimated_tokens"] == 23
