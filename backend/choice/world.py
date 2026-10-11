@@ -3,7 +3,7 @@
 import hashlib
 from uuid import uuid4
 
-from choice.cognition import INTERACTION_RADIUS, OBSERVATION_RADIUS, distance
+from choice.cognition import INTERACTION_RADIUS, OBSERVATION_RADIUS, approach_destination, distance
 from choice.models import (
     Conversation,
     DetectionClaim,
@@ -207,6 +207,50 @@ def execute_choice(event: EventState, npc_id: str, option: str) -> EventState:
             npc,
             activity="自主等候",
             intent=Intent(kind="wait", status="waiting", started_at_ms=event.simulation_time_ms),
+        )
+    elif kind == "approach":
+        other = next((item for item in event.npcs if item.id == target and item.id != npc.id), None)
+        destination = approach_destination(event, npc, other) if other is not None else None
+        if other is None or destination is None:
+            raise ValueError("靠近对象已不在可见范围内或没有合法可达位置。")
+        x, y, route_target = destination
+        npc = replace_npc(
+            npc,
+            activity=f"前往刚刚看到的{other.name}附近",
+            intent=Intent(
+                kind="move",
+                target_id=other.id,
+                started_at_ms=event.simulation_time_ms,
+                origin_x=npc.x,
+                origin_y=npc.y,
+                duration_ms=max(1, round(distance(npc.x, npc.y, x, y) / 100.0 * 1000)),
+                destination_x=x,
+                destination_y=y,
+            ),
+        )
+        event = replace_event(
+            event, props=props, npcs=[npc if item.id == npc_id else item for item in event.npcs]
+        )
+        if event.traffic is not None and route_target is not None:
+            event = replace_event(
+                event,
+                traffic=TrafficSystem(event.traffic.definition).request(
+                    event.traffic,
+                    actor_id=npc.id,
+                    actor_kind="npc",
+                    source_id=npc.id,
+                    destination_id=route_target,
+                    ready_at_ms=event.simulation_time_ms,
+                ),
+            )
+        return observed_fact(
+            event,
+            kind="activity",
+            text=f"{npc.name}{npc.activity}。",
+            source=npc.id,
+            actor_ids=[npc.id],
+            x=npc.x,
+            y=npc.y,
         )
     elif kind in {"move", "use", "drink"}:
         prop = next((prop for prop in props if prop.id == target), None)
@@ -570,16 +614,22 @@ def advance_world(event: EventState, elapsed_ms: int) -> EventState:
         if intent is None or intent.kind != "move" or intent.status != "active":
             continue
         target = next((prop for prop in event.props if prop.id == intent.target_id), None)
-        if target is None:
+        if intent.destination_x is not None and intent.destination_y is not None:
+            target_x, target_y = intent.destination_x, intent.destination_y
+            arrival = "已到达先前看到的位置"
+        elif target is not None:
+            target_x, target_y = target.x, target.y
+            arrival = f"已到达{target.name}"
+        else:
             continue
         elapsed = min(intent.duration_ms, intent.elapsed_ms + elapsed_ms)
         fraction = elapsed / intent.duration_ms
         complete = elapsed >= intent.duration_ms
         npcs[index] = replace_npc(
             npc,
-            x=intent.origin_x + (target.x - intent.origin_x) * fraction,
-            y=intent.origin_y + (target.y - intent.origin_y) * fraction,
-            activity=f"已到达{target.name}" if complete else npc.activity,
+            x=target_x if complete else intent.origin_x + (target_x - intent.origin_x) * fraction,
+            y=target_y if complete else intent.origin_y + (target_y - intent.origin_y) * fraction,
+            activity=arrival if complete else npc.activity,
             intent=intent.model_copy(
                 update={"elapsed_ms": elapsed, "status": "completed" if complete else "active"}
             ),

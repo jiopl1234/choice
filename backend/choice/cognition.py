@@ -8,6 +8,7 @@ from choice.life import LifeSystem
 from choice.models import EventState, NPCState, ProposalStamp, WorldFact
 from choice.social import SocialSystem
 from choice.social_types import SocialPolicy
+from choice.traffic import TrafficSystem
 
 OBSERVATION_RADIUS = 250.0
 INTERACTION_RADIUS = 70.0
@@ -28,6 +29,37 @@ def distance(x: float, y: float, other_x: float, other_y: float) -> float:
 def facts_for_npc(event: EventState, npc: NPCState) -> list[WorldFact]:
     known = set(npc.known_fact_ids)
     return [fact for fact in event.facts if fact.id in known and npc.id in fact.witnesses]
+
+
+def approach_destination(
+    event: EventState, npc: NPCState, other: NPCState
+) -> tuple[float, float, str | None] | None:
+    separation = distance(npc.x, npc.y, other.x, other.y)
+    if not INTERACTION_RADIUS < separation <= OBSERVATION_RADIUS:
+        return None
+    if event.traffic is None:
+        return other.x, other.y, None
+    definition = event.traffic.definition
+    points = {point.id: point for point in definition.waypoints}
+    candidates = sorted(
+        (
+            distance(other.x, other.y, points[node_id].x, points[node_id].y),
+            identity,
+            node_id,
+        )
+        for identity, node_id in definition.bindings.items()
+    )
+    system = TrafficSystem(definition)
+    for separation, identity, node_id in candidates:
+        if separation > INTERACTION_RADIUS:
+            break
+        try:
+            system.preflight(npc.id, identity)
+        except ValueError:
+            continue
+        point = points[node_id]
+        return point.x, point.y, identity
+    return None
 
 
 def decision_request(event: EventState, npc: NPCState) -> DecisionRequest:
@@ -81,7 +113,31 @@ def decision_request(event: EventState, npc: NPCState) -> DecisionRequest:
                 }
             )
     for other in event.npcs:
-        if other.id == npc.id or distance(npc.x, npc.y, other.x, other.y) > INTERACTION_RADIUS:
+        if other.id == npc.id or distance(npc.x, npc.y, other.x, other.y) > OBSERVATION_RADIUS:
+            continue
+        observations.append(
+            {
+                "id": other.id,
+                "kind": "person",
+                "name": other.name,
+                "text": f"{other.name}在附近，正在{other.activity}。",
+                "source": other.id,
+                "simulation_time_ms": event.simulation_time_ms,
+                "x": other.x,
+                "y": other.y,
+                "activity": other.activity,
+            }
+        )
+        if approach_destination(event, npc, other) is not None:
+            actions.append(
+                {
+                    "id": f"approach:{other.id}",
+                    "label": f"走到目前看见的{other.name}附近；是否交谈另行决定",
+                    "kind": "move",
+                    "target_id": other.id,
+                }
+            )
+        if distance(npc.x, npc.y, other.x, other.y) > INTERACTION_RADIUS:
             continue
         if not any(
             conversation.open
@@ -151,6 +207,10 @@ def decision_request(event: EventState, npc: NPCState) -> DecisionRequest:
                 "relations",
                 "suspicion",
                 "memories",
+                "x",
+                "y",
+                "activity",
+                "intent",
             }
         ),
         "observations": observations,

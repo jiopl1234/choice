@@ -50,6 +50,14 @@ class Intent(ValueModel):
     duration_ms: int = Field(default=0, ge=0)
     elapsed_ms: int = Field(default=0, ge=0)
     purpose: Literal["facility_use", "social_stay", "rest", "watering"] | None = None
+    destination_x: Coordinate | None = Field(default=None, exclude_if=lambda value: value is None)
+    destination_y: Coordinate | None = Field(default=None, exclude_if=lambda value: value is None)
+
+    @model_validator(mode="after")
+    def complete_destination(self) -> "Intent":
+        if (self.destination_x is None) != (self.destination_y is None):
+            raise ValueError("移动目的位置必须同时提供两个坐标。")
+        return self
 
 
 class LimitedNPC(ValueModel):
