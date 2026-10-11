@@ -139,13 +139,13 @@ def advance_until(
     event_id: str,
     predicate: Callable[[dict[str, Any]], bool],
 ) -> dict[str, Any]:
-    """Keep the public clock moving while independent calls settle and retry cadence."""
+    """Advance for retry cadence, then return public progress after its scoring barrier."""
     for _ in range(12):
         current: dict[str, Any] = client.get(
             f"/v1/events/{event_id}/snapshot?view=full", headers=AUTH
         ).json()
         if predicate(current):
-            return current
+            return snapshot_until(client, event_id, predicate)
         clock.advance(1)
         sleep(0.03)
     return snapshot_until(client, event_id, predicate)
@@ -1050,6 +1050,7 @@ def test_resource_capacity_does_not_turn_a_promise_into_fake_attendance(tmp_path
         promised = advance_until(
             client, clock, event_id, lambda value: len(value["social"]["commitments"]) == 2
         )
+        assert not promised["m"]["pending"]
         start = promised["social"]["invitations"][0]["starts_at_ms"]
         clock.advance(max(0.0, (start - promised["simulation_time_ms"]) / 1000) + 0.5)
         blocked = snapshot_until(
