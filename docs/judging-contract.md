@@ -28,6 +28,63 @@ M 的模型角色是 `goodwill_judge`。输入含固定计分成员、目标、�
 固定名单覆盖；未知属性拒绝。理由可含私有心理。有限视图由核心生成安全的公共
 事实摘要或通用已评估说明，不能信任模型自行标记某句话为公开。
 
+## 可逆供应商表示
+
+2026-10-11，真实 `LLMProvider` 仅对带完整冻结批次形状的 `goodwill_judge` 请求使用
+`choice.judge_wire` 的 `goodwill-wire-v1`。`Judge`、模型 fixture、存档和事件生成入口
+继续使用原 canonical 输入；NPC 决策、记忆更新和识破核验不使用该编码，也不会
+收到裁判的全体私有上下文。
+
+发送表示使用紧凑 JSON 和双向短 ID。每个短 ID 含整个 canonical JSON 的 SHA-256
+前 128 bit 的 URL-safe 前缀，以及人物、证据或来源的类别与序号；同一输入得到同一
+映射，不同冻结批次不复用顺序别名。该摘要提供抗碰撞的批次绑定，不是身份认证或
+数学上的绝对唯一保证。本地映射只存在于该请求对象，重试复用它，并发请求各自持有
+独立映射，不把原长 ID 映射发送给模型。
+
+编码保留所有人物、事实、心理证据和记忆记录，以及类型、文字、所有者、来源链、
+公开标记、世界时间、关系、需要、目标与列表顺序。同文记录仍有各自 ID 和归属。
+仅当成员记忆文字准确以 `来源 {source_ids[0]}；` 开头时，才把该程序生成前缀中的
+来源 ID 替换为同一短 ID；其余叙述文字逐字保留。没有文本池、语义摘要、证据检索
+或历史截断。
+
+响应先通过原严格 JSON schema，再将 `evidence_ids` 和 `covered_npc_ids` 恢复为原
+ID，并再次验证 schema，随后进入已有裁判检查。仅作为来源出现的 ID 不能充当
+证据引用；未知、其他批次的短 ID 和原长 ID 不作为降级输入接收。重复引用、缺人、
+非有限分数及其他无效输出仍被拒绝。解释文字不进行 ID 字符串替换，供应商指令要求
+使用人物姓名，避免把技术 ID 写进解释。程序仍独立处理晚到结果和同批识破优先级。
+
+编码前验证完整 canonical JSON 的合法性、嵌套和凭证，整个 canonical 请求仍受
+2,000,000 字节绝对上限约束。编码后的完整供应商 body（含指令与响应 schema）再
+执行配置的 `max_context_bytes` 和凭证检查；超限不发送 HTTP、不删材料、不补分。
+并发、排队、窗口配额、输出上限、有限重试与截止规则保持。预约仍按实际构造的
+body 字节加输出预算估算；它不是 tokenizer token 或费用，实际 usage 独立记录，
+未知 usage 仍标记未知。
+
+本地审计可调用 `encode_goodwill(canonical).audit_manifest()` 获得 codec 版本、完整
+批次身份、canonical/wire JSON 的 SHA-256、逆映射及被替换前缀的位置；
+`restore_state()` 可精确重建 canonical JSON 值。哈希覆盖该版本紧凑 JSON 的 UTF-8
+字节，不是整个 HTTP body。审计调用方须保留当时的冻结 canonical 输入、manifest
+及原有模型/提示/schema 版本；manifest 含私有 ID，不能进入公共视图或其他 NPC
+上下文。本次没有新增常规存档字段或持久化每次裁判请求的日志，当前世界快照不足以
+重建早先冻结批次的心理状态；没有保留输入的旧运行不能据此补称具有 wire 审计记录。
+
+`wire_prompt()` 是供应商、初始候选评价元数据和当前角色版本 manifest 共用的提示
+合成入口，codec 版本进入实际说明和现有提示 digest。旧事件继续受已有版本选择
+规则保护，不静默使用新版本重评原分数或改写档案。新评价报告版本为
+`chinese-public-replay-4`：`input`、`instructions` 与原 `prompt_hash` 明确标记为
+canonical provider 入站参数；`wire` 保存可重建的 manifest、实际提示全文及其
+`prompt_hash`，并区分表示准备、未发送和 transport 尝试。fixture/live_mock 经过
+真实 LLM adapter 时同样如实记录；任意旧形状 goodwill state 不凭角色标记 wire。
+已有 v3 报告保持原样，不回填新字段。
+
+同一个完整 20 人、179,969ms 的已有最终快照（64 facts、20 psychology、136 memories）
+经 HTTPX MockTransport 测得：当前提示的 canonical body 为 128,317 字节，带批次
+前缀的 wire body 为 96,561 字节，缩小 24.75%；4096 输出预算对应预约 100,657。
+所有记录精确还原，原只读 SQLite 哈希不变。该结果是表示大小验证，不是真实模型
+质量、费用或一小时容量验收；没有 60/120/180 秒历史快照，不能据此宣称实测增长率。
+证据位于 ignored `artifacts/runtime/context-audit/implemented-wire-measurement.json`。
+独立内容持续增加时输入仍会增长，不能把 `context_limit` 导致的待评估视作生活正常。
+
 ## 已有识破结论的核验
 
 `DetectionCandidate` 必须由 NPC 已提交的明确结论产生，包含 `candidate_id`、

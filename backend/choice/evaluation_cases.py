@@ -20,10 +20,11 @@ from pydantic import Field, model_validator
 from choice.ai import AIConfig, AIProviders, JevDecisionProvider, LLMProvider, ProviderConfig
 from choice.ai.types import ModelCallCancelled, ModelResult, State
 from choice.app import create_app
+from choice.judge_wire import encode_goodwill, is_evaluation_state, wire_prompt
 from choice.templates import load_templates
 from choice.values import ValueModel
 
-EVALUATION_VERSION = "chinese-public-replay-3"
+EVALUATION_VERSION = "chinese-public-replay-4"
 SCRIPT_VERSION = "authored-experience-transport-2"
 TOKEN = "evaluation-local-fixture-credential"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
@@ -507,7 +508,9 @@ class ReplayBoundary:
         record: dict[str, Any] = {
             "role": role,
             "input": state,
+            "input_representation": "canonical_provider_argument",
             "instructions": instructions,
+            "instructions_representation": "canonical_provider_argument",
             "prompt_hash": fingerprint(instructions),
             "schema": schema,
             "schema_hash": fingerprint(schema),
@@ -516,17 +519,41 @@ class ReplayBoundary:
             if self.live is not None and role in JUDGE_ROLES
             else "scripted_fixture",
         }
+        provider = self.live if self.live is not None and role in JUDGE_ROLES else self.scripted
+        if (
+            isinstance(provider, LLMProvider)
+            and role.split(":", 1)[0] == "goodwill_judge"
+            and is_evaluation_state(state)
+            and isinstance(state, Mapping)
+        ):
+            wire = encode_goodwill(state)
+            record["wire"] = {
+                **wire.audit_manifest(),
+                "instructions": wire_prompt(instructions),
+                "prompt_hash": fingerprint(wire_prompt(instructions)),
+                "input_reconstruction": "encode_goodwill(input).wire_json",
+                "status": "prepared_representation_not_transport_confirmation",
+            }
         with self.lock:
             self.calls.append(record)
         started = monotonic()
-        provider = self.live if self.live is not None and role in JUDGE_ROLES else self.scripted
         try:
             result = await provider.complete(role, state, instructions, schema)
         except ModelCallCancelled as error:
+            if "wire" in record:
+                record["wire"].update(
+                    status="transport_attempted" if error.result.usage.requests else "not_sent",
+                    request_attempts=error.result.usage.requests,
+                )
             record.update(
                 asdict(error.result), status="cancelled", elapsed_seconds=monotonic() - started
             )
             raise
+        if "wire" in record:
+            record["wire"].update(
+                status="transport_attempted" if result.usage.requests else "not_sent",
+                request_attempts=result.usage.requests,
+            )
         record.update(
             asdict(result),
             output=result.payload,

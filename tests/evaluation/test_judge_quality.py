@@ -13,6 +13,7 @@ import httpx
 import pytest
 from choice import evaluation_cases
 from choice.evaluation_cases import load_cases, run_evaluation
+from choice.judge_wire import CODEC_VERSION, encode_goodwill, wire_prompt
 
 CORPUS = Path(__file__).resolve().parents[2] / "fixtures/evaluation/chinese_daily_cases.json"
 
@@ -35,6 +36,12 @@ def test_chinese_case_replays_public_dialogue_reflection_and_production_judge(
     assert judged["schema"]["additionalProperties"] is False
     assert judged["usage"]["total_tokens"] is not None
     assert judged["cost_status"] == "unknown"
+    assert report["evaluation_version"] == "chinese-public-replay-4"
+    assert judged["input_representation"] == "canonical_provider_argument"
+    assert judged["wire"]["codec_version"] == CODEC_VERSION
+    assert judged["wire"]["prompt_hash"] == evaluation_cases.fingerprint(
+        wire_prompt(judged["instructions"])
+    )
     assert (tmp_path / "report.json").is_file()
 
 
@@ -138,9 +145,11 @@ def test_repeat_and_cast_order_preserve_same_batch_priority_and_report_variation
 
 def test_live_route_calls_only_judge_roles_through_injected_external_http(tmp_path: Path) -> None:
     observed_roles: list[str] = []
+    observed_bodies: list[dict[str, object]] = []
 
     def reply(request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
+        observed_bodies.append(body)
         role = json.loads(body["messages"][0]["content"])["role"]
         observed_roles.append(role)
         state = json.loads(body["messages"][1]["content"])
@@ -188,6 +197,27 @@ def test_live_route_calls_only_judge_roles_through_injected_external_http(tmp_pa
     run = report["runs"][0]
     assert run["snapshots"][-1]["snapshot"]["m"]["value"] == 76.0
     assert run["quality_preconditions"]["real_model_quality_executed"] is False
+    calls = [call for call in run["calls"] if call["role"] == "goodwill_judge"]
+    assert len(calls) == len(observed_bodies)
+    for call, body in zip(calls, observed_bodies, strict=True):
+        assert call["input_representation"] == "canonical_provider_argument"
+        assert call["instructions_representation"] == "canonical_provider_argument"
+        codec = encode_goodwill(call["input"])
+        assert call["wire"]["codec_version"] == CODEC_VERSION
+        assert call["wire"]["canonical_sha256"] == codec.audit_manifest()["canonical_sha256"]
+        assert call["wire"]["wire_sha256"] == codec.audit_manifest()["wire_sha256"]
+        assert call["wire"]["alias_to_id"] == dict(codec.alias_to_id)
+        assert call["wire"]["status"] == "transport_attempted"
+        assert call["wire"]["request_attempts"] == call["usage"]["requests"]
+        messages = body["messages"]
+        assert isinstance(messages, list)
+        sent_instructions = json.loads(messages[0]["content"])["instructions"]
+        sent_input = json.loads(messages[1]["content"])
+        assert call["wire"]["instructions"] == sent_instructions
+        assert call["wire"]["prompt_hash"] == evaluation_cases.fingerprint(sent_instructions)
+        assert call["prompt_hash"] != call["wire"]["prompt_hash"]
+        assert codec.restore_state(sent_input) == call["input"]
+        assert call["output"]["covered_npc_ids"] == call["input"]["scoring_npc_ids"]
     assert "offline-test-key" not in json.dumps(report)
 
 

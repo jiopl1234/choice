@@ -7,6 +7,14 @@ from typing import Any
 import httpx
 from jsonschema import SchemaError, ValidationError
 
+from choice.judge_wire import (
+    CANONICAL_MAX_BYTES,
+    JudgeWire,
+    encode_goodwill,
+    is_evaluation_state,
+    wire_prompt,
+)
+
 from ._calls import Calls, Sleep, failed, http_failure
 from ._validation import (
     ContextLimitError,
@@ -52,6 +60,9 @@ class LLMProvider:
         try:
             if not role.strip() or not instructions.strip():
                 raise ValueError("A role and instructions are required.")
+            use_judge_wire = role.split(":", 1)[0] == "goodwill_judge" and is_evaluation_state(
+                state
+            )
             request = snapshot_json(
                 {
                     "role": role,
@@ -60,10 +71,17 @@ class LLMProvider:
                     "schema": dict(schema),
                 },
                 secret=self.config.api_key,
-                max_bytes=self.config.max_context_bytes,
+                # Validate the complete canonical JSON and credentials before any
+                # rewriting. Only goodwill wire batches have a separate bounded
+                # canonical ceiling; the final wire body keeps the configured cap.
+                max_bytes=CANONICAL_MAX_BYTES if use_judge_wire else self.config.max_context_bytes,
             )
             schema = request["schema"]
             check_schema(schema)
+            wire: JudgeWire | None = encode_goodwill(request["state"]) if use_judge_wire else None
+            if wire is not None:
+                request["state"] = wire.wire_json
+                request["instructions"] = wire_prompt(request["instructions"])
         except ContextLimitError:
             return failed(
                 "llm",
@@ -118,7 +136,7 @@ class LLMProvider:
             },
         }
         try:
-            snapshot_json(body, max_bytes=self.config.max_context_bytes)
+            snapshot_json(body, secret=self.config.api_key, max_bytes=self.config.max_context_bytes)
         except ContextLimitError:
             return failed(
                 "llm",
@@ -127,8 +145,14 @@ class LLMProvider:
                     FailureCode.CONTEXT_LIMIT, "The complete model context exceeds its limit."
                 ),
             )
+        except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
+            return failed(
+                "llm",
+                self.config.model,
+                ModelFailure(FailureCode.INVALID_REQUEST, "Invalid complete model context."),
+            )
         return await self._calls.run(
-            lambda: self._complete_once(body, schema),
+            lambda: self._complete_once(body, schema, wire),
             provider="llm",
             model=self.config.model,
             role=role,
@@ -137,7 +161,7 @@ class LLMProvider:
         )
 
     async def _complete_once(
-        self, body: dict[str, Any], schema: Mapping[str, Any]
+        self, body: dict[str, Any], schema: Mapping[str, Any], wire: JudgeWire | None = None
     ) -> ModelResult[dict[str, Any]]:
         assert self._client is not None
         try:
@@ -211,6 +235,9 @@ class LLMProvider:
                 raise ValueError("Expected an object.")
             payload = snapshot_json(payload, secret=self.config.api_key, max_bytes=2_000_000)
             validate_output(schema, payload)
+            if wire is not None:
+                payload = wire.restore_response(payload)
+                validate_output(schema, payload)
         except (ValueError, TypeError, KeyError, IndexError, ValidationError, RecursionError):
             return failed(
                 "llm",

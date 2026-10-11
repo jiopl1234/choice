@@ -111,14 +111,19 @@ print(json.dumps({"installed_package": str(Path(choice.__file__).parent.resolve(
 
 
 @pytest.mark.parametrize(
-    ("source_file", "original_instruction"),
+    ("source_file", "original_instruction", "role"),
     [
-        ("admin.py", "你是本事件的管理员，只提议已实现的有来源配送，不执行世界效果。"),
-        ("social_admin.py", "社会能力只创造机会，不代表人物选择。"),
+        (
+            "admin.py",
+            "你是本事件的管理员，只提议已实现的有来源配送，不执行世界效果。",
+            "administrator",
+        ),
+        ("social_admin.py", "社会能力只创造机会，不代表人物选择。", "administrator"),
+        ("judge_wire.py", "goodwill-wire-v1", "goodwill_judge"),
     ],
 )
-def test_changed_installed_administrator_prompt_requires_explicit_future_policy(
-    tmp_path: Path, source_file: str, original_instruction: str
+def test_changed_installed_role_prompt_requires_explicit_future_policy(
+    tmp_path: Path, source_file: str, original_instruction: str, role: str
 ) -> None:
     backend = tmp_path / "installed-backend"
     shutil.copytree(
@@ -161,7 +166,7 @@ def test_changed_installed_administrator_prompt_requires_explicit_future_policy(
     assert reopened["replay"]["archive_versioning"]["policy_revision"] == 2
     old, current = accepted["history_provenance"]["policies"]
     assert old == original["history_provenance"]["policies"][0]
-    assert current["prompt_versions"]["administrator"] != old["prompt_versions"]["administrator"]
+    assert current["prompt_versions"][role] != old["prompt_versions"][role]
     assert current["implementation_digest"] != old["implementation_digest"]
     assert (
         accepted["history_provenance"]["historical_prompt_versions"]

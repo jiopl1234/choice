@@ -194,7 +194,7 @@ def _evidence_state(evidence: Evidence) -> dict[str, Any]:
 
 
 def evaluation_input(batch: EvaluationBatch) -> dict[str, Any]:
-    """The exact frozen input both sent to the judge and retained for review."""
+    """The frozen canonical input; real LLM transport may encode its IDs reversibly."""
     return {
         "batch_id": batch.batch_id,
         "event_id": batch.event_id,
