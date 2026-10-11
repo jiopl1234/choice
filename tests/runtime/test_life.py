@@ -27,6 +27,8 @@ from test_social import (
     social_scene,
 )
 
+from tests.support.grounding_fixture import grounded_payload
+
 TOKEN = "life-fixture-local-credential"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
 
@@ -263,6 +265,8 @@ class LifeModels:
                 "evidence_ids": [state["evidence"][0]["id"]],
                 "covered_npc_ids": state["scoring_npc_ids"],
             }
+        elif role == "goodwill_grounding":
+            payload = grounded_payload(state)
         else:
             return httpx.Response(
                 503,

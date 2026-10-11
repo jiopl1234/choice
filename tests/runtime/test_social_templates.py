@@ -72,7 +72,7 @@ def test_shipped_social_templates_reuse_observed_votes_and_owner_authorization(
 
         def progress_until(predicate: Callable[[dict[str, Any]], bool]) -> dict[str, Any]:
             for _ in range(80):
-                state = client.get(f"/v1/events/{event_id}/snapshot?view=full", headers=AUTH).json()
+                state = snapshot_until(client, event_id, lambda value: not value["m"]["pending"])
                 if predicate(state):
                     return dict(state)
                 clock.advance(0.5)

@@ -19,6 +19,8 @@ from choice.app import create_app
 from fastapi.testclient import TestClient
 from test_npc_actions import AUTH, TOKEN, Clock, await_snapshot, tiny_template
 
+from tests.support.grounding_fixture import grounded_payload
+
 
 class BackgroundModels:
     def __init__(
@@ -51,6 +53,14 @@ class BackgroundModels:
         schema: Mapping[str, Any],
     ) -> ModelResult[dict[str, Any]]:
         assert isinstance(state, Mapping)
+        if role == "goodwill_grounding":
+            return ModelResult(
+                grounded_payload(state),
+                "fixture",
+                "background-grounding",
+                ModelUsage(total_tokens=11, requests=1),
+                accounting=ModelAccounting(15, 11, 0),
+            )
         if role == "npc_reflection" and self.reflect:
             source = next(
                 item["id"] for item in reversed(state["observations"]) if item["kind"] != "facility"
@@ -443,7 +453,11 @@ def test_twenty_foreground_neighbors_and_three_background_events_stay_independen
             json={"request_id": "success-tea", "text": "请从社区仓库给公共座位送一杯茶。"},
         )
         assert queued.status_code == 202
-        await_snapshot(client, events[0]["event_id"], lambda state: bool(state["deliveries"]))
+        await_snapshot(
+            client,
+            events[0]["event_id"],
+            lambda state: bool(state["deliveries"]) and not state["m"]["pending"],
+        )
         clock.advance(2.0)
         delivered = await_snapshot(
             client,

@@ -23,6 +23,8 @@ from choice.app import create_app
 from fastapi.testclient import TestClient
 from test_npc_actions import AUTH, TOKEN, Clock, await_snapshot, tiny_template
 
+from tests.support.grounding_fixture import grounded_payload
+
 
 class OneSlowDecision:
     def __init__(self) -> None:
@@ -304,6 +306,8 @@ class ShippingModels:
                 "evidence_ids": [state["evidence"][0]["id"]],
                 "covered_npc_ids": list(state["scoring_npc_ids"]),
             }
+        elif role == "goodwill_grounding":
+            output = grounded_payload(state)
         else:
             return ModelResult(
                 None,

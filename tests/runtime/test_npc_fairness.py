@@ -56,8 +56,10 @@ class SlowDecisions(BackgroundModels):
                 return ModelResult(
                     None,
                     "fixture",
-                    "initial-context-limit",
-                    failure=ModelFailure(FailureCode.CONTEXT_LIMIT, "本次初评材料超过上下文限制。"),
+                    "initial-timeout",
+                    # This case tests one transient first-round failure. A context
+                    # limit requires changed evidence/policy, not another draw.
+                    failure=ModelFailure(FailureCode.TIMEOUT, "本次初评临时超时。", True),
                 )
         return await super().complete(role, state, instructions, schema)
 
