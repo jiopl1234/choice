@@ -1,0 +1,1696 @@
+{
+  "summary_version": 1,
+  "agent_review": true,
+  "recorded_at_utc": "2026-10-11T12:25:49.238993+00:00",
+  "status": "frozen_live_capacity_observation_not_semantic_acceptance",
+  "sources": [
+    {
+      "source": "artifacts/runtime/capacity-live-hour-20261011T112438Z.json",
+      "sha256": "f8d1d8566b8df9975689d08a31342064c868e428125b8fc2cdfd7e34fa202eac",
+      "bytes": 35982919
+    },
+    {
+      "source": "artifacts/runtime/capacity-live-hour-20261011T112438Z.md",
+      "sha256": "21fb0e538af42554a0ab72cc347055a911b631ebca472e45592b5292c4e9dd3b",
+      "bytes": 3757
+    },
+    {
+      "source": "artifacts/runtime/capacity-live-hour-20261011T112438Z.launch.json",
+      "sha256": "3e424f7c4e00236a3a3e081c7f59e708ea602181d069121e4a4fe2e6411017bc",
+      "bytes": 9106
+    },
+    {
+      "source": "artifacts/runtime/capacity-live-hour-20261011T112438Z-d4fa03835cab440a9c0e5a1495a688d6.sqlite3",
+      "sha256": "0704fc4a27784de5a5e96c6e259280613861798a2ae7be31b13aaac02a77b7b7",
+      "bytes": 12025856
+    }
+  ],
+  "analysis_helper": {
+    "source": "artifacts/runtime/analyze_capacity_hour.py",
+    "sha256": "aa560fa263254f6081b95dd00b5f9e87858d5d0b80367c823354905c3aa85be7",
+    "bytes": 29767
+  },
+  "run": {
+    "report_version": 1,
+    "created_at_utc": "2026-10-11T11:24:40.023247+00:00",
+    "mode": "live",
+    "status": "completed",
+    "code": {
+      "commit": "bbed25478c68a7eea77554206ba1e9cc66b48ed0",
+      "dirty": true
+    },
+    "catalog_sha256": "01859c0b3b09f6b1a7b84268deabcc631456b19666f53c641fb8d563796a7e88",
+    "hardware": {
+      "os": "Windows-11-10.0.26200-SP0",
+      "python": "3.12.10",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+      "logical_cpu_count": 16,
+      "physical_memory_bytes": 34232713216
+    },
+    "requested_duration_seconds": 3600.0,
+    "measured_wall_seconds": 3600.0,
+    "recommendation_seconds": 3600,
+    "capacity_verdict": "not_assessed",
+    "quality_verdict": "not_run",
+    "cleanup": {
+      "paused": true,
+      "saved": true,
+      "active_calls_at_final_sample": 0
+    }
+  },
+  "launch": {
+    "started_at": "2026-10-11T11:24:38.9166254Z",
+    "source_head": "bbed25478c68a7eea77554206ba1e9cc66b48ed0",
+    "duration_seconds": 3600,
+    "timeout_seconds": 3750,
+    "sample_interval_seconds": 0.5,
+    "usage_interval_seconds": 10,
+    "transient_overrides": [],
+    "other_paid_batches": "none in this task during observation",
+    "fee_status": "unknown"
+  },
+  "production_freeze": {
+    "record_count": 56,
+    "current_head": "baf170389553dc4239c04890b07a3b3d13070805",
+    "all_recorded_production_hashes_match_launch": true,
+    "sources": [
+      {
+        "path": "backend/choice/__init__.py",
+        "launch_sha256": "dacc21ee5c48609de683e2b676155c8847d9f70200cef83135b123fd7de9e5d1",
+        "current_sha256": "dacc21ee5c48609de683e2b676155c8847d9f70200cef83135b123fd7de9e5d1",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/__main__.py",
+        "launch_sha256": "0d752c6e801660d0bc4769232b677b1e4a1e64425353063b1dcc2abc0481b282",
+        "current_sha256": "0d752c6e801660d0bc4769232b677b1e4a1e64425353063b1dcc2abc0481b282",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/admin.py",
+        "launch_sha256": "4201798c318220ccf2d9cdcd4ee3979e97a9ae57056d8b685826b63196eec77c",
+        "current_sha256": "4201798c318220ccf2d9cdcd4ee3979e97a9ae57056d8b685826b63196eec77c",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/ai/__init__.py",
+        "launch_sha256": "e8fab15b8e5fdef134e894fc0891af1d19031ebc4a3536ed0af164c02c0a0a7f",
+        "current_sha256": "e8fab15b8e5fdef134e894fc0891af1d19031ebc4a3536ed0af164c02c0a0a7f",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/ai/_calls.py",
+        "launch_sha256": "42ca205e4bfa54bc8f7aad13eefa6ce11e717d8add6948f505017b4bdce70076",
+        "current_sha256": "42ca205e4bfa54bc8f7aad13eefa6ce11e717d8add6948f505017b4bdce70076",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/ai/_quota.py",
+        "launch_sha256": "3af6cd4895d2c2e0b68ffc7bb40bc441744aed112f64607fe407334bbd3c23e1",
+        "current_sha256": "3af6cd4895d2c2e0b68ffc7bb40bc441744aed112f64607fe407334bbd3c23e1",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/ai/_validation.py",
+        "launch_sha256": "dea5df400b8b73036dc3bff679e7c798f5f577b066c43c221a834e6327c36635",
+        "current_sha256": "dea5df400b8b73036dc3bff679e7c798f5f577b066c43c221a834e6327c36635",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/ai/config.py",
+        "launch_sha256": "3cb8fc4a87fc0853ad7890cf6ff30213fea6bfe53f5375951de38170f19fd5b4",
+        "current_sha256": "3cb8fc4a87fc0853ad7890cf6ff30213fea6bfe53f5375951de38170f19fd5b4",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/ai/jev.py",
+        "launch_sha256": "bbb92db2e5c089e1e1b9966e64bc6c0e81d7480c8f35dfb0e87b8841159da7ad",
+        "current_sha256": "bbb92db2e5c089e1e1b9966e64bc6c0e81d7480c8f35dfb0e87b8841159da7ad",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/ai/llm.py",
+        "launch_sha256": "eb5acaa89f80e624178f723a4ad3bb2669d9ac45eea8a5bf2d8367470e281225",
+        "current_sha256": "eb5acaa89f80e624178f723a4ad3bb2669d9ac45eea8a5bf2d8367470e281225",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/ai/providers.py",
+        "launch_sha256": "dcc37d96906dc3dc834c2c8e329309c7bb6cbede51645f8beee4568960bc7079",
+        "current_sha256": "dcc37d96906dc3dc834c2c8e329309c7bb6cbede51645f8beee4568960bc7079",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/ai/scripted.py",
+        "launch_sha256": "3121911c78ea610550053651bd2858adef0622a2bbcf5c3cd0775cb5a3831135",
+        "current_sha256": "3121911c78ea610550053651bd2858adef0622a2bbcf5c3cd0775cb5a3831135",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/ai/types.py",
+        "launch_sha256": "1607fd88ceab2b9e7a6068e938ba6f618b4471dcd175368a8f6ff89d955fa7cc",
+        "current_sha256": "1607fd88ceab2b9e7a6068e938ba6f618b4471dcd175368a8f6ff89d955fa7cc",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/app.py",
+        "launch_sha256": "e4f1f8ff20427866198d2b752e47f5add6f9cbed01ded61597f34085294de53f",
+        "current_sha256": "e4f1f8ff20427866198d2b752e47f5add6f9cbed01ded61597f34085294de53f",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/archive_types.py",
+        "launch_sha256": "0cc250c1890fc46bac8234a7e2e6f0fd16cabb27fd46652e13ab31349f4cc034",
+        "current_sha256": "0cc250c1890fc46bac8234a7e2e6f0fd16cabb27fd46652e13ab31349f4cc034",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/capacity_probe.py",
+        "launch_sha256": "c09bc19cfad9e3a275fe39ea6fbe97c50d14f718aa405d1a8520807ad4073cae",
+        "current_sha256": "c09bc19cfad9e3a275fe39ea6fbe97c50d14f718aa405d1a8520807ad4073cae",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/cognition.py",
+        "launch_sha256": "fc898c5a77b351f206ea0f777f52e0000567827839ed961bc2ce029ca42b24e0",
+        "current_sha256": "fc898c5a77b351f206ea0f777f52e0000567827839ed961bc2ce029ca42b24e0",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/content_configuration.py",
+        "launch_sha256": "306eb8781b9c4d30262d6572690ea1c06428e38025bd90cd376f9122ee5beec1",
+        "current_sha256": "306eb8781b9c4d30262d6572690ea1c06428e38025bd90cd376f9122ee5beec1",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/data/ordinary_day.json",
+        "launch_sha256": "af8d4999f05ad5afad91ab8682a0138ff442bbe6b698975285cd818c58aa6950",
+        "current_sha256": "af8d4999f05ad5afad91ab8682a0138ff442bbe6b698975285cd818c58aa6950",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/delivery_execution.py",
+        "launch_sha256": "c0251985d19effca2b68865631046955bb53cbabe23b82eaa53ff415c9b484a7",
+        "current_sha256": "c0251985d19effca2b68865631046955bb53cbabe23b82eaa53ff415c9b484a7",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/evaluation_cases.py",
+        "launch_sha256": "996b9ba0d21f2a57868ed2d0a3d4da552849b8947666108b5010a7cfb82e1bab",
+        "current_sha256": "996b9ba0d21f2a57868ed2d0a3d4da552849b8947666108b5010a7cfb82e1bab",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/generation.py",
+        "launch_sha256": "cba71af85e7762f9e88015a2e455c180a70744f7c80cb8a0b0bd11d7c424ae07",
+        "current_sha256": "cba71af85e7762f9e88015a2e455c180a70744f7c80cb8a0b0bd11d7c424ae07",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/interventions.py",
+        "launch_sha256": "c5d9671ac38d9b76ccaa13a98de10b468def74e7db4023209c5c38496393f766",
+        "current_sha256": "c5d9671ac38d9b76ccaa13a98de10b468def74e7db4023209c5c38496393f766",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/judge_wire.py",
+        "launch_sha256": "36d5bfb80d86c9d6f69e75c2988411eec7f098fbf6e3ae98038432fc2e10685e",
+        "current_sha256": "36d5bfb80d86c9d6f69e75c2988411eec7f098fbf6e3ae98038432fc2e10685e",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/judging.py",
+        "launch_sha256": "ae8c934ed72f54f855470eda0422046c9bfc35a6b299373643722467724cdb57",
+        "current_sha256": "ae8c934ed72f54f855470eda0422046c9bfc35a6b299373643722467724cdb57",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/life.py",
+        "launch_sha256": "b64b8b05c9a4657c80d309893d13eaeaa60d45f0b0335f70dc3b8db225deb402",
+        "current_sha256": "b64b8b05c9a4657c80d309893d13eaeaa60d45f0b0335f70dc3b8db225deb402",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/life_types.py",
+        "launch_sha256": "f65d339fb07b144ab293306f4f649857201f5f9b9c324ce4975f1c49796823d9",
+        "current_sha256": "f65d339fb07b144ab293306f4f649857201f5f9b9c324ce4975f1c49796823d9",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/models.py",
+        "launch_sha256": "895567600ef367bd495aa668a12b15534079871bec950c917ce497f84afbc975",
+        "current_sha256": "895567600ef367bd495aa668a12b15534079871bec950c917ce497f84afbc975",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/npc_language.py",
+        "launch_sha256": "9f734e660e6db8836e0eaf383f299eb7c55b2c8809f4e78b0ad188492ecc7075",
+        "current_sha256": "9f734e660e6db8836e0eaf383f299eb7c55b2c8809f4e78b0ad188492ecc7075",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/npc_runtime.py",
+        "launch_sha256": "a8e2bc406ff50f809a0578c2ad9589044e23df9eadaa79f4ed3d1427bf60055a",
+        "current_sha256": "a8e2bc406ff50f809a0578c2ad9589044e23df9eadaa79f4ed3d1427bf60055a",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/preparation_runtime.py",
+        "launch_sha256": "0d618c8b60880f927c46d33f1d48002661688b2ee9b3de2c16bcd0edc417c853",
+        "current_sha256": "0d618c8b60880f927c46d33f1d48002661688b2ee9b3de2c16bcd0edc417c853",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/preparation_state.py",
+        "launch_sha256": "fb6f34bf2946beb41f3787f1a6abfe5164cdd886ab3a4545e8800a06d9a079ae",
+        "current_sha256": "fb6f34bf2946beb41f3787f1a6abfe5164cdd886ab3a4545e8800a06d9a079ae",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/runtime_tasks.py",
+        "launch_sha256": "5da4db34ce0ada1bc8ea58feb39ebcac04161137544348938c0143067bc90a91",
+        "current_sha256": "5da4db34ce0ada1bc8ea58feb39ebcac04161137544348938c0143067bc90a91",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/scheduling.py",
+        "launch_sha256": "8bb4a37416c6e4861308000ba1290081d3eb8ff13bbd1ac29d7ef123765f6b3a",
+        "current_sha256": "8bb4a37416c6e4861308000ba1290081d3eb8ff13bbd1ac29d7ef123765f6b3a",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/session.py",
+        "launch_sha256": "8f26bba7ec7e35dc9e90124da21ab2e30c6020d588a2e1a0e508b7f411cd3373",
+        "current_sha256": "8f26bba7ec7e35dc9e90124da21ab2e30c6020d588a2e1a0e508b7f411cd3373",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/settlement.py",
+        "launch_sha256": "9e29b7642ac88deae2d2f951108f4cc14eeb8544dcf66f580b035f035668f9dc",
+        "current_sha256": "9e29b7642ac88deae2d2f951108f4cc14eeb8544dcf66f580b035f035668f9dc",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/social.py",
+        "launch_sha256": "9fe3a6686fdd763693189e77be641f2861794c3280a5c5c6b385d84c4cb2e960",
+        "current_sha256": "9fe3a6686fdd763693189e77be641f2861794c3280a5c5c6b385d84c4cb2e960",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/social_admin.py",
+        "launch_sha256": "5816a15e8b0555beb5018cc617e25306c5c175c9308c0e6b55fc9f6507a48187",
+        "current_sha256": "5816a15e8b0555beb5018cc617e25306c5c175c9308c0e6b55fc9f6507a48187",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/social_runtime.py",
+        "launch_sha256": "03126ca0e1563a117feaf6c6dd1c8318f3794493b216d82e7d69f3ce2f6bade4",
+        "current_sha256": "03126ca0e1563a117feaf6c6dd1c8318f3794493b216d82e7d69f3ce2f6bade4",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/social_types.py",
+        "launch_sha256": "8bf0812a72726783b6ae39a97b6103e740c3bb5ff411b2b7cc6009534ca14135",
+        "current_sha256": "8bf0812a72726783b6ae39a97b6103e740c3bb5ff411b2b7cc6009534ca14135",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/storage.py",
+        "launch_sha256": "fc6e256d436e9d5daf90e6adaae57d4a8f341079a201e5a7334810d4474605dd",
+        "current_sha256": "fc6e256d436e9d5daf90e6adaae57d4a8f341079a201e5a7334810d4474605dd",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/templates.py",
+        "launch_sha256": "c0e06534edfcbc4320d8a60b18ebc045c4fc41cce4554f2f712d954131fba85d",
+        "current_sha256": "c0e06534edfcbc4320d8a60b18ebc045c4fc41cce4554f2f712d954131fba85d",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/traffic.py",
+        "launch_sha256": "0e2c496ac0687e0d177273bca88f37b940cda9c97537cc28b62b72a4ae530ba5",
+        "current_sha256": "0e2c496ac0687e0d177273bca88f37b940cda9c97537cc28b62b72a4ae530ba5",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/traffic_types.py",
+        "launch_sha256": "718a054f37b3f4b7a3c17430ce0d7ac676920412bc3e1d4b7b53737a0a5bc2e5",
+        "current_sha256": "718a054f37b3f4b7a3c17430ce0d7ac676920412bc3e1d4b7b53737a0a5bc2e5",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/values.py",
+        "launch_sha256": "de4ba6f84d57e9eb447b54ed7507b94127180653653e64ce64e1f97060f5b31c",
+        "current_sha256": "de4ba6f84d57e9eb447b54ed7507b94127180653653e64ce64e1f97060f5b31c",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/versioning.py",
+        "launch_sha256": "ed9ec9d0eb7720fbb079a6faa2def9867fac7e32f5694bffa59de91be6283e5d",
+        "current_sha256": "ed9ec9d0eb7720fbb079a6faa2def9867fac7e32f5694bffa59de91be6283e5d",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/world.py",
+        "launch_sha256": "b9195e7877fe76a25165d16dddc34554f1024545a4d6262c1c4631a1d85e509b",
+        "current_sha256": "b9195e7877fe76a25165d16dddc34554f1024545a4d6262c1c4631a1d85e509b",
+        "matches_launch": true
+      },
+      {
+        "path": "backend/choice/world_systems.py",
+        "launch_sha256": "6f9534b7d567477d49a14bdb7eb9e4010ff5adf444518dbcec9cbfe371a4d009",
+        "current_sha256": "6f9534b7d567477d49a14bdb7eb9e4010ff5adf444518dbcec9cbfe371a4d009",
+        "matches_launch": true
+      },
+      {
+        "path": "pyproject.toml",
+        "launch_sha256": "61c03a6dd3633de85d1ff7c4bd09f24c6160f6a587d0fa1e1a99d44d7fba6e54",
+        "current_sha256": "61c03a6dd3633de85d1ff7c4bd09f24c6160f6a587d0fa1e1a99d44d7fba6e54",
+        "matches_launch": true
+      },
+      {
+        "path": "tools/capacity_report.py",
+        "launch_sha256": "57fa8f6c85a3525f13dc1028279d8ceb25c39a8cf7eb14106543ed0d4d9b3562",
+        "current_sha256": "57fa8f6c85a3525f13dc1028279d8ceb25c39a8cf7eb14106543ed0d4d9b3562",
+        "matches_launch": true
+      },
+      {
+        "path": "tools/judge_quality.py",
+        "launch_sha256": "6a516988aa8f12d4a6de5abb4fb8923ce22f0d9d37ad432eefbec3d9dbbe81b5",
+        "current_sha256": "6a516988aa8f12d4a6de5abb4fb8923ce22f0d9d37ad432eefbec3d9dbbe81b5",
+        "matches_launch": true
+      },
+      {
+        "path": "tools/run_game.py",
+        "launch_sha256": "1bda95703d7a84558ff5ce2f301d6f88f2266a874effb95108d4bba2f420be46",
+        "current_sha256": "1bda95703d7a84558ff5ce2f301d6f88f2266a874effb95108d4bba2f420be46",
+        "matches_launch": true
+      },
+      {
+        "path": "tools/ui_life_content.py",
+        "launch_sha256": "56da99214a6bc039786967749f5fa8990d5ff10d67b86c1744a06a4a30dbab25",
+        "current_sha256": "56da99214a6bc039786967749f5fa8990d5ff10d67b86c1744a06a4a30dbab25",
+        "matches_launch": true
+      },
+      {
+        "path": "tools/ui_scenario.py",
+        "launch_sha256": "c6246755afbc3918cf6c627f101ee67aecb8ac3c64629fceb51a51c27c636218",
+        "current_sha256": "c6246755afbc3918cf6c627f101ee67aecb8ac3c64629fceb51a51c27c636218",
+        "matches_launch": true
+      },
+      {
+        "path": "tools/ui_social_content.py",
+        "launch_sha256": "77f7e5970eea36e222edb0714f36caf9eef30de7640b757b433ccca82455127c",
+        "current_sha256": "77f7e5970eea36e222edb0714f36caf9eef30de7640b757b433ccca82455127c",
+        "matches_launch": true
+      },
+      {
+        "path": "uv.lock",
+        "launch_sha256": "4b331459852d8fca46ca641789545da172ed6224ebe1420ab36c8ddf5d4e7a1a",
+        "current_sha256": "4b331459852d8fca46ca641789545da172ed6224ebe1420ab36c8ddf5d4e7a1a",
+        "matches_launch": true
+      }
+    ],
+    "head_change_alone_does_not_establish_production_source_change": true
+  },
+  "process_provider_config": {
+    "jev": {
+      "timeout_seconds": 90.0,
+      "max_concurrency": 4,
+      "max_attempts": 3,
+      "max_queue_size": 32,
+      "quota_window_seconds": 60.0,
+      "max_requests_per_window": 180,
+      "max_tokens_per_window": 600000,
+      "max_context_bytes": 64000,
+      "max_output_tokens": 8192,
+      "default_output_tokens": 1024
+    },
+    "llm": {
+      "timeout_seconds": 90.0,
+      "max_concurrency": 4,
+      "max_attempts": 3,
+      "max_queue_size": 32,
+      "quota_window_seconds": 60.0,
+      "max_requests_per_window": 180,
+      "max_tokens_per_window": 2000000,
+      "max_context_bytes": 1500000,
+      "max_output_tokens": 8192,
+      "default_output_tokens": 4096
+    }
+  },
+  "actual_sent_call_versions": {
+    "goodwill_judge": {
+      "model": {
+        "accounts/fireworks/models/deepseek-v4p1-flash": 8
+      },
+      "configured_model_label": {
+        "deepseek-v4.1-flash": 8
+      },
+      "model_verification": {
+        "unverified_alias": 8
+      },
+      "prompt_version": {
+        "goodwill_judge-acc235449b53f474": 8
+      },
+      "evaluation_version": {
+        "goodwill-evidence-v2": 8
+      },
+      "policy_revision": {
+        "1": 8
+      },
+      "version_status": {
+        "recorded": 8
+      }
+    },
+    "npc_decision": {
+      "model": {
+        "jev-1.13.0": 4009
+      },
+      "configured_model_label": {
+        "jev-1.13.0": 4009
+      },
+      "model_verification": {
+        "unverified_alias": 4009
+      },
+      "prompt_version": {
+        "npc_decision-fc898c5a77b351f2": 4009
+      },
+      "evaluation_version": {
+        "goodwill-evidence-v2": 4009
+      },
+      "policy_revision": {
+        "1": 4009
+      },
+      "version_status": {
+        "recorded": 4009
+      }
+    },
+    "npc_dialogue": {
+      "model": {
+        "accounts/fireworks/models/deepseek-v4p1-flash": 9
+      },
+      "configured_model_label": {
+        "deepseek-v4.1-flash": 9
+      },
+      "model_verification": {
+        "unverified_alias": 9
+      },
+      "prompt_version": {
+        "npc_dialogue-d48b2ed3b5566f9d": 9
+      },
+      "evaluation_version": {
+        "goodwill-evidence-v2": 9
+      },
+      "policy_revision": {
+        "1": 9
+      },
+      "version_status": {
+        "recorded": 9
+      }
+    },
+    "npc_reflection": {
+      "model": {
+        "accounts/fireworks/models/deepseek-v4p1-flash": 66
+      },
+      "configured_model_label": {
+        "deepseek-v4.1-flash": 66
+      },
+      "model_verification": {
+        "unverified_alias": 66
+      },
+      "prompt_version": {
+        "npc_reflection-eb3e6df81b78ccef": 66
+      },
+      "evaluation_version": {
+        "goodwill-evidence-v2": 66
+      },
+      "policy_revision": {
+        "1": 66
+      },
+      "version_status": {
+        "recorded": 66
+      }
+    }
+  },
+  "call_metrics": {
+    "timing_basis": "terminal linked job work-and-commit duration; queue from call; not isolated network RTT",
+    "all_records": {
+      "call_records": 4100,
+      "requests": 4092,
+      "latency_ms": {
+        "count": 4099,
+        "p50": 3141.0000000614673,
+        "p95": 23140.00000001397,
+        "max": 32484.99999998603
+      },
+      "latency_missing_records": 1,
+      "queue_wait_ms": {
+        "count": 4100,
+        "p50": 19797.00000002049,
+        "p95": 58625.0,
+        "max": 73359.00000005495
+      },
+      "queue_wait_missing_records": 0,
+      "failures": {
+        "cancelled": 8
+      },
+      "adopted": 4069,
+      "discarded": 31,
+      "adoption_pending": 0,
+      "discard_reasons": {
+        "discarded": 23,
+        "cancelled": 8
+      }
+    },
+    "by_role": {
+      "goodwill_judge": {
+        "call_records": 8,
+        "requests": 8,
+        "latency_ms": {
+          "count": 8,
+          "p50": 20937.99999996554,
+          "p95": 32484.99999998603,
+          "max": 32484.99999998603
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 8,
+          "p50": 0.0,
+          "p95": 108.99999993853271,
+          "max": 108.99999993853271
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {},
+        "adopted": 8,
+        "discarded": 0,
+        "adoption_pending": 0,
+        "discard_reasons": {}
+      },
+      "npc_decision": {
+        "call_records": 4017,
+        "requests": 4009,
+        "latency_ms": {
+          "count": 4016,
+          "p50": 2922.000000020489,
+          "p95": 22875.0,
+          "max": 26234.99999998603
+        },
+        "latency_missing_records": 1,
+        "queue_wait_ms": {
+          "count": 4017,
+          "p50": 19891.000000061467,
+          "p95": 58672.00000002049,
+          "max": 73359.00000005495
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {
+          "cancelled": 8
+        },
+        "adopted": 4003,
+        "discarded": 14,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 6,
+          "cancelled": 8
+        }
+      },
+      "npc_dialogue": {
+        "call_records": 9,
+        "requests": 9,
+        "latency_ms": {
+          "count": 9,
+          "p50": 16577.99999997951,
+          "p95": 20640.00000001397,
+          "max": 20640.00000001397
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 9,
+          "p50": 186.9999999180436,
+          "p95": 27172.00000002049,
+          "max": 27172.00000002049
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {},
+        "adopted": 7,
+        "discarded": 2,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 2
+        }
+      },
+      "npc_reflection": {
+        "call_records": 66,
+        "requests": 66,
+        "latency_ms": {
+          "count": 66,
+          "p50": 21250.0,
+          "p95": 26140.999999945052,
+          "max": 29140.00000001397
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 66,
+          "p50": 10125.0,
+          "p95": 31609.99999998603,
+          "max": 45391.00000006147
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {},
+        "adopted": 51,
+        "discarded": 15,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 15
+        }
+      }
+    },
+    "sent_records_only": {
+      "call_records": 4092,
+      "requests": 4092,
+      "latency_ms": {
+        "count": 4091,
+        "p50": 3140.999999945052,
+        "p95": 23140.00000001397,
+        "max": 32484.99999998603
+      },
+      "latency_missing_records": 1,
+      "queue_wait_ms": {
+        "count": 4092,
+        "p50": 19797.00000002049,
+        "p95": 58625.0,
+        "max": 73359.00000005495
+      },
+      "queue_wait_missing_records": 0,
+      "failures": {},
+      "adopted": 4069,
+      "discarded": 23,
+      "adoption_pending": 0,
+      "discard_reasons": {
+        "discarded": 23
+      }
+    },
+    "durable_call_latency_ms": {
+      "count": 4100,
+      "p50": 3140.999999945052,
+      "p95": 23109.000000054948,
+      "max": 32469.00000004098
+    },
+    "source_metric_matches": {
+      "all_calls": true,
+      "by_role": true,
+      "by_event": true,
+      "tokens": true,
+      "unknown_usage_requests": true,
+      "estimated_tokens": true
+    }
+  },
+  "request_and_failure_accounting": {
+    "sent_call_records": 4092,
+    "actual_requests": 4092,
+    "unsent_call_records": 8,
+    "sent_cancelled_call_records": 0,
+    "unsent_cancelled_call_records": 8,
+    "sent_failed_call_records": 0,
+    "successful_response_discarded_records": 23,
+    "durable_job_records": 4164,
+    "sampled_job_records": 4164,
+    "sampled_job_durable_mismatch_ids": [
+      "61cf83f036274461b6b6a744faa03063"
+    ],
+    "durable_jobs_missing_from_report": [],
+    "job_statuses": {
+      "adopted": 4069,
+      "discarded": 23,
+      "expired": 39,
+      "cancelled": 33
+    },
+    "jobs_with_calls": 4100,
+    "jobs_without_calls_by_status": {
+      "expired": 39,
+      "cancelled": 25
+    },
+    "jobs_without_call_ledger_not_added_to_requests": true
+  },
+  "usage": {
+    "tokens": {
+      "input_tokens": {
+        "known_subtotal": 33547755,
+        "known_records": 4092,
+        "unknown_records": 8,
+        "unknown_sent_records": 0,
+        "unknown_unsent_records": 8
+      },
+      "output_tokens": {
+        "known_subtotal": 1262448,
+        "known_records": 4092,
+        "unknown_records": 8,
+        "unknown_sent_records": 0,
+        "unknown_unsent_records": 8
+      },
+      "total_tokens": {
+        "known_subtotal": 34810203,
+        "known_records": 4092,
+        "unknown_records": 8,
+        "unknown_sent_records": 0,
+        "unknown_unsent_records": 8
+      },
+      "reported_tokens": {
+        "known_subtotal": 34810203,
+        "known_records": 4092,
+        "unknown_records": 8,
+        "unknown_sent_records": 0,
+        "unknown_unsent_records": 8
+      }
+    },
+    "unknown_usage_requests": 0,
+    "estimated_reservation_tokens_not_actual_usage": 58126768,
+    "cost": {
+      "status": "unknown",
+      "amount": null,
+      "currency": null,
+      "prices": null
+    }
+  },
+  "samples": {
+    "count": 6843,
+    "observed_wall_range": [
+      0.0,
+      3600.046999999904
+    ],
+    "interval_seconds": {
+      "count": 6842,
+      "p50": 0.5160000000614673,
+      "p95": 0.5629999999655411,
+      "max": 0.7810000000754371
+    },
+    "halfway_wall_seconds": 1800.0,
+    "scheduler_peak_active": 8,
+    "scheduler_peak_queued": 25
+  },
+  "events": [
+    {
+      "event_id": "3460cc986a7b4178addba8b51444690c",
+      "template_id": "street-tea-break",
+      "template_version": "1.2",
+      "content_schema_version": 1,
+      "npc_count": 20,
+      "expected_mode": "foreground",
+      "simulated_ms": 3599921,
+      "actual_mode": "foreground",
+      "paused": true,
+      "sampled_peak_lag_ms": 55250,
+      "sampled_peak_backlog": 20,
+      "final_lag_ms": 0,
+      "final_semantic_gap_ms": 3406,
+      "saved_npc_count": 20,
+      "saved_memory_count": 150,
+      "saved_simulation_time_ms": 3599921,
+      "fact_version": 56,
+      "evaluated_fact_version": 56,
+      "last_semantic_update_ms": 3596515,
+      "recomputed_final_semantic_gap_ms": 3406,
+      "final_m": {
+        "value": 60.0,
+        "pending": false,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0
+      },
+      "outcome": "challenge",
+      "calls": {
+        "call_records": 2980,
+        "requests": 2974,
+        "latency_ms": {
+          "count": 2980,
+          "p50": 3329.0000000270084,
+          "p95": 23234.000000054948,
+          "max": 29140.00000001397
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 2980,
+          "p50": 18342.99999999348,
+          "p95": 28000.0,
+          "max": 34422.00000002049
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {
+          "cancelled": 6
+        },
+        "adopted": 2952,
+        "discarded": 28,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 22,
+          "cancelled": 6
+        }
+      },
+      "adopted_roles_checked_against_event_log": {
+        "npc_decision": 2905,
+        "npc_reflection": 39,
+        "npc_dialogue": 5,
+        "goodwill_judge": 3
+      },
+      "wall_half_activity_from_revision_brackets": {
+        "first_half": {
+          "npc_decision": 1405,
+          "npc_reflection": 39,
+          "npc_dialogue": 5,
+          "goodwill_judge": 3
+        },
+        "second_half": {
+          "npc_decision": 1500
+        },
+        "boundary_or_unbracketed": {}
+      },
+      "last_adopted_role_observed_wall_interval": {
+        "npc_decision": {
+          "event_revision": 41691,
+          "observed_wall_seconds_interval": [
+            3596.296999999904,
+            3596.811999999918
+          ]
+        },
+        "npc_reflection": {
+          "event_revision": 3315,
+          "observed_wall_seconds_interval": [
+            264.51599999994505,
+            265.0469999999041
+          ]
+        },
+        "npc_dialogue": {
+          "event_revision": 2527,
+          "observed_wall_seconds_interval": [
+            209.7029999999795,
+            210.23399999993853
+          ]
+        },
+        "goodwill_judge": {
+          "event_revision": 4329,
+          "observed_wall_seconds_interval": [
+            343.14099999994505,
+            343.68699999991804
+          ]
+        }
+      },
+      "evaluation_settlements": [
+        {
+          "event_revision": 1840,
+          "observed_wall_seconds_interval": [
+            152.125,
+            152.64099999994505
+          ],
+          "historical_m_value": null
+        },
+        {
+          "event_revision": 3015,
+          "observed_wall_seconds_interval": [
+            239.29699999990407,
+            239.8279999999795
+          ],
+          "historical_m_value": null
+        },
+        {
+          "event_revision": 4329,
+          "observed_wall_seconds_interval": [
+            343.14099999994505,
+            343.68699999991804
+          ],
+          "historical_m_value": null
+        }
+      ],
+      "dialogue": {
+        "turn_count": 5,
+        "conversation_count": 3,
+        "open_conversations_at_save": 3,
+        "simulation_seconds": [
+          121.281,
+          181.375,
+          182.953,
+          203.75,
+          209.937
+        ],
+        "minute_bins": [
+          0,
+          0,
+          1,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "first_simulation_half_turns": 5,
+        "second_simulation_half_turns": 0,
+        "last_dialogue_simulation_seconds": 209.937,
+        "simulation_seconds_without_new_dialogue_at_save": 3389.984,
+        "turns_match_adopted_dialogue_commits": true
+      },
+      "active_samples_by_mode": {
+        "foreground": {
+          "lag_ms": {
+            "count": 6841,
+            "p50": 22859.0,
+            "p95": 35250.0,
+            "max": 55250.0,
+            "missing_records": 0
+          },
+          "sample_count": 6841,
+          "second_half_lag_ms": {
+            "count": 3415,
+            "p50": 22781.0,
+            "p95": 33016.0,
+            "max": 36922.0,
+            "missing_records": 0
+          }
+        }
+      },
+      "active_sample_backlog": {
+        "count": 6841,
+        "p50": 20,
+        "p95": 20,
+        "max": 20,
+        "missing_records": 0
+      }
+    },
+    {
+      "event_id": "5052a4c562e947ee8ddf5757e4159333",
+      "template_id": "ordinary-afternoon",
+      "template_version": "1.1",
+      "content_schema_version": 1,
+      "npc_count": 3,
+      "expected_mode": "background",
+      "simulated_ms": 3599921,
+      "actual_mode": "background",
+      "paused": true,
+      "sampled_peak_lag_ms": 54203,
+      "sampled_peak_backlog": 3,
+      "final_lag_ms": 0,
+      "final_semantic_gap_ms": 3406,
+      "saved_npc_count": 3,
+      "saved_memory_count": 3,
+      "saved_simulation_time_ms": 3599921,
+      "fact_version": 0,
+      "evaluated_fact_version": 0,
+      "last_semantic_update_ms": 3596515,
+      "recomputed_final_semantic_gap_ms": 3406,
+      "final_m": {
+        "value": 60.0,
+        "pending": false,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0
+      },
+      "outcome": "challenge",
+      "calls": {
+        "call_records": 365,
+        "requests": 365,
+        "latency_ms": {
+          "count": 365,
+          "p50": 2282.0000000065193,
+          "p95": 22579.00000002701,
+          "max": 32484.99999998603
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 365,
+          "p50": 27030.99999995902,
+          "p95": 36390.99999994505,
+          "max": 45297.00000002049
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {},
+        "adopted": 365,
+        "discarded": 0,
+        "adoption_pending": 0,
+        "discard_reasons": {}
+      },
+      "adopted_roles_checked_against_event_log": {
+        "npc_decision": 364,
+        "goodwill_judge": 1
+      },
+      "wall_half_activity_from_revision_brackets": {
+        "first_half": {
+          "npc_decision": 197,
+          "goodwill_judge": 1
+        },
+        "second_half": {
+          "npc_decision": 167
+        },
+        "boundary_or_unbracketed": {}
+      },
+      "last_adopted_role_observed_wall_interval": {
+        "npc_decision": {
+          "event_revision": 38782,
+          "observed_wall_seconds_interval": [
+            3596.296999999904,
+            3596.811999999918
+          ]
+        },
+        "goodwill_judge": {
+          "event_revision": 537,
+          "observed_wall_seconds_interval": [
+            34.60899999993853,
+            35.125
+          ]
+        }
+      },
+      "evaluation_settlements": [
+        {
+          "event_revision": 537,
+          "observed_wall_seconds_interval": [
+            34.60899999993853,
+            35.125
+          ],
+          "historical_m_value": null
+        }
+      ],
+      "dialogue": {
+        "turn_count": 0,
+        "conversation_count": 0,
+        "open_conversations_at_save": 0,
+        "simulation_seconds": [],
+        "minute_bins": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "first_simulation_half_turns": 0,
+        "second_simulation_half_turns": 0,
+        "last_dialogue_simulation_seconds": null,
+        "simulation_seconds_without_new_dialogue_at_save": null,
+        "turns_match_adopted_dialogue_commits": true
+      },
+      "active_samples_by_mode": {
+        "background": {
+          "lag_ms": {
+            "count": 6841,
+            "p50": 26515.0,
+            "p95": 43172.0,
+            "max": 54203.0,
+            "missing_records": 0
+          },
+          "sample_count": 6841,
+          "second_half_lag_ms": {
+            "count": 3415,
+            "p50": 27359.0,
+            "p95": 42360.0,
+            "max": 53047.0,
+            "missing_records": 0
+          }
+        }
+      },
+      "active_sample_backlog": {
+        "count": 6841,
+        "p50": 3,
+        "p95": 3,
+        "max": 3,
+        "missing_records": 0
+      }
+    },
+    {
+      "event_id": "fb3133d8a15d4b9094ab916b87f91876",
+      "template_id": "neighborhood-reading",
+      "template_version": "1.1",
+      "content_schema_version": 1,
+      "npc_count": 6,
+      "expected_mode": "background",
+      "simulated_ms": 3599921,
+      "actual_mode": "background",
+      "paused": true,
+      "sampled_peak_lag_ms": 84406,
+      "sampled_peak_backlog": 6,
+      "final_lag_ms": 0,
+      "final_semantic_gap_ms": 3968,
+      "saved_npc_count": 6,
+      "saved_memory_count": 14,
+      "saved_simulation_time_ms": 3599921,
+      "fact_version": 6,
+      "evaluated_fact_version": 6,
+      "last_semantic_update_ms": 3595953,
+      "recomputed_final_semantic_gap_ms": 3968,
+      "final_m": {
+        "value": 58.0,
+        "pending": false,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0
+      },
+      "outcome": "challenge",
+      "calls": {
+        "call_records": 398,
+        "requests": 397,
+        "latency_ms": {
+          "count": 397,
+          "p50": 2437.000000034459,
+          "p95": 22530.99999995902,
+          "max": 26109.99999998603
+        },
+        "latency_missing_records": 1,
+        "queue_wait_ms": {
+          "count": 398,
+          "p50": 58672.00000002049,
+          "p95": 59922.00000002049,
+          "max": 73359.00000005495
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {
+          "cancelled": 1
+        },
+        "adopted": 397,
+        "discarded": 1,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "cancelled": 1
+        }
+      },
+      "adopted_roles_checked_against_event_log": {
+        "npc_decision": 390,
+        "npc_dialogue": 2,
+        "npc_reflection": 4,
+        "goodwill_judge": 1
+      },
+      "wall_half_activity_from_revision_brackets": {
+        "first_half": {
+          "npc_decision": 223,
+          "npc_dialogue": 2,
+          "npc_reflection": 4,
+          "goodwill_judge": 1
+        },
+        "second_half": {
+          "npc_decision": 167
+        },
+        "boundary_or_unbracketed": {}
+      },
+      "last_adopted_role_observed_wall_interval": {
+        "npc_decision": {
+          "event_revision": 38720,
+          "observed_wall_seconds_interval": [
+            3595.7189999999246,
+            3596.296999999904
+          ]
+        },
+        "npc_dialogue": {
+          "event_revision": 693,
+          "observed_wall_seconds_interval": [
+            64.59399999992456,
+            65.10899999993853
+          ]
+        },
+        "npc_reflection": {
+          "event_revision": 1433,
+          "observed_wall_seconds_interval": [
+            137.34399999992456,
+            137.875
+          ]
+        },
+        "goodwill_judge": {
+          "event_revision": 1670,
+          "observed_wall_seconds_interval": [
+            151.59399999992456,
+            152.125
+          ]
+        }
+      },
+      "evaluation_settlements": [
+        {
+          "event_revision": 1670,
+          "observed_wall_seconds_interval": [
+            151.59399999992456,
+            152.125
+          ],
+          "historical_m_value": null
+        }
+      ],
+      "dialogue": {
+        "turn_count": 2,
+        "conversation_count": 2,
+        "open_conversations_at_save": 2,
+        "simulation_seconds": [
+          21.75,
+          64.843
+        ],
+        "minute_bins": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "first_simulation_half_turns": 2,
+        "second_simulation_half_turns": 0,
+        "last_dialogue_simulation_seconds": 64.843,
+        "simulation_seconds_without_new_dialogue_at_save": 3535.078,
+        "turns_match_adopted_dialogue_commits": true
+      },
+      "active_samples_by_mode": {
+        "background": {
+          "lag_ms": {
+            "count": 6841,
+            "p50": 58766.0,
+            "p95": 74250.0,
+            "max": 84406.0,
+            "missing_records": 0
+          },
+          "sample_count": 6841,
+          "second_half_lag_ms": {
+            "count": 3415,
+            "p50": 59328.0,
+            "p95": 75187.0,
+            "max": 82578.0,
+            "missing_records": 0
+          }
+        }
+      },
+      "active_sample_backlog": {
+        "count": 6841,
+        "p50": 6,
+        "p95": 6,
+        "max": 6,
+        "missing_records": 0
+      }
+    },
+    {
+      "event_id": "ec3eeb3a98914ac5be9ccedfdc0fd2a0",
+      "template_id": "park-evening",
+      "template_version": "1.1",
+      "content_schema_version": 1,
+      "npc_count": 4,
+      "expected_mode": "background",
+      "simulated_ms": 3599921,
+      "actual_mode": "background",
+      "paused": true,
+      "sampled_peak_lag_ms": 62141,
+      "sampled_peak_backlog": 4,
+      "final_lag_ms": 0,
+      "final_semantic_gap_ms": 4531,
+      "saved_npc_count": 4,
+      "saved_memory_count": 22,
+      "saved_simulation_time_ms": 3599921,
+      "fact_version": 12,
+      "evaluated_fact_version": 12,
+      "last_semantic_update_ms": 3595390,
+      "recomputed_final_semantic_gap_ms": 4531,
+      "final_m": {
+        "value": 50.0,
+        "pending": false,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0
+      },
+      "outcome": "challenge",
+      "calls": {
+        "call_records": 357,
+        "requests": 356,
+        "latency_ms": {
+          "count": 357,
+          "p50": 3140.999999945052,
+          "p95": 23109.000000054948,
+          "max": 26108.999999938533
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 357,
+          "p50": 32030.99999995902,
+          "p95": 54077.99999997951,
+          "max": 55718.99999992456
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {
+          "cancelled": 1
+        },
+        "adopted": 355,
+        "discarded": 2,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 1,
+          "cancelled": 1
+        }
+      },
+      "adopted_roles_checked_against_event_log": {
+        "npc_decision": 344,
+        "npc_reflection": 8,
+        "goodwill_judge": 3
+      },
+      "wall_half_activity_from_revision_brackets": {
+        "first_half": {
+          "npc_decision": 178,
+          "npc_reflection": 8,
+          "goodwill_judge": 3
+        },
+        "second_half": {
+          "npc_decision": 166
+        },
+        "boundary_or_unbracketed": {}
+      },
+      "last_adopted_role_observed_wall_interval": {
+        "npc_decision": {
+          "event_revision": 38846,
+          "observed_wall_seconds_interval": [
+            3595.186999999918,
+            3595.7189999999246
+          ]
+        },
+        "npc_reflection": {
+          "event_revision": 2467,
+          "observed_wall_seconds_interval": [
+            216.56199999991804,
+            217.10899999993853
+          ]
+        },
+        "goodwill_judge": {
+          "event_revision": 2672,
+          "observed_wall_seconds_interval": [
+            228.73399999993853,
+            229.26599999994505
+          ]
+        }
+      },
+      "evaluation_settlements": [
+        {
+          "event_revision": 1588,
+          "observed_wall_seconds_interval": [
+            145.875,
+            146.40599999995902
+          ],
+          "historical_m_value": null
+        },
+        {
+          "event_revision": 2037,
+          "observed_wall_seconds_interval": [
+            176.68699999991804,
+            177.2029999999795
+          ],
+          "historical_m_value": null
+        },
+        {
+          "event_revision": 2672,
+          "observed_wall_seconds_interval": [
+            228.73399999993853,
+            229.26599999994505
+          ],
+          "historical_m_value": null
+        }
+      ],
+      "dialogue": {
+        "turn_count": 0,
+        "conversation_count": 0,
+        "open_conversations_at_save": 0,
+        "simulation_seconds": [],
+        "minute_bins": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "first_simulation_half_turns": 0,
+        "second_simulation_half_turns": 0,
+        "last_dialogue_simulation_seconds": null,
+        "simulation_seconds_without_new_dialogue_at_save": null,
+        "turns_match_adopted_dialogue_commits": true
+      },
+      "active_samples_by_mode": {
+        "background": {
+          "lag_ms": {
+            "count": 6841,
+            "p50": 37203.0,
+            "p95": 53390.0,
+            "max": 62141.0,
+            "missing_records": 0
+          },
+          "sample_count": 6841,
+          "second_half_lag_ms": {
+            "count": 3415,
+            "p50": 37938.0,
+            "p95": 53140.0,
+            "max": 56984.0,
+            "missing_records": 0
+          }
+        }
+      },
+      "active_sample_backlog": {
+        "count": 6841,
+        "p50": 4,
+        "p95": 4,
+        "max": 4,
+        "missing_records": 0
+      }
+    }
+  ],
+  "database": {
+    "access": "SQLite URI mode=ro and query_only=ON, no app/migrations",
+    "quick_check": "ok",
+    "session": {
+      "paused": true,
+      "closed": true,
+      "revision": 9,
+      "sequence": 23239,
+      "focus_event_id": "3460cc986a7b4178addba8b51444690c",
+      "preparation_epoch": 5
+    },
+    "sha256_before": "0704fc4a27784de5a5e96c6e259280613861798a2ae7be31b13aaac02a77b7b7",
+    "sha256_after": "0704fc4a27784de5a5e96c6e259280613861798a2ae7be31b13aaac02a77b7b7",
+    "event_log_records": 80671
+  },
+  "checks": {
+    "source_files_unchanged": true,
+    "report_calls_equal_durable_database_calls": true,
+    "all_call_links_verified": true,
+    "adoption_counts_match_event_log": {
+      "3460cc986a7b4178addba8b51444690c": true,
+      "5052a4c562e947ee8ddf5757e4159333": true,
+      "fb3133d8a15d4b9094ab916b87f91876": true,
+      "ec3eeb3a98914ac5be9ccedfdc0fd2a0": true
+    }
+  },
+  "measurement_limits": [
+    "Call volume and repeated decisions do not establish continuing social interaction or evidence growth.",
+    "Durable log details keep epoch, not per-commit simulation/wall timestamps or historical M; activity wall times are revision/sample brackets.",
+    "Dialogue simulation timestamps and sampled wall brackets are different clocks; half-boundary/unbracketed commits remain explicit.",
+    "Report timing uses linked job work-and-commit durations; all-record distributions may include unsent cancellations; neither timing basis is isolated HTTP RTT.",
+    "Missing job samples and missing durations are reported, never replaced by zero; sampled peaks can miss between-sample bursts.",
+    "Paused final lag can be zero while final semantic gaps remain nonzero.",
+    "Known token subtotals and reservation estimates differ; unrecorded in-flight usage is not inferred from absent ledger records.",
+    "Reported model aliases do not verify upstream identities; cost is unknown unless supplied by real billing evidence.",
+    "Launch production hashes distinguish production source changes from document-only HEAD changes; they do not establish identical external provider behavior."
+  ]
+}
