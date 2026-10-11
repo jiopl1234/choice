@@ -1,0 +1,341 @@
+{
+  "recorded_on": "2026-10-11",
+  "status": "bounded_real_godot_observation_not_complete_event_acceptance",
+  "run": {
+    "mode": "live",
+    "started_at": "2026-10-11T09:45:05.038247+00:00",
+    "requested_observation_seconds": 300,
+    "database": "C:\\Users\\Chinese\\choice\\artifacts\\runtime\\live-ui-20261011T094520Z\\world.sqlite3",
+    "quality_verdict": "not_automatically_assessed",
+    "git_head": "9735bb515ee6c2488218e27586f2b7a83bda2f1c",
+    "source_status": " D .env.example\n?? docs/reviews/phase6-context.md\n?? docs/reviews/phase6-corpus-baseline.md\n?? fixtures/evaluation/live-corpus-baseline-summary.json\n",
+    "status": "observed",
+    "wall_seconds": 305.938,
+    "exit_code": 0
+  },
+  "ui_status": "observed",
+  "ui_errors": [],
+  "ui_stages": {
+    "entered": 1,
+    "full_information": 1,
+    "intervention_submitted": 1,
+    "observing": 60,
+    "paused": 1,
+    "limited_information": 1,
+    "outcome_observed": 1,
+    "reconnected": 1,
+    "shutdown": 1
+  },
+  "sources": [
+    {
+      "source": "artifacts/runtime/live-ui-20261011T094520Z/run.json",
+      "sha256": "7ef9fdf1b15738402af9673f733152df36e758a28892df0847ea3f84308e4e6c",
+      "bytes": 584
+    },
+    {
+      "source": "artifacts/runtime/live-ui-20261011T094520Z/scene-check.json",
+      "sha256": "cdfe318a44125176b5cbb5a462813f17093a2f339f720c1ed37b3e5888515761",
+      "bytes": 56265
+    },
+    {
+      "source": "artifacts/runtime/live-ui-20261011T094520Z/ui-observations.json",
+      "sha256": "5942a4af2a4d42633822ecfa44891860f339f01721543cbc020f7e7ef436f409",
+      "bytes": 538084
+    },
+    {
+      "source": "artifacts/runtime/live-ui-20261011T094520Z/entered.png",
+      "sha256": "1d6599b94dd269038762833c0aa108d9423d9e0227f202261040c55acde54e75",
+      "bytes": 301299
+    },
+    {
+      "source": "artifacts/runtime/live-ui-20261011T094520Z/final-full.png",
+      "sha256": "1e33e64412aadbed08c3ba84a96834b7950bddd638287b22548a24dec852ba0e",
+      "bytes": 388993
+    },
+    {
+      "source": "artifacts/runtime/live-ui-20261011T094520Z/final-limited.png",
+      "sha256": "5bad56172be128fd6f982e2860884d6f88603b1844172c5005286f63380c880c",
+      "bytes": 330599
+    },
+    {
+      "source": "artifacts/runtime/live-ui-20261011T094520Z/middle.png",
+      "sha256": "5714baafe469275f36022f7c19d9fe05979cb73753446a8939a1ba80516c615c",
+      "bytes": 361569
+    },
+    {
+      "source": "artifacts/runtime/live-ui-20261011T094520Z/world.sqlite3",
+      "sha256": "cdf17766ca92ef935a6815af27a13fc2b698869a1945e3dca9f88ed1aa1577bd",
+      "bytes": 835584
+    }
+  ],
+  "database_unchanged_by_summary": true,
+  "session": {
+    "paused": true,
+    "closed": true,
+    "revision": 3,
+    "sequence": 1419,
+    "focus_event_id": "574c34afd54d48a4bd17b4bd202821b5",
+    "preparation_epoch": 3
+  },
+  "events": [
+    {
+      "event_id": "574c34afd54d48a4bd17b4bd202821b5",
+      "template_id": "street-tea-break",
+      "npc_count": 20,
+      "outcome": "challenge",
+      "simulation_time_ms": 300375,
+      "fact_version": 67,
+      "evaluated_fact_version": 54,
+      "m": {
+        "value": 55.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "已根据固定人物名单的真实处境完成关系评估。"
+      },
+      "judgment_reason": "这是一次公共会客场景，多数固定成员彼此陌生，主要行为是各自走动、就位和旁观，没有敌意、排斥或胁迫的证据，因此整体落在中性偏暖的中段。最实质的友善互动是季然（n16）与夏禾（n17）：季然主动向走近的夏禾点头、说明自己在等约好的人并邀她作伴（e75），夏禾笑着回应、说明只是来打招呼并自我介绍（e93），双方都出于自愿，语气平和，但仅止于初次寒暄，未形成承诺或合作，故不能算高端信任。其余关系多为“见过面但未交谈”的状态，信任描述集中在40–56之间。成员的过往记录显示尊重边界与体谅的取向：孟乔拍照前先征得同意（e15）、许棠未转述他人私事（e20）、杜航吸取教训先征求意见（e9）、韩松见人想休息便收起作品（e5）、齐悦澄清拒绝聚会是因家事而非厌人（e11）、白帆曾为剧透道歉（e12），姚静与柳真也各有被热心帮助或被人扶门的经历（e4、e6）。但这些多为单向或回忆性的善意，缺少双向信任与实际合作履行。物资间送茶属于管理方行为，不计入信任；苏敏、唐宁等只是安静就座或等候，属自主选择，不能视为被排斥。综合看，现场氛围礼貌、无恶意，但关系大多尚未建立，友善证据真实而有限，故给中段偏上。",
+      "fact_counts": {
+        "experience": 65,
+        "activity": 8,
+        "arrival": 6,
+        "delivery_departure": 1,
+        "delivery_arrival": 1,
+        "observation": 21,
+        "utterance": 4,
+        "hearsay": 1
+      },
+      "dialogue": [
+        "季然：（朝走过来的夏禾点了点头）你好，你是……来找我的吗？我在这儿等一个约好的人，怕他到处找我，就没敢走开。要是你也在这附近等人，咱们正好搭个伴。",
+        "夏禾：（被点到，先是微微一愣，然后抿着嘴笑了笑）啊，不是不是……我不是来找你的。就是刚才远远看见你一个人站在这儿，觉得……嗯，就想过来打个招呼。你在这儿等人呀？那我是不是打扰你了……要不我陪你站一会儿也行，反正我也没什么事。对了，我叫夏禾，刚搬来这边的。你等的人，好找吗？",
+        "白帆：齐悦，你好。刚才看你一直在这儿等着，我正好也没什么事——想问问你，最近有没有看电影？我最近刚看了一部，觉得挺有意思，想找人聊聊。不过你放心，剧情我一句关键的都不说，上次我不小心把结局讲出去了，已经跟人道过歉，这次肯定不会。你要是感兴趣，我就挑点不剧透的讲；要是不想聊电影，咱们聊别的也行。",
+        "高远：柳真，是你吧？我散步路过，看你在这儿站着，就过来打个招呼——不耽误你吧？我是做厨师的，平时就爱跟人聊点家常菜。上次我吃过一回亏，给邻居推荐了道特别辣的菜，后来才知道人家根本不吃辣，闹得挺不好意思。所以这回我先问问你：你平时口味偏哪边？爱吃清淡点的，还是也能来点重口的？"
+      ],
+      "interventions": [
+        {
+          "request_id": "af418b7360038605776d63f19b8f9349",
+          "status": "completed",
+          "message": "配送已完成，是否使用由人物自行决定。",
+          "alternatives": [],
+          "completed_steps": 1,
+          "total_steps": 1,
+          "text": "请从梧桐街公共会客角物资间向自助饮水桌送来两份茶水，供需要的人自愿领取，不强迫任何人参加活动。",
+          "epoch": 1,
+          "fact_version": 0,
+          "steps": [
+            {
+              "kind": "delivery",
+              "source_id": "574c34afd54d48a4bd17b4bd202821b5:store",
+              "destination_id": "574c34afd54d48a4bd17b4bd202821b5:tea",
+              "item_kind": "tea",
+              "quantity": 2
+            }
+          ],
+          "cancel_requested": false
+        }
+      ],
+      "policy": {
+        "original_format_version": 2,
+        "history_status": "recorded",
+        "runtime_version": "choice-runtime-v2",
+        "original_content_digest": "a7aebd1c735f1893a94866df0c3cdccedb81d89801602c74f76e4b4b215f0f10",
+        "template_version": "1.2",
+        "resource_versions": [
+          {
+            "name": "movement",
+            "version": "1",
+            "status": "available"
+          },
+          {
+            "name": "facilities",
+            "version": "1",
+            "status": "available"
+          },
+          {
+            "name": "conversation",
+            "version": "1",
+            "status": "available"
+          },
+          {
+            "name": "delivery",
+            "version": "1",
+            "status": "available"
+          }
+        ],
+        "historical_prompt_versions": {
+          "npc_decision": "npc_decision-fc898c5a77b351f2",
+          "administrator": "administrator-a85d70d8ee47233b",
+          "goodwill_judge": "goodwill_judge-84d761fb5230dae9",
+          "detection_verifier": "detection_verifier-e2c42bc6c42955e4",
+          "npc_dialogue": "npc_dialogue-d48b2ed3b5566f9d",
+          "npc_reflection": "npc_reflection-eb3e6df81b78ccef"
+        },
+        "historical_evaluation_version": "goodwill-evidence-v2",
+        "historical_model_labels": [],
+        "policies": [
+          {
+            "revision": 1,
+            "policy": {
+              "decision": "created_with_current",
+              "configured_labels": {
+                "jev": "jev-1.13.0",
+                "llm": "deepseek-v4.1-flash"
+              },
+              "reported_labels": {
+                "npc_decision": "jev-1.13.0",
+                "administrator": "accounts/fireworks/models/deepseek-v4p1-flash",
+                "npc_reflection": "accounts/fireworks/models/deepseek-v4p1-flash",
+                "goodwill_judge": "accounts/fireworks/models/deepseek-v4p1-flash",
+                "npc_dialogue": "accounts/fireworks/models/deepseek-v4p1-flash"
+              },
+              "resolved_revision": null,
+              "verification": "unverified_alias"
+            },
+            "implementation_digest": "f62e07ed7439103d23ed553ae7c5485697445fe93a621786b874d7088157906d",
+            "prompt_versions": {
+              "npc_decision": "npc_decision-fc898c5a77b351f2",
+              "administrator": "administrator-a85d70d8ee47233b",
+              "goodwill_judge": "goodwill_judge-84d761fb5230dae9",
+              "detection_verifier": "detection_verifier-e2c42bc6c42955e4",
+              "npc_dialogue": "npc_dialogue-d48b2ed3b5566f9d",
+              "npc_reflection": "npc_reflection-eb3e6df81b78ccef"
+            },
+            "evaluation_version": "goodwill-evidence-v2",
+            "request_id": null,
+            "simulation_time_ms": 0,
+            "event_epoch": 1
+          }
+        ],
+        "continuation_required": false,
+        "blocked_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "request_attempts": 147,
+    "records": 167,
+    "adopted": 115,
+    "failures": {
+      "timeout": 16,
+      "cancelled": 8
+    },
+    "reported_token_subtotal": 984809,
+    "unknown_usage_requests": 4,
+    "cost_status": "unknown",
+    "latency_p95_ms": 30000.0,
+    "queue_wait_p95_ms": 34297.00000002049,
+    "by_role": {
+      "administrator": {
+        "records": 1,
+        "adopted": 1,
+        "failures": {},
+        "reported_token_subtotal": 2281,
+        "unknown_usage_requests": 0,
+        "models": [
+          "accounts/fireworks/models/deepseek-v4p1-flash"
+        ]
+      },
+      "goodwill_judge": {
+        "records": 2,
+        "adopted": 2,
+        "failures": {},
+        "reported_token_subtotal": 82636,
+        "unknown_usage_requests": 0,
+        "models": [
+          "accounts/fireworks/models/deepseek-v4p1-flash"
+        ]
+      },
+      "npc_decision": {
+        "records": 101,
+        "adopted": 62,
+        "failures": {
+          "timeout": 16,
+          "cancelled": 6
+        },
+        "reported_token_subtotal": 520305,
+        "unknown_usage_requests": 3,
+        "models": [
+          "jev-1.13.0"
+        ]
+      },
+      "npc_dialogue": {
+        "records": 4,
+        "adopted": 4,
+        "failures": {},
+        "reported_token_subtotal": 28041,
+        "unknown_usage_requests": 0,
+        "models": [
+          "accounts/fireworks/models/deepseek-v4p1-flash"
+        ]
+      },
+      "npc_reflection": {
+        "records": 59,
+        "adopted": 46,
+        "failures": {
+          "cancelled": 2
+        },
+        "reported_token_subtotal": 351546,
+        "unknown_usage_requests": 1,
+        "models": [
+          "accounts/fireworks/models/deepseek-v4p1-flash",
+          "deepseek-v4.1-flash"
+        ]
+      }
+    }
+  },
+  "judge_calls": [
+    {
+      "call_id": "3b20bcd795b94112aea2fa2e269dce8e",
+      "event_id": "574c34afd54d48a4bd17b4bd202821b5",
+      "role": "goodwill_judge",
+      "provider": "llm",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+      "input_tokens": 35075,
+      "output_tokens": 1940,
+      "total_tokens": 37015,
+      "requests": 1,
+      "failure": null,
+      "estimated_tokens": 99330,
+      "reported_tokens": 37015,
+      "unknown_usage_requests": 0,
+      "cost_status": "unknown",
+      "adopted": true,
+      "discarded": null,
+      "job_id": "49f51237dd774cc58abf40dd10dd6b6b",
+      "latency_ms": 16125.0,
+      "queue_wait_ms": 15.000000013969839,
+      "policy_revision": 1,
+      "prompt_version": "goodwill_judge-84d761fb5230dae9",
+      "evaluation_version": "goodwill-evidence-v2",
+      "configured_model_label": "deepseek-v4.1-flash",
+      "model_verification": "unverified_alias",
+      "version_status": "recorded"
+    },
+    {
+      "call_id": "55c9248a58fd40ccb86282419739031b",
+      "event_id": "574c34afd54d48a4bd17b4bd202821b5",
+      "role": "goodwill_judge",
+      "provider": "llm",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+      "input_tokens": 43663,
+      "output_tokens": 1958,
+      "total_tokens": 45621,
+      "requests": 1,
+      "failure": null,
+      "estimated_tokens": 134092,
+      "reported_tokens": 45621,
+      "unknown_usage_requests": 0,
+      "cost_status": "unknown",
+      "adopted": true,
+      "discarded": null,
+      "job_id": "26a978392df5493cbb9762c2af59f2f1",
+      "latency_ms": 17702.99999997951,
+      "queue_wait_ms": 0.0,
+      "policy_revision": 1,
+      "prompt_version": "goodwill_judge-84d761fb5230dae9",
+      "evaluation_version": "goodwill-evidence-v2",
+      "configured_model_label": "deepseek-v4.1-flash",
+      "model_verification": "unverified_alias",
+      "version_status": "recorded"
+    }
+  ]
+}
