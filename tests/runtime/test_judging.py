@@ -4,6 +4,8 @@ import asyncio
 import json
 from collections.abc import Callable, Mapping, Sequence
 from copy import deepcopy
+from datetime import UTC, datetime
+from email.utils import format_datetime
 from pathlib import Path
 from threading import Event, Lock
 from time import monotonic, sleep
@@ -649,6 +651,357 @@ class TransientGroundingFixture(JudgingFixture):
                 ModelAccounting(30, None, 1),
             )
         return await super().complete(role, state, instructions, schema)
+
+
+class RetryAfterHTTPFixture(DetectionScenarioFixture):
+    """Exercise actual adapter headers without sleeping or editing the world."""
+
+    def __init__(
+        self,
+        wall: ManualClock,
+        delays: dict[str, int],
+        *,
+        date_header: bool = False,
+        repeat_failure: bool = False,
+        after_reflection_only: bool = False,
+        rejected_grade: bool = False,
+    ) -> None:
+        super().__init__(50.0, after_reflection_value=63.0)
+        self.wall = wall
+        self.delays = delays
+        self.date_header = date_header
+        self.repeat_failure = repeat_failure
+        self.after_reflection_only = after_reflection_only
+        self.rejected_grade = rejected_grade
+        self.http_requests: list[dict[str, Any]] = []
+        self.failures: dict[str, int] = {}
+        self.failure_barriers: dict[int, asyncio.Event] = {}
+        self.review_returned = asyncio.Event()
+        self.http = LLMProvider(
+            ProviderConfig("fixture", "https://test.invalid/v1", "retry-wall-v1", max_attempts=1),
+            transport=httpx.MockTransport(self.reply),
+        )
+
+    async def reply(self, request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        role = json.loads(body["messages"][0]["content"])["role"]
+        state = json.loads(body["messages"][1]["content"])
+        with self.lock:
+            self.http_requests.append({"role": role, "state": state, "wall": self.wall()})
+        canonical = state.get("canonical_input", state)
+        eligible = (
+            not self.after_reflection_only
+            or role == "detection_verifier"
+            or self.has_reflection(canonical)
+        )
+        if (
+            role in self.delays
+            and eligible
+            and (self.repeat_failure or not self.failures.get(role))
+        ):
+            self.failures[role] = self.failures.get(role, 0) + 1
+            if len(self.delays) > 1:
+                attempt = self.failures[role]
+                barrier = self.failure_barriers.setdefault(attempt, asyncio.Event())
+                if all(self.failures.get(item, 0) >= attempt for item in self.delays):
+                    barrier.set()
+                await barrier.wait()
+            elif self.after_reflection_only and role == "detection_verifier":
+                # Return the existing grade before the verifier's HTTP failure.
+                await self.review_returned.wait()
+            delay = self.delays[role]
+            header = (
+                format_datetime(datetime.fromtimestamp(self.wall() + delay, UTC), usegmt=True)
+                if self.date_header
+                else str(delay)
+            )
+            return httpx.Response(429, headers={"Retry-After": header}, json={})
+        authored = await super().complete(role, state, "", {})
+        payload = authored.payload
+        if role == "goodwill_grounding" and self.rejected_grade and self.has_reflection(canonical):
+            assert payload is not None
+            payload = {**payload, "verdict": "unsupported"}
+        if role == "goodwill_grounding" and self.has_reflection(canonical):
+            self.review_returned.set()
+        return httpx.Response(
+            200,
+            json={
+                "model": "retry-wall-v1",
+                "usage": {"total_tokens": 7},
+                "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(payload)}}],
+            },
+        )
+
+    async def complete(
+        self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
+    ) -> ModelResult[dict[str, Any]]:
+        if role in {"goodwill_judge", "goodwill_grounding", "detection_verifier"}:
+            return await self.http.complete(role, state, instructions, schema)
+        return await super().complete(role, state, instructions, schema)
+
+    async def aclose(self) -> None:
+        await self.http.aclose()
+
+
+@pytest.mark.parametrize("role", ["goodwill_judge", "goodwill_grounding"])
+@pytest.mark.parametrize("date_header", [False, True])
+@pytest.mark.parametrize("repeat_failure", [False, True])
+def test_retry_after_uses_real_time_before_the_only_http_recovery(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    role: str,
+    date_header: bool,
+    repeat_failure: bool,
+) -> None:
+    clock, wall = ManualClock(), ManualClock()
+    wall.advance(1_800_000_000)
+    monkeypatch.setattr(
+        "choice.settlement._wall_time_ms", lambda: int(wall() * 1000), raising=False
+    )
+    monkeypatch.setattr("choice.ai._calls.time.time", wall)
+    llm = RetryAfterHTTPFixture(
+        wall, {role: 10}, date_header=date_header, repeat_failure=repeat_failure
+    )
+    with TestClient(fixture_app(tmp_path, clock, llm)) as client:
+        event = enter(client)
+        event_id = event["event_id"]
+        wait_snapshot(
+            client,
+            event_id,
+            lambda _: any(
+                job["failure"] == "rate_limit" and job["status"] == "discarded"
+                for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+            ),
+        )
+        first = deepcopy(llm.http_requests)
+        clock.advance(60)
+        sleep(0.03)
+        assert llm.http_requests == first
+        wall.advance(9)
+        sleep(0.03)
+        assert llm.http_requests == first
+        assert snapshot(client, event_id)["m"]["pending"]
+        wall.advance(1)
+        wait_snapshot(
+            client,
+            event_id,
+            lambda _: (
+                llm.failures[role] == 2
+                if repeat_failure
+                else not snapshot(client, event_id)["m"]["pending"]
+            ),
+        )
+        if repeat_failure:
+            wall.advance(100)
+            clock.advance(100)
+            sleep(0.03)
+            assert snapshot(client, event_id)["m"]["pending"]
+        attempts = [item for item in llm.http_requests if item["role"] == role]
+        assert len(attempts) == 2 and attempts[1]["wall"] - attempts[0]["wall"] >= 10
+        assert attempts[0]["state"] == attempts[1]["state"]
+        if role == "goodwill_grounding":
+            assert sum(item["role"] == "goodwill_judge" for item in llm.http_requests) == 1
+        calls = [
+            c
+            for c in client.get("/v1/usage", headers=AUTH).json()["calls"]
+            if c["role"] in {"goodwill_judge", "goodwill_grounding"}
+        ]
+        assert sum(c["requests"] for c in calls) == len(llm.http_requests)
+        assert sum(c["unknown_usage_requests"] for c in calls) == (2 if repeat_failure else 1)
+
+
+def test_retry_after_still_requires_the_existing_simulation_cooldown(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    clock, wall = ManualClock(), ManualClock()
+    wall.advance(1_800_000_000)
+    monkeypatch.setattr("choice.settlement._wall_time_ms", lambda: int(wall() * 1000))
+    llm = RetryAfterHTTPFixture(wall, {"goodwill_grounding": 10})
+    with TestClient(fixture_app(tmp_path, clock, llm)) as client:
+        event = enter(client)
+        wait_snapshot(
+            client, event["event_id"], lambda _: llm.failures.get("goodwill_grounding") == 1
+        )
+        sleep(0.02)
+        first = deepcopy(llm.http_requests)
+        wall.advance(10)
+        sleep(0.03)
+        assert llm.http_requests == first
+        clock.advance(6)
+        wait_snapshot(client, event["event_id"], lambda item: not item["m"]["pending"])
+        assert [item["role"] for item in llm.http_requests] == [
+            "goodwill_judge",
+            "goodwill_grounding",
+            "goodwill_grounding",
+        ]
+
+
+@pytest.mark.parametrize("review_limited", [False, True])
+@pytest.mark.parametrize("repeat_failure", [False, True])
+def test_verification_and_review_share_the_latest_real_retry_after_without_redraw(
+    tmp_path: Path,
+    nearby_neighbors: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    review_limited: bool,
+    repeat_failure: bool,
+) -> None:
+    clock, wall = ManualClock(), ManualClock()
+    wall.advance(1_800_000_000)
+    monkeypatch.setattr("choice.settlement._wall_time_ms", lambda: int(wall() * 1000))
+    delays = {"detection_verifier": 20}
+    if review_limited:
+        delays["goodwill_grounding"] = 10
+    llm = RetryAfterHTTPFixture(
+        wall,
+        delays,
+        repeat_failure=repeat_failure,
+        after_reflection_only=True,
+        rejected_grade=not review_limited,
+    )
+    decision = ConversationDecisionFixture()
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            template_path=nearby_neighbors,
+            clock=clock,
+            providers=AIProviders(decision, llm, "fixture"),
+            tick_interval_seconds=0.005,
+            heartbeat_timeout_seconds=300,
+        )
+    ) as client:
+        event = enter(client)
+        event_id = event["event_id"]
+        wait_snapshot(client, event_id, lambda item: not item["m"]["pending"])
+        decision.activate.set()
+        drive_until(clock, client, event_id, lambda _: llm.failures.get("detection_verifier") == 1)
+        wait_snapshot(
+            client,
+            event_id,
+            lambda _: any(
+                job["role"] == "detection_verifier" and job["status"] == "discarded"
+                for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+            ),
+        )
+        first = deepcopy(llm.http_requests)
+        clock.advance(60)
+        sleep(0.03)
+        assert llm.http_requests == first
+        wall.advance(10)
+        sleep(0.03)
+        assert llm.http_requests == first
+        wall.advance(10)
+        wait_snapshot(
+            client,
+            event_id,
+            lambda _: sum(item["role"] == "detection_verifier" for item in llm.http_requests) == 2,
+        )
+        sleep(0.03)
+        final = snapshot(client, event_id)
+        if repeat_failure:
+            assert final["m"]["value"] == 50 and final["m"]["pending"]
+            wall.advance(100)
+            clock.advance(100)
+            sleep(0.03)
+        else:
+            assert final["outcome"] == "failure" and final["m"]["value"] == 0
+        assert sum(item["role"] == "goodwill_judge" for item in llm.http_requests) == 2
+        assert sum(item["role"] == "goodwill_grounding" for item in llm.http_requests) == (
+            3 if review_limited else 2
+        )
+        views = [
+            item["state"] for item in llm.http_requests if item["role"] == "detection_verifier"
+        ]
+        assert len(views) == 2 and views[0] == views[1]
+        if review_limited:
+            reviews = [
+                item["state"] for item in llm.http_requests if item["role"] == "goodwill_grounding"
+            ]
+            assert reviews[1] == reviews[2]
+        calls = [
+            c
+            for c in client.get("/v1/usage", headers=AUTH).json()["calls"]
+            if c["role"] in {"goodwill_judge", "goodwill_grounding", "detection_verifier"}
+        ]
+        assert sum(c["requests"] for c in calls) == len(llm.http_requests)
+        assert sum(c["unknown_usage_requests"] for c in calls) == (
+            (2 if repeat_failure else 1) * (2 if review_limited else 1)
+        )
+
+
+def test_retry_after_survives_reopen_and_switching_events_without_offline_world_advance(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    clock, wall = ManualClock(), ManualClock()
+    wall.advance(1_800_000_000)
+    monkeypatch.setattr("choice.settlement._wall_time_ms", lambda: int(wall() * 1000))
+    definition = json.loads(
+        (Path(__file__).parents[2] / "backend/choice/data/ordinary_day.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    other = deepcopy(definition["events"][0])
+    other["template_id"] = "retry-after-evening"
+    definition["events"].append(other)
+    template = tmp_path / "two-events.json"
+    template.write_text(json.dumps(definition, ensure_ascii=False), encoding="utf-8")
+    settings: dict[str, Any] = dict(
+        db_path=tmp_path / "world.sqlite3",
+        session_token=TOKEN,
+        template_path=template,
+        clock=clock,
+        tick_interval_seconds=0.005,
+        heartbeat_timeout_seconds=300,
+    )
+    llm = RetryAfterHTTPFixture(wall, {"goodwill_grounding": 10})
+    with TestClient(
+        create_app(**settings, providers=AIProviders(WaitingDecisionFixture(), llm, "fixture"))
+    ) as client:
+        first = enter(client)
+        wait_snapshot(
+            client,
+            first["event_id"],
+            lambda _: any(
+                job["failure"] == "rate_limit" and job["status"] == "discarded"
+                for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+            ),
+        )
+        second_response = client.post(
+            "/v1/events",
+            headers=AUTH,
+            json={"template_id": "retry-after-evening", "request_id": "enter-during-wall-wait"},
+        )
+        second_response.raise_for_status()
+        second = second_response.json()
+        clock.advance(60)
+        sleep(0.03)
+        assert len(llm.http_requests) == 2
+        first_time = snapshot(client, first["event_id"])["simulation_time_ms"]
+        second_time = snapshot(client, second["event_id"])["simulation_time_ms"]
+    wall.advance(9)
+    clock.advance(3600)
+    reopened_llm = RetryAfterHTTPFixture(wall, {})
+    with TestClient(
+        create_app(
+            **settings, providers=AIProviders(WaitingDecisionFixture(), reopened_llm, "fixture")
+        )
+    ) as client:
+        assert snapshot(client, first["event_id"])["simulation_time_ms"] == first_time
+        assert snapshot(client, second["event_id"])["simulation_time_ms"] == second_time
+        client.post(
+            "/v1/session/pause",
+            headers=AUTH,
+            json={"paused": False, "request_id": "resume-real-wait"},
+        ).raise_for_status()
+        clock.advance(60)
+        sleep(0.03)
+        assert reopened_llm.http_requests == []
+        wall.advance(1)
+        wait_snapshot(client, second["event_id"], lambda item: not item["m"]["pending"])
+        assert len(reopened_llm.http_requests) == 2
+        assert snapshot(client, first["event_id"])["m"]["pending"]
+        assert all(item["wall"] >= 1_800_000_010 for item in reopened_llm.http_requests)
+        assert "retry_not_before_unix_ms" not in json.dumps(snapshot(client, first["event_id"]))
 
 
 @pytest.mark.parametrize("recovery_succeeds", [True, False])

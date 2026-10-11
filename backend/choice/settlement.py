@@ -7,7 +7,8 @@ from collections import Counter
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field, replace
 from functools import partial
-from time import perf_counter
+from math import ceil, isfinite
+from time import perf_counter, time_ns
 from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
@@ -64,6 +65,11 @@ _TRANSIENT = {
     FailureCode.PROVIDER_ERROR,
 }
 _MAX_DRAFT_AUDIT_BYTES = 2 * 1024 * 1024 + 128 * 1024
+
+
+def _wall_time_ms() -> int:
+    """UTC deadline seam, independent of the simulation clock and process lifetime."""
+    return time_ns() // 1_000_000
 
 
 def _policy_revision(event: EventState) -> int:
@@ -156,6 +162,8 @@ class _ObservedJudgeProvider:
                 "",
                 failure=ModelFailure(FailureCode.INVALID_REQUEST, "本批评估已经失效。"),
             )
+        if (waiting := self.runtime.retry_after_wait()) is not None:
+            return waiting
         started = perf_counter()
         try:
             raw = await self.provider.complete(role, state, instructions, schema)
@@ -199,7 +207,7 @@ class _ObservedJudgeProvider:
 
         async def record() -> bool:
             async with self.runtime.authority.lock:
-                return self.runtime.authority.record_model_result(
+                accepted = self.runtime.authority.record_model_result(
                     self.collection.batch.event_id,
                     role,
                     raw,
@@ -208,6 +216,8 @@ class _ObservedJudgeProvider:
                     latency_ms=(perf_counter() - started) * 1000,
                     judge_audit=audit,
                 )
+                self.runtime.remember_retry_after(self.collection.batch.event_id, raw.failure)
+                return accepted
 
         task = asyncio.create_task(record())
         self.runtime.accounting_tasks.add(task)
@@ -337,7 +347,7 @@ class SettlementRuntime:
 
     def gate_allows(self, event: EventState) -> bool:
         gate = event.evaluation_gate
-        return (
+        return self.retry_after_wait() is None and (
             gate is None
             or (
                 gate.fact_version != event.fact_version
@@ -349,6 +359,53 @@ class SettlementRuntime:
                 and gate.epoch == event.epoch
                 and gate.next_attempt_ms <= event.simulation_time_ms
             )
+        )
+
+    def retry_after_wait(self) -> ModelResult[dict[str, Any]] | None:
+        # The session has one LLM provider. Switching focus, evidence or policy
+        # must not bypass a still-live supplier wait recorded by another event.
+        deadline = max(
+            (
+                event.evaluation_gate.retry_not_before_unix_ms
+                for event in self.authority.events.values()
+                if event.evaluation_gate is not None
+            ),
+            default=0,
+        )
+        remaining = deadline - _wall_time_ms()
+        if remaining <= 0:
+            return None
+        return ModelResult(
+            None,
+            "local",
+            "",
+            failure=ModelFailure(
+                FailureCode.RATE_LIMIT,
+                "供应商要求的等待期限未到；保留当前状态。",
+                True,
+                retry_after_seconds=remaining / 1000,
+            ),
+        )
+
+    def remember_retry_after(self, event_id: str, failure: ModelFailure | None) -> None:
+        seconds = failure.retry_after_seconds if failure is not None else None
+        if seconds is None or not isfinite(seconds) or seconds <= 0:
+            return
+        event = self.authority.events.get(event_id)
+        if event is None or event.evaluation_gate is None or event.simulation_mode == "stopped":
+            return
+        gate = event.evaluation_gate
+        # Split the fractional part to avoid overflowing a finite large delay.
+        delay_ms = int(seconds) * 1000 + ceil((seconds % 1) * 1000)
+        deadline = max(gate.retry_not_before_unix_ms, _wall_time_ms() + delay_ms)
+        self.authority.commit(
+            [
+                replace_event(
+                    event,
+                    evaluation_gate=gate.model_copy(update={"retry_not_before_unix_ms": deadline}),
+                )
+            ],
+            "evaluation_supplier_wait",
         )
 
     def drain_round(self, event: EventState) -> Counter[tuple[str, str]] | None:
@@ -471,6 +528,7 @@ class SettlementRuntime:
                     epoch=event.epoch,
                     attempts=gate.attempts + 1 if same_gate and gate else 1,
                     status="active",
+                    retry_not_before_unix_ms=gate.retry_not_before_unix_ms if gate else 0,
                     draft_call_id=collection.draft_call_id,
                 ),
                 m=Goodwill.model_validate(
@@ -536,6 +594,8 @@ class SettlementRuntime:
         return tuple(candidates)
 
     def queue_collection(self, collection: BatchCollection) -> None:
+        if self.retry_after_wait() is not None:
+            return
         batch = collection.batch
         if collection.judgment is None and "grade" not in collection.jobs:
             key = f"{batch.event_id}:judgment:{batch.batch_id}"
@@ -556,7 +616,7 @@ class SettlementRuntime:
             key = f"{batch.event_id}:{identity}:{batch.batch_id}"
             if self.tasks.submit(
                 key,
-                partial(self.judge.verify_detection, candidate, view),
+                partial(self.evaluate_detection, collection, candidate, view),
                 partial(self.complete_detection, collection, index),
                 role="detection_verifier",
                 valid=partial(self.collection_current, collection),
@@ -567,6 +627,13 @@ class SettlementRuntime:
         return await Judge(_ObservedJudgeProvider(self, collection)).evaluate(
             collection.batch, draft_result=collection.draft_result
         )
+
+    async def evaluate_detection(
+        self, collection: BatchCollection, candidate: DetectionCandidate, view: NPCDetectionView
+    ) -> ModelResult[DetectionVerdict]:
+        if (waiting := self.retry_after_wait()) is not None:
+            return ModelResult(None, waiting.provider, waiting.model, failure=waiting.failure)
+        return await self.judge.verify_detection(candidate, view)
 
     def collection_current(self, collection: BatchCollection) -> bool:
         session = self.authority
@@ -594,6 +661,7 @@ class SettlementRuntime:
         self, collection: BatchCollection, index: int, result: ModelResult[DetectionVerdict]
     ) -> bool | None:
         async with self.authority.lock:
+            self.remember_retry_after(collection.batch.event_id, result.failure)
             if not self.authority.record_model_result(
                 collection.batch.event_id, "detection_verifier", result, collection.batch.epoch
             ):

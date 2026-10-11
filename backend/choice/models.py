@@ -249,6 +249,7 @@ class EvaluationGate(ValueModel):
     attempts: int = Field(ge=1, le=2)
     status: Literal["active", "retry", "closed"]
     next_attempt_ms: int = Field(default=0, ge=0)
+    retry_not_before_unix_ms: int = Field(default=0, ge=0)
     draft_call_id: str | None = None
     failure_code: str | None = None
     recovery_kind: Literal["grade", "verification", "both"] | None = None
