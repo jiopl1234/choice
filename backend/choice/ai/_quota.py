@@ -41,6 +41,7 @@ class Quota:
         self.in_flight = 0
         self.waiting_for_quota = 0
         self._queue: deque[object] = deque()
+        self._reservation_queue: deque[object] = deque()
         self._entries: list[Reservation] = []
         self._changed = asyncio.Event()
 
@@ -88,9 +89,16 @@ class Quota:
                     "The complete request cannot fit the configured token window.",
                 )
             )
+        waiter = object()
+        self._reservation_queue.append(waiter)
         self.waiting_for_quota += 1
         try:
             while True:
+                # Active-call capacity bounds this queue. Preserve an older
+                # complete request's turn while its required quota accumulates.
+                if self._reservation_queue[0] is not waiter:
+                    await self._changed.wait()
+                    continue
                 self._prune()
                 if (
                     len(self._entries) < self.config.max_requests_per_window
@@ -116,6 +124,8 @@ class Quota:
                         pass
         finally:
             self.waiting_for_quota -= 1
+            self._reservation_queue.remove(waiter)
+            self._notify()
 
     def mark_sent(self, entry: Reservation) -> None:
         entry.sent = True
