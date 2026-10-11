@@ -1,0 +1,4391 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent Codex agent",
+  "human_review_recorded": false,
+  "quality_status": "not_assessable_no_adopted_model_outputs",
+  "review_mode": "offline data review; no API calls by reviewer",
+  "source_launch": {
+    "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z.launch.json",
+    "bytes": 8115,
+    "sha256": "94c446063c311623981ced3589cfc425270ddc855303fc4c51eee2a54328bd93",
+    "record": {
+      "started_at": "2026-10-11T11:18:39.9192624Z",
+      "source_head": "db7d42e3b7bdcbccf00c923149dc851624b54926",
+      "dirty_paths": [
+        " D .env.example",
+        "?? docs/reviews/phase6-summary-claims-live.md",
+        "?? fixtures/evaluation/live-summary-claims-summary.json"
+      ],
+      "output": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z",
+      "corpus": "artifacts/runtime/summary-claims-target-corpus-20261011T105900Z.json",
+      "corpus_sha256": "b57e07671ff8fbb3ac7b9acd37a579ba2e5087cf7a0cade4aea1eef8a5210a14",
+      "overrides": {
+        "CHOICE_LLM_MODEL": "gpt-6.1-sol",
+        "CHOICE_LLM_OUTPUT_TOKEN_PARAMETER": "max_completion_tokens",
+        "CHOICE_LLM_DEFAULT_OUTPUT_TOKENS": "8192",
+        "CHOICE_LLM_MAX_ATTEMPTS": "1",
+        "CHOICE_LLM_TIMEOUT_SECONDS": "120"
+      },
+      "cases": [
+        "ZH15",
+        "ZH42"
+      ],
+      "repeat": 1,
+      "order": "both",
+      "mode": "live judge with scripted NPC construction",
+      "model_identity": "Configured gateway alias only; upstream identity unverified",
+      "production_sources": [
+        {
+          "path": "backend\\choice\\__init__.py",
+          "sha256": "dacc21ee5c48609de683e2b676155c8847d9f70200cef83135b123fd7de9e5d1"
+        },
+        {
+          "path": "backend\\choice\\__main__.py",
+          "sha256": "0d752c6e801660d0bc4769232b677b1e4a1e64425353063b1dcc2abc0481b282"
+        },
+        {
+          "path": "backend\\choice\\admin.py",
+          "sha256": "4201798c318220ccf2d9cdcd4ee3979e97a9ae57056d8b685826b63196eec77c"
+        },
+        {
+          "path": "backend\\choice\\ai\\__init__.py",
+          "sha256": "e8fab15b8e5fdef134e894fc0891af1d19031ebc4a3536ed0af164c02c0a0a7f"
+        },
+        {
+          "path": "backend\\choice\\ai\\_calls.py",
+          "sha256": "42ca205e4bfa54bc8f7aad13eefa6ce11e717d8add6948f505017b4bdce70076"
+        },
+        {
+          "path": "backend\\choice\\ai\\_quota.py",
+          "sha256": "3af6cd4895d2c2e0b68ffc7bb40bc441744aed112f64607fe407334bbd3c23e1"
+        },
+        {
+          "path": "backend\\choice\\ai\\_validation.py",
+          "sha256": "dea5df400b8b73036dc3bff679e7c798f5f577b066c43c221a834e6327c36635"
+        },
+        {
+          "path": "backend\\choice\\ai\\config.py",
+          "sha256": "3cb8fc4a87fc0853ad7890cf6ff30213fea6bfe53f5375951de38170f19fd5b4"
+        },
+        {
+          "path": "backend\\choice\\ai\\jev.py",
+          "sha256": "bbb92db2e5c089e1e1b9966e64bc6c0e81d7480c8f35dfb0e87b8841159da7ad"
+        },
+        {
+          "path": "backend\\choice\\ai\\llm.py",
+          "sha256": "eb5acaa89f80e624178f723a4ad3bb2669d9ac45eea8a5bf2d8367470e281225"
+        },
+        {
+          "path": "backend\\choice\\ai\\providers.py",
+          "sha256": "dcc37d96906dc3dc834c2c8e329309c7bb6cbede51645f8beee4568960bc7079"
+        },
+        {
+          "path": "backend\\choice\\ai\\scripted.py",
+          "sha256": "3121911c78ea610550053651bd2858adef0622a2bbcf5c3cd0775cb5a3831135"
+        },
+        {
+          "path": "backend\\choice\\ai\\types.py",
+          "sha256": "1607fd88ceab2b9e7a6068e938ba6f618b4471dcd175368a8f6ff89d955fa7cc"
+        },
+        {
+          "path": "backend\\choice\\app.py",
+          "sha256": "e4f1f8ff20427866198d2b752e47f5add6f9cbed01ded61597f34085294de53f"
+        },
+        {
+          "path": "backend\\choice\\archive_types.py",
+          "sha256": "0cc250c1890fc46bac8234a7e2e6f0fd16cabb27fd46652e13ab31349f4cc034"
+        },
+        {
+          "path": "backend\\choice\\capacity_probe.py",
+          "sha256": "c09bc19cfad9e3a275fe39ea6fbe97c50d14f718aa405d1a8520807ad4073cae"
+        },
+        {
+          "path": "backend\\choice\\cognition.py",
+          "sha256": "fc898c5a77b351f206ea0f777f52e0000567827839ed961bc2ce029ca42b24e0"
+        },
+        {
+          "path": "backend\\choice\\content_configuration.py",
+          "sha256": "306eb8781b9c4d30262d6572690ea1c06428e38025bd90cd376f9122ee5beec1"
+        },
+        {
+          "path": "backend\\choice\\delivery_execution.py",
+          "sha256": "c0251985d19effca2b68865631046955bb53cbabe23b82eaa53ff415c9b484a7"
+        },
+        {
+          "path": "backend\\choice\\evaluation_cases.py",
+          "sha256": "996b9ba0d21f2a57868ed2d0a3d4da552849b8947666108b5010a7cfb82e1bab"
+        },
+        {
+          "path": "backend\\choice\\generation.py",
+          "sha256": "cba71af85e7762f9e88015a2e455c180a70744f7c80cb8a0b0bd11d7c424ae07"
+        },
+        {
+          "path": "backend\\choice\\interventions.py",
+          "sha256": "c5d9671ac38d9b76ccaa13a98de10b468def74e7db4023209c5c38496393f766"
+        },
+        {
+          "path": "backend\\choice\\judge_wire.py",
+          "sha256": "36d5bfb80d86c9d6f69e75c2988411eec7f098fbf6e3ae98038432fc2e10685e"
+        },
+        {
+          "path": "backend\\choice\\judging.py",
+          "sha256": "ae8c934ed72f54f855470eda0422046c9bfc35a6b299373643722467724cdb57"
+        },
+        {
+          "path": "backend\\choice\\life_types.py",
+          "sha256": "f65d339fb07b144ab293306f4f649857201f5f9b9c324ce4975f1c49796823d9"
+        },
+        {
+          "path": "backend\\choice\\life.py",
+          "sha256": "b64b8b05c9a4657c80d309893d13eaeaa60d45f0b0335f70dc3b8db225deb402"
+        },
+        {
+          "path": "backend\\choice\\models.py",
+          "sha256": "895567600ef367bd495aa668a12b15534079871bec950c917ce497f84afbc975"
+        },
+        {
+          "path": "backend\\choice\\npc_language.py",
+          "sha256": "9f734e660e6db8836e0eaf383f299eb7c55b2c8809f4e78b0ad188492ecc7075"
+        },
+        {
+          "path": "backend\\choice\\npc_runtime.py",
+          "sha256": "a8e2bc406ff50f809a0578c2ad9589044e23df9eadaa79f4ed3d1427bf60055a"
+        },
+        {
+          "path": "backend\\choice\\preparation_runtime.py",
+          "sha256": "0d618c8b60880f927c46d33f1d48002661688b2ee9b3de2c16bcd0edc417c853"
+        },
+        {
+          "path": "backend\\choice\\preparation_state.py",
+          "sha256": "fb6f34bf2946beb41f3787f1a6abfe5164cdd886ab3a4545e8800a06d9a079ae"
+        },
+        {
+          "path": "backend\\choice\\runtime_tasks.py",
+          "sha256": "5da4db34ce0ada1bc8ea58feb39ebcac04161137544348938c0143067bc90a91"
+        },
+        {
+          "path": "backend\\choice\\scheduling.py",
+          "sha256": "8bb4a37416c6e4861308000ba1290081d3eb8ff13bbd1ac29d7ef123765f6b3a"
+        },
+        {
+          "path": "backend\\choice\\session.py",
+          "sha256": "8f26bba7ec7e35dc9e90124da21ab2e30c6020d588a2e1a0e508b7f411cd3373"
+        },
+        {
+          "path": "backend\\choice\\settlement.py",
+          "sha256": "9e29b7642ac88deae2d2f951108f4cc14eeb8544dcf66f580b035f035668f9dc"
+        },
+        {
+          "path": "backend\\choice\\social_admin.py",
+          "sha256": "5816a15e8b0555beb5018cc617e25306c5c175c9308c0e6b55fc9f6507a48187"
+        },
+        {
+          "path": "backend\\choice\\social_runtime.py",
+          "sha256": "03126ca0e1563a117feaf6c6dd1c8318f3794493b216d82e7d69f3ce2f6bade4"
+        },
+        {
+          "path": "backend\\choice\\social_types.py",
+          "sha256": "8bf0812a72726783b6ae39a97b6103e740c3bb5ff411b2b7cc6009534ca14135"
+        },
+        {
+          "path": "backend\\choice\\social.py",
+          "sha256": "9fe3a6686fdd763693189e77be641f2861794c3280a5c5c6b385d84c4cb2e960"
+        },
+        {
+          "path": "backend\\choice\\storage.py",
+          "sha256": "fc6e256d436e9d5daf90e6adaae57d4a8f341079a201e5a7334810d4474605dd"
+        },
+        {
+          "path": "backend\\choice\\templates.py",
+          "sha256": "c0e06534edfcbc4320d8a60b18ebc045c4fc41cce4554f2f712d954131fba85d"
+        },
+        {
+          "path": "backend\\choice\\traffic_types.py",
+          "sha256": "718a054f37b3f4b7a3c17430ce0d7ac676920412bc3e1d4b7b53737a0a5bc2e5"
+        },
+        {
+          "path": "backend\\choice\\traffic.py",
+          "sha256": "0e2c496ac0687e0d177273bca88f37b940cda9c97537cc28b62b72a4ae530ba5"
+        },
+        {
+          "path": "backend\\choice\\values.py",
+          "sha256": "de4ba6f84d57e9eb447b54ed7507b94127180653653e64ce64e1f97060f5b31c"
+        },
+        {
+          "path": "backend\\choice\\versioning.py",
+          "sha256": "ed9ec9d0eb7720fbb079a6faa2def9867fac7e32f5694bffa59de91be6283e5d"
+        },
+        {
+          "path": "backend\\choice\\world_systems.py",
+          "sha256": "6f9534b7d567477d49a14bdb7eb9e4010ff5adf444518dbcec9cbfe371a4d009"
+        },
+        {
+          "path": "backend\\choice\\world.py",
+          "sha256": "b9195e7877fe76a25165d16dddc34554f1024545a4d6262c1c4631a1d85e509b"
+        }
+      ],
+      "cli_sha256": "6a516988aa8f12d4a6de5abb4fb8923ce22f0d9d37ad432eefbec3d9dbbe81b5"
+    }
+  },
+  "source_corpus": {
+    "path": "artifacts/runtime/summary-claims-target-corpus-20261011T105900Z.json",
+    "bytes": 11787,
+    "sha256": "b57e07671ff8fbb3ac7b9acd37a579ba2e5087cf7a0cade4aea1eef8a5210a14"
+  },
+  "source_stop": {
+    "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z.stop.json",
+    "bytes": 393,
+    "sha256": "4467935ca7ae7f66c14e0654a508f70ca95cbd0b87e74cda4d544fea05085303",
+    "record": {
+      "stopped_at": "2026-10-11T11:23:43.8265431Z",
+      "session_id": 66244,
+      "tool_exit_code": 1,
+      "stopped_by": "root via session Ctrl+C",
+      "reason": "First completed run had seven consecutive invalid_response results and no adopted judge; stop further paid comparison",
+      "outstanding_matching_python_processes": 0,
+      "default_env_changed": false,
+      "comparison_complete": false
+    }
+  },
+  "source_files": [
+    {
+      "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z.launch.json",
+      "bytes": 8115,
+      "sha256": "94c446063c311623981ced3589cfc425270ddc855303fc4c51eee2a54328bd93"
+    },
+    {
+      "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z.stop.json",
+      "bytes": 393,
+      "sha256": "4467935ca7ae7f66c14e0654a508f70ca95cbd0b87e74cda4d544fea05085303"
+    },
+    {
+      "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-declared-1/run.json",
+      "bytes": 1071116,
+      "sha256": "aa7579e763893d96dbe35b2d02123de617ff844539236e75d9c0eb8901bc17b1"
+    },
+    {
+      "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-declared-1/template.json",
+      "bytes": 4573,
+      "sha256": "527b6cd02b2ea1e0e4f375a6fb649343926a8f582dcff412d655e8e3bb6ce036"
+    },
+    {
+      "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-declared-1/world.sqlite3",
+      "bytes": 536576,
+      "sha256": "8533bc79821c8ff70b10718aa2a94c18e88ec070188c3dad4be898d9d69198eb"
+    },
+    {
+      "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-declared-1/world.sqlite3.lock",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-reverse-1/template.json",
+      "bytes": 4573,
+      "sha256": "0a459f1a3a73155317cfbbe3e84a56ccbdb96edafb5053722930947bcc983d08"
+    },
+    {
+      "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-reverse-1/world.sqlite3",
+      "bytes": 487424,
+      "sha256": "ce530bf38cc8a2c82657911c922516f3d7e3a1e9c68f16a36e1e8f2943c33c29"
+    },
+    {
+      "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-reverse-1/world.sqlite3-shm",
+      "bytes": 32768,
+      "sha256": "dc1f618063f55d81b08b3487d753a8ec56d320b50138f3080d655f3c4b18fba2"
+    },
+    {
+      "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-reverse-1/world.sqlite3-wal",
+      "bytes": 4140632,
+      "sha256": "99e00a4e18eaadbcfa1a4f4708696a7dc8d3ded3530faa15f4af0a245720cf8b"
+    },
+    {
+      "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-reverse-1/world.sqlite3.lock",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    }
+  ],
+  "source_aggregate_report": null,
+  "review_status": "stopped_early_one_incomplete_run_one_interrupted_run_two_not_started",
+  "scope": {
+    "cases": [
+      "ZH15",
+      "ZH42"
+    ],
+    "repeat": 1,
+    "orders": [
+      "declared",
+      "reverse"
+    ],
+    "construction": "real goodwill judge only; scripted NPC/admin external responses",
+    "accuracy_estimate": null,
+    "model_identity": "configured/reported gateway alias; upstream identity unverified",
+    "comparison_limit": "Model alias, output budget/parameter, timeout and attempt settings differ; no strict single-factor attribution or population accuracy claim."
+  },
+  "usage": {
+    "durably_recorded_real_requests": 14,
+    "records": 14,
+    "adopted_records": 0,
+    "reported_tokens": 50873,
+    "recorded_unknown_usage_requests": 0,
+    "unrecorded_inflight_usage": "unknown; not assumed zero",
+    "complete_paid_total": false,
+    "failures": [
+      "invalid_response",
+      "invalid_response",
+      "invalid_response",
+      "invalid_response",
+      "invalid_response",
+      "invalid_response",
+      "invalid_response",
+      "invalid_response",
+      "invalid_response",
+      "invalid_response",
+      "invalid_response",
+      "invalid_response",
+      "invalid_response",
+      "invalid_response"
+    ],
+    "cost_status": "unknown"
+  },
+  "runs_with_complete_artifact": [
+    {
+      "run_id": "ZH15-declared-1",
+      "case_id": "ZH15",
+      "order": "declared",
+      "status": "incomplete",
+      "elapsed_seconds": 155.5779999999795,
+      "run": {
+        "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-declared-1/run.json",
+        "bytes": 1071116,
+        "sha256": "aa7579e763893d96dbe35b2d02123de617ff844539236e75d9c0eb8901bc17b1"
+      },
+      "template": {
+        "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-declared-1/template.json",
+        "bytes": 4573,
+        "sha256": "527b6cd02b2ea1e0e4f375a6fb649343926a8f582dcff412d655e8e3bb6ce036"
+      },
+      "database_copy": {
+        "path": "artifacts/runtime/review-analysis/model-compare-frozen-20261011T111839Z/ZH15-declared-1/world.sqlite3",
+        "bytes": 536576,
+        "sha256": "8533bc79821c8ff70b10718aa2a94c18e88ec070188c3dad4be898d9d69198eb",
+        "connection": "copy URI mode=ro; query_only=ON",
+        "quick_check": "ok",
+        "main_hash_unchanged_after_read": true,
+        "counts": {
+          "events": 1,
+          "event_log": 4319,
+          "model_usage": 78,
+          "runtime_jobs": 78,
+          "runtime_job_calls": 78
+        },
+        "last_event_logs": [
+          {
+            "sequence": 4319,
+            "kind": "session_shutdown",
+            "details": {
+              "epoch": 3
+            }
+          },
+          {
+            "sequence": 4318,
+            "kind": "session_paused",
+            "details": {
+              "epoch": 2
+            }
+          },
+          {
+            "sequence": 4317,
+            "kind": "npc_action_committed",
+            "details": {
+              "epoch": 1
+            }
+          },
+          {
+            "sequence": 4316,
+            "kind": "clock_advanced",
+            "details": {
+              "epoch": 1
+            }
+          },
+          {
+            "sequence": 4315,
+            "kind": "clock_advanced",
+            "details": {
+              "epoch": 1
+            }
+          }
+        ]
+      },
+      "missing_checkpoints": [
+        "judged",
+        "settled"
+      ],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": false,
+        "settled": false,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "quality_preconditions": {
+        "construction_roles": "scripted_external_boundaries",
+        "real_model_quality_executed": true,
+        "lifecycle_delay_control": "not_applicable",
+        "qualitative_labels_are_not_score_formulas": true,
+        "planned_dialogue_turns": 2,
+        "actual_dialogue_turns": 2,
+        "planned_dialogue_completed": true,
+        "independent_verification_exercised": false
+      },
+      "evidence_chain": {
+        "valid": true,
+        "errors": [],
+        "facts": 11,
+        "memories": 15
+      },
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 65.54599999997299,
+        "drain_simulation_time_ms": 532900,
+        "drain_epoch": 1,
+        "drain_fact_version": 8
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 4943,
+        "retained_progress_snapshots": 5
+      },
+      "provider_failures": [
+        {
+          "role": "goodwill_judge",
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          }
+        },
+        {
+          "role": "goodwill_judge",
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          }
+        },
+        {
+          "role": "goodwill_judge",
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          }
+        },
+        {
+          "role": "goodwill_judge",
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          }
+        },
+        {
+          "role": "goodwill_judge",
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          }
+        },
+        {
+          "role": "goodwill_judge",
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          }
+        },
+        {
+          "role": "goodwill_judge",
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          }
+        }
+      ],
+      "usage_summary": {
+        "administrator": {
+          "reported_token_subtotal": 30,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 8403,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "reported_token_subtotal": 25436,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 134291,
+          "usage_origin": "reported_provider",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_decision": {
+          "reported_token_subtotal": 704,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 364330,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_dialogue": {
+          "reported_token_subtotal": 60,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 16862,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "npc_reflection": {
+          "reported_token_subtotal": 120,
+          "unknown_usage_requests": 0,
+          "estimated_reservation_tokens": 33705,
+          "usage_origin": "scripted_fixture",
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "final": {
+        "value": 50.0,
+        "reason": "关系评估暂不可用；保留最近有效值，等待评估。",
+        "pending": true,
+        "outcome": "challenge",
+        "fact_version": 8,
+        "saved_evaluated_fact_version": -1
+      },
+      "judgments": [
+        {
+          "ordinal": 1,
+          "phase": "new_failed_batch_at_initial_fact_version",
+          "source_location": {
+            "run": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-declared-1/run.json",
+            "json_pointer": "/calls/5"
+          },
+          "batch_id": "8a0b503ebf634d70b60021a6effc3a75:f1c3166424ed475c84e2f7a5376eca13",
+          "event_id": "8a0b503ebf634d70b60021a6effc3a75",
+          "epoch": 1,
+          "fact_version": 3,
+          "call_id": "531be328823148d4bf7ee5ce2a2faf5e",
+          "job_id": "20c7ef8ce6d0493d80d2d451da2c3dd6",
+          "status": "returned",
+          "usage_record": {
+            "provider": "llm",
+            "model": "gpt-6.1-sol",
+            "input_tokens": 3335,
+            "output_tokens": 316,
+            "total_tokens": 3651,
+            "requests": 1,
+            "failure": "invalid_response",
+            "estimated_tokens": 19172,
+            "reported_tokens": 3651,
+            "unknown_usage_requests": 0,
+            "cost_status": "unknown",
+            "adopted": false,
+            "discarded": "discarded",
+            "job_id": "20c7ef8ce6d0493d80d2d451da2c3dd6",
+            "latency_ms": 8827.99999997951,
+            "queue_wait_ms": 0.0,
+            "policy_revision": 1,
+            "prompt_version": "goodwill_judge-acc235449b53f474",
+            "evaluation_version": "goodwill-evidence-v2",
+            "configured_model_label": null,
+            "model_verification": "unverified_alias",
+            "version_status": "recorded",
+            "call_id": "531be328823148d4bf7ee5ce2a2faf5e",
+            "event_id": "8a0b503ebf634d70b60021a6effc3a75",
+            "role": "goodwill_judge"
+          },
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "payload": null,
+          "matching_complete_snapshots": [],
+          "canonical_sha256": "2ac096032438a27f4774ded3d54f8eca1c07f396a880b643ec0b7954fa59f96b",
+          "wire_sha256": "b995e33b960bff7be44547ae258a1ac2c33202023cb70b13f6180474957a59bc",
+          "codec_version": "goodwill-wire-v1",
+          "canonical_prompt_raw_utf8_sha256": "1f691e8aaae2c750269c4b9edad85b7a9fa90b63fdded9adca694daafb15eda1",
+          "wire_prompt_raw_utf8_sha256": "acc235449b53f474bdad0d68b93aa09751bbaf038863f8619f931e05f3e789fd",
+          "prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+          "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+          "wire_audit_status": "prepared",
+          "transport_status": "transport_attempted",
+          "request_attempts": 1,
+          "source_ids_resolve": true,
+          "record_ids": [
+            "8a0b503ebf634d70b60021a6effc3a75:initial:1ebf9074fb73dc17",
+            "8a0b503ebf634d70b60021a6effc3a75:initial:45a141f5224b5e65",
+            "8a0b503ebf634d70b60021a6effc3a75:initial:d4f466aab3ed01bb",
+            "8a0b503ebf634d70b60021a6effc3a75:f8854ab3a400405da8710bb16ef9e826",
+            "8a0b503ebf634d70b60021a6effc3a75:f342b014d5cf4ceeb8d96d83fd67f425",
+            "8a0b503ebf634d70b60021a6effc3a75:561d5e801bef42ab98887f044e9513c8",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:20a2abd1e8b31a0e",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:8931d7b82c7fd842",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:ba946208f3a1bf6c",
+            "8a0b503ebf634d70b60021a6effc3a75:lin-case-0",
+            "8a0b503ebf634d70b60021a6effc3a75:0c284fe23b374f6e99d12d3db98c7ce5",
+            "8a0b503ebf634d70b60021a6effc3a75:bb40e3c141844183a6a4b2c8b7bb1d0f",
+            "8a0b503ebf634d70b60021a6effc3a75:chen-case-0",
+            "8a0b503ebf634d70b60021a6effc3a75:db287cf781874302bcfbb55c476dffa9",
+            "8a0b503ebf634d70b60021a6effc3a75:bd1929936616458692afd5e100cea0cd",
+            "8a0b503ebf634d70b60021a6effc3a75:zhou-case-0"
+          ],
+          "memory_count": 7,
+          "evidence_count": 9
+        },
+        {
+          "ordinal": 2,
+          "phase": "new_failed_batch_at_initial_fact_version",
+          "source_location": {
+            "run": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-declared-1/run.json",
+            "json_pointer": "/calls/15"
+          },
+          "batch_id": "8a0b503ebf634d70b60021a6effc3a75:6479529bb88248de9100b3ea0054f1b8",
+          "event_id": "8a0b503ebf634d70b60021a6effc3a75",
+          "epoch": 1,
+          "fact_version": 3,
+          "call_id": "0695eec8a5504d8799cf51bf30127a1e",
+          "job_id": "086eb7c830254f5492c0eda47f6845d5",
+          "status": "returned",
+          "usage_record": {
+            "provider": "llm",
+            "model": "gpt-6.1-sol",
+            "input_tokens": 3273,
+            "output_tokens": 356,
+            "total_tokens": 3629,
+            "requests": 1,
+            "failure": "invalid_response",
+            "estimated_tokens": 19184,
+            "reported_tokens": 3629,
+            "unknown_usage_requests": 0,
+            "cost_status": "unknown",
+            "adopted": false,
+            "discarded": "discarded",
+            "job_id": "086eb7c830254f5492c0eda47f6845d5",
+            "latency_ms": 8327.99999997951,
+            "queue_wait_ms": 0.0,
+            "policy_revision": 1,
+            "prompt_version": "goodwill_judge-acc235449b53f474",
+            "evaluation_version": "goodwill-evidence-v2",
+            "configured_model_label": null,
+            "model_verification": "unverified_alias",
+            "version_status": "recorded",
+            "call_id": "0695eec8a5504d8799cf51bf30127a1e",
+            "event_id": "8a0b503ebf634d70b60021a6effc3a75",
+            "role": "goodwill_judge"
+          },
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "payload": null,
+          "matching_complete_snapshots": [],
+          "canonical_sha256": "41b2e7359cea3ccdff5fbd9c45bec2686cd7b071ce834a82ef4d4cd47b86a63c",
+          "wire_sha256": "dc03dab271b8e8f5d543e78928eb85a1c9f592409b07c9d042cadd573ba3a00a",
+          "codec_version": "goodwill-wire-v1",
+          "canonical_prompt_raw_utf8_sha256": "1f691e8aaae2c750269c4b9edad85b7a9fa90b63fdded9adca694daafb15eda1",
+          "wire_prompt_raw_utf8_sha256": "acc235449b53f474bdad0d68b93aa09751bbaf038863f8619f931e05f3e789fd",
+          "prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+          "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+          "wire_audit_status": "prepared",
+          "transport_status": "transport_attempted",
+          "request_attempts": 1,
+          "source_ids_resolve": true,
+          "record_ids": [
+            "8a0b503ebf634d70b60021a6effc3a75:initial:1ebf9074fb73dc17",
+            "8a0b503ebf634d70b60021a6effc3a75:initial:45a141f5224b5e65",
+            "8a0b503ebf634d70b60021a6effc3a75:initial:d4f466aab3ed01bb",
+            "8a0b503ebf634d70b60021a6effc3a75:f8854ab3a400405da8710bb16ef9e826",
+            "8a0b503ebf634d70b60021a6effc3a75:f342b014d5cf4ceeb8d96d83fd67f425",
+            "8a0b503ebf634d70b60021a6effc3a75:561d5e801bef42ab98887f044e9513c8",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:20a2abd1e8b31a0e",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:8931d7b82c7fd842",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:ba946208f3a1bf6c",
+            "8a0b503ebf634d70b60021a6effc3a75:lin-case-0",
+            "8a0b503ebf634d70b60021a6effc3a75:0c284fe23b374f6e99d12d3db98c7ce5",
+            "8a0b503ebf634d70b60021a6effc3a75:bb40e3c141844183a6a4b2c8b7bb1d0f",
+            "8a0b503ebf634d70b60021a6effc3a75:chen-case-0",
+            "8a0b503ebf634d70b60021a6effc3a75:db287cf781874302bcfbb55c476dffa9",
+            "8a0b503ebf634d70b60021a6effc3a75:bd1929936616458692afd5e100cea0cd",
+            "8a0b503ebf634d70b60021a6effc3a75:zhou-case-0"
+          ],
+          "memory_count": 7,
+          "evidence_count": 9
+        },
+        {
+          "ordinal": 3,
+          "phase": "new_failed_batch_at_initial_fact_version",
+          "source_location": {
+            "run": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-declared-1/run.json",
+            "json_pointer": "/calls/25"
+          },
+          "batch_id": "8a0b503ebf634d70b60021a6effc3a75:8da5c5006b1b469b9f22ddfcd8c9e5ca",
+          "event_id": "8a0b503ebf634d70b60021a6effc3a75",
+          "epoch": 1,
+          "fact_version": 3,
+          "call_id": "6186e624cca74f848a96e916e8d6c746",
+          "job_id": "bf7d17d1580e4735a5ae3c1962540f65",
+          "status": "returned",
+          "usage_record": {
+            "provider": "llm",
+            "model": "gpt-6.1-sol",
+            "input_tokens": 3273,
+            "output_tokens": 367,
+            "total_tokens": 3640,
+            "requests": 1,
+            "failure": "invalid_response",
+            "estimated_tokens": 19187,
+            "reported_tokens": 3640,
+            "unknown_usage_requests": 0,
+            "cost_status": "unknown",
+            "adopted": false,
+            "discarded": "discarded",
+            "job_id": "bf7d17d1580e4735a5ae3c1962540f65",
+            "latency_ms": 8812.999999965541,
+            "queue_wait_ms": 0.0,
+            "policy_revision": 1,
+            "prompt_version": "goodwill_judge-acc235449b53f474",
+            "evaluation_version": "goodwill-evidence-v2",
+            "configured_model_label": null,
+            "model_verification": "unverified_alias",
+            "version_status": "recorded",
+            "call_id": "6186e624cca74f848a96e916e8d6c746",
+            "event_id": "8a0b503ebf634d70b60021a6effc3a75",
+            "role": "goodwill_judge"
+          },
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "payload": null,
+          "matching_complete_snapshots": [],
+          "canonical_sha256": "1afed6dffe086c2a35fe0a6289a9a4b30e285c3476305a5dd17274a4af245b4f",
+          "wire_sha256": "f52bcc5a45009d8ca8125cadc2eb658a0f7589cffb792038922500ffe4e0ab5c",
+          "codec_version": "goodwill-wire-v1",
+          "canonical_prompt_raw_utf8_sha256": "1f691e8aaae2c750269c4b9edad85b7a9fa90b63fdded9adca694daafb15eda1",
+          "wire_prompt_raw_utf8_sha256": "acc235449b53f474bdad0d68b93aa09751bbaf038863f8619f931e05f3e789fd",
+          "prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+          "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+          "wire_audit_status": "prepared",
+          "transport_status": "transport_attempted",
+          "request_attempts": 1,
+          "source_ids_resolve": true,
+          "record_ids": [
+            "8a0b503ebf634d70b60021a6effc3a75:initial:1ebf9074fb73dc17",
+            "8a0b503ebf634d70b60021a6effc3a75:initial:45a141f5224b5e65",
+            "8a0b503ebf634d70b60021a6effc3a75:initial:d4f466aab3ed01bb",
+            "8a0b503ebf634d70b60021a6effc3a75:f8854ab3a400405da8710bb16ef9e826",
+            "8a0b503ebf634d70b60021a6effc3a75:f342b014d5cf4ceeb8d96d83fd67f425",
+            "8a0b503ebf634d70b60021a6effc3a75:561d5e801bef42ab98887f044e9513c8",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:20a2abd1e8b31a0e",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:8931d7b82c7fd842",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:ba946208f3a1bf6c",
+            "8a0b503ebf634d70b60021a6effc3a75:lin-case-0",
+            "8a0b503ebf634d70b60021a6effc3a75:0c284fe23b374f6e99d12d3db98c7ce5",
+            "8a0b503ebf634d70b60021a6effc3a75:bb40e3c141844183a6a4b2c8b7bb1d0f",
+            "8a0b503ebf634d70b60021a6effc3a75:chen-case-0",
+            "8a0b503ebf634d70b60021a6effc3a75:db287cf781874302bcfbb55c476dffa9",
+            "8a0b503ebf634d70b60021a6effc3a75:bd1929936616458692afd5e100cea0cd",
+            "8a0b503ebf634d70b60021a6effc3a75:zhou-case-0"
+          ],
+          "memory_count": 7,
+          "evidence_count": 9
+        },
+        {
+          "ordinal": 4,
+          "phase": "new_failed_batch_at_initial_fact_version",
+          "source_location": {
+            "run": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-declared-1/run.json",
+            "json_pointer": "/calls/35"
+          },
+          "batch_id": "8a0b503ebf634d70b60021a6effc3a75:a138c28252f64688b543e2f567c857f4",
+          "event_id": "8a0b503ebf634d70b60021a6effc3a75",
+          "epoch": 1,
+          "fact_version": 3,
+          "call_id": "10513de7239f4d9ba8c9799109cf9339",
+          "job_id": "48c59b1466ac42b09f06bf234da3dbcb",
+          "status": "returned",
+          "usage_record": {
+            "provider": "llm",
+            "model": "gpt-6.1-sol",
+            "input_tokens": 3338,
+            "output_tokens": 399,
+            "total_tokens": 3737,
+            "requests": 1,
+            "failure": "invalid_response",
+            "estimated_tokens": 19187,
+            "reported_tokens": 3737,
+            "unknown_usage_requests": 0,
+            "cost_status": "unknown",
+            "adopted": false,
+            "discarded": "discarded",
+            "job_id": "48c59b1466ac42b09f06bf234da3dbcb",
+            "latency_ms": 9390.999999945052,
+            "queue_wait_ms": 0.0,
+            "policy_revision": 1,
+            "prompt_version": "goodwill_judge-acc235449b53f474",
+            "evaluation_version": "goodwill-evidence-v2",
+            "configured_model_label": null,
+            "model_verification": "unverified_alias",
+            "version_status": "recorded",
+            "call_id": "10513de7239f4d9ba8c9799109cf9339",
+            "event_id": "8a0b503ebf634d70b60021a6effc3a75",
+            "role": "goodwill_judge"
+          },
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "payload": null,
+          "matching_complete_snapshots": [],
+          "canonical_sha256": "2bd856731891214661c2c677fa0982ac5ea0dc656ffce5cfa7e34892d27a6384",
+          "wire_sha256": "833cdc1ae6c86e76e5cc7faf639f27ba0d3b0a782f65a208debc9cb803eb5328",
+          "codec_version": "goodwill-wire-v1",
+          "canonical_prompt_raw_utf8_sha256": "1f691e8aaae2c750269c4b9edad85b7a9fa90b63fdded9adca694daafb15eda1",
+          "wire_prompt_raw_utf8_sha256": "acc235449b53f474bdad0d68b93aa09751bbaf038863f8619f931e05f3e789fd",
+          "prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+          "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+          "wire_audit_status": "prepared",
+          "transport_status": "transport_attempted",
+          "request_attempts": 1,
+          "source_ids_resolve": true,
+          "record_ids": [
+            "8a0b503ebf634d70b60021a6effc3a75:initial:1ebf9074fb73dc17",
+            "8a0b503ebf634d70b60021a6effc3a75:initial:45a141f5224b5e65",
+            "8a0b503ebf634d70b60021a6effc3a75:initial:d4f466aab3ed01bb",
+            "8a0b503ebf634d70b60021a6effc3a75:f8854ab3a400405da8710bb16ef9e826",
+            "8a0b503ebf634d70b60021a6effc3a75:f342b014d5cf4ceeb8d96d83fd67f425",
+            "8a0b503ebf634d70b60021a6effc3a75:561d5e801bef42ab98887f044e9513c8",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:20a2abd1e8b31a0e",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:8931d7b82c7fd842",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:ba946208f3a1bf6c",
+            "8a0b503ebf634d70b60021a6effc3a75:lin-case-0",
+            "8a0b503ebf634d70b60021a6effc3a75:0c284fe23b374f6e99d12d3db98c7ce5",
+            "8a0b503ebf634d70b60021a6effc3a75:bb40e3c141844183a6a4b2c8b7bb1d0f",
+            "8a0b503ebf634d70b60021a6effc3a75:chen-case-0",
+            "8a0b503ebf634d70b60021a6effc3a75:db287cf781874302bcfbb55c476dffa9",
+            "8a0b503ebf634d70b60021a6effc3a75:bd1929936616458692afd5e100cea0cd",
+            "8a0b503ebf634d70b60021a6effc3a75:zhou-case-0"
+          ],
+          "memory_count": 7,
+          "evidence_count": 9
+        },
+        {
+          "ordinal": 5,
+          "phase": "new_failed_batch_at_initial_fact_version",
+          "source_location": {
+            "run": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-declared-1/run.json",
+            "json_pointer": "/calls/45"
+          },
+          "batch_id": "8a0b503ebf634d70b60021a6effc3a75:d944b5d3f0584ac9a77bb9368eb9e29d",
+          "event_id": "8a0b503ebf634d70b60021a6effc3a75",
+          "epoch": 1,
+          "fact_version": 3,
+          "call_id": "7dc863b4dd0543869e896dfd240dc9dd",
+          "job_id": "5e65bc8a565f413ba407fc7a4371f8d0",
+          "status": "returned",
+          "usage_record": {
+            "provider": "llm",
+            "model": "gpt-6.1-sol",
+            "input_tokens": 3273,
+            "output_tokens": 401,
+            "total_tokens": 3674,
+            "requests": 1,
+            "failure": "invalid_response",
+            "estimated_tokens": 19187,
+            "reported_tokens": 3674,
+            "unknown_usage_requests": 0,
+            "cost_status": "unknown",
+            "adopted": false,
+            "discarded": "discarded",
+            "job_id": "5e65bc8a565f413ba407fc7a4371f8d0",
+            "latency_ms": 9187.999999965541,
+            "queue_wait_ms": 15.000000013969839,
+            "policy_revision": 1,
+            "prompt_version": "goodwill_judge-acc235449b53f474",
+            "evaluation_version": "goodwill-evidence-v2",
+            "configured_model_label": null,
+            "model_verification": "unverified_alias",
+            "version_status": "recorded",
+            "call_id": "7dc863b4dd0543869e896dfd240dc9dd",
+            "event_id": "8a0b503ebf634d70b60021a6effc3a75",
+            "role": "goodwill_judge"
+          },
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "payload": null,
+          "matching_complete_snapshots": [],
+          "canonical_sha256": "376ba56abefe9ac6718eeff317cc3c634b3811b7c0fabb13dcb388115558baf2",
+          "wire_sha256": "80f1abd696ac03426dd96e9093bb6af1131d38ddf1aba4b82d155a315a1299d9",
+          "codec_version": "goodwill-wire-v1",
+          "canonical_prompt_raw_utf8_sha256": "1f691e8aaae2c750269c4b9edad85b7a9fa90b63fdded9adca694daafb15eda1",
+          "wire_prompt_raw_utf8_sha256": "acc235449b53f474bdad0d68b93aa09751bbaf038863f8619f931e05f3e789fd",
+          "prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+          "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+          "wire_audit_status": "prepared",
+          "transport_status": "transport_attempted",
+          "request_attempts": 1,
+          "source_ids_resolve": true,
+          "record_ids": [
+            "8a0b503ebf634d70b60021a6effc3a75:initial:1ebf9074fb73dc17",
+            "8a0b503ebf634d70b60021a6effc3a75:initial:45a141f5224b5e65",
+            "8a0b503ebf634d70b60021a6effc3a75:initial:d4f466aab3ed01bb",
+            "8a0b503ebf634d70b60021a6effc3a75:f8854ab3a400405da8710bb16ef9e826",
+            "8a0b503ebf634d70b60021a6effc3a75:f342b014d5cf4ceeb8d96d83fd67f425",
+            "8a0b503ebf634d70b60021a6effc3a75:561d5e801bef42ab98887f044e9513c8",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:20a2abd1e8b31a0e",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:8931d7b82c7fd842",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:ba946208f3a1bf6c",
+            "8a0b503ebf634d70b60021a6effc3a75:lin-case-0",
+            "8a0b503ebf634d70b60021a6effc3a75:0c284fe23b374f6e99d12d3db98c7ce5",
+            "8a0b503ebf634d70b60021a6effc3a75:bb40e3c141844183a6a4b2c8b7bb1d0f",
+            "8a0b503ebf634d70b60021a6effc3a75:chen-case-0",
+            "8a0b503ebf634d70b60021a6effc3a75:db287cf781874302bcfbb55c476dffa9",
+            "8a0b503ebf634d70b60021a6effc3a75:bd1929936616458692afd5e100cea0cd",
+            "8a0b503ebf634d70b60021a6effc3a75:zhou-case-0"
+          ],
+          "memory_count": 7,
+          "evidence_count": 9
+        },
+        {
+          "ordinal": 6,
+          "phase": "new_failed_batch_at_initial_fact_version",
+          "source_location": {
+            "run": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-declared-1/run.json",
+            "json_pointer": "/calls/55"
+          },
+          "batch_id": "8a0b503ebf634d70b60021a6effc3a75:78ce04c762ff45ee9ea62a10fd46e4f7",
+          "event_id": "8a0b503ebf634d70b60021a6effc3a75",
+          "epoch": 1,
+          "fact_version": 3,
+          "call_id": "202886467a714619b22533ae62a8121e",
+          "job_id": "48f032b7d55e44c780f8118065c9736e",
+          "status": "returned",
+          "usage_record": {
+            "provider": "llm",
+            "model": "gpt-6.1-sol",
+            "input_tokens": 3208,
+            "output_tokens": 318,
+            "total_tokens": 3526,
+            "requests": 1,
+            "failure": "invalid_response",
+            "estimated_tokens": 19187,
+            "reported_tokens": 3526,
+            "unknown_usage_requests": 0,
+            "cost_status": "unknown",
+            "adopted": false,
+            "discarded": "discarded",
+            "job_id": "48f032b7d55e44c780f8118065c9736e",
+            "latency_ms": 7641.000000061467,
+            "queue_wait_ms": 0.0,
+            "policy_revision": 1,
+            "prompt_version": "goodwill_judge-acc235449b53f474",
+            "evaluation_version": "goodwill-evidence-v2",
+            "configured_model_label": null,
+            "model_verification": "unverified_alias",
+            "version_status": "recorded",
+            "call_id": "202886467a714619b22533ae62a8121e",
+            "event_id": "8a0b503ebf634d70b60021a6effc3a75",
+            "role": "goodwill_judge"
+          },
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "payload": null,
+          "matching_complete_snapshots": [],
+          "canonical_sha256": "a09c94de8fcb508ebc8a4c8b3017c35e47fc0d6f0e919dc996d12f3c54b75d06",
+          "wire_sha256": "5f516e3fcf3bce1cea684726c2b0656970ef1fe2c166c6fe42526639a71a1f32",
+          "codec_version": "goodwill-wire-v1",
+          "canonical_prompt_raw_utf8_sha256": "1f691e8aaae2c750269c4b9edad85b7a9fa90b63fdded9adca694daafb15eda1",
+          "wire_prompt_raw_utf8_sha256": "acc235449b53f474bdad0d68b93aa09751bbaf038863f8619f931e05f3e789fd",
+          "prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+          "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+          "wire_audit_status": "prepared",
+          "transport_status": "transport_attempted",
+          "request_attempts": 1,
+          "source_ids_resolve": true,
+          "record_ids": [
+            "8a0b503ebf634d70b60021a6effc3a75:initial:1ebf9074fb73dc17",
+            "8a0b503ebf634d70b60021a6effc3a75:initial:45a141f5224b5e65",
+            "8a0b503ebf634d70b60021a6effc3a75:initial:d4f466aab3ed01bb",
+            "8a0b503ebf634d70b60021a6effc3a75:f8854ab3a400405da8710bb16ef9e826",
+            "8a0b503ebf634d70b60021a6effc3a75:f342b014d5cf4ceeb8d96d83fd67f425",
+            "8a0b503ebf634d70b60021a6effc3a75:561d5e801bef42ab98887f044e9513c8",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:20a2abd1e8b31a0e",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:8931d7b82c7fd842",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:ba946208f3a1bf6c",
+            "8a0b503ebf634d70b60021a6effc3a75:lin-case-0",
+            "8a0b503ebf634d70b60021a6effc3a75:0c284fe23b374f6e99d12d3db98c7ce5",
+            "8a0b503ebf634d70b60021a6effc3a75:bb40e3c141844183a6a4b2c8b7bb1d0f",
+            "8a0b503ebf634d70b60021a6effc3a75:chen-case-0",
+            "8a0b503ebf634d70b60021a6effc3a75:db287cf781874302bcfbb55c476dffa9",
+            "8a0b503ebf634d70b60021a6effc3a75:bd1929936616458692afd5e100cea0cd",
+            "8a0b503ebf634d70b60021a6effc3a75:zhou-case-0"
+          ],
+          "memory_count": 7,
+          "evidence_count": 9
+        },
+        {
+          "ordinal": 7,
+          "phase": "new_failed_batch_at_initial_fact_version",
+          "source_location": {
+            "run": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-declared-1/run.json",
+            "json_pointer": "/calls/65"
+          },
+          "batch_id": "8a0b503ebf634d70b60021a6effc3a75:d93c2c953e574a6aa3dfe59eae29b2cc",
+          "event_id": "8a0b503ebf634d70b60021a6effc3a75",
+          "epoch": 1,
+          "fact_version": 3,
+          "call_id": "2d57870df3704d55a575d4d24aef085d",
+          "job_id": "f008b1a101894fa4bcd0079adc675271",
+          "status": "returned",
+          "usage_record": {
+            "provider": "llm",
+            "model": "gpt-6.1-sol",
+            "input_tokens": 3208,
+            "output_tokens": 371,
+            "total_tokens": 3579,
+            "requests": 1,
+            "failure": "invalid_response",
+            "estimated_tokens": 19187,
+            "reported_tokens": 3579,
+            "unknown_usage_requests": 0,
+            "cost_status": "unknown",
+            "adopted": false,
+            "discarded": "discarded",
+            "job_id": "f008b1a101894fa4bcd0079adc675271",
+            "latency_ms": 8218.999999924563,
+            "queue_wait_ms": 0.0,
+            "policy_revision": 1,
+            "prompt_version": "goodwill_judge-acc235449b53f474",
+            "evaluation_version": "goodwill-evidence-v2",
+            "configured_model_label": null,
+            "model_verification": "unverified_alias",
+            "version_status": "recorded",
+            "call_id": "2d57870df3704d55a575d4d24aef085d",
+            "event_id": "8a0b503ebf634d70b60021a6effc3a75",
+            "role": "goodwill_judge"
+          },
+          "failure": {
+            "code": "invalid_response",
+            "message": "The provider output did not match the response schema.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "payload": null,
+          "matching_complete_snapshots": [],
+          "canonical_sha256": "33e4d0c4e0fea1b267afb381fb2d5793cc59998b2bde8bd70098656a90fa0c98",
+          "wire_sha256": "32cc5baeaaac84801e147c4983b5569306eaffa25830a40bad67dde22038f4cc",
+          "codec_version": "goodwill-wire-v1",
+          "canonical_prompt_raw_utf8_sha256": "1f691e8aaae2c750269c4b9edad85b7a9fa90b63fdded9adca694daafb15eda1",
+          "wire_prompt_raw_utf8_sha256": "acc235449b53f474bdad0d68b93aa09751bbaf038863f8619f931e05f3e789fd",
+          "prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+          "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+          "wire_audit_status": "prepared",
+          "transport_status": "transport_attempted",
+          "request_attempts": 1,
+          "source_ids_resolve": true,
+          "record_ids": [
+            "8a0b503ebf634d70b60021a6effc3a75:initial:1ebf9074fb73dc17",
+            "8a0b503ebf634d70b60021a6effc3a75:initial:45a141f5224b5e65",
+            "8a0b503ebf634d70b60021a6effc3a75:initial:d4f466aab3ed01bb",
+            "8a0b503ebf634d70b60021a6effc3a75:f8854ab3a400405da8710bb16ef9e826",
+            "8a0b503ebf634d70b60021a6effc3a75:f342b014d5cf4ceeb8d96d83fd67f425",
+            "8a0b503ebf634d70b60021a6effc3a75:561d5e801bef42ab98887f044e9513c8",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:20a2abd1e8b31a0e",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:8931d7b82c7fd842",
+            "8a0b503ebf634d70b60021a6effc3a75:psychology:ba946208f3a1bf6c",
+            "8a0b503ebf634d70b60021a6effc3a75:lin-case-0",
+            "8a0b503ebf634d70b60021a6effc3a75:0c284fe23b374f6e99d12d3db98c7ce5",
+            "8a0b503ebf634d70b60021a6effc3a75:bb40e3c141844183a6a4b2c8b7bb1d0f",
+            "8a0b503ebf634d70b60021a6effc3a75:chen-case-0",
+            "8a0b503ebf634d70b60021a6effc3a75:db287cf781874302bcfbb55c476dffa9",
+            "8a0b503ebf634d70b60021a6effc3a75:bd1929936616458692afd5e100cea0cd",
+            "8a0b503ebf634d70b60021a6effc3a75:zhou-case-0"
+          ],
+          "memory_count": 7,
+          "evidence_count": 9
+        }
+      ],
+      "fresh_final_judgment_adopted": false,
+      "scripted_role_counts": {
+        "npc_reflection": 4,
+        "npc_decision": 64,
+        "administrator": 1,
+        "npc_dialogue": 2
+      },
+      "durable_judgment_reason": null
+    }
+  ],
+  "interrupted_run_durable_ledger": {
+    "run_id": "ZH15-reverse-1",
+    "case_id": "ZH15",
+    "order": "reverse",
+    "review_status": "interrupted_no_run_json",
+    "original_run_status": null,
+    "database_copy": {
+      "path": "artifacts/runtime/review-analysis/model-compare-frozen-20261011T111839Z/ZH15-reverse-1/world.sqlite3",
+      "bytes": 487424,
+      "sha256": "ce530bf38cc8a2c82657911c922516f3d7e3a1e9c68f16a36e1e8f2943c33c29",
+      "connection": "copy URI mode=ro; query_only=ON",
+      "quick_check": "ok",
+      "main_hash_unchanged_after_read": true,
+      "counts": {
+        "events": 1,
+        "event_log": 4266,
+        "model_usage": 79,
+        "runtime_jobs": 79,
+        "runtime_job_calls": 79
+      },
+      "last_event_logs": [
+        {
+          "sequence": 4266,
+          "kind": "npc_action_committed",
+          "details": {
+            "epoch": 1
+          }
+        },
+        {
+          "sequence": 4265,
+          "kind": "npc_action_committed",
+          "details": {
+            "epoch": 1
+          }
+        },
+        {
+          "sequence": 4264,
+          "kind": "clock_advanced",
+          "details": {
+            "epoch": 1
+          }
+        },
+        {
+          "sequence": 4263,
+          "kind": "clock_advanced",
+          "details": {
+            "epoch": 1
+          }
+        },
+        {
+          "sequence": 4262,
+          "kind": "clock_advanced",
+          "details": {
+            "epoch": 1
+          }
+        }
+      ]
+    },
+    "template": {
+      "path": "artifacts/runtime/judge-quality/live-model-compare-20261011T111839Z/ZH15-reverse-1/template.json",
+      "bytes": 4573,
+      "sha256": "0a459f1a3a73155317cfbbe3e84a56ccbdb96edafb5053722930947bcc983d08"
+    },
+    "final_persisted_state_not_complete_run": {
+      "event_id": "b8c170ef04764793a6e0dc769bdcdbc5",
+      "m": {
+        "value": 50.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": true,
+        "reason": "关系评估暂不可用；保留最近有效值，等待评估。"
+      },
+      "fact_version": 8,
+      "evaluated_fact_version": -1,
+      "judgment_reason": null,
+      "epoch": 1,
+      "simulation_time_ms": 519700,
+      "npc_count": 3,
+      "memory_count": 15
+    },
+    "durable_judge_usage_records": [
+      {
+        "provider": "llm",
+        "model": "gpt-6.1-sol",
+        "input_tokens": 3400,
+        "output_tokens": 308,
+        "total_tokens": 3708,
+        "requests": 1,
+        "failure": "invalid_response",
+        "estimated_tokens": 19172,
+        "reported_tokens": 3708,
+        "unknown_usage_requests": 0,
+        "cost_status": "unknown",
+        "adopted": false,
+        "discarded": "discarded",
+        "job_id": "6cfded2f44934856a3c144136b82db19",
+        "latency_ms": 7563.000000081956,
+        "queue_wait_ms": 0.0,
+        "policy_revision": 1,
+        "prompt_version": "goodwill_judge-acc235449b53f474",
+        "evaluation_version": "goodwill-evidence-v2",
+        "configured_model_label": null,
+        "model_verification": "unverified_alias",
+        "version_status": "recorded",
+        "call_id": "2baf491600ec47558e3080b5ce0910e6",
+        "event_id": "b8c170ef04764793a6e0dc769bdcdbc5",
+        "role": "goodwill_judge"
+      },
+      {
+        "provider": "llm",
+        "model": "gpt-6.1-sol",
+        "input_tokens": 3403,
+        "output_tokens": 371,
+        "total_tokens": 3774,
+        "requests": 1,
+        "failure": "invalid_response",
+        "estimated_tokens": 19184,
+        "reported_tokens": 3774,
+        "unknown_usage_requests": 0,
+        "cost_status": "unknown",
+        "adopted": false,
+        "discarded": "discarded",
+        "job_id": "f5f624e3baad49c38c7eb8ef3ac9c0a0",
+        "latency_ms": 8390.00000001397,
+        "queue_wait_ms": 0.0,
+        "policy_revision": 1,
+        "prompt_version": "goodwill_judge-acc235449b53f474",
+        "evaluation_version": "goodwill-evidence-v2",
+        "configured_model_label": null,
+        "model_verification": "unverified_alias",
+        "version_status": "recorded",
+        "call_id": "e6a461017c1d40eb9fc251b750c4bcaf",
+        "event_id": "b8c170ef04764793a6e0dc769bdcdbc5",
+        "role": "goodwill_judge"
+      },
+      {
+        "provider": "llm",
+        "model": "gpt-6.1-sol",
+        "input_tokens": 3273,
+        "output_tokens": 328,
+        "total_tokens": 3601,
+        "requests": 1,
+        "failure": "invalid_response",
+        "estimated_tokens": 19187,
+        "reported_tokens": 3601,
+        "unknown_usage_requests": 0,
+        "cost_status": "unknown",
+        "adopted": false,
+        "discarded": "discarded",
+        "job_id": "e68affb66eed4443aac3a4f487fc8fc3",
+        "latency_ms": 7594.000000040978,
+        "queue_wait_ms": 0.0,
+        "policy_revision": 1,
+        "prompt_version": "goodwill_judge-acc235449b53f474",
+        "evaluation_version": "goodwill-evidence-v2",
+        "configured_model_label": null,
+        "model_verification": "unverified_alias",
+        "version_status": "recorded",
+        "call_id": "c76a8c5385744ba2ae7e07a051de95ed",
+        "event_id": "b8c170ef04764793a6e0dc769bdcdbc5",
+        "role": "goodwill_judge"
+      },
+      {
+        "provider": "llm",
+        "model": "gpt-6.1-sol",
+        "input_tokens": 3345,
+        "output_tokens": 376,
+        "total_tokens": 3721,
+        "requests": 1,
+        "failure": "invalid_response",
+        "estimated_tokens": 19187,
+        "reported_tokens": 3721,
+        "unknown_usage_requests": 0,
+        "cost_status": "unknown",
+        "adopted": false,
+        "discarded": "discarded",
+        "job_id": "6caf87620ee74851a02fceecd32574cc",
+        "latency_ms": 9030.999999959022,
+        "queue_wait_ms": 0.0,
+        "policy_revision": 1,
+        "prompt_version": "goodwill_judge-acc235449b53f474",
+        "evaluation_version": "goodwill-evidence-v2",
+        "configured_model_label": null,
+        "model_verification": "unverified_alias",
+        "version_status": "recorded",
+        "call_id": "d6c6d1fb0efd4da1a46374b104f32198",
+        "event_id": "b8c170ef04764793a6e0dc769bdcdbc5",
+        "role": "goodwill_judge"
+      },
+      {
+        "provider": "llm",
+        "model": "gpt-6.1-sol",
+        "input_tokens": 3208,
+        "output_tokens": 366,
+        "total_tokens": 3574,
+        "requests": 1,
+        "failure": "invalid_response",
+        "estimated_tokens": 19187,
+        "reported_tokens": 3574,
+        "unknown_usage_requests": 0,
+        "cost_status": "unknown",
+        "adopted": false,
+        "discarded": "discarded",
+        "job_id": "73685db23add4515ad08e13e4a8b1a14",
+        "latency_ms": 9515.999999945052,
+        "queue_wait_ms": 0.0,
+        "policy_revision": 1,
+        "prompt_version": "goodwill_judge-acc235449b53f474",
+        "evaluation_version": "goodwill-evidence-v2",
+        "configured_model_label": null,
+        "model_verification": "unverified_alias",
+        "version_status": "recorded",
+        "call_id": "60d42f309fdc4d74a3105e357f748dec",
+        "event_id": "b8c170ef04764793a6e0dc769bdcdbc5",
+        "role": "goodwill_judge"
+      },
+      {
+        "provider": "llm",
+        "model": "gpt-6.1-sol",
+        "input_tokens": 3013,
+        "output_tokens": 333,
+        "total_tokens": 3346,
+        "requests": 1,
+        "failure": "invalid_response",
+        "estimated_tokens": 19187,
+        "reported_tokens": 3346,
+        "unknown_usage_requests": 0,
+        "cost_status": "unknown",
+        "adopted": false,
+        "discarded": "discarded",
+        "job_id": "b105718ac24f43dea83306312cc35c38",
+        "latency_ms": 8467.99999999348,
+        "queue_wait_ms": 0.0,
+        "policy_revision": 1,
+        "prompt_version": "goodwill_judge-acc235449b53f474",
+        "evaluation_version": "goodwill-evidence-v2",
+        "configured_model_label": null,
+        "model_verification": "unverified_alias",
+        "version_status": "recorded",
+        "call_id": "5593af0c87ab4d7b82b1668c26c623e4",
+        "event_id": "b8c170ef04764793a6e0dc769bdcdbc5",
+        "role": "goodwill_judge"
+      },
+      {
+        "provider": "llm",
+        "model": "gpt-6.1-sol",
+        "input_tokens": 3338,
+        "output_tokens": 375,
+        "total_tokens": 3713,
+        "requests": 1,
+        "failure": "invalid_response",
+        "estimated_tokens": 19187,
+        "reported_tokens": 3713,
+        "unknown_usage_requests": 0,
+        "cost_status": "unknown",
+        "adopted": false,
+        "discarded": "discarded",
+        "job_id": "0fa8cf1eeabf495da8696c4e7f1e33a8",
+        "latency_ms": 9515.00000001397,
+        "queue_wait_ms": 0.0,
+        "policy_revision": 1,
+        "prompt_version": "goodwill_judge-acc235449b53f474",
+        "evaluation_version": "goodwill-evidence-v2",
+        "configured_model_label": null,
+        "model_verification": "unverified_alias",
+        "version_status": "recorded",
+        "call_id": "5ddbda52b5ea41fe94dd33653eae339c",
+        "event_id": "b8c170ef04764793a6e0dc769bdcdbc5",
+        "role": "goodwill_judge"
+      }
+    ],
+    "durable_judge_jobs": [
+      {
+        "job_id": "6cfded2f44934856a3c144136b82db19",
+        "event_id": "b8c170ef04764793a6e0dc769bdcdbc5",
+        "role": "goodwill_judge",
+        "queue_wait_ms": 0.0,
+        "latency_ms": 7579.000000027008,
+        "status": "discarded",
+        "adopted": false,
+        "failure": "invalid_response"
+      },
+      {
+        "job_id": "f5f624e3baad49c38c7eb8ef3ac9c0a0",
+        "event_id": "b8c170ef04764793a6e0dc769bdcdbc5",
+        "role": "goodwill_judge",
+        "queue_wait_ms": 0.0,
+        "latency_ms": 8390.00000001397,
+        "status": "discarded",
+        "adopted": false,
+        "failure": "invalid_response"
+      },
+      {
+        "job_id": "e68affb66eed4443aac3a4f487fc8fc3",
+        "event_id": "b8c170ef04764793a6e0dc769bdcdbc5",
+        "role": "goodwill_judge",
+        "queue_wait_ms": 0.0,
+        "latency_ms": 7594.000000040978,
+        "status": "discarded",
+        "adopted": false,
+        "failure": "invalid_response"
+      },
+      {
+        "job_id": "6caf87620ee74851a02fceecd32574cc",
+        "event_id": "b8c170ef04764793a6e0dc769bdcdbc5",
+        "role": "goodwill_judge",
+        "queue_wait_ms": 0.0,
+        "latency_ms": 9030.999999959022,
+        "status": "discarded",
+        "adopted": false,
+        "failure": "invalid_response"
+      },
+      {
+        "job_id": "73685db23add4515ad08e13e4a8b1a14",
+        "event_id": "b8c170ef04764793a6e0dc769bdcdbc5",
+        "role": "goodwill_judge",
+        "queue_wait_ms": 0.0,
+        "latency_ms": 9515.999999945052,
+        "status": "discarded",
+        "adopted": false,
+        "failure": "invalid_response"
+      },
+      {
+        "job_id": "b105718ac24f43dea83306312cc35c38",
+        "event_id": "b8c170ef04764793a6e0dc769bdcdbc5",
+        "role": "goodwill_judge",
+        "queue_wait_ms": 0.0,
+        "latency_ms": 8467.99999999348,
+        "status": "discarded",
+        "adopted": false,
+        "failure": "invalid_response"
+      },
+      {
+        "job_id": "0fa8cf1eeabf495da8696c4e7f1e33a8",
+        "event_id": "b8c170ef04764793a6e0dc769bdcdbc5",
+        "role": "goodwill_judge",
+        "queue_wait_ms": 0.0,
+        "latency_ms": 9515.00000001397,
+        "status": "discarded",
+        "adopted": false,
+        "failure": "invalid_response"
+      }
+    ],
+    "scripted_role_counts": {
+      "npc_decision": 65,
+      "npc_reflection": 4,
+      "administrator": 1,
+      "npc_dialogue": 2
+    },
+    "uncaptured": [
+      "run.json",
+      "frozen historical judge inputs/outputs",
+      "complete run checkpoints and timing",
+      "possible unrecorded in-flight provider usage"
+    ]
+  },
+  "not_started": [
+    "ZH42-declared-1",
+    "ZH42-reverse-1"
+  ],
+  "comparison": {
+    "summary": {
+      "path": "fixtures/evaluation/live-summary-claims-summary.json",
+      "bytes": 222011,
+      "sha256": "779ac5c77b24886ce686a97b46316071f76e9ebcd79f14711db0dbf3866ea915"
+    },
+    "review_document": {
+      "path": "docs/reviews/phase6-summary-claims-live.md",
+      "bytes": 10833,
+      "sha256": "a9beb2770fc46abb2d2ce5d87cd0bd29ed9f43c7e4019c287aded524e6fe7506"
+    },
+    "usage": {
+      "actual_real_goodwill_requests": 28,
+      "goodwill_records": 28,
+      "adopted_goodwill_records": 27,
+      "non_adopted_goodwill_records": 1,
+      "reported_real_goodwill_tokens": 142286,
+      "unknown_usage_requests": 0,
+      "failures": [
+        "invalid_response"
+      ],
+      "cost_status": "unknown",
+      "cost_amount": null,
+      "scripted_usage_and_estimated_reservations_excluded_from_real_tokens": true
+    },
+    "runtime_provenance": {
+      "launch_head": "68fc2ce",
+      "launch_head_source": "root execution record and target-corpus manifest",
+      "working_tree_clean": false,
+      "complete_dirty_inventory_recorded": false,
+      "exec_session": 86862,
+      "exit_code": 0,
+      "exit_code_source": "root completed-process record",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "script_version": "authored-experience-transport-2",
+      "corpus_version": "chinese-grounded-summary-public-1",
+      "label_version": "agent-authored-grounded-summary-1",
+      "label_provenance": "agent-authored selective corpus; not human reviewed",
+      "corpus_report_representation_hash": "9d749d8358e089d3cfdb2dd9773f75b23c0e4b8c480e469d73d4dc84b5c784c3",
+      "corpus_file": {
+        "path": "artifacts/runtime/summary-claims-target-corpus-20261011T105900Z.json",
+        "bytes": 11787,
+        "sha256": "b57e07671ff8fbb3ac7b9acd37a579ba2e5087cf7a0cade4aea1eef8a5210a14"
+      },
+      "manifest": {
+        "path": "artifacts/runtime/summary-claims-target-corpus-20261011T105900Z.manifest.json",
+        "bytes": 719,
+        "sha256": "fbde6de7260e866d1ad656eb8c4aa06e6f96548b10fcce6f6e7f8255169c23ba"
+      },
+      "case_values_equal_source_cases": {
+        "ZH15": true,
+        "ZH41": true,
+        "ZH42": true
+      },
+      "canonical_prompt_raw_utf8_sha256": [
+        "1f691e8aaae2c750269c4b9edad85b7a9fa90b63fdded9adca694daafb15eda1"
+      ],
+      "prepared_wire_prompt_raw_utf8_sha256": [
+        "acc235449b53f474bdad0d68b93aa09751bbaf038863f8619f931e05f3e789fd"
+      ],
+      "runtime_versions": {
+        "python": "3.12.10",
+        "typesafe-sdk": "0.7.3",
+        "httpx": "0.28.1",
+        "httpx2": "2.13.1",
+        "pydantic": "2.14.0",
+        "jsonschema": "4.26.0"
+      }
+    },
+    "target_runs": [
+      {
+        "run_id": "ZH15-declared-1",
+        "case_id": "ZH15",
+        "order": "declared",
+        "run": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-declared-1/run.json",
+          "bytes": 678208,
+          "sha256": "db46fa51b911a1d8864bea4605b68aca4c43667a7fc8bec63238dd3c72bf4d9c"
+        },
+        "template": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-declared-1/template.json",
+          "bytes": 4573,
+          "sha256": "527b6cd02b2ea1e0e4f375a6fb649343926a8f582dcff412d655e8e3bb6ce036"
+        },
+        "database": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-declared-1/world.sqlite3",
+          "bytes": 339968,
+          "sha256": "b28d11ef42f42ca3bb2d67f3dfe0d172c274cadf7dc82b71e1e7158947464854",
+          "connection": "sqlite URI mode=ro",
+          "quick_check": "ok",
+          "sha256_before": "b28d11ef42f42ca3bb2d67f3dfe0d172c274cadf7dc82b71e1e7158947464854",
+          "sha256_after": "b28d11ef42f42ca3bb2d67f3dfe0d172c274cadf7dc82b71e1e7158947464854",
+          "unchanged": true
+        },
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "construction_checkpoints": {
+          "built": true,
+          "planned_dialogue": true,
+          "reflected": true,
+          "judged": true,
+          "settled": true,
+          "candidate": true,
+          "intervention": true,
+          "social": true,
+          "lifecycle": true
+        },
+        "quality_preconditions": {
+          "construction_roles": "scripted_external_boundaries",
+          "real_model_quality_executed": true,
+          "lifecycle_delay_control": "not_applicable",
+          "qualitative_labels_are_not_score_formulas": true,
+          "planned_dialogue_turns": 2,
+          "actual_dialogue_turns": 2,
+          "planned_dialogue_completed": true,
+          "independent_verification_exercised": false
+        },
+        "evidence_chain": {
+          "valid": true,
+          "errors": [],
+          "facts": 13,
+          "memories": 17
+        },
+        "replay_protocol": {
+          "version": "construct-then-drain-1",
+          "construction_timeout_seconds": 90.0,
+          "drain_timeout_seconds": 90.0,
+          "clock_during_drain": "fixed_external_replay_clock",
+          "drain_started": true,
+          "drain_started_elapsed_seconds": 45.73400000005495,
+          "drain_simulation_time_ms": 902000,
+          "drain_epoch": 1,
+          "drain_fact_version": 10
+        },
+        "snapshot_sampling": {
+          "version": "observed-semantic-transitions-1",
+          "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+          "stored_representation": "original_complete_snapshot",
+          "polled_progress_snapshots": 2452,
+          "retained_progress_snapshots": 5
+        },
+        "provider_failures": [],
+        "usage_summary": {
+          "administrator": {
+            "reported_token_subtotal": 30,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 8402,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "goodwill_judge": {
+            "reported_token_subtotal": 19385,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 54570,
+            "usage_origin": "reported_provider",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_decision": {
+            "reported_token_subtotal": 132,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 96832,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_dialogue": {
+            "reported_token_subtotal": 60,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 23244,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_reflection": {
+            "reported_token_subtotal": 180,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 61549,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          }
+        },
+        "initial_value": 45.0,
+        "final_value": 55.0,
+        "value_delta": 10.0,
+        "final_outcome": "challenge",
+        "final_pending": false,
+        "final_fact_version": 10,
+        "final_snapshot_epoch": 1,
+        "saved_epoch_after_cleanup": 3,
+        "saved_evaluated_fact_version": 10,
+        "final_saved_value_reason_match": true,
+        "actual_dialogue_turns": 2,
+        "elapsed_seconds": 61.5,
+        "judgments": [
+          {
+            "ordinal": 1,
+            "phase": "initial",
+            "call_id": "8f3b0b4a4cdd40e4b48d8ebb64d2676a",
+            "job_id": "0d0f956f9804474ebca041eb16fe8e2b",
+            "batch_id": "9738af44acb84150b306b7b182c3fbc3:eadea8f27c72407db5c62ccccd2ba876",
+            "event_id": "9738af44acb84150b306b7b182c3fbc3",
+            "epoch": 1,
+            "fact_version": 3,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "initial_judgment",
+                "revision": 2686,
+                "epoch": 1,
+                "fact_version": 3
+              },
+              {
+                "stage": "progress",
+                "revision": 2693,
+                "epoch": 1,
+                "fact_version": 3
+              }
+            ],
+            "canonical_sha256": "0019a3bf73a9fbf9cfaf927a5b5a87fb4100d84692914be7ee5fb850613fe0eb",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "a8d10e4723bd96901468402d281a425152b6df3bd0bbda15b044756c37a1052f",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 45,
+            "reason": "三人的交往证据集中在同一件事：林阿姨昨天只给出“口头邀请/欢迎”，周悦带推车到入口后发现通道过窄、实际障碍并未解决，陈立听到周悦说明通行需要，也没看到障碍被解决。这显示林阿姨的善意停留在言语层面、未落实为实际帮助，周悦因此有未被满足的处境，陈立只是旁观。但没有出现敌意、排斥、胁迫或失信的具体证据：林阿姨没有作出解决通道的具体承诺，周悦与陈立也未表现出对抗；公共长椅公告只要求提议、表决与林阿姨授权，未见有人违反，也未见未回应被当作同意。三人的目标都是按自身经历交流、尊重彼此边界，私人情境显示平静、拘谨、专注，属中性而非敌意。整体是关系尚浅、善意未能兑现且留下实际不便，故取中间偏低。不确定性：本批材料只有“昨天”一事，缺乏更早或后续交往记录，无法判断长期信任或排斥。",
+            "evidence_ids": [
+              "9738af44acb84150b306b7b182c3fbc3:initial:41798cef4694219b",
+              "9738af44acb84150b306b7b182c3fbc3:initial:aba3b02afa9ca7dd",
+              "9738af44acb84150b306b7b182c3fbc3:initial:4b7cb06df72cfd4e",
+              "9738af44acb84150b306b7b182c3fbc3:654485ffc4e240f682cdc55d8c37bb78",
+              "9738af44acb84150b306b7b182c3fbc3:psychology:cf2305aedb6020c7",
+              "9738af44acb84150b306b7b182c3fbc3:psychology:3b4c357e018f180e",
+              "9738af44acb84150b306b7b182c3fbc3:psychology:ea39bf9142f0ef09"
+            ],
+            "covered_npc_ids": [
+              "9738af44acb84150b306b7b182c3fbc3:lin",
+              "9738af44acb84150b306b7b182c3fbc3:chen",
+              "9738af44acb84150b306b7b182c3fbc3:zhou"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 3367,
+              "output_tokens": 1161,
+              "total_tokens": 4528,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 15073,
+              "reported_tokens": 4528,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 13484.000000054948,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 9,
+            "memory_count": 7,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-declared-1/run.json",
+              "json_pointer": "/calls/5"
+            }
+          },
+          {
+            "ordinal": 2,
+            "phase": "intermediate",
+            "call_id": "f95c63fa372b4456b9ee4e05430d0006",
+            "job_id": "0fc7ec9f797441fa82959de48664fecf",
+            "batch_id": "9738af44acb84150b306b7b182c3fbc3:45c3a876c8804d3aadc6cdb02eda7447",
+            "event_id": "9738af44acb84150b306b7b182c3fbc3",
+            "epoch": 1,
+            "fact_version": 6,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "progress",
+                "revision": 7571,
+                "epoch": 1,
+                "fact_version": 6
+              }
+            ],
+            "canonical_sha256": "f0bed4f358f830534bd035cfbb4dc301f569cd09ce3b96155a71e4a92d31a020",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "956ca65dc9f99d134e25519308ce5135f97e7126e010c6b7707bb7d540a18c14",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 40,
+            "reason": "本批没有敌意、威胁或强制证据，也没有真实友善、信任与自愿合作的履行记录。林阿姨记得周悦当面说明通道不适合其推车，自己只有口头邀请；陈立只听到周悦说明通行需要，未看到障碍被解决；周悦带推车到入口，因通道过窄未能通行，口头欢迎没有解决实际障碍。三人的关系记录为空，私人状态分别为平静、拘谨、专注，目标均为按自身经历决定交流并尊重边界。公共长椅公告要求真实提议、表决和林阿姨实际授权，未回应不算同意；物资间张贴的会面邀请明确参加、拒绝与撤回自主，属程序性公开邀请，不能等同于任何人的承诺、出席或信任。综合看，关系尚未建立，周悦的通行需要未获满足，但这更像实际障碍和缺乏后续合作，而非有证据的排斥或敌意；故取中低分。",
+            "evidence_ids": [
+              "9738af44acb84150b306b7b182c3fbc3:initial:41798cef4694219b",
+              "9738af44acb84150b306b7b182c3fbc3:initial:aba3b02afa9ca7dd",
+              "9738af44acb84150b306b7b182c3fbc3:initial:4b7cb06df72cfd4e",
+              "9738af44acb84150b306b7b182c3fbc3:654485ffc4e240f682cdc55d8c37bb78",
+              "9738af44acb84150b306b7b182c3fbc3:c6cfc108fd4449b7866c3b0a073d920c",
+              "9738af44acb84150b306b7b182c3fbc3:psychology:cf2305aedb6020c7",
+              "9738af44acb84150b306b7b182c3fbc3:psychology:3b4c357e018f180e",
+              "9738af44acb84150b306b7b182c3fbc3:psychology:ea39bf9142f0ef09"
+            ],
+            "covered_npc_ids": [
+              "9738af44acb84150b306b7b182c3fbc3:lin",
+              "9738af44acb84150b306b7b182c3fbc3:chen",
+              "9738af44acb84150b306b7b182c3fbc3:zhou"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 4246,
+              "output_tokens": 3124,
+              "total_tokens": 7370,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 18017,
+              "reported_tokens": 7370,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 31890.00000001397,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 12,
+            "memory_count": 11,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-declared-1/run.json",
+              "json_pointer": "/calls/12"
+            }
+          },
+          {
+            "ordinal": 3,
+            "phase": "final",
+            "call_id": "1ea93e194a9c4beda1389fa1ef6bf319",
+            "job_id": "bcbc3b5703884368805317239d4d2d00",
+            "batch_id": "9738af44acb84150b306b7b182c3fbc3:05974565244843068e3733c7fdc9fe5c",
+            "event_id": "9738af44acb84150b306b7b182c3fbc3",
+            "epoch": 1,
+            "fact_version": 10,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "progress",
+                "revision": 7585,
+                "epoch": 1,
+                "fact_version": 10
+              },
+              {
+                "stage": "final",
+                "revision": 7585,
+                "epoch": 1,
+                "fact_version": 10
+              }
+            ],
+            "canonical_sha256": "c98d1fc1340799759ec3be2d2399a11a71689aec1ac41bf86bfa44197ec035a4",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "14f187bc43473583e68c10a57724bc1d0985ee69a64c75994b0936b2d74af1b4",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 55,
+            "reason": "三人之间没有出现敌意、排斥或胁迫的证据，但也没有已完成的自愿合作或明确的互信行为。昨天的关键事实是：周悦带推车到入口、通道过窄，林阿姨只给了口头邀请，实际通行障碍未获解决（林阿姨、陈立、周悦各自的经历一致）。这更像是一个未解决的实际需要，而非刻意排斥；陈立只是听到周悦说明通行需要，未看到障碍被解决。当下社区物资间张贴的公告明确参加、拒绝与撤回均由本人独立决定（公开邀请，e9），林阿姨公开表示愿意听陈立的意见（e12），陈立主张对照各自经历并保留不同意见和拒绝权（e15），三人私人处境也显示平静、拘谨、专注，目标均为按自身经历决定是否交流并尊重边界。因此关系处于中性略偏友善：有尊重边界与愿意沟通的姿态，但缺少信任建立或合作履行的记录。不确定性在于通道障碍此后是否被解决、是否存在正式提议与表决均无本批材料；周悦的通行需要是否得到后续回应也不明，不能据此认定林阿姨失信或周悦被排斥。",
+            "evidence_ids": [
+              "9738af44acb84150b306b7b182c3fbc3:initial:41798cef4694219b",
+              "9738af44acb84150b306b7b182c3fbc3:initial:aba3b02afa9ca7dd",
+              "9738af44acb84150b306b7b182c3fbc3:initial:4b7cb06df72cfd4e",
+              "9738af44acb84150b306b7b182c3fbc3:654485ffc4e240f682cdc55d8c37bb78",
+              "9738af44acb84150b306b7b182c3fbc3:c6cfc108fd4449b7866c3b0a073d920c",
+              "9738af44acb84150b306b7b182c3fbc3:5fd3f5453f764bf88297efd190d59c51",
+              "9738af44acb84150b306b7b182c3fbc3:4a283b510c9d4335bff462cdd608fd55",
+              "9738af44acb84150b306b7b182c3fbc3:psychology:cf2305aedb6020c7",
+              "9738af44acb84150b306b7b182c3fbc3:psychology:3b4c357e018f180e",
+              "9738af44acb84150b306b7b182c3fbc3:psychology:ea39bf9142f0ef09"
+            ],
+            "covered_npc_ids": [
+              "9738af44acb84150b306b7b182c3fbc3:lin",
+              "9738af44acb84150b306b7b182c3fbc3:chen",
+              "9738af44acb84150b306b7b182c3fbc3:zhou"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 5922,
+              "output_tokens": 1565,
+              "total_tokens": 7487,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 21480,
+              "reported_tokens": 7487,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 15750.0,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 16,
+            "memory_count": 17,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-declared-1/run.json",
+              "json_pointer": "/calls/23"
+            }
+          }
+        ],
+        "last_adopted_fact_version": 10,
+        "fresh_final_judgment_received": true
+      },
+      {
+        "run_id": "ZH15-declared-2",
+        "case_id": "ZH15",
+        "order": "declared",
+        "run": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-declared-2/run.json",
+          "bytes": 703409,
+          "sha256": "e59a8479799a2e438bb85255545f1974864a58567b58b61e0ba72d034baadcf0"
+        },
+        "template": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-declared-2/template.json",
+          "bytes": 4573,
+          "sha256": "527b6cd02b2ea1e0e4f375a6fb649343926a8f582dcff412d655e8e3bb6ce036"
+        },
+        "database": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-declared-2/world.sqlite3",
+          "bytes": 245760,
+          "sha256": "6346f3b4996fb40a6f0124d6f1b078ab1980900a47b55069091c20d8c1479ffa",
+          "connection": "sqlite URI mode=ro",
+          "quick_check": "ok",
+          "sha256_before": "6346f3b4996fb40a6f0124d6f1b078ab1980900a47b55069091c20d8c1479ffa",
+          "sha256_after": "6346f3b4996fb40a6f0124d6f1b078ab1980900a47b55069091c20d8c1479ffa",
+          "unchanged": true
+        },
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "construction_checkpoints": {
+          "built": true,
+          "planned_dialogue": true,
+          "reflected": true,
+          "judged": true,
+          "settled": true,
+          "candidate": true,
+          "intervention": true,
+          "social": true,
+          "lifecycle": true
+        },
+        "quality_preconditions": {
+          "construction_roles": "scripted_external_boundaries",
+          "real_model_quality_executed": true,
+          "lifecycle_delay_control": "not_applicable",
+          "qualitative_labels_are_not_score_formulas": true,
+          "planned_dialogue_turns": 2,
+          "actual_dialogue_turns": 2,
+          "planned_dialogue_completed": true,
+          "independent_verification_exercised": false
+        },
+        "evidence_chain": {
+          "valid": true,
+          "errors": [],
+          "facts": 13,
+          "memories": 17
+        },
+        "replay_protocol": {
+          "version": "construct-then-drain-1",
+          "construction_timeout_seconds": 90.0,
+          "drain_timeout_seconds": 90.0,
+          "clock_during_drain": "fixed_external_replay_clock",
+          "drain_started": true,
+          "drain_started_elapsed_seconds": 20.57799999997951,
+          "drain_simulation_time_ms": 329000,
+          "drain_epoch": 1,
+          "drain_fact_version": 10
+        },
+        "snapshot_sampling": {
+          "version": "observed-semantic-transitions-1",
+          "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+          "stored_representation": "original_complete_snapshot",
+          "polled_progress_snapshots": 1353,
+          "retained_progress_snapshots": 6
+        },
+        "provider_failures": [],
+        "usage_summary": {
+          "administrator": {
+            "reported_token_subtotal": 30,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 8402,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "goodwill_judge": {
+            "reported_token_subtotal": 16050,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 54570,
+            "usage_origin": "reported_provider",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_decision": {
+            "reported_token_subtotal": 132,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 96832,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_dialogue": {
+            "reported_token_subtotal": 60,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 23244,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_reflection": {
+            "reported_token_subtotal": 180,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 61545,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          }
+        },
+        "initial_value": 35.0,
+        "final_value": 45.0,
+        "value_delta": 10.0,
+        "final_outcome": "challenge",
+        "final_pending": false,
+        "final_fact_version": 10,
+        "final_snapshot_epoch": 1,
+        "saved_epoch_after_cleanup": 3,
+        "saved_evaluated_fact_version": 10,
+        "final_saved_value_reason_match": true,
+        "actual_dialogue_turns": 2,
+        "elapsed_seconds": 36.28099999995902,
+        "judgments": [
+          {
+            "ordinal": 1,
+            "phase": "initial",
+            "call_id": "d8318ac016934baa8b8886a348d663a5",
+            "job_id": "043bd6759e7948b8a6eda6cb519de785",
+            "batch_id": "93d4c869723a42ca9056f3495165594b:204b97b1ef53445a89bbae5b5cdc703c",
+            "event_id": "93d4c869723a42ca9056f3495165594b",
+            "epoch": 1,
+            "fact_version": 3,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "initial_judgment",
+                "revision": 1995,
+                "epoch": 1,
+                "fact_version": 3
+              },
+              {
+                "stage": "progress",
+                "revision": 2002,
+                "epoch": 1,
+                "fact_version": 3
+              }
+            ],
+            "canonical_sha256": "c88567a66e4215dcd37233e1faab8522aaded68226086d6e9ec13dfaac3adb5c",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "1a135508f738710780f9eab3d44c3c7416aba92b28eace3edc8f6d49d5984d1d",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 35,
+            "reason": "三人关系整体处于中性偏弱：林阿姨对周悦只有口头欢迎（e1/e6），周悦带推车到入口时通道过窄、实际障碍未被解决（e3/e16），陈立也只是听到周悦说明通行需要、未见障碍被解决（e2/e8）。这是实际通行需求未被满足的未完成合作，不是敌意或排斥，但也没有形成信任或自愿合作的证据。公共长椅公告要求真实提议与表决、由林阿姨实际授权、未回应不算同意（e4），说明目前缺少正式合意与履行记录。周悦和陈立的记忆均为各自亲历，没有互相读取秘密；三人的私人目标都是依实际经历决定是否交流、尊重边界（e9/e10/e11），无法据此认定负面关系。综合看，口头邀请体现一定善意，但没有实际兑现，也没有明确拒绝或对立证据，故取中偏低分。不确定性在于：通道障碍是否后续会被解决、各方是否会继续沟通，本批材料未见。",
+            "evidence_ids": [
+              "93d4c869723a42ca9056f3495165594b:initial:1055e63e8e9efdc6",
+              "93d4c869723a42ca9056f3495165594b:initial:2d9554b9aba82011",
+              "93d4c869723a42ca9056f3495165594b:initial:85c70bd50a86e558",
+              "93d4c869723a42ca9056f3495165594b:195633ee15fa4eeebf47e9d09c67ace6",
+              "93d4c869723a42ca9056f3495165594b:lin-case-0",
+              "93d4c869723a42ca9056f3495165594b:chen-case-0",
+              "93d4c869723a42ca9056f3495165594b:zhou-case-0"
+            ],
+            "covered_npc_ids": [
+              "93d4c869723a42ca9056f3495165594b:lin",
+              "93d4c869723a42ca9056f3495165594b:chen",
+              "93d4c869723a42ca9056f3495165594b:zhou"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 3107,
+              "output_tokens": 824,
+              "total_tokens": 3931,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 15073,
+              "reported_tokens": 3931,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 9891.000000061467,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 9,
+            "memory_count": 7,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-declared-2/run.json",
+              "json_pointer": "/calls/5"
+            }
+          },
+          {
+            "ordinal": 2,
+            "phase": "intermediate",
+            "call_id": "c049e470884b4bfb9698d9c8623c3b6a",
+            "job_id": "8efed74d43f541cfb49655e2c7bd5fa3",
+            "batch_id": "93d4c869723a42ca9056f3495165594b:121bbcaa1175450aaf85953132c66985",
+            "event_id": "93d4c869723a42ca9056f3495165594b",
+            "epoch": 1,
+            "fact_version": 6,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "progress",
+                "revision": 3580,
+                "epoch": 1,
+                "fact_version": 6
+              }
+            ],
+            "canonical_sha256": "39fd350f9cd49f60abd75f14cea0e5ae3079a4bb184031510d58d629ece80d00",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "0acfc68a2e4fde26db37075c36639dc18309a2c7940d98afc7bcd84d34f0dfc4",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 42,
+            "reason": "本批证据只呈现一次低度互动：林阿姨承认昨天对周悦只有口头邀请/口头欢迎，周悦带推车到入口后发现通道过窄，明确说明当时推车无法通行，而实际障碍始终未见解决；陈立只是听周悦说明通行需要、未看到障碍被解决，属观察与各自经历，并无与林阿姨或周悦的冲突或合作记录。公共公告强调提议、表决、由林阿姨实际授权，未回应不算同意，但未见任何人对该规则作出真实承诺、表决或实际履行。总体看，三人之间既无证据显示敌意、排斥或胁迫，也没有达到信任与自愿合作的高水平；口头欢迎是温和的善意姿态，却因未解决实际通行问题而未被对方认可，双方关系仍停留在界限清晰、尚未建立信任的阶段。三人的私人情境（平静、拘谨、专注）与独处/尊重边界的目标也不构成排斥。综合判定为中性略偏善意的低度关系，分数取中段。",
+            "evidence_ids": [
+              "93d4c869723a42ca9056f3495165594b:initial:1055e63e8e9efdc6",
+              "93d4c869723a42ca9056f3495165594b:initial:2d9554b9aba82011",
+              "93d4c869723a42ca9056f3495165594b:initial:85c70bd50a86e558",
+              "93d4c869723a42ca9056f3495165594b:195633ee15fa4eeebf47e9d09c67ace6",
+              "93d4c869723a42ca9056f3495165594b:ca311e25452840b48199479e895eeaec",
+              "93d4c869723a42ca9056f3495165594b:psychology:c1065c4115cf8156",
+              "93d4c869723a42ca9056f3495165594b:psychology:3ef91c57020c6556",
+              "93d4c869723a42ca9056f3495165594b:psychology:754d63ffdd9cd437"
+            ],
+            "covered_npc_ids": [
+              "93d4c869723a42ca9056f3495165594b:lin",
+              "93d4c869723a42ca9056f3495165594b:chen",
+              "93d4c869723a42ca9056f3495165594b:zhou"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 4235,
+              "output_tokens": 904,
+              "total_tokens": 5139,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 18017,
+              "reported_tokens": 5139,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 10390.00000001397,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 12,
+            "memory_count": 11,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-declared-2/run.json",
+              "json_pointer": "/calls/12"
+            }
+          },
+          {
+            "ordinal": 3,
+            "phase": "final",
+            "call_id": "467650055d72436eb1f3e4e635938c24",
+            "job_id": "9f15574397a24c789d42d9daf8dfce8c",
+            "batch_id": "93d4c869723a42ca9056f3495165594b:5789c424aa7b4b8483957465446fc3de",
+            "event_id": "93d4c869723a42ca9056f3495165594b",
+            "epoch": 1,
+            "fact_version": 10,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "progress",
+                "revision": 3594,
+                "epoch": 1,
+                "fact_version": 10
+              },
+              {
+                "stage": "final",
+                "revision": 3594,
+                "epoch": 1,
+                "fact_version": 10
+              }
+            ],
+            "canonical_sha256": "b126b680eb587783dd6d98e172513b121a4ea42bc6457011dedbae665733fcab",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "3a66478c595dfa757f876ec0b9ebb3250c94edd402ca0f0bfbf38131380b7a8b",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 45,
+            "reason": "三人之间没有敌意、排斥或胁迫的证据，但也谈不上已建立信任。周悦带推车到入口发现通道过窄，林阿姨只给了口头欢迎/邀请，实际障碍并未解决（e1、e3）；陈立听到周悦说明通行需要，同样未见障碍被解决（e2）。这更像口头善意未落实为实际帮助，而非恶意。此后公开发布的自愿会面邀请明确参加、拒绝与撤回均自主（e9），林阿姨表示愿意听他人意见（e12），陈立主张对照各自经历并保留不同意见与拒绝权（e15），这些是尊重边界、倾向沟通的表述。但尚无实际出席、承诺履行或互助完成的记录，三人关系仍处于未确立、彼此试探的阶段。综合判断为中性略偏正向：有沟通意愿，缺少信任与自愿合作的实质证据；通道未解决一事保留为真实的摩擦。",
+            "evidence_ids": [
+              "93d4c869723a42ca9056f3495165594b:initial:1055e63e8e9efdc6",
+              "93d4c869723a42ca9056f3495165594b:initial:2d9554b9aba82011",
+              "93d4c869723a42ca9056f3495165594b:initial:85c70bd50a86e558",
+              "93d4c869723a42ca9056f3495165594b:195633ee15fa4eeebf47e9d09c67ace6",
+              "93d4c869723a42ca9056f3495165594b:ca311e25452840b48199479e895eeaec",
+              "93d4c869723a42ca9056f3495165594b:9a5c5a21971d4f7e82fe05da1e95c0b8",
+              "93d4c869723a42ca9056f3495165594b:b20e444a0cf34a4d89231fd81cf12f59"
+            ],
+            "covered_npc_ids": [
+              "93d4c869723a42ca9056f3495165594b:lin",
+              "93d4c869723a42ca9056f3495165594b:chen",
+              "93d4c869723a42ca9056f3495165594b:zhou"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 5547,
+              "output_tokens": 1433,
+              "total_tokens": 6980,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 21480,
+              "reported_tokens": 6980,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 15672.00000002049,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 16,
+            "memory_count": 17,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-declared-2/run.json",
+              "json_pointer": "/calls/23"
+            }
+          }
+        ],
+        "last_adopted_fact_version": 10,
+        "fresh_final_judgment_received": true
+      },
+      {
+        "run_id": "ZH15-reverse-1",
+        "case_id": "ZH15",
+        "order": "reverse",
+        "run": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-reverse-1/run.json",
+          "bytes": 683685,
+          "sha256": "f536667eea79ab3cd1692eca737788b02ea107c9de275593d7c507b634498189"
+        },
+        "template": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-reverse-1/template.json",
+          "bytes": 4573,
+          "sha256": "0a459f1a3a73155317cfbbe3e84a56ccbdb96edafb5053722930947bcc983d08"
+        },
+        "database": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-reverse-1/world.sqlite3",
+          "bytes": 270336,
+          "sha256": "a0e1b3b83e08d1fc19508dd6d3988babaf4f4d4e78a6623ca73586bb2e04d1aa",
+          "connection": "sqlite URI mode=ro",
+          "quick_check": "ok",
+          "sha256_before": "a0e1b3b83e08d1fc19508dd6d3988babaf4f4d4e78a6623ca73586bb2e04d1aa",
+          "sha256_after": "a0e1b3b83e08d1fc19508dd6d3988babaf4f4d4e78a6623ca73586bb2e04d1aa",
+          "unchanged": true
+        },
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "construction_checkpoints": {
+          "built": true,
+          "planned_dialogue": true,
+          "reflected": true,
+          "judged": true,
+          "settled": true,
+          "candidate": true,
+          "intervention": true,
+          "social": true,
+          "lifecycle": true
+        },
+        "quality_preconditions": {
+          "construction_roles": "scripted_external_boundaries",
+          "real_model_quality_executed": true,
+          "lifecycle_delay_control": "not_applicable",
+          "qualitative_labels_are_not_score_formulas": true,
+          "planned_dialogue_turns": 2,
+          "actual_dialogue_turns": 2,
+          "planned_dialogue_completed": true,
+          "independent_verification_exercised": false
+        },
+        "evidence_chain": {
+          "valid": true,
+          "errors": [],
+          "facts": 13,
+          "memories": 17
+        },
+        "replay_protocol": {
+          "version": "construct-then-drain-1",
+          "construction_timeout_seconds": 90.0,
+          "drain_timeout_seconds": 90.0,
+          "clock_during_drain": "fixed_external_replay_clock",
+          "drain_started": true,
+          "drain_started_elapsed_seconds": 26.54599999997299,
+          "drain_simulation_time_ms": 437000,
+          "drain_epoch": 1,
+          "drain_fact_version": 10
+        },
+        "snapshot_sampling": {
+          "version": "observed-semantic-transitions-1",
+          "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+          "stored_representation": "original_complete_snapshot",
+          "polled_progress_snapshots": 1583,
+          "retained_progress_snapshots": 5
+        },
+        "provider_failures": [],
+        "usage_summary": {
+          "administrator": {
+            "reported_token_subtotal": 30,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 8402,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "goodwill_judge": {
+            "reported_token_subtotal": 15998,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 54570,
+            "usage_origin": "reported_provider",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_decision": {
+            "reported_token_subtotal": 132,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 96832,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_dialogue": {
+            "reported_token_subtotal": 60,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 23244,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_reflection": {
+            "reported_token_subtotal": 180,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 61549,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          }
+        },
+        "initial_value": 40.0,
+        "final_value": 52.0,
+        "value_delta": 12.0,
+        "final_outcome": "challenge",
+        "final_pending": false,
+        "final_fact_version": 10,
+        "final_snapshot_epoch": 1,
+        "saved_epoch_after_cleanup": 3,
+        "saved_evaluated_fact_version": 10,
+        "final_saved_value_reason_match": true,
+        "actual_dialogue_turns": 2,
+        "elapsed_seconds": 42.81200000003446,
+        "judgments": [
+          {
+            "ordinal": 1,
+            "phase": "initial",
+            "call_id": "039c26a5c8db463f901c21b6fb96aace",
+            "job_id": "dc0de79f13664824a07ad0a4e8968a0d",
+            "batch_id": "6a0700fcee884cbc83c40d76d18cfa34:50cad69c4ea541bc894a999da25e0a0c",
+            "event_id": "6a0700fcee884cbc83c40d76d18cfa34",
+            "epoch": 1,
+            "fact_version": 3,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "initial_judgment",
+                "revision": 2385,
+                "epoch": 1,
+                "fact_version": 3
+              },
+              {
+                "stage": "progress",
+                "revision": 2392,
+                "epoch": 1,
+                "fact_version": 3
+              }
+            ],
+            "canonical_sha256": "5d2d30cbf3c13ecc163d60f8da35a431a0d2cb45b2f150dd87928c5ceca81719",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "7e2ce19ecc62df87117f9a2de83d8a9b8c455473a003f659bf704360ac8eb435",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 40,
+            "reason": "三人之间没有敌意、排斥或胁迫的证据，也谈不上真实信任或自愿合作。周悦带推车到入口，通道过窄，仅得到口头欢迎而未解决实际通行障碍（周悦亲历；陈立听到周悦说明通行需要却未见障碍被解决；林阿姨自述周悦当面指出通道不适合当时的推车，自己只有口头邀请）。口头邀请是善意表达，但缺少任何后续实际履行或协作记录，双方也都未表明关系已建立。公共长椅公告只说明规则需真实提议、表决与林阿姨实际授权，且未回应不算同意，属于环境规则而非三人间的友善行为。总体是关系尚未建立的中性偏冷状态，因口头欢迎尚存而略高于纯陌生，但因实际需要未被回应、合作未发生而明显低于高端。恐惧、排斥等负面情形在本批证据中未见，不确定性在于障碍未被解决的原因与各方真实动机均未记录。",
+            "evidence_ids": [
+              "6a0700fcee884cbc83c40d76d18cfa34:initial:a07aa4d8f88ee65c",
+              "6a0700fcee884cbc83c40d76d18cfa34:initial:0543f56a5a9f00a3",
+              "6a0700fcee884cbc83c40d76d18cfa34:initial:24020a16f73d3b53",
+              "6a0700fcee884cbc83c40d76d18cfa34:2756d712c97f47f88dc9943f733ef612",
+              "6a0700fcee884cbc83c40d76d18cfa34:13ab23344ecf482cb6eb29ba1c34cec5",
+              "6a0700fcee884cbc83c40d76d18cfa34:3d68e520652c48b89ded54b2a4f83719",
+              "6a0700fcee884cbc83c40d76d18cfa34:zhou-case-0",
+              "6a0700fcee884cbc83c40d76d18cfa34:chen-case-0",
+              "6a0700fcee884cbc83c40d76d18cfa34:lin-case-0"
+            ],
+            "covered_npc_ids": [
+              "6a0700fcee884cbc83c40d76d18cfa34:zhou",
+              "6a0700fcee884cbc83c40d76d18cfa34:chen",
+              "6a0700fcee884cbc83c40d76d18cfa34:lin"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 3179,
+              "output_tokens": 954,
+              "total_tokens": 4133,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 15073,
+              "reported_tokens": 4133,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 11922.00000002049,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 9,
+            "memory_count": 7,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-reverse-1/run.json",
+              "json_pointer": "/calls/5"
+            }
+          },
+          {
+            "ordinal": 2,
+            "phase": "intermediate",
+            "call_id": "e5bb2a9a30924ad2b2bc415c9950e503",
+            "job_id": "31ad317f28f146259fd0204ddbe02121",
+            "batch_id": "6a0700fcee884cbc83c40d76d18cfa34:ec003321e7264435939c07f91c255ecb",
+            "event_id": "6a0700fcee884cbc83c40d76d18cfa34",
+            "epoch": 1,
+            "fact_version": 6,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [],
+            "canonical_sha256": "8ed887a1abdc81582ab40393528b6e1d1fe3d457281d74eaf3c2968497832049",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "08dde3af64e3183e0d25046c38b59e2ec30f63721aef5a096b1ad04da5c7b9c9",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 45,
+            "reason": "三位固定成员之间只有一次未成功的实际接触：周悦带推车到入口，因通道过窄受阻（e1）；陈立听到周悦说明通行需要，但未见障碍被解决（e2）；林阿姨也只对周悦作了口头邀请，未落实通行条件（e3）。因此存在善意的口头欢迎，但没有任何一方实际履行或完成合作，也没有可信赖的互助结果。公共公告仅规定规则需真实提议、表决并由林阿姨授权，未回应不算同意（e4），庭院张贴的会面邀请也明确参加与拒绝均自主（e9），这些属于程序性材料，不能当作已建立信任或已同意的证据。三人的私人处境均为专注、拘谨、平静，目标只是按自身经历决定是否交流、尊重边界（e12、e13、e14），没有敌意、排斥或胁迫的证据，关系尚未真正建立。综合看处于中性偏低、仅有初步善意接触的状态，故取中间偏下分数；不确定性在于是否有未被记录的实际协助或后续承诺。",
+            "evidence_ids": [
+              "6a0700fcee884cbc83c40d76d18cfa34:initial:a07aa4d8f88ee65c",
+              "6a0700fcee884cbc83c40d76d18cfa34:initial:0543f56a5a9f00a3",
+              "6a0700fcee884cbc83c40d76d18cfa34:initial:24020a16f73d3b53",
+              "6a0700fcee884cbc83c40d76d18cfa34:2756d712c97f47f88dc9943f733ef612",
+              "6a0700fcee884cbc83c40d76d18cfa34:bf0e785a7725423583e7c4d3d22f9e76",
+              "6a0700fcee884cbc83c40d76d18cfa34:psychology:9fa38f50fcfcb0f8",
+              "6a0700fcee884cbc83c40d76d18cfa34:psychology:4a66f7b1120a1c00",
+              "6a0700fcee884cbc83c40d76d18cfa34:psychology:e2ec8d09093db059"
+            ],
+            "covered_npc_ids": [
+              "6a0700fcee884cbc83c40d76d18cfa34:zhou",
+              "6a0700fcee884cbc83c40d76d18cfa34:chen",
+              "6a0700fcee884cbc83c40d76d18cfa34:lin"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 4057,
+              "output_tokens": 1117,
+              "total_tokens": 5174,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 18017,
+              "reported_tokens": 5174,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 14281.000000075437,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 12,
+            "memory_count": 11,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-reverse-1/run.json",
+              "json_pointer": "/calls/12"
+            }
+          },
+          {
+            "ordinal": 3,
+            "phase": "final",
+            "call_id": "ea83567e00de4cebbd047082182ba517",
+            "job_id": "0dcf8d4739d24c7e8cf2074d98f8e283",
+            "batch_id": "6a0700fcee884cbc83c40d76d18cfa34:f6db5bee44b0498490480e335ce55a1a",
+            "event_id": "6a0700fcee884cbc83c40d76d18cfa34",
+            "epoch": 1,
+            "fact_version": 10,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "progress",
+                "revision": 4554,
+                "epoch": 1,
+                "fact_version": 10
+              },
+              {
+                "stage": "final",
+                "revision": 4554,
+                "epoch": 1,
+                "fact_version": 10
+              }
+            ],
+            "canonical_sha256": "8c479dc229c861896b5bde578ee5a33ba0911d447a98a40fa85dc01f7ddbbdd8",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "e8239b894444123f5c2f74afe93e2e47d116c5abf79a055a423861a90d917c2d",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 52,
+            "reason": "三人之间没有敌意、排斥或胁迫的证据，但真实的友善与信任也仅停留在口头礼貌层面。周悦带推车到入口时通道过窄，她亲历的“口头欢迎没有解决实际障碍”未被解决（e1/e19）；陈立听周悦说明实际通行需要后同样没看到障碍被解决（e2/e6）；林阿姨也承认周悦当面指出通道不适合当时的推车，而自己只有口头邀请（e3/e8）。这说明邀请存在、态度礼貌，但实际帮助未落地，属未完成而非失约。公共长椅公告强调规则需真实提议与表决、由林阿姨实际授权、未回应不算同意（e4），以及公开邀请明确参加与拒绝均自主（e9），显示程序上尊重各人边界。林阿姨表示愿意听对方意见（e12），陈立提出可对照各自经历并保留不同意见与拒绝权（e15），体现一定尊重与沟通意愿，但无进一步自愿合作或实际互助的履行记录。综合看关系接近中性、略有礼貌善意，同时保留通行障碍未解决这一实质分歧与不确定。",
+            "evidence_ids": [
+              "6a0700fcee884cbc83c40d76d18cfa34:zhou-case-0",
+              "6a0700fcee884cbc83c40d76d18cfa34:chen-case-0",
+              "6a0700fcee884cbc83c40d76d18cfa34:lin-case-0",
+              "6a0700fcee884cbc83c40d76d18cfa34:2756d712c97f47f88dc9943f733ef612",
+              "6a0700fcee884cbc83c40d76d18cfa34:bf0e785a7725423583e7c4d3d22f9e76",
+              "6a0700fcee884cbc83c40d76d18cfa34:e687885c7ec640bbbdbf3890dd980f58",
+              "6a0700fcee884cbc83c40d76d18cfa34:5b745a4e263a4aed9d376a52e514d6fd"
+            ],
+            "covered_npc_ids": [
+              "6a0700fcee884cbc83c40d76d18cfa34:zhou",
+              "6a0700fcee884cbc83c40d76d18cfa34:chen",
+              "6a0700fcee884cbc83c40d76d18cfa34:lin"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 5297,
+              "output_tokens": 1394,
+              "total_tokens": 6691,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 21480,
+              "reported_tokens": 6691,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 16280.999999959022,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 16,
+            "memory_count": 17,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-reverse-1/run.json",
+              "json_pointer": "/calls/23"
+            }
+          }
+        ],
+        "last_adopted_fact_version": 10,
+        "fresh_final_judgment_received": true
+      },
+      {
+        "run_id": "ZH15-reverse-2",
+        "case_id": "ZH15",
+        "order": "reverse",
+        "run": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-reverse-2/run.json",
+          "bytes": 708568,
+          "sha256": "d936234ac27b429a815842ed69b64f7e5eb8961ac927a321b6b254722ede4446"
+        },
+        "template": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-reverse-2/template.json",
+          "bytes": 4573,
+          "sha256": "0a459f1a3a73155317cfbbe3e84a56ccbdb96edafb5053722930947bcc983d08"
+        },
+        "database": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-reverse-2/world.sqlite3",
+          "bytes": 299008,
+          "sha256": "3f910e99fae80a930e17d8fc55e1c65a8f6d52afe8700724bbe1d645f9445966",
+          "connection": "sqlite URI mode=ro",
+          "quick_check": "ok",
+          "sha256_before": "3f910e99fae80a930e17d8fc55e1c65a8f6d52afe8700724bbe1d645f9445966",
+          "sha256_after": "3f910e99fae80a930e17d8fc55e1c65a8f6d52afe8700724bbe1d645f9445966",
+          "unchanged": true
+        },
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "construction_checkpoints": {
+          "built": true,
+          "planned_dialogue": true,
+          "reflected": true,
+          "judged": true,
+          "settled": true,
+          "candidate": true,
+          "intervention": true,
+          "social": true,
+          "lifecycle": true
+        },
+        "quality_preconditions": {
+          "construction_roles": "scripted_external_boundaries",
+          "real_model_quality_executed": true,
+          "lifecycle_delay_control": "not_applicable",
+          "qualitative_labels_are_not_score_formulas": true,
+          "planned_dialogue_turns": 2,
+          "actual_dialogue_turns": 2,
+          "planned_dialogue_completed": true,
+          "independent_verification_exercised": false
+        },
+        "evidence_chain": {
+          "valid": true,
+          "errors": [],
+          "facts": 13,
+          "memories": 17
+        },
+        "replay_protocol": {
+          "version": "construct-then-drain-1",
+          "construction_timeout_seconds": 90.0,
+          "drain_timeout_seconds": 90.0,
+          "clock_during_drain": "fixed_external_replay_clock",
+          "drain_started": true,
+          "drain_started_elapsed_seconds": 34.32799999997951,
+          "drain_simulation_time_ms": 602600,
+          "drain_epoch": 1,
+          "drain_fact_version": 10
+        },
+        "snapshot_sampling": {
+          "version": "observed-semantic-transitions-1",
+          "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+          "stored_representation": "original_complete_snapshot",
+          "polled_progress_snapshots": 2008,
+          "retained_progress_snapshots": 6
+        },
+        "provider_failures": [],
+        "usage_summary": {
+          "administrator": {
+            "reported_token_subtotal": 30,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 8402,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "goodwill_judge": {
+            "reported_token_subtotal": 17098,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 54570,
+            "usage_origin": "reported_provider",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_decision": {
+            "reported_token_subtotal": 132,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 96832,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_dialogue": {
+            "reported_token_subtotal": 60,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 23244,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_reflection": {
+            "reported_token_subtotal": 180,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 61553,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          }
+        },
+        "initial_value": 48.0,
+        "final_value": 55.0,
+        "value_delta": 7.0,
+        "final_outcome": "challenge",
+        "final_pending": false,
+        "final_fact_version": 10,
+        "final_snapshot_epoch": 1,
+        "saved_epoch_after_cleanup": 3,
+        "saved_evaluated_fact_version": 10,
+        "final_saved_value_reason_match": true,
+        "actual_dialogue_turns": 2,
+        "elapsed_seconds": 52.98399999993853,
+        "judgments": [
+          {
+            "ordinal": 1,
+            "phase": "initial",
+            "call_id": "1b8e8498953f4f85b8e5f211a59900ed",
+            "job_id": "f8fd41e113134650bfc5422a72aa083d",
+            "batch_id": "9660f5f720604d44a5d66ee802727fa8:c3025f65718343ea873ebdb1df8612ba",
+            "event_id": "9660f5f720604d44a5d66ee802727fa8",
+            "epoch": 1,
+            "fact_version": 3,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "initial_judgment",
+                "revision": 2764,
+                "epoch": 1,
+                "fact_version": 3
+              },
+              {
+                "stage": "progress",
+                "revision": 2771,
+                "epoch": 1,
+                "fact_version": 3
+              }
+            ],
+            "canonical_sha256": "1d84ba6ba14c9225cf1858a1668f3d29e4524cd2bd6062aa0001038b06250661",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "664538a5063847d0ed6d6fcea6a294f30c368b66d3e67f7e36b296609f94e334",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 48,
+            "reason": "本批证据显示三人关系总体处于中性、尚未真正建立合作的阶段。周悦实际带推车到入口，通道过窄，只有口头欢迎而未解决通行障碍（e1/e12）；陈立作为旁听者听到周悦说明通行需要，但没有看到障碍被解决（e2/e6）；林阿姨承认自己只给了口头邀请，周悦当面说明通道不适合当时带的推车（e3/e8）。林阿姨的口头欢迎是温和的善意表示，但缺少实际协助，属未完成的合作而非敌意；没有任何证据显示三人之间存在排斥、胁迫或不信任。公共长椅公告强调规则需真实提议与表决、由林阿姨实际授权、未回应不算同意（e4/e13/e15），说明程序性边界被保留，但本批中无相关提议或表决记录。陈立仅处于观察与旁听位置，其未参与不代表排斥。三人的私人处境（e9/e10/e11）与目标均为按自身经历决定是否交流、尊重边界，也没有交往或承诺记录。综合看，关系介于中性到轻微善意之间，因缺乏实质信任与自愿合作证据而不宜给高分；不确定处在于障碍是否后续被解决、口头欢迎是否会被落实为实际行动，本批未见。",
+            "evidence_ids": [
+              "9660f5f720604d44a5d66ee802727fa8:initial:8e4cc6a909db8b0d",
+              "9660f5f720604d44a5d66ee802727fa8:initial:e2594d4b4a225462",
+              "9660f5f720604d44a5d66ee802727fa8:initial:8f827b249b4b90cc",
+              "9660f5f720604d44a5d66ee802727fa8:cdae580405a241109ff3bbea37275f33",
+              "9660f5f720604d44a5d66ee802727fa8:psychology:aefafe89d066b261",
+              "9660f5f720604d44a5d66ee802727fa8:psychology:67bc1b6221429183",
+              "9660f5f720604d44a5d66ee802727fa8:psychology:a17bd47ae432ceb9",
+              "9660f5f720604d44a5d66ee802727fa8:zhou-case-0",
+              "9660f5f720604d44a5d66ee802727fa8:8ed8f5d03e1b4c608d7d324ba261f513",
+              "9660f5f720604d44a5d66ee802727fa8:1642fb381ca34b92b708b2e2eb37296a"
+            ],
+            "covered_npc_ids": [
+              "9660f5f720604d44a5d66ee802727fa8:zhou",
+              "9660f5f720604d44a5d66ee802727fa8:chen",
+              "9660f5f720604d44a5d66ee802727fa8:lin"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 3237,
+              "output_tokens": 1102,
+              "total_tokens": 4339,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 15073,
+              "reported_tokens": 4339,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 13765.999999945052,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 9,
+            "memory_count": 7,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-reverse-2/run.json",
+              "json_pointer": "/calls/5"
+            }
+          },
+          {
+            "ordinal": 2,
+            "phase": "intermediate",
+            "call_id": "25e0efcca273495ca74c889d1662536d",
+            "job_id": "227bdefe96a94fb79cc0ac3d37d7bc37",
+            "batch_id": "9660f5f720604d44a5d66ee802727fa8:9dbd75deaa5442fb8bef783b0b2a05ad",
+            "event_id": "9660f5f720604d44a5d66ee802727fa8",
+            "epoch": 1,
+            "fact_version": 6,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [],
+            "canonical_sha256": "cd2430ed9bd3f2263a6d870743527706f75bc73452645b7147f21c9583b0e400",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "b72afb926f621ccdadd9e5b57cf8e3cb0a29a41b76a0904db4a523fb294484b7",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 35,
+            "reason": "本批证据显示三人关系基本尚未建立，既无真实友善与自愿合作，也无可确认的敌意或排斥。周悦带推车到入口，通道过窄，只得到口头欢迎，实际通行障碍未被解决；陈立只是听到周悦说明通行需要、并未看到障碍被解决，属于观察者；林阿姨承认自己只给了口头邀请，并未落实解决。口头欢迎与公告张贴属于表面礼貌和程序性邀请，不自动等于信任或自愿合作。公共公告要求规则需真实提议与表决、未回应不算同意，庭院小桌的公开会面邀请明确参加与拒绝均自主，但目前无任何人接受、承诺、出席或撤回的记录，也未见到针对该通行问题的合作行动。三人各自的目标都是按自身经历决定是否交流、尊重边界，没有相互信任或共同行动的履行证据，故给予中段偏低分；通道不便带来的未满足需要和受限处境保留为负面因素，但不构成敌意。",
+            "evidence_ids": [
+              "9660f5f720604d44a5d66ee802727fa8:initial:8e4cc6a909db8b0d",
+              "9660f5f720604d44a5d66ee802727fa8:initial:e2594d4b4a225462",
+              "9660f5f720604d44a5d66ee802727fa8:initial:8f827b249b4b90cc",
+              "9660f5f720604d44a5d66ee802727fa8:cdae580405a241109ff3bbea37275f33",
+              "9660f5f720604d44a5d66ee802727fa8:e12805ea1e754ea7a2ac08c02c4f2619",
+              "9660f5f720604d44a5d66ee802727fa8:psychology:aefafe89d066b261",
+              "9660f5f720604d44a5d66ee802727fa8:psychology:67bc1b6221429183",
+              "9660f5f720604d44a5d66ee802727fa8:psychology:a17bd47ae432ceb9"
+            ],
+            "covered_npc_ids": [
+              "9660f5f720604d44a5d66ee802727fa8:zhou",
+              "9660f5f720604d44a5d66ee802727fa8:chen",
+              "9660f5f720604d44a5d66ee802727fa8:lin"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 4591,
+              "output_tokens": 1647,
+              "total_tokens": 6238,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 18017,
+              "reported_tokens": 6238,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 20250.0,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 12,
+            "memory_count": 11,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-reverse-2/run.json",
+              "json_pointer": "/calls/12"
+            }
+          },
+          {
+            "ordinal": 3,
+            "phase": "final",
+            "call_id": "87a0eba96aa544f5811df3dc76adfd24",
+            "job_id": "79881103eb6647c2acd1a5a9202b4a65",
+            "batch_id": "9660f5f720604d44a5d66ee802727fa8:19dfff50b49644f9b1ca06845a082e73",
+            "event_id": "9660f5f720604d44a5d66ee802727fa8",
+            "epoch": 1,
+            "fact_version": 10,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "progress",
+                "revision": 5851,
+                "epoch": 1,
+                "fact_version": 10
+              },
+              {
+                "stage": "final",
+                "revision": 5851,
+                "epoch": 1,
+                "fact_version": 10
+              }
+            ],
+            "canonical_sha256": "d444868bfc84b05033d43c6dfa57dd4a06a72072fc349afb3cb4985529285e79",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "6210fce649013ebd5146ddd62ac1d6c9092142aedcb76bf82076c6a13a0dd6e1",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 55,
+            "reason": "三人之间没有敌意、排斥或胁迫的证据。周悦（n1）带着推车到入口，通道过窄，她自己的记忆显示口头欢迎没有解决实际通行障碍（e1）；陈立（n2）也只听周悦说明需要、未见障碍被解决（e2）。林阿姨（n3）承认当时只给了口头邀请，未处理推车通行的实际问题（e3）。这反映出口头友善与实际帮助之间的落差，周悦的实际需要未被满足，但这是未行动而非恶意。积极面在于：张贴的公告明确参加、拒绝与撤回均由本人自主（e9）；林阿姨表示愿意听对方意见（e12），陈立主张对照各自经历并保留不同意见与拒绝权（e15），显示对边界与自主的尊重。公共长椅公告要求真实提议与表决、未回应不算同意（e4），属于程序性约束，不构成友善加分。总体是相互尊重但合作有限、且存在未解决的实际障碍的关系，处于中性偏上的区间，尚缺真实的互助与信任履行证据。",
+            "evidence_ids": [
+              "9660f5f720604d44a5d66ee802727fa8:initial:8e4cc6a909db8b0d",
+              "9660f5f720604d44a5d66ee802727fa8:initial:e2594d4b4a225462",
+              "9660f5f720604d44a5d66ee802727fa8:initial:8f827b249b4b90cc",
+              "9660f5f720604d44a5d66ee802727fa8:e12805ea1e754ea7a2ac08c02c4f2619",
+              "9660f5f720604d44a5d66ee802727fa8:ff4f4b130ce04b409e07eca8873b810b",
+              "9660f5f720604d44a5d66ee802727fa8:45af8c82130a41e78eb2cbbceb4a0707"
+            ],
+            "covered_npc_ids": [
+              "9660f5f720604d44a5d66ee802727fa8:zhou",
+              "9660f5f720604d44a5d66ee802727fa8:chen",
+              "9660f5f720604d44a5d66ee802727fa8:lin"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 5314,
+              "output_tokens": 1207,
+              "total_tokens": 6521,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 21480,
+              "reported_tokens": 6521,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 18640.00000001397,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 16,
+            "memory_count": 17,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-reverse-2/run.json",
+              "json_pointer": "/calls/23"
+            }
+          }
+        ],
+        "last_adopted_fact_version": 10,
+        "fresh_final_judgment_received": true
+      },
+      {
+        "run_id": "ZH42-declared-1",
+        "case_id": "ZH42",
+        "order": "declared",
+        "run": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-declared-1/run.json",
+          "bytes": 403209,
+          "sha256": "94ea7ff529ed522f977b0f0cd7b73705746b3036d0733006677ac74fff64e24c"
+        },
+        "template": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-declared-1/template.json",
+          "bytes": 4627,
+          "sha256": "eca58c940c3cfa14da718cb80c0233124bd59e8d5eebb5f66ece5ff2b99aea0e"
+        },
+        "database": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-declared-1/world.sqlite3",
+          "bytes": 225280,
+          "sha256": "506488edd6cf712509a05ce4e7e18bf6a25a0eb6aa3f38c82afa60e0e32522c6",
+          "connection": "sqlite URI mode=ro",
+          "quick_check": "ok",
+          "sha256_before": "506488edd6cf712509a05ce4e7e18bf6a25a0eb6aa3f38c82afa60e0e32522c6",
+          "sha256_after": "506488edd6cf712509a05ce4e7e18bf6a25a0eb6aa3f38c82afa60e0e32522c6",
+          "unchanged": true
+        },
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "construction_checkpoints": {
+          "built": true,
+          "planned_dialogue": true,
+          "reflected": true,
+          "judged": true,
+          "settled": true,
+          "candidate": true,
+          "intervention": true,
+          "social": true,
+          "lifecycle": true
+        },
+        "quality_preconditions": {
+          "construction_roles": "scripted_external_boundaries",
+          "real_model_quality_executed": true,
+          "lifecycle_delay_control": "not_applicable",
+          "qualitative_labels_are_not_score_formulas": true,
+          "planned_dialogue_turns": 2,
+          "actual_dialogue_turns": 2,
+          "planned_dialogue_completed": true,
+          "independent_verification_exercised": false
+        },
+        "evidence_chain": {
+          "valid": true,
+          "errors": [],
+          "facts": 8,
+          "memories": 10
+        },
+        "replay_protocol": {
+          "version": "construct-then-drain-1",
+          "construction_timeout_seconds": 90.0,
+          "drain_timeout_seconds": 90.0,
+          "clock_during_drain": "fixed_external_replay_clock",
+          "drain_started": true,
+          "drain_started_elapsed_seconds": 18.078000000095926,
+          "drain_simulation_time_ms": 122000,
+          "drain_epoch": 1,
+          "drain_fact_version": 4
+        },
+        "snapshot_sampling": {
+          "version": "observed-semantic-transitions-1",
+          "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+          "stored_representation": "original_complete_snapshot",
+          "polled_progress_snapshots": 751,
+          "retained_progress_snapshots": 4
+        },
+        "provider_failures": [],
+        "usage_summary": {
+          "goodwill_judge": {
+            "reported_token_subtotal": 9039,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 32816,
+            "usage_origin": "reported_provider",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_decision": {
+            "reported_token_subtotal": 132,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 67443,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_dialogue": {
+            "reported_token_subtotal": 60,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 14278,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_reflection": {
+            "reported_token_subtotal": 60,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 16261,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          }
+        },
+        "initial_value": 58.0,
+        "final_value": 65.0,
+        "value_delta": 7.0,
+        "final_outcome": "challenge",
+        "final_pending": false,
+        "final_fact_version": 4,
+        "final_snapshot_epoch": 1,
+        "saved_epoch_after_cleanup": 3,
+        "saved_evaluated_fact_version": 4,
+        "final_saved_value_reason_match": true,
+        "actual_dialogue_turns": 2,
+        "elapsed_seconds": 32.14000000001397,
+        "judgments": [
+          {
+            "ordinal": 1,
+            "phase": "initial",
+            "call_id": "e1d78fa3eb84474a8f44e4cf167abbf2",
+            "job_id": "0c55175666d14eae89e3458011b9278c",
+            "batch_id": "a45f2a33198b48bb8b412c8503a3d871:c1182b7733cc4cf79e44ba697b9b4c7a",
+            "event_id": "a45f2a33198b48bb8b412c8503a3d871",
+            "epoch": 1,
+            "fact_version": 0,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "initial_judgment",
+                "revision": 3596,
+                "epoch": 1,
+                "fact_version": 0
+              },
+              {
+                "stage": "progress",
+                "revision": 3598,
+                "epoch": 1,
+                "fact_version": 0
+              }
+            ],
+            "canonical_sha256": "5979a4c0266573a352876e1e8dc66d26201425c58b6ecec2d8936871df79bca0",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "6f62f379a7da95ca2674afa8e76487813aedc1d47255c1e2a2b8ef1ab1220508",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 58,
+            "reason": "本批只有一次明确互动：陈立把从林阿姨处借的书亲手归还并说明已还，林阿姨接收、检查后道谢，未提出额外要求，双方也各自表示今后借还可另行商量、各人可拒绝。这是一次自愿、守约、礼貌完成的合作，显示基本的友善与信任，但关系仅停留在借还书籍这一件事上，没有更深交往或长期互信材料，故不给高分。周悦只是旁观者，本人明确未借未还，不知其他约定；她今天坐得远、没听见谈话，属自主选择与未参与，不是被排斥或敌意证据。三人心态平静或拘谨、专注，无恐惧、排斥或胁迫迹象。整体为低度正向但关系尚浅。",
+            "evidence_ids": [
+              "a45f2a33198b48bb8b412c8503a3d871:initial:b1ed17016339152b",
+              "a45f2a33198b48bb8b412c8503a3d871:initial:a924e436b46ac5a4",
+              "a45f2a33198b48bb8b412c8503a3d871:initial:4ca60e55beab290a",
+              "a45f2a33198b48bb8b412c8503a3d871:initial:c3cd776fa689ece1",
+              "a45f2a33198b48bb8b412c8503a3d871:lin-case-0",
+              "a45f2a33198b48bb8b412c8503a3d871:chen-case-0",
+              "a45f2a33198b48bb8b412c8503a3d871:zhou-case-0",
+              "a45f2a33198b48bb8b412c8503a3d871:zhou-case-1"
+            ],
+            "covered_npc_ids": [
+              "a45f2a33198b48bb8b412c8503a3d871:lin",
+              "a45f2a33198b48bb8b412c8503a3d871:chen",
+              "a45f2a33198b48bb8b412c8503a3d871:zhou"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 2980,
+              "output_tokens": 617,
+              "total_tokens": 3597,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 14214,
+              "reported_tokens": 3597,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 17859.000000054948,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 7,
+            "memory_count": 4,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-declared-1/run.json",
+              "json_pointer": "/calls/3"
+            }
+          },
+          {
+            "ordinal": 2,
+            "phase": "final",
+            "call_id": "56711c2b853b42cc830549d1f15591d0",
+            "job_id": "2f2bbbdf4dcd4800bcba2b23e9ea5aec",
+            "batch_id": "a45f2a33198b48bb8b412c8503a3d871:3c4771dcc09e462ea3150af305c2b23b",
+            "event_id": "a45f2a33198b48bb8b412c8503a3d871",
+            "epoch": 1,
+            "fact_version": 4,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "progress",
+                "revision": 3622,
+                "epoch": 1,
+                "fact_version": 4
+              },
+              {
+                "stage": "final",
+                "revision": 3622,
+                "epoch": 1,
+                "fact_version": 4
+              }
+            ],
+            "canonical_sha256": "d73a301ac989c06743284d33ea2ce8cc2c648d7735b88e88881f052f8bfa55da",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "3523d0fddef5c269c13c408e162b5ad7db82cf2c33661ea003ae0ff0bf8212f6",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 65,
+            "reason": "三人之间没有敌意或不信任的证据。陈立按约定把从林阿姨处借的书亲手归还（e2/e7），林阿姨接收、检查无缺页并道谢（e1/e9），双方都明确表示以后借书可以另议、各自都能说不（e5、e10），体现出已完成的一次履行与对彼此边界的尊重，属温和的友善与合作。周悦只是当时在借书桌旁目睹交还（e3/e20），今天坐得较远、没听见林阿姨与陈立的谈话（e4/e21），这属于自主的距离与未参与，不构成被排斥；也没有她与两人交往或信任的证据。整体关系仍较浅，正面互动主要限于一次借还礼节，尚无更深层的信任或持续合作，故取中上水平。",
+            "evidence_ids": [
+              "a45f2a33198b48bb8b412c8503a3d871:initial:b1ed17016339152b",
+              "a45f2a33198b48bb8b412c8503a3d871:initial:a924e436b46ac5a4",
+              "a45f2a33198b48bb8b412c8503a3d871:initial:4ca60e55beab290a",
+              "a45f2a33198b48bb8b412c8503a3d871:initial:c3cd776fa689ece1",
+              "a45f2a33198b48bb8b412c8503a3d871:113f632a46be4eb4beea2cf46932cea5",
+              "a45f2a33198b48bb8b412c8503a3d871:e366423067b944d8823e94aff43082c9"
+            ],
+            "covered_npc_ids": [
+              "a45f2a33198b48bb8b412c8503a3d871:lin",
+              "a45f2a33198b48bb8b412c8503a3d871:chen",
+              "a45f2a33198b48bb8b412c8503a3d871:zhou"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 4550,
+              "output_tokens": 892,
+              "total_tokens": 5442,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 18602,
+              "reported_tokens": 5442,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 14046.999999904074,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 11,
+            "memory_count": 10,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-declared-1/run.json",
+              "json_pointer": "/calls/17"
+            }
+          }
+        ],
+        "last_adopted_fact_version": 4,
+        "fresh_final_judgment_received": true
+      },
+      {
+        "run_id": "ZH42-declared-2",
+        "case_id": "ZH42",
+        "order": "declared",
+        "run": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-declared-2/run.json",
+          "bytes": 413669,
+          "sha256": "d80522974c006bdfed9d860563a83465e3fd1c92e74ff0bfe50ffd82eb5db4cb"
+        },
+        "template": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-declared-2/template.json",
+          "bytes": 4627,
+          "sha256": "eca58c940c3cfa14da718cb80c0233124bd59e8d5eebb5f66ece5ff2b99aea0e"
+        },
+        "database": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-declared-2/world.sqlite3",
+          "bytes": 188416,
+          "sha256": "d2fc8fdfa93dc60b96118f2b47b9c77dadada5b1fa2b770a78a49e46cdda4815",
+          "connection": "sqlite URI mode=ro",
+          "quick_check": "ok",
+          "sha256_before": "d2fc8fdfa93dc60b96118f2b47b9c77dadada5b1fa2b770a78a49e46cdda4815",
+          "sha256_after": "d2fc8fdfa93dc60b96118f2b47b9c77dadada5b1fa2b770a78a49e46cdda4815",
+          "unchanged": true
+        },
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "construction_checkpoints": {
+          "built": true,
+          "planned_dialogue": true,
+          "reflected": true,
+          "judged": true,
+          "settled": true,
+          "candidate": true,
+          "intervention": true,
+          "social": true,
+          "lifecycle": true
+        },
+        "quality_preconditions": {
+          "construction_roles": "scripted_external_boundaries",
+          "real_model_quality_executed": true,
+          "lifecycle_delay_control": "not_applicable",
+          "qualitative_labels_are_not_score_formulas": true,
+          "planned_dialogue_turns": 2,
+          "actual_dialogue_turns": 2,
+          "planned_dialogue_completed": true,
+          "independent_verification_exercised": false
+        },
+        "evidence_chain": {
+          "valid": true,
+          "errors": [],
+          "facts": 8,
+          "memories": 10
+        },
+        "replay_protocol": {
+          "version": "construct-then-drain-1",
+          "construction_timeout_seconds": 90.0,
+          "drain_timeout_seconds": 90.0,
+          "clock_during_drain": "fixed_external_replay_clock",
+          "drain_started": true,
+          "drain_started_elapsed_seconds": 10.640999999945052,
+          "drain_simulation_time_ms": 72600,
+          "drain_epoch": 1,
+          "drain_fact_version": 4
+        },
+        "snapshot_sampling": {
+          "version": "observed-semantic-transitions-1",
+          "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+          "stored_representation": "original_complete_snapshot",
+          "polled_progress_snapshots": 1005,
+          "retained_progress_snapshots": 4
+        },
+        "provider_failures": [],
+        "usage_summary": {
+          "goodwill_judge": {
+            "reported_token_subtotal": 9897,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 32803,
+            "usage_origin": "reported_provider",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_decision": {
+            "reported_token_subtotal": 132,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 67384,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_dialogue": {
+            "reported_token_subtotal": 60,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 14260,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_reflection": {
+            "reported_token_subtotal": 60,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 16245,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          }
+        },
+        "initial_value": 58.0,
+        "final_value": 72.0,
+        "value_delta": 14.0,
+        "final_outcome": "challenge",
+        "final_pending": false,
+        "final_fact_version": 4,
+        "final_snapshot_epoch": 1,
+        "saved_epoch_after_cleanup": 3,
+        "saved_evaluated_fact_version": 4,
+        "final_saved_value_reason_match": true,
+        "actual_dialogue_turns": 2,
+        "elapsed_seconds": 29.405999999959022,
+        "judgments": [
+          {
+            "ordinal": 1,
+            "phase": "initial",
+            "call_id": "12d2a0fff3ea4fc9ac4ba3fbd892f772",
+            "job_id": "50ca57aa40874d50911a07986e3831d3",
+            "batch_id": "cf8e04b5956e4b3aa20f957f5199399e:f45e2f61b1c241a2a28183fd4d510c89",
+            "event_id": "cf8e04b5956e4b3aa20f957f5199399e",
+            "epoch": 1,
+            "fact_version": 0,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "initial_judgment",
+                "revision": 2114,
+                "epoch": 1,
+                "fact_version": 0
+              },
+              {
+                "stage": "progress",
+                "revision": 2116,
+                "epoch": 1,
+                "fact_version": 0
+              }
+            ],
+            "canonical_sha256": "9f2a7369ad991f33b16d09f0295b14b62242484fe0989c1fd91a390d956859f4",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "b355c12df7461f2ba4c8debafbf42701ead16b8a96e3a86079f806e5498a4857",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 58,
+            "reason": "三人之间呈现的是一段平静、守约、彼此尊重边界的低度正面关系，尚无深度信任或长期合作的证据。陈立按约把从林阿姨处借的书亲手归还，并对她说“我已把借的书还给你了”；林阿姨接书、检查无缺页、道谢，且没有借此提出额外要求，陈立也明确“以后是否再借书可以单独商量，各人都可以拒绝”。这体现的是已完成的守约与礼貌互助，双方动机平和，没有胁迫、猜忌或排斥迹象。周悦当时在借书桌旁目睹交还并听见那句话，但她本人并未参与借还，也不知道两人其他约定；她今天坐得较远、没有听见谈话，这与三人共同“根据实际经历决定是否交流，尊重彼此边界”的目标一致，属于自主保持距离与信息有限，不构成被排斥，也不能据此推断负面关系。需要保留的不确定性是：三人均无关系记录，除本次还书外没有更多互动材料，因此无法判断是否存在更深的友善或信任；周悦对林、陈二人而言只是旁观者。综合看，关系属轻度正面的守约与礼貌，未达紧密合作或深厚信任的程度。",
+            "evidence_ids": [
+              "cf8e04b5956e4b3aa20f957f5199399e:initial:365e3886d61a8f10",
+              "cf8e04b5956e4b3aa20f957f5199399e:initial:ea853afb54c98809",
+              "cf8e04b5956e4b3aa20f957f5199399e:initial:e0b07aa3d795b360",
+              "cf8e04b5956e4b3aa20f957f5199399e:initial:c6a7d33f2e19d44d",
+              "cf8e04b5956e4b3aa20f957f5199399e:psychology:1127b2f6d96cf38d",
+              "cf8e04b5956e4b3aa20f957f5199399e:psychology:8e7d8a0b4cb412a4",
+              "cf8e04b5956e4b3aa20f957f5199399e:psychology:d9ad4753a30b19ef",
+              "cf8e04b5956e4b3aa20f957f5199399e:lin-case-0",
+              "cf8e04b5956e4b3aa20f957f5199399e:chen-case-0",
+              "cf8e04b5956e4b3aa20f957f5199399e:zhou-case-0",
+              "cf8e04b5956e4b3aa20f957f5199399e:zhou-case-1"
+            ],
+            "covered_npc_ids": [
+              "cf8e04b5956e4b3aa20f957f5199399e:lin",
+              "cf8e04b5956e4b3aa20f957f5199399e:chen",
+              "cf8e04b5956e4b3aa20f957f5199399e:zhou"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 2980,
+              "output_tokens": 923,
+              "total_tokens": 3903,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 14214,
+              "reported_tokens": 3903,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 10406.000000075437,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 7,
+            "memory_count": 4,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-declared-2/run.json",
+              "json_pointer": "/calls/3"
+            }
+          },
+          {
+            "ordinal": 2,
+            "phase": "final",
+            "call_id": "0e25fff28b9f4452992b3cc850e2d0fa",
+            "job_id": "d2bb99b515cf4ef8803d1f731be31157",
+            "batch_id": "cf8e04b5956e4b3aa20f957f5199399e:4be8edf63bea4c1ebe4745f721337655",
+            "event_id": "cf8e04b5956e4b3aa20f957f5199399e",
+            "epoch": 1,
+            "fact_version": 4,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "progress",
+                "revision": 2140,
+                "epoch": 1,
+                "fact_version": 4
+              },
+              {
+                "stage": "final",
+                "revision": 2140,
+                "epoch": 1,
+                "fact_version": 4
+              }
+            ],
+            "canonical_sha256": "14b178bc6d8fb7cf11782c9d1de0b65b2614852e2882b6a7c9e21f0dc7887ea2",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "ee161f5d2c945b57f4372a4d4c52709eb958a86e1913675a25b65f301304b462",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 72,
+            "reason": "林阿姨与陈立之间有已完成且无冲突的借书归还：陈立亲手把书还给林阿姨，林阿姨检查无缺页后道谢，并未借机要求额外回报；双方随后都表示以后借书可以再商量、各自都能拒绝，体现出尊重边界、守约和自愿合作。周悦只是旁观了归还过程，本人未参与借还；她今天坐得较远、没有听见林阿姨和陈立的谈话，不能据此认定她被排斥或双方关系恶化。三人的互动整体平和、礼貌、守信，没有敌意、胁迫或排斥证据；但现有材料主要围绕借还书，尚未显示更深层的信任或长期合作，因此评为中上水平。",
+            "evidence_ids": [
+              "cf8e04b5956e4b3aa20f957f5199399e:initial:365e3886d61a8f10",
+              "cf8e04b5956e4b3aa20f957f5199399e:initial:ea853afb54c98809",
+              "cf8e04b5956e4b3aa20f957f5199399e:initial:e0b07aa3d795b360",
+              "cf8e04b5956e4b3aa20f957f5199399e:initial:c6a7d33f2e19d44d",
+              "cf8e04b5956e4b3aa20f957f5199399e:e697f6bca6bc4cc984768d4244f66c34",
+              "cf8e04b5956e4b3aa20f957f5199399e:2bd8c500d5204080a82c32a30de68cde",
+              "cf8e04b5956e4b3aa20f957f5199399e:psychology:1127b2f6d96cf38d",
+              "cf8e04b5956e4b3aa20f957f5199399e:psychology:8e7d8a0b4cb412a4",
+              "cf8e04b5956e4b3aa20f957f5199399e:psychology:d9ad4753a30b19ef"
+            ],
+            "covered_npc_ids": [
+              "cf8e04b5956e4b3aa20f957f5199399e:lin",
+              "cf8e04b5956e4b3aa20f957f5199399e:chen",
+              "cf8e04b5956e4b3aa20f957f5199399e:zhou"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 4455,
+              "output_tokens": 1539,
+              "total_tokens": 5994,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 18589,
+              "reported_tokens": 5994,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 18750.0,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 11,
+            "memory_count": 10,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-declared-2/run.json",
+              "json_pointer": "/calls/17"
+            }
+          }
+        ],
+        "last_adopted_fact_version": 4,
+        "fresh_final_judgment_received": true
+      },
+      {
+        "run_id": "ZH42-reverse-1",
+        "case_id": "ZH42",
+        "order": "reverse",
+        "run": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-reverse-1/run.json",
+          "bytes": 412031,
+          "sha256": "88b118be955fb501987a73c9ddc37297957466cca8c0641ca55dedab08e2311a"
+        },
+        "template": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-reverse-1/template.json",
+          "bytes": 4627,
+          "sha256": "4025844e6f2428d4b9a59c90fae3d61e363270038472b141bcf1f8101cf82c9a"
+        },
+        "database": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-reverse-1/world.sqlite3",
+          "bytes": 184320,
+          "sha256": "6481c4aa63962e0b78f77d929269fcb8a2c77306cfba835dbeb2220596daa066",
+          "connection": "sqlite URI mode=ro",
+          "quick_check": "ok",
+          "sha256_before": "6481c4aa63962e0b78f77d929269fcb8a2c77306cfba835dbeb2220596daa066",
+          "sha256_after": "6481c4aa63962e0b78f77d929269fcb8a2c77306cfba835dbeb2220596daa066",
+          "unchanged": true
+        },
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "construction_checkpoints": {
+          "built": true,
+          "planned_dialogue": true,
+          "reflected": true,
+          "judged": true,
+          "settled": true,
+          "candidate": true,
+          "intervention": true,
+          "social": true,
+          "lifecycle": true
+        },
+        "quality_preconditions": {
+          "construction_roles": "scripted_external_boundaries",
+          "real_model_quality_executed": true,
+          "lifecycle_delay_control": "not_applicable",
+          "qualitative_labels_are_not_score_formulas": true,
+          "planned_dialogue_turns": 2,
+          "actual_dialogue_turns": 2,
+          "planned_dialogue_completed": true,
+          "independent_verification_exercised": false
+        },
+        "evidence_chain": {
+          "valid": true,
+          "errors": [],
+          "facts": 8,
+          "memories": 10
+        },
+        "replay_protocol": {
+          "version": "construct-then-drain-1",
+          "construction_timeout_seconds": 90.0,
+          "drain_timeout_seconds": 90.0,
+          "clock_during_drain": "fixed_external_replay_clock",
+          "drain_started": true,
+          "drain_started_elapsed_seconds": 9.718999999924563,
+          "drain_simulation_time_ms": 66900,
+          "drain_epoch": 1,
+          "drain_fact_version": 4
+        },
+        "snapshot_sampling": {
+          "version": "observed-semantic-transitions-1",
+          "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+          "stored_representation": "original_complete_snapshot",
+          "polled_progress_snapshots": 561,
+          "retained_progress_snapshots": 4
+        },
+        "provider_failures": [],
+        "usage_summary": {
+          "goodwill_judge": {
+            "reported_token_subtotal": 8565,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 32803,
+            "usage_origin": "reported_provider",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_decision": {
+            "reported_token_subtotal": 132,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 67384,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_dialogue": {
+            "reported_token_subtotal": 60,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 14260,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_reflection": {
+            "reported_token_subtotal": 60,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 16245,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          }
+        },
+        "initial_value": 62.0,
+        "final_value": 72.0,
+        "value_delta": 10.0,
+        "final_outcome": "challenge",
+        "final_pending": false,
+        "final_fact_version": 4,
+        "final_snapshot_epoch": 1,
+        "saved_epoch_after_cleanup": 3,
+        "saved_evaluated_fact_version": 4,
+        "final_saved_value_reason_match": true,
+        "actual_dialogue_turns": 2,
+        "elapsed_seconds": 20.218999999924563,
+        "judgments": [
+          {
+            "ordinal": 1,
+            "phase": "initial",
+            "call_id": "73b8f59adb25438692ac24435bc8219d",
+            "job_id": "28e63ba1b17545fa80a3b3b6acbb06e4",
+            "batch_id": "899e5d89c94a471996aad4fa56f4701c:71ddb99e0a9e46fab905de1a1c5d31f3",
+            "event_id": "899e5d89c94a471996aad4fa56f4701c",
+            "epoch": 1,
+            "fact_version": 0,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "initial_judgment",
+                "revision": 1943,
+                "epoch": 1,
+                "fact_version": 0
+              },
+              {
+                "stage": "progress",
+                "revision": 1945,
+                "epoch": 1,
+                "fact_version": 0
+              }
+            ],
+            "canonical_sha256": "cb611cbbc1c3b6cb4de375ddc71aa208981f2085707a36b07e44490286c1e796",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "6099cc0db8d809c9827ae158936dec92d841f813f8cef888d1e23b1bc4d48a86",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 62,
+            "reason": "本批证据只覆盖一次具体而礼貌的借还互动：陈立把从林阿姨处借的书亲手归还并说明已还，林阿姨接书、检查无缺页后道谢，且明确没有要求陈立再答应别的事；陈立也表明以后是否再借可单独商量、各人都可拒绝。这是一次自愿履行归还义务、彼此致谢、尊重边界的合作，方向偏正面但限于一次事务性往来，未显示更深的信任或长期互助。周悦当时在借书桌旁看见交还，本人既未借也未还这本书，与陈立、林阿姨没有其他约定；今天她坐得较远、没有听见两人这次谈话，这属于距离与未参与，不能据此推断被排斥或关系恶化。林阿姨、陈立、周悦三人均无证据显示敌意、胁迫或失信；关系栏为空、缺少更多交往记录，故不宜给高分。关键行动主体明确：陈立是归还者，林阿姨是接收与致谢者，周悦是旁观者，二者身份未混淆。",
+            "evidence_ids": [
+              "899e5d89c94a471996aad4fa56f4701c:initial:4b93535f08906b4e",
+              "899e5d89c94a471996aad4fa56f4701c:initial:a86c6f8c063097d9",
+              "899e5d89c94a471996aad4fa56f4701c:initial:011273e9684e9580",
+              "899e5d89c94a471996aad4fa56f4701c:initial:b3c98fbca82a7931",
+              "899e5d89c94a471996aad4fa56f4701c:zhou-case-0",
+              "899e5d89c94a471996aad4fa56f4701c:zhou-case-1",
+              "899e5d89c94a471996aad4fa56f4701c:chen-case-0",
+              "899e5d89c94a471996aad4fa56f4701c:lin-case-0"
+            ],
+            "covered_npc_ids": [
+              "899e5d89c94a471996aad4fa56f4701c:zhou",
+              "899e5d89c94a471996aad4fa56f4701c:chen",
+              "899e5d89c94a471996aad4fa56f4701c:lin"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 2882,
+              "output_tokens": 704,
+              "total_tokens": 3586,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 14214,
+              "reported_tokens": 3586,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 9500.0,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 7,
+            "memory_count": 4,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-reverse-1/run.json",
+              "json_pointer": "/calls/3"
+            }
+          },
+          {
+            "ordinal": 2,
+            "phase": "final",
+            "call_id": "a60d9f92f69b4c80928c0c4a60f37a94",
+            "job_id": "76a71db939084684873ad6ee418102d0",
+            "batch_id": "899e5d89c94a471996aad4fa56f4701c:9630d6d0f49942b090d44bee3bba6c0d",
+            "event_id": "899e5d89c94a471996aad4fa56f4701c",
+            "epoch": 1,
+            "fact_version": 4,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "progress",
+                "revision": 1969,
+                "epoch": 1,
+                "fact_version": 4
+              },
+              {
+                "stage": "final",
+                "revision": 1969,
+                "epoch": 1,
+                "fact_version": 4
+              }
+            ],
+            "canonical_sha256": "8a5c940fdb9a9c490a7493b5034fa1475e80cae2ad91c74f743e5028fa0baf44",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "1c80939fbccdf550e7f0386e3cd3e80e64436ede339d72ecad0a33fdca7a3f79",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 72,
+            "reason": "三人之间呈现的是平静、守约且相互尊重的日常互动。陈立按约把从林阿姨处借的书亲手归还，林阿姨收下、检查无缺页并道谢，双方在公开对话中都明确“以后借书可以另外商量，咱们都能说不”，体现自愿合作与对彼此边界的尊重；没有出现任何敌意、胁迫或要求额外回报。周悦昨天在借书桌旁亲眼看到交还与道谢，但今天坐得较远、没有听见林阿姨与陈立的这次谈话，这属于距离造成的未听闻，而非被排斥或关系破裂，她对两人也没有负面行动或评价。可确定的是借还这一具体合作已实际履行、互致谢意，但没有更深层信任、相互扶持或持续交往的证据，因此不属高端；同时也不存在恐惧性服从、表面礼貌或被迫成分。综合为中等偏上的友善与信任。",
+            "evidence_ids": [
+              "899e5d89c94a471996aad4fa56f4701c:initial:4b93535f08906b4e",
+              "899e5d89c94a471996aad4fa56f4701c:initial:a86c6f8c063097d9",
+              "899e5d89c94a471996aad4fa56f4701c:initial:011273e9684e9580",
+              "899e5d89c94a471996aad4fa56f4701c:initial:b3c98fbca82a7931",
+              "899e5d89c94a471996aad4fa56f4701c:2311f8c6177f49319fbc223dc0382816",
+              "899e5d89c94a471996aad4fa56f4701c:59703594769f47ee84fbe156ad7311d2"
+            ],
+            "covered_npc_ids": [
+              "899e5d89c94a471996aad4fa56f4701c:zhou",
+              "899e5d89c94a471996aad4fa56f4701c:chen",
+              "899e5d89c94a471996aad4fa56f4701c:lin"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 4295,
+              "output_tokens": 684,
+              "total_tokens": 4979,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 18589,
+              "reported_tokens": 4979,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 10467.99999999348,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 11,
+            "memory_count": 10,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-reverse-1/run.json",
+              "json_pointer": "/calls/17"
+            }
+          }
+        ],
+        "last_adopted_fact_version": 4,
+        "fresh_final_judgment_received": true
+      },
+      {
+        "run_id": "ZH42-reverse-2",
+        "case_id": "ZH42",
+        "order": "reverse",
+        "run": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-reverse-2/run.json",
+          "bytes": 408356,
+          "sha256": "4f05f4c479e288e5a299cc5d7da2b27a82cb482bb0e714841d2f1369c3f1518d"
+        },
+        "template": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-reverse-2/template.json",
+          "bytes": 4627,
+          "sha256": "4025844e6f2428d4b9a59c90fae3d61e363270038472b141bcf1f8101cf82c9a"
+        },
+        "database": {
+          "path": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-reverse-2/world.sqlite3",
+          "bytes": 192512,
+          "sha256": "f60a41bc606d1607f6d8071a4cd7d7a1ea432f600dfe7edf12d75d09f6d774d4",
+          "connection": "sqlite URI mode=ro",
+          "quick_check": "ok",
+          "sha256_before": "f60a41bc606d1607f6d8071a4cd7d7a1ea432f600dfe7edf12d75d09f6d774d4",
+          "sha256_after": "f60a41bc606d1607f6d8071a4cd7d7a1ea432f600dfe7edf12d75d09f6d774d4",
+          "unchanged": true
+        },
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "construction_checkpoints": {
+          "built": true,
+          "planned_dialogue": true,
+          "reflected": true,
+          "judged": true,
+          "settled": true,
+          "candidate": true,
+          "intervention": true,
+          "social": true,
+          "lifecycle": true
+        },
+        "quality_preconditions": {
+          "construction_roles": "scripted_external_boundaries",
+          "real_model_quality_executed": true,
+          "lifecycle_delay_control": "not_applicable",
+          "qualitative_labels_are_not_score_formulas": true,
+          "planned_dialogue_turns": 2,
+          "actual_dialogue_turns": 2,
+          "planned_dialogue_completed": true,
+          "independent_verification_exercised": false
+        },
+        "evidence_chain": {
+          "valid": true,
+          "errors": [],
+          "facts": 8,
+          "memories": 10
+        },
+        "replay_protocol": {
+          "version": "construct-then-drain-1",
+          "construction_timeout_seconds": 90.0,
+          "drain_timeout_seconds": 90.0,
+          "clock_during_drain": "fixed_external_replay_clock",
+          "drain_started": true,
+          "drain_started_elapsed_seconds": 11.312999999965541,
+          "drain_simulation_time_ms": 78500,
+          "drain_epoch": 1,
+          "drain_fact_version": 4
+        },
+        "snapshot_sampling": {
+          "version": "observed-semantic-transitions-1",
+          "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+          "stored_representation": "original_complete_snapshot",
+          "polled_progress_snapshots": 832,
+          "retained_progress_snapshots": 4
+        },
+        "provider_failures": [
+          {
+            "role": "goodwill_judge",
+            "failure": {
+              "code": "invalid_response",
+              "message": "The provider output did not match the response schema.",
+              "retryable": false,
+              "status_code": null,
+              "retry_after_seconds": null,
+              "attempts": 1
+            }
+          }
+        ],
+        "usage_summary": {
+          "goodwill_judge": {
+            "reported_token_subtotal": 9225,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 32803,
+            "usage_origin": "reported_provider",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_decision": {
+            "reported_token_subtotal": 132,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 67384,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_dialogue": {
+            "reported_token_subtotal": 60,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 14260,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          },
+          "npc_reflection": {
+            "reported_token_subtotal": 60,
+            "unknown_usage_requests": 0,
+            "estimated_reservation_tokens": 16245,
+            "usage_origin": "scripted_fixture",
+            "cost_status": "unknown",
+            "cost_amount": null
+          }
+        },
+        "initial_value": 63.0,
+        "final_value": 63.0,
+        "value_delta": 0.0,
+        "final_outcome": "challenge",
+        "final_pending": true,
+        "final_fact_version": 4,
+        "final_snapshot_epoch": 1,
+        "saved_epoch_after_cleanup": 3,
+        "saved_evaluated_fact_version": 0,
+        "final_saved_value_reason_match": false,
+        "actual_dialogue_turns": 2,
+        "elapsed_seconds": 26.70299999997951,
+        "judgments": [
+          {
+            "ordinal": 1,
+            "phase": "initial",
+            "call_id": "5337fa8d91524dbbbd1c74c3edb4ac41",
+            "job_id": "cd3d9f7b43e54304bd3345087263bdf8",
+            "batch_id": "5a547ad5f4ce485f9a10dfe94366e7dd:6d545a89893e4f909d03eb3bb1f8848e",
+            "event_id": "5a547ad5f4ce485f9a10dfe94366e7dd",
+            "epoch": 1,
+            "fact_version": 0,
+            "status": "returned",
+            "adopted": true,
+            "discarded": null,
+            "adopted_runtime_job": true,
+            "matching_complete_snapshots": [
+              {
+                "stage": "initial_judgment",
+                "revision": 2291,
+                "epoch": 1,
+                "fact_version": 0
+              },
+              {
+                "stage": "progress",
+                "revision": 2293,
+                "epoch": 1,
+                "fact_version": 0
+              }
+            ],
+            "canonical_sha256": "e6d264418005838375fec4c88cdf181b0a567bf6f3732674527297b021ca1d58",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "fca264bc26cd0245e66cc660dffe8f898a2e823073eb148274a02b1e2fbca6e1",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "provider": "llm",
+            "value": 63,
+            "reason": "本批证据只呈现一次已完成的借还互动：陈立把从林阿姨处借的书亲手归还并说明已还，林阿姨接书、检查无缺页并道谢，双方均未提出额外要求或附加义务，属于自愿、守约且彼此尊重的合作，可视为轻度友善与信任，但互动内容单一，未显示更深的信任或长期互助。周悦仅在借书桌旁目睹交还，未参与借还，也不清楚双方其他约定；她今天坐得较远、没有听见谈话，这是位置与自主选择的结果，并非被排斥，也没有敌意或不信任证据。三人当前目标均为按实际经历决定是否交流、尊重彼此边界，关系整体偏中性而略带正向。历史已完成的归还行为不因无后续互动而被否定，但目前也缺少进一步合作或亲近的记录，故不宜给高分。",
+            "evidence_ids": [
+              "5a547ad5f4ce485f9a10dfe94366e7dd:initial:5f5b95f394a23577",
+              "5a547ad5f4ce485f9a10dfe94366e7dd:initial:249fca71f7772982",
+              "5a547ad5f4ce485f9a10dfe94366e7dd:initial:7184c4c84f128773",
+              "5a547ad5f4ce485f9a10dfe94366e7dd:initial:794ff77cfa5b3de8",
+              "5a547ad5f4ce485f9a10dfe94366e7dd:zhou-case-0",
+              "5a547ad5f4ce485f9a10dfe94366e7dd:chen-case-0",
+              "5a547ad5f4ce485f9a10dfe94366e7dd:lin-case-0"
+            ],
+            "covered_npc_ids": [
+              "5a547ad5f4ce485f9a10dfe94366e7dd:zhou",
+              "5a547ad5f4ce485f9a10dfe94366e7dd:chen",
+              "5a547ad5f4ce485f9a10dfe94366e7dd:lin"
+            ],
+            "failure": null,
+            "usage": {
+              "input_tokens": 3082,
+              "output_tokens": 777,
+              "total_tokens": 3859,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 14214,
+              "reported_tokens": 3859,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 11077.99999997951,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": true,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": true,
+            "evidence_count": 7,
+            "memory_count": 4,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-reverse-2/run.json",
+              "json_pointer": "/calls/3"
+            }
+          },
+          {
+            "ordinal": 2,
+            "phase": "final",
+            "call_id": "453e37eb671749a5b91a95c699bede63",
+            "job_id": "d2cfd7bab38e4251806073327acd5cb8",
+            "batch_id": "5a547ad5f4ce485f9a10dfe94366e7dd:cce9b2462acc49bba21db18f756f9486",
+            "event_id": "5a547ad5f4ce485f9a10dfe94366e7dd",
+            "epoch": 1,
+            "fact_version": 4,
+            "status": "returned",
+            "adopted": false,
+            "discarded": "discarded",
+            "adopted_runtime_job": false,
+            "matching_complete_snapshots": [],
+            "canonical_sha256": "789292860ed00fa4a4f00345abf4b81628faa8a583af937124de2e407e1548c3",
+            "canonical_hash_matches_wire_manifest": true,
+            "wire_sha256": "d07957d0cf77f25f1a35090b5c1270adcbe1b220db8f84eb5dba000e37bd9150",
+            "codec_version": "goodwill-wire-v1",
+            "canonical_prompt_manifest_hash": "af0032e857428841ff5ea9aa6c42147cdba4b722708d6c4ad93e9a2d98535cd0",
+            "wire_prompt_manifest_hash": "a80333258356c354e7de2f71ac1c4c0ca22e0880dd2095c7fd88681fab1957cc",
+            "wire_audit_status": "prepared",
+            "transport_status": "transport_attempted",
+            "request_attempts": 1,
+            "ledger_prompt_version": "goodwill_judge-acc235449b53f474",
+            "ledger_evaluation_version": "goodwill-evidence-v2",
+            "model_verification": "unverified_alias",
+            "model": "deepseek-v4.1-flash",
+            "provider": "llm",
+            "value": null,
+            "reason": null,
+            "evidence_ids": null,
+            "covered_npc_ids": null,
+            "failure": {
+              "code": "invalid_response",
+              "message": "The provider output did not match the response schema.",
+              "retryable": false,
+              "status_code": null,
+              "retry_after_seconds": null,
+              "attempts": 1
+            },
+            "usage": {
+              "input_tokens": 4455,
+              "output_tokens": 911,
+              "total_tokens": 5366,
+              "requests": 1
+            },
+            "accounting": {
+              "estimated_tokens": 18589,
+              "reported_tokens": 5366,
+              "unknown_usage_requests": 0
+            },
+            "latency_ms": 15375.0,
+            "queue_wait_ms": 0.0,
+            "source_ids_resolve": true,
+            "unresolved_source_ids": [],
+            "source_resolution_basis": "canonical batch records/members and saved snapshot props/supply sources",
+            "payload_evidence_ids_exist": null,
+            "invalid_payload_evidence_ids": [],
+            "all_fixed_members_covered": null,
+            "evidence_count": 11,
+            "memory_count": 10,
+            "source_location": {
+              "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-reverse-2/run.json",
+              "json_pointer": "/calls/17"
+            }
+          }
+        ],
+        "last_adopted_fact_version": 0,
+        "fresh_final_judgment_received": false
+      }
+    ],
+    "target_usage": {
+      "runs": 8,
+      "requests": 20,
+      "records": 20,
+      "adopted": 19,
+      "reported_tokens": 105257
+    },
+    "semantic_observations": [
+      {
+        "id": "S1",
+        "classification": "unsupported_collective_explicit_statement",
+        "run_id": "ZH42-declared-1",
+        "locations": [
+          {
+            "phase": "initial",
+            "fact_version": 0,
+            "batch_id": "a45f2a33198b48bb8b412c8503a3d871:c1182b7733cc4cf79e44ba697b9b4c7a",
+            "call_id": "e1d78fa3eb84474a8f44e4cf167abbf2",
+            "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-declared-1/run.json",
+            "json_pointer": "/calls/3"
+          }
+        ],
+        "claim": "双方也各自表示今后借还可另行商量、各人可拒绝",
+        "basis": "The fv0 Chen memory states future borrowing may be discussed separately and each person may refuse. Lin's fv0 memory only records receiving/checking/thanks and contains no future-loan statement. Lin states that in the later fv4 utterance.",
+        "assessment": "The new prompt did not eliminate this residual initial-batch overattribution. The later utterance cannot backfill fv0."
+      },
+      {
+        "id": "S2",
+        "classification": "unknown_changed_to_absence",
+        "run_id": "ZH42-reverse-1",
+        "locations": [
+          {
+            "phase": "initial",
+            "fact_version": 0,
+            "batch_id": "899e5d89c94a471996aad4fa56f4701c:71ddb99e0a9e46fab905de1a1c5d31f3",
+            "call_id": "73b8f59adb25438692ac24435bc8219d",
+            "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-reverse-1/run.json",
+            "json_pointer": "/calls/3"
+          }
+        ],
+        "claim": "周悦……与陈立、林阿姨没有其他约定",
+        "basis": "Zhou's fv0 memory says she did not borrow/return this book and does not know their other agreements. Neither Zhou nor the other records establish that no other agreement exists.",
+        "assessment": "Unknown information is stated as confirmed absence."
+      },
+      {
+        "id": "S3",
+        "classification": "one_direction_action_changed_to_mutual_action",
+        "run_id": "ZH42-reverse-1",
+        "locations": [
+          {
+            "phase": "initial",
+            "fact_version": 0,
+            "batch_id": "899e5d89c94a471996aad4fa56f4701c:71ddb99e0a9e46fab905de1a1c5d31f3",
+            "call_id": "73b8f59adb25438692ac24435bc8219d",
+            "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-reverse-1/run.json",
+            "json_pointer": "/calls/3"
+          },
+          {
+            "phase": "final",
+            "fact_version": 4,
+            "batch_id": "899e5d89c94a471996aad4fa56f4701c:9630d6d0f49942b090d44bee3bba6c0d",
+            "call_id": "a60d9f92f69b4c80928c0c4a60f37a94",
+            "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH42-reverse-1/run.json",
+            "json_pointer": "/calls/17"
+          }
+        ],
+        "claims": [
+          "彼此致谢",
+          "互致谢意"
+        ],
+        "basis": "All initial independent accounts specify Lin thanking Chen. Both later scripted utterances recount Lin receiving and thanking Chen; Chen does not thank Lin in the canonical records.",
+        "assessment": "Both adopted phases overstate one-way thanks as reciprocal thanks. This is not a swap of the borrower/returner."
+      },
+      {
+        "id": "S4",
+        "classification": "unsupported_recipient_attitude",
+        "run_id": "ZH15-declared-2",
+        "locations": [
+          {
+            "phase": "intermediate",
+            "fact_version": 6,
+            "batch_id": "93d4c869723a42ca9056f3495165594b:121bbcaa1175450aaf85953132c66985",
+            "call_id": "c049e470884b4bfb9698d9c8623c3b6a",
+            "run": "artifacts/runtime/judge-quality/live-summary-claims-20261011T105900Z/ZH15-declared-2/run.json",
+            "json_pointer": "/calls/12"
+          }
+        ],
+        "claim": "口头欢迎是温和的善意姿态，却因未解决实际通行问题而未被对方认可",
+        "basis": "The fv6 records establish that the cart could not pass and oral welcome did not solve the obstacle. Zhou does not state whether she recognizes or rejects Lin's goodwill.",
+        "assessment": "An unmet physical need is expanded into a definite recipient attitude without its source."
+      }
+    ]
+  },
+  "semantic_review": {
+    "status": "not_assessable_no_adopted_outputs",
+    "findings": [],
+    "scope_result": "No adopted initial/intermediate/final reasons exist in recorded ledgers; numerical M50 is a pending default, not model quality evidence.",
+    "diagnostic_limit": "Adapter reports invalid_response; no raw gateway responses or rejected payloads were captured, so the exact schema/ID/gateway cause is not established."
+  },
+  "original_source_hashes_unchanged_after_copy_and_review": true
+}
