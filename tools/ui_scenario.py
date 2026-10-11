@@ -25,6 +25,7 @@ from choice.ai import (
 )
 from choice.ai.types import State
 from choice.app import create_app
+from choice.grounding import GROUNDING_ROLE, GroundingCheck, GroundingVerdict
 from ui_social_content import social_choice, social_plan
 
 PRIVATE_REASON = "私有评价标记：人物的记忆与真实意愿已由固定响应引用。"
@@ -272,6 +273,26 @@ class ScenarioModels:
                 "evidence_ids": list(dict.fromkeys(item["id"] for item in evidence)),
                 "covered_npc_ids": list(state["scoring_npc_ids"]),
             }
+        elif role == GROUNDING_ROLE:
+            canonical = state["canonical_input"]
+            if not canonical["evidence"]:
+                return self.unavailable()
+            # Like the runtime grounding fixtures, this accepts only the authored
+            # scenario reply to exercise settlement, not actual semantic quality.
+            output = GroundingVerdict(
+                checks=[
+                    GroundingCheck(
+                        quote=state["draft"]["reason"],
+                        status="supported",
+                        evidence_paths=["/evidence/0"],
+                    )
+                ],
+                reason="固定场景事实审校只验证运行机制，不代表真实语义质量。",
+                evidence_ids=[canonical["evidence"][0]["id"]],
+                covered_npc_ids=list(canonical["scoring_npc_ids"]),
+                evidence_paths=["/evidence/0"],
+                verdict="grounded",
+            ).model_dump(mode="json")
         elif role == "detection_verifier":
             output = {
                 "verified": False,
