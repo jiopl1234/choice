@@ -1,0 +1,249 @@
+"""A real HTTP reviewer must account for the unchanged draft before accepting it."""
+
+import json
+from copy import deepcopy
+from typing import Any
+
+import httpx
+import pytest
+from choice.ai import FailureCode, LLMProvider, ProviderConfig
+from choice.ai.types import ModelResult
+from choice.grounding import FactGroundingReviewer, GroundingDraft, GroundingVerdict
+
+FIRST = "陈立还书，林阿姨道谢。\n"
+SECOND = "这次互动礼貌，但不足以判断长期信任。"
+REASON = FIRST + SECOND
+
+
+def canonical_input() -> dict[str, Any]:
+    members = [
+        {
+            "npc_id": f"event:npc-{index}",
+            "name": ("陈立", "林阿姨", "周悦")[index] if index < 3 else f"邻居{index}",
+            "relations": {},
+            "memories": [
+                {
+                    "id": f"event:memory-{index}",
+                    "text": f"来源 event:npc-{index}；我的私人经历{index}，不知道其他约定。",
+                    "source_ids": [f"event:npc-{index}"],
+                }
+            ],
+        }
+        for index in range(20)
+    ]
+    return {
+        "batch_id": "event:batch-7",
+        "event_id": "event",
+        "epoch": 1,
+        "fact_version": 7,
+        "scoring_npc_ids": [member["npc_id"] for member in members],
+        "evidence": [
+            {
+                "id": "event:fact-7",
+                "text": "陈立还书，林阿姨接书并向陈立道谢；没有陈立回谢的记录。",
+                "npc_ids": ["event:npc-0", "event:npc-1"],
+                "source_ids": ["authored:interaction"],
+            }
+        ],
+        "members": members,
+    }
+
+
+def reply() -> dict[str, Any]:
+    return {
+        "verdict": "grounded",
+        "reason": "事实方向一致，礼貌与信任范围是基于材料的谨慎关系评价。",
+        "evidence_ids": ["event:fact-7"],
+        "covered_npc_ids": canonical_input()["scoring_npc_ids"],
+        "evidence_paths": ["/evidence/0"],
+        "checks": [
+            {"quote": FIRST, "status": "supported", "evidence_paths": ["/evidence/0"]},
+            {"quote": SECOND, "status": "supported", "evidence_paths": ["/evidence/0"]},
+        ],
+    }
+
+
+async def review_over_http(
+    response: dict[str, Any], *, reason: str = REASON, known_usage: bool = True
+) -> tuple[ModelResult[GroundingVerdict], list[dict[str, Any]]]:
+    sent: list[dict[str, Any]] = []
+
+    async def respond(request: httpx.Request) -> httpx.Response:
+        sent.append(json.loads(request.content))
+        body: dict[str, Any] = {
+            "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(response)}}]
+        }
+        if known_usage:
+            body["usage"] = {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}
+        return httpx.Response(200, json=body)
+
+    provider = LLMProvider(
+        ProviderConfig(
+            "test-secret", "https://llm.invalid/v1", "test-model", max_context_bytes=100_000
+        ),
+        transport=httpx.MockTransport(respond),
+    )
+    canonical = canonical_input()
+    draft = GroundingDraft(
+        reason,
+        ("event:fact-7",),
+        tuple(canonical["scoring_npc_ids"]),
+        (("n-batch7-1", "event:npc-0"), ("e-batch7-1", "event:fact-7")),
+    )
+    try:
+        result = await FactGroundingReviewer(provider).review(canonical, draft)
+        assert provider.limits_snapshot().active_calls == 0
+    finally:
+        await provider.aclose()
+    return result, sent
+
+
+@pytest.mark.asyncio
+async def test_complete_fact_and_supported_relationship_evaluation_keep_full_http_input() -> None:
+    result, sent = await review_over_http(reply())
+    assert result.ok and result.payload is not None
+    assert result.payload.verdict == "grounded"
+    assert len(sent) == result.usage.requests == 1
+    assert result.accounting.reported_tokens == 15
+    state = json.loads(sent[0]["messages"][1]["content"])
+    assert state["canonical_input"] == canonical_input()
+    assert len(state["canonical_input"]["members"]) == 20
+    assert state["draft"]["reason"] == REASON
+    assert set(state["draft"]) == {"reason", "evidence_ids", "covered_npc_ids"}
+    assert "value" not in state["draft"] and "m" not in state["canonical_input"]
+    assert state["draft_reference_legend"] == {
+        "n-batch7-1": "event:npc-0",
+        "e-batch7-1": "event:fact-7",
+    }
+    instructions = json.loads(sent[0]["messages"][0]["content"])["instructions"]
+    actual_schema = json.loads(instructions.rsplit("\nJSON_SCHEMA:\n", 1)[1])
+    response_schema = sent[0]["response_format"]["json_schema"]["schema"]
+    assert actual_schema == response_schema
+    assert list(response_schema["properties"])[0] == "checks"
+    assert list(response_schema["properties"])[-1] == "verdict"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "missing_checks",
+        "omitted_end",
+        "rewritten_span",
+        "reversed_spans",
+        "duplicated_span",
+        "nonexistent_path",
+        "foreign_path_root",
+        "duplicated_check_paths",
+        "grounded_with_unsupported",
+        "grounded_with_uncertain",
+        "unsupported_with_supported",
+        "uncertain_with_unsupported",
+        "unsupported_with_uncertain",
+    ],
+)
+async def test_invalid_or_inconsistent_completed_review_is_not_adoptable(fault: str) -> None:
+    payload = deepcopy(reply())
+    checks = payload["checks"]
+    if fault == "missing_checks":
+        del payload["checks"]
+    elif fault == "omitted_end":
+        checks.pop()
+    elif fault == "rewritten_span":
+        checks[0]["quote"] = "陈立还书，双方彼此致谢。\n"
+    elif fault == "reversed_spans":
+        checks.reverse()
+    elif fault == "duplicated_span":
+        checks.append(deepcopy(checks[0]))
+    elif fault == "nonexistent_path":
+        checks[0]["evidence_paths"] = ["/members/0/memories/99/text"]
+    elif fault == "foreign_path_root":
+        checks[0]["evidence_paths"] = ["/batch_id"]
+    elif fault == "duplicated_check_paths":
+        checks[0]["evidence_paths"] *= 2
+    elif fault == "grounded_with_unsupported":
+        checks[0]["status"] = "unsupported"
+    elif fault == "grounded_with_uncertain":
+        checks[1]["status"] = "uncertain"
+    elif fault == "unsupported_with_supported":
+        payload["verdict"] = "unsupported"
+    elif fault == "uncertain_with_unsupported":
+        payload["verdict"] = "uncertain"
+        checks[0]["status"] = "unsupported"
+    elif fault == "unsupported_with_uncertain":
+        payload["verdict"] = "unsupported"
+        checks[0]["status"] = "uncertain"
+    result, sent = await review_over_http(payload)
+    assert not result.ok and result.payload is None
+    assert result.failure is not None and result.failure.code == FailureCode.INVALID_RESPONSE
+    assert len(sent) == result.usage.requests == 1
+    assert not result.failure.retryable
+    assert result.accounting.reported_tokens == 15
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("verdict", ["unsupported", "uncertain"])
+async def test_valid_non_grounded_review_keeps_status_and_unknown_usage(verdict: str) -> None:
+    payload = reply()
+    reason = "陈立和林阿姨互相道谢。" if verdict == "unsupported" else "不清楚周悦是否参与。"
+    payload["verdict"] = verdict
+    payload["checks"] = [{"quote": reason, "status": verdict, "evidence_paths": ["/evidence/0"]}]
+    result, sent = await review_over_http(payload, reason=reason, known_usage=False)
+    assert result.ok and result.payload is not None and result.payload.verdict == verdict
+    assert result.payload.checks[0].quote == reason
+    assert len(sent) == result.usage.requests == 1
+    assert result.usage.total_tokens is None
+    assert result.accounting.reported_tokens is None
+    assert result.accounting.unknown_usage_requests == 1
+
+
+@pytest.mark.asyncio
+async def test_unsupported_span_is_not_hidden_by_other_supported_or_uncertain_spans() -> None:
+    payload = reply()
+    first = "陈立还书。"
+    second = "双方彼此致谢。"
+    third = "不清楚周悦是否参与。"
+    payload["verdict"] = "unsupported"
+    payload["checks"] = [
+        {"quote": first, "status": "supported", "evidence_paths": ["/evidence/0"]},
+        {"quote": second, "status": "unsupported", "evidence_paths": ["/evidence/0"]},
+        {
+            "quote": third,
+            "status": "uncertain",
+            "evidence_paths": ["/members/2/memories/0"],
+        },
+    ]
+    result, sent = await review_over_http(payload, reason=first + second + third)
+    assert result.ok and result.payload is not None
+    assert result.payload.verdict == "unsupported"
+    assert len(sent) == result.usage.requests == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("count", [128, 129])
+async def test_check_count_boundary_keeps_all_text_or_fails_without_truncation(count: int) -> None:
+    payload = reply()
+    payload["checks"] = [
+        {"quote": "陈", "status": "supported", "evidence_paths": ["/evidence/0"]}
+        for _ in range(count)
+    ]
+    result, sent = await review_over_http(payload, reason="陈" * count)
+    assert len(sent) == result.usage.requests == 1
+    if count == 128:
+        assert result.ok and result.payload is not None
+        assert "".join(check.quote for check in result.payload.checks) == "陈" * count
+    else:
+        assert result.payload is None and result.failure is not None
+        assert result.failure.code == FailureCode.INVALID_RESPONSE
+
+
+@pytest.mark.asyncio
+async def test_inconsistent_review_preserves_unknown_sent_usage_and_safe_failure() -> None:
+    payload = reply()
+    payload["checks"][0]["status"] = "unsupported"
+    result, sent = await review_over_http(payload, known_usage=False)
+    assert result.failure is not None and result.failure.code == FailureCode.INVALID_RESPONSE
+    assert len(sent) == result.usage.requests == 1
+    assert result.accounting.reported_tokens is None
+    assert result.accounting.unknown_usage_requests == 1
+    assert "陈立" not in result.failure.message and REASON not in result.failure.message

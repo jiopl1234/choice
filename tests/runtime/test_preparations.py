@@ -129,6 +129,17 @@ class PreparationBoundary:
                 "evidence_ids": [canonical["members"][0]["memories"][0]["id"]],
                 "covered_npc_ids": canonical["scoring_npc_ids"],
                 "evidence_paths": [],
+                "checks": [
+                    {
+                        "quote": state["draft"]["reason"],
+                        "status": (
+                            "supported"
+                            if self.grounding_verdict == "grounded"
+                            else self.grounding_verdict
+                        ),
+                        "evidence_paths": ["/members/0/memories/0"],
+                    }
+                ],
             }
         adapter = ScriptedLLMProvider([payload])
         result = await adapter.complete(role, state, instructions, schema)

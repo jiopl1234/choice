@@ -118,6 +118,13 @@ def grounding_reply(state: dict[str, Any]) -> dict[str, Any]:
         "evidence_ids": [canonical["evidence"][0]["id"]],
         "covered_npc_ids": canonical["scoring_npc_ids"],
         "evidence_paths": ["/evidence/0"],
+        "checks": [
+            {
+                "quote": state["draft"]["reason"],
+                "status": "supported",
+                "evidence_paths": ["/evidence/0"],
+            }
+        ],
     }
 
 

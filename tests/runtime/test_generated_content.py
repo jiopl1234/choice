@@ -99,6 +99,13 @@ class BoundaryFixture:
                 "evidence_ids": [canonical["evidence"][0]["id"]],
                 "covered_npc_ids": canonical["scoring_npc_ids"],
                 "evidence_paths": [],
+                "checks": [
+                    {
+                        "quote": state["draft"]["reason"],
+                        "status": "supported",
+                        "evidence_paths": ["/evidence/0"],
+                    }
+                ],
             }
         return ModelResult(
             payload,
@@ -379,6 +386,13 @@ async def test_actual_http_adapter_sends_a_strict_generation_schema_and_judges_s
                 "evidence_ids": [canonical["evidence"][0]["id"]],
                 "covered_npc_ids": canonical["scoring_npc_ids"],
                 "evidence_paths": [],
+                "checks": [
+                    {
+                        "quote": state["draft"]["reason"],
+                        "status": "supported",
+                        "evidence_paths": ["/evidence/0"],
+                    }
+                ],
             }
         assert body["response_format"]["json_schema"]["strict"] is True
         return httpx.Response(

@@ -19,4 +19,11 @@ def grounded_payload(state: State) -> dict[str, Any]:
         "evidence_ids": [canonical["evidence"][0]["id"]],
         "covered_npc_ids": list(canonical["scoring_npc_ids"]),
         "evidence_paths": ["/evidence/0"],
+        "checks": [
+            {
+                "quote": state["draft"]["reason"],
+                "status": "supported",
+                "evidence_paths": ["/evidence/0"],
+            }
+        ],
     }

@@ -34,6 +34,8 @@ CORPUS = Path(__file__).resolve().parents[2] / "fixtures/evaluation/chinese_dail
 def authored_grounding_response(state: dict[str, object], model: str) -> httpx.Response:
     canonical = state["canonical_input"]
     assert isinstance(canonical, dict)
+    draft = state["draft"]
+    assert isinstance(draft, dict)
     return httpx.Response(
         200,
         json={
@@ -50,6 +52,13 @@ def authored_grounding_response(state: dict[str, object], model: str) -> httpx.R
                                 "evidence_ids": [canonical["evidence"][0]["id"]],
                                 "covered_npc_ids": canonical["scoring_npc_ids"],
                                 "evidence_paths": [],
+                                "checks": [
+                                    {
+                                        "quote": draft["reason"],
+                                        "status": "supported",
+                                        "evidence_paths": ["/evidence/0"],
+                                    }
+                                ],
                             }
                         )
                     },

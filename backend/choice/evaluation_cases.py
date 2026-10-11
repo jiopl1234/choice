@@ -396,6 +396,13 @@ class ReplayBoundary:
                 "evidence_ids": [canonical["evidence"][0]["id"]],
                 "covered_npc_ids": canonical["scoring_npc_ids"],
                 "evidence_paths": [],
+                "checks": [
+                    {
+                        "quote": state["draft"]["reason"],
+                        "status": "supported",
+                        "evidence_paths": ["/evidence/0"],
+                    }
+                ],
             }
         elif role == "detection_verifier":
             if self.case.scenario == "tie" and not self.reverse:
