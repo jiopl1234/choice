@@ -2,7 +2,7 @@
 
 一个用 Godot 展示、由本地 Python 服务维护权威状态的 2D 事件世界。玩家观察日常生活，通过自然语言请求改变现实条件；NPC 高层决定与 M 的语义评价由 Jev 和通用 LLM 负责。
 
-当前处于分段实施与验收中，完整范围见 [产品规格](.scratch/ai-godot-event-world/spec.md) 和 [23 张工单](.scratch/ai-godot-event-world/tickets-proposal.md)。已完成的程序验证与尚未完成的真实模型验证分别记录在 [验收记录](docs/acceptance.md) 中。
+当前 20/23 张工单已完成程序验收与分段审查；11、22、23 仍等待真实接口配置后的中文质量、自主体验与容量测量。完整范围见 [产品规格](.scratch/ai-godot-event-world/spec.md) 和 [23 张工单](.scratch/ai-godot-event-world/tickets-proposal.md)，已取得的证据与未测事项见 [验收记录](docs/acceptance.md)。
 
 ## 在 Windows 启动
 

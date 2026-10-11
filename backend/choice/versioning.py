@@ -41,34 +41,15 @@ def current_policy(
         "npc_dialogue": SPEECH_INSTRUCTIONS,
         "npc_reflection": REFLECTION_INSTRUCTIONS,
     }
-    source_files = (
-        "cognition.py",
-        "npc_language.py",
-        "judging.py",
-        "generation.py",
-        "world.py",
-        "world_systems.py",
-        "social.py",
-        "life.py",
-        "traffic.py",
-        "models.py",
-        "archive_types.py",
-        "session.py",
-        "settlement.py",
-        "npc_runtime.py",
-        "interventions.py",
-        "scheduling.py",
-        "storage.py",
-        "templates.py",
-        "content_configuration.py",
-        "versioning.py",
-    )
-    implementation = hashlib.sha256(
-        b"".join(
-            (Path(__file__).parent / name).read_text(encoding="utf-8").encode()
-            for name in source_files
-        )
-    ).hexdigest()
+    package = Path(__file__).parent
+    implementation = hashlib.sha256()
+    # Cover every installed runtime, prompt and adapter; a manual allowlist can
+    # silently omit a changed source. Relative names keep deployment paths out.
+    for source in sorted(
+        package.rglob("*.py"), key=lambda path: path.relative_to(package).as_posix()
+    ):
+        implementation.update(source.relative_to(package).as_posix().encode() + b"\0")
+        implementation.update(source.read_text(encoding="utf-8").encode() + b"\0")
     mode = providers.mode
     return PolicyRevision(
         revision=len(event.provenance.policies) + 1 if event.provenance else 1,
@@ -84,7 +65,7 @@ def current_policy(
             },
             verification="unverified_alias" if mode == "live" else mode,
         ),
-        implementation_digest=implementation,
+        implementation_digest=implementation.hexdigest(),
         prompt_versions={
             role: role + "-" + hashlib.sha256(prompt.encode()).hexdigest()[:16]
             for role, prompt in prompts.items()
@@ -146,6 +127,8 @@ def recovered_event(event: EventState, providers: AIProviders) -> EventState:
     now = current_policy(providers, event)
     if latest is None or (
         latest.implementation_digest != now.implementation_digest
+        or latest.prompt_versions != now.prompt_versions
+        or latest.evaluation_version != now.evaluation_version
         or latest.policy.configured_labels != now.policy.configured_labels
         or latest.policy.verification != now.policy.verification
         or latest.policy.verification == "unverified_alias"
@@ -222,6 +205,12 @@ def legacy_provenance(event: EventState, usage: list[dict[str, Any]]) -> Archive
 
 
 def migration_rows(connection: sqlite3.Connection) -> list[tuple[str, EventState]]:
+    version = connection.execute("PRAGMA user_version").fetchone()[0]
+    if version not in {0, 1}:
+        raise ValueError(
+            f"升级来源或备份格式 v{version} 不是已支持的 v1 标记（0 或 1）；"
+            "原记录和备份均保留，请使用对应版本读取。"
+        )
     tables = {
         row[0] for row in connection.execute("SELECT name FROM sqlite_master WHERE type='table'")
     }

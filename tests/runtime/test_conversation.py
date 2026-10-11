@@ -472,7 +472,7 @@ class ChainedEvidenceModels(ConversationModels):
         self.requests.append(
             {"role": role, "state": deepcopy(dict(state)), "output": deepcopy(output)}
         )
-        return ModelResult(output, "fixture", "chained-evidence", ModelUsage(requests=1))
+        return ModelResult(output, "fixture", "conversation", ModelUsage(requests=1))
 
 
 def test_referencing_an_inference_keeps_its_identity_uncertainty_and_all_sources(

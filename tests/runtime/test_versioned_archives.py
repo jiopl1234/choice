@@ -8,6 +8,7 @@ import sqlite3
 import subprocess
 import sys
 from collections.abc import Callable
+from contextlib import closing
 from pathlib import Path
 from threading import Lock
 from time import monotonic, sleep
@@ -16,7 +17,7 @@ from typing import Any, Literal, cast
 import httpx
 import httpx2
 import pytest
-from choice.ai import AIProviders, JevDecisionProvider, LLMProvider, ProviderConfig
+from choice.ai import AIConfig, AIProviders, JevDecisionProvider, LLMProvider, ProviderConfig
 from choice.app import create_app
 from fastapi.testclient import TestClient
 
@@ -50,6 +51,124 @@ def legacy_database(tmp_path: Path) -> Path:
     database = tmp_path / "world.sqlite3"
     shutil.copyfile(FIXTURES / "v1.sqlite3", database)
     return database
+
+
+def deployed_session(backend: Path, database: Path, *, accept_policy: bool) -> dict[str, Any]:
+    """Each process imports the actual installed copy and uses only public HTTP."""
+    program = """
+import json
+import sys
+from pathlib import Path
+
+import choice
+from choice.ai import AIConfig
+from choice.app import create_app
+from fastapi.testclient import TestClient
+
+database, token, accept = sys.argv[1:]
+headers = {"Authorization": "Bearer " + token}
+with TestClient(create_app(
+    db_path=Path(database), session_token=token, clock=lambda: 0.0,
+    ai_config=AIConfig.from_env({"CHOICE_AI_MODE": "unconfigured"}),
+)) as client:
+    entered = client.post("/v1/events", headers=headers, json={
+        "template_id": "ordinary-afternoon", "request_id": "deployed-original-event",
+    })
+    assert entered.status_code == 201, entered.text
+    event_id = entered.json()["event_id"]
+    assert client.post("/v1/session/pause", headers=headers, json={
+        "request_id": "deployed-paused", "paused": True,
+    }).status_code == 200
+    snapshot_path = f"/v1/events/{event_id}/snapshot?view=full"
+    before = client.get(snapshot_path, headers=headers).json()
+    after = None
+    replay = None
+    if accept == "yes":
+        policy = {"request_id": "accept-deployed-future", "decision": "use_current_models"}
+        accepted = client.post(
+            f"/v1/events/{event_id}/version-policy", headers=headers, json=policy)
+        assert accepted.status_code == 200, accepted.text
+        after = client.get(snapshot_path, headers=headers).json()
+        replay = client.post(
+            f"/v1/events/{event_id}/version-policy", headers=headers, json=policy).json()
+    assert client.post("/v1/session/shutdown", headers=headers).status_code == 200
+print(json.dumps({"installed_package": str(Path(choice.__file__).parent.resolve()),
+    "before": before, "after": after, "replay": replay}, ensure_ascii=False))
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", program, str(database), TOKEN, "yes" if accept_policy else "no"],
+        cwd=backend.parent,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=15,
+        env={**os.environ, "PYTHONPATH": str(backend), "PYTHONUTF8": "1"},
+    )
+    assert result.returncode == 0, result.stderr
+    response = cast(dict[str, Any], json.loads(result.stdout))
+    assert Path(response["installed_package"]) == (backend / "choice").resolve()
+    return response
+
+
+@pytest.mark.parametrize(
+    ("source_file", "original_instruction"),
+    [
+        ("admin.py", "你是本事件的管理员，只提议已实现的有来源配送，不执行世界效果。"),
+        ("social_admin.py", "社会能力只创造机会，不代表人物选择。"),
+    ],
+)
+def test_changed_installed_administrator_prompt_requires_explicit_future_policy(
+    tmp_path: Path, source_file: str, original_instruction: str
+) -> None:
+    backend = tmp_path / "installed-backend"
+    shutil.copytree(
+        Path(__file__).parents[2] / "backend/choice",
+        backend / "choice",
+        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+    )
+    database = tmp_path / "deployed.sqlite3"
+    original = deployed_session(backend, database, accept_policy=False)["before"]
+    assert original["archive_versioning"]["continuation_status"] == "ready"
+    source = backend / "choice" / source_file
+    installed = source.read_text(encoding="utf-8")
+    assert installed.count(original_instruction) == 1
+    source.write_text(
+        installed.replace(
+            original_instruction, original_instruction + "请解释每项提议的实际来源。"
+        ),
+        encoding="utf-8",
+    )
+
+    reopened = deployed_session(backend, database, accept_policy=True)
+    blocked = reopened["before"]
+    assert blocked["archive_versioning"]["continuation_status"] == "decision_required"
+    for field in (
+        "event_id",
+        "simulation_time_ms",
+        "m",
+        "npcs",
+        "facts",
+        "props",
+        "dialogue",
+        "outcome",
+        "archive",
+    ):
+        assert blocked[field] == original[field], field
+    assert blocked["history_provenance"]["policies"] == original["history_provenance"]["policies"]
+    accepted = reopened["after"]
+    assert accepted["archive_versioning"]["continuation_status"] == "ready"
+    assert accepted["paused"] is True
+    assert reopened["replay"]["archive_versioning"]["policy_revision"] == 2
+    old, current = accepted["history_provenance"]["policies"]
+    assert old == original["history_provenance"]["policies"][0]
+    assert current["prompt_versions"]["administrator"] != old["prompt_versions"]["administrator"]
+    assert current["implementation_digest"] != old["implementation_digest"]
+    assert (
+        accepted["history_provenance"]["historical_prompt_versions"]
+        == original["history_provenance"]["historical_prompt_versions"]
+    )
+    for field in ("event_id", "m", "npcs", "facts", "outcome", "archive"):
+        assert accepted[field] == original[field], field
 
 
 def test_real_v1_save_migrates_without_changing_history_or_resampling(tmp_path: Path) -> None:
@@ -389,6 +508,74 @@ def restore_command(database: Path) -> subprocess.CompletedProcess[str]:
             "PYTHONUTF8": "1",
         },
     )
+
+
+@pytest.mark.parametrize("backup_version", [2, 99])
+def test_restore_rejects_nonlegacy_backup_before_changing_healthy_current_save(
+    tmp_path: Path, backup_version: int
+) -> None:
+    database = legacy_database(tmp_path)
+    config = AIConfig.from_env({"CHOICE_AI_MODE": "unconfigured"})
+    with TestClient(create_app(db_path=database, session_token=TOKEN, ai_config=config)) as client:
+        events = client.get("/v1/events", headers=AUTH).json()["events"]
+        original = {
+            row["event_id"]: client.get(
+                f"/v1/events/{row['event_id']}/snapshot?view=full", headers=AUTH
+            ).json()
+            for row in events
+        }
+        assert client.post("/v1/session/shutdown", headers=AUTH).status_code == 200
+    backup = database.with_name(database.name + ".pre-v2.sqlite3")
+    # Only the external file-format marker is corrupted, never world rows.
+    with closing(sqlite3.connect(backup)) as connection:
+        connection.execute(f"PRAGMA user_version={backup_version}")
+    healthy_hash = hashlib.sha256(database.read_bytes()).hexdigest()
+    backup_hash = hashlib.sha256(backup.read_bytes()).hexdigest()
+
+    rejected = restore_command(database)
+    assert rejected.returncode != 0, rejected.stdout
+    assert f"v{backup_version}" in rejected.stderr and "备份" in rejected.stderr
+    assert hashlib.sha256(database.read_bytes()).hexdigest() == healthy_hash
+    assert hashlib.sha256(backup.read_bytes()).hexdigest() == backup_hash
+    with TestClient(create_app(db_path=database, session_token=TOKEN, ai_config=config)) as client:
+        assert len(client.get("/v1/events", headers=AUTH).json()["events"]) == 2
+        for event_id, saved in original.items():
+            reopened = client.get(f"/v1/events/{event_id}/snapshot?view=full", headers=AUTH).json()
+            for field in ("npcs", "facts", "m", "outcome", "archive", "history_provenance"):
+                assert reopened[field] == saved[field], field
+
+
+@pytest.mark.parametrize("backup_version", [2, 99])
+def test_upgrade_rejects_nonlegacy_existing_backup_and_keeps_old_history_usable(
+    tmp_path: Path, backup_version: int
+) -> None:
+    database = legacy_database(tmp_path)
+    backup = database.with_name(database.name + ".pre-v2.sqlite3")
+    shutil.copyfile(database, backup)
+    with closing(sqlite3.connect(backup)) as connection:
+        original_version = connection.execute("PRAGMA user_version").fetchone()[0]
+        connection.execute(f"PRAGMA user_version={backup_version}")
+    original_hash = hashlib.sha256(database.read_bytes()).hexdigest()
+    backup_hash = hashlib.sha256(backup.read_bytes()).hexdigest()
+    config = AIConfig.from_env({"CHOICE_AI_MODE": "unconfigured"})
+    with pytest.raises(ValueError, match=f"v{backup_version}.*v1"):
+        with TestClient(create_app(db_path=database, session_token=TOKEN, ai_config=config)):
+            pass
+    assert hashlib.sha256(database.read_bytes()).hexdigest() == original_hash
+    assert hashlib.sha256(backup.read_bytes()).hexdigest() == backup_hash
+    # Once the external metadata fault is repaired, the original v1 still opens.
+    with closing(sqlite3.connect(backup)) as connection:
+        connection.execute(f"PRAGMA user_version={original_version}")
+    saved_snapshots = json.loads((FIXTURES / "v1.json").read_text(encoding="utf-8"))[
+        "snapshots_before_shutdown"
+    ]
+    with TestClient(create_app(db_path=database, session_token=TOKEN, ai_config=config)) as client:
+        for saved in saved_snapshots:
+            reopened = client.get(
+                f"/v1/events/{saved['event_id']}/snapshot?view=full", headers=AUTH
+            ).json()
+            for field in ("event_id", "npcs", "facts", "m", "outcome", "archive"):
+                assert reopened[field] == saved[field], field
 
 
 def test_restore_original_upgrade_backup_is_allowed_only_before_any_new_world_progress(
