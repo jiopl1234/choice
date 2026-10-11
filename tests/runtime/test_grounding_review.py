@@ -173,6 +173,13 @@ async def test_member_navigation_uses_actual_aliases_and_preserves_reversed_twen
             "covered_npc_ids": original["scoring_npc_ids"],
         },
         "draft_reference_legend": dict(legend),
+        "source_reference_index": {
+            "event:fact-7": ["/evidence/0"],
+            **{
+                f"event:memory-{19 - index}": [f"/members/{index}/memories/0"]
+                for index in range(20)
+            },
+        },
     }
     assert canonical == original
     assert len(rows) == 20
@@ -190,6 +197,58 @@ async def test_member_navigation_uses_actual_aliases_and_preserves_reversed_twen
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("reverse", [False, True])
+async def test_source_navigation_covers_all_records_and_all_duplicate_id_locations(
+    reverse: bool,
+) -> None:
+    canonical = canonical_input()
+    unquoted = deepcopy(canonical["evidence"][0])
+    unquoted.update(id="event:uncited-fact", text="周悦昨天整理了书架。")
+    canonical["evidence"].extend([unquoted, deepcopy(canonical["evidence"][0])])
+    canonical["evidence"][0]["source_ids"].append("source-only-record")
+    canonical["members"][4]["memories"][0]["id"] = "event:fact-7"
+    canonical["members"][8]["memories"][0]["id"] = "event:fact-7"
+    unquoted_memory = deepcopy(canonical["members"][5]["memories"][0])
+    unquoted_memory.update(id="event:uncited-memory", source_ids=["source-only-person"])
+    canonical["members"][5]["memories"].append(unquoted_memory)
+    if reverse:
+        canonical["members"].reverse()
+    canonical["scoring_npc_ids"] = [member["npc_id"] for member in canonical["members"]]
+    original = deepcopy(canonical)
+    payload = reply()
+    payload["covered_npc_ids"] = canonical["scoring_npc_ids"]
+    result, sent = await review_over_http(payload, canonical=canonical)
+    assert result.ok and len(sent) == result.usage.requests == 1
+    state = json.loads(sent[0]["messages"][1]["content"])
+    index = state["source_reference_index"]
+    assert state["canonical_input"] == canonical == original
+    assert state["draft"]["reason"] == REASON
+    assert state["draft"]["evidence_ids"] == ["event:fact-7"]
+    assert list(index)[:2] == ["event:fact-7", "event:uncited-fact"]
+    duplicate_members = (11, 15) if reverse else (4, 8)
+    assert index["event:fact-7"] == [
+        "/evidence/0",
+        "/evidence/2",
+        *(f"/members/{member}/memories/0" for member in duplicate_members),
+    ]
+    memory_member = 14 if reverse else 5
+    assert index["event:uncited-memory"] == [f"/members/{memory_member}/memories/1"]
+    assert not {"authored:interaction", "source-only-record", "source-only-person"} & index.keys()
+    records = [
+        *original["evidence"],
+        *(m for member in original["members"] for m in member["memories"]),
+    ]
+    assert set(index) == {record["id"] for record in records}
+    assert sum(len(paths) for paths in index.values()) == len(records) == 24
+    for record_id, paths in index.items():
+        for path in paths:
+            target: Any = original
+            for part in path.split("/")[1:]:
+                target = target[int(part)] if isinstance(target, list) else target[part]
+            assert target["id"] == record_id
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize(
     "fault",
     [
@@ -202,6 +261,8 @@ async def test_member_navigation_uses_actual_aliases_and_preserves_reversed_twen
         "nonexistent_relation",
         "canonical_prefixed_path",
         "navigation_path",
+        "source_navigation_path",
+        "source_id_as_record",
         "wrong_evidence_id",
         "wrong_member_id",
         "foreign_path_root",
@@ -234,6 +295,10 @@ async def test_invalid_or_inconsistent_completed_review_is_not_adoptable(fault: 
         checks[0]["evidence_paths"] = ["/canonical_input/evidence/0"]
     elif fault == "navigation_path":
         checks[0]["evidence_paths"] = ["/member_reference_index/0"]
+    elif fault == "source_navigation_path":
+        checks[0]["evidence_paths"] = ["/source_reference_index/event:fact-7"]
+    elif fault == "source_id_as_record":
+        payload["evidence_ids"] = ["authored:interaction"]
     elif fault == "wrong_evidence_id":
         payload["evidence_ids"] = ["e-batch7-1"]
     elif fault == "wrong_member_id":

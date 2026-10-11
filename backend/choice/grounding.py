@@ -100,6 +100,14 @@ GROUNDING_INSTRUCTIONS = (
 def grounding_input(canonical_input: Mapping[str, Any], draft: GroundingDraft) -> dict[str, Any]:
     canonical = deepcopy(dict(canonical_input))
     legend = dict(draft.output_reference_legend)
+    source_index: dict[str, list[str]] = {}
+    for index, record in enumerate(canonical["evidence"]):
+        source_index.setdefault(record["id"], []).append(f"/evidence/{index}")
+    for member_index, member in enumerate(canonical["members"]):
+        for memory_index, record in enumerate(member["memories"]):
+            source_index.setdefault(record["id"], []).append(
+                f"/members/{member_index}/memories/{memory_index}"
+            )
     return {
         "canonical_input": canonical,
         "draft": {
@@ -118,6 +126,7 @@ def grounding_input(canonical_input: Mapping[str, Any], draft: GroundingDraft) -
             }
             for index, member in enumerate(canonical["members"])
         ],
+        "source_reference_index": source_index,
     }
 
 
