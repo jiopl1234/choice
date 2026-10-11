@@ -98,14 +98,26 @@ GROUNDING_INSTRUCTIONS = (
 
 
 def grounding_input(canonical_input: Mapping[str, Any], draft: GroundingDraft) -> dict[str, Any]:
+    canonical = deepcopy(dict(canonical_input))
+    legend = dict(draft.output_reference_legend)
     return {
-        "canonical_input": deepcopy(dict(canonical_input)),
+        "canonical_input": canonical,
         "draft": {
             "reason": draft.reason,
             "evidence_ids": list(draft.evidence_ids),
             "covered_npc_ids": list(draft.covered_npc_ids),
         },
-        "draft_reference_legend": dict(draft.output_reference_legend),
+        "draft_reference_legend": legend,
+        "member_reference_index": [
+            {
+                "name": member["name"],
+                "draft_references": [
+                    alias for alias, npc_id in legend.items() if npc_id == member["npc_id"]
+                ],
+                "member_path": f"/members/{index}",
+            }
+            for index, member in enumerate(canonical["members"])
+        ],
     }
 
 

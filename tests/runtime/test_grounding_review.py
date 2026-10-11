@@ -64,7 +64,12 @@ def reply() -> dict[str, Any]:
 
 
 async def review_over_http(
-    response: dict[str, Any], *, reason: str = REASON, known_usage: bool = True
+    response: dict[str, Any],
+    *,
+    reason: str = REASON,
+    known_usage: bool = True,
+    canonical: dict[str, Any] | None = None,
+    legend: tuple[tuple[str, str], ...] | None = None,
 ) -> tuple[ModelResult[GroundingVerdict], list[dict[str, Any]]]:
     sent: list[dict[str, Any]] = []
 
@@ -83,12 +88,14 @@ async def review_over_http(
         ),
         transport=httpx.MockTransport(respond),
     )
-    canonical = canonical_input()
+    canonical = canonical_input() if canonical is None else canonical
     draft = GroundingDraft(
         reason,
         ("event:fact-7",),
         tuple(canonical["scoring_npc_ids"]),
-        (("n-batch7-1", "event:npc-0"), ("e-batch7-1", "event:fact-7")),
+        (("n-batch7-1", "event:npc-0"), ("e-batch7-1", "event:fact-7"))
+        if legend is None
+        else legend,
     )
     try:
         result = await FactGroundingReviewer(provider).review(canonical, draft)
@@ -124,6 +131,65 @@ async def test_complete_fact_and_supported_relationship_evaluation_keep_full_htt
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("empty_legend", [False, True])
+async def test_member_navigation_uses_actual_aliases_and_preserves_reversed_twenty_members(
+    empty_legend: bool,
+) -> None:
+    canonical = canonical_input()
+    for index, member in enumerate(canonical["members"]):
+        member["npc_id"] = f"event:person-{index + 1:02d}"
+        member["memories"][0]["source_ids"] = [member["npc_id"]]
+        member["memories"][0]["text"] = f"来源 {member['npc_id']}；我不知道其他约定。"
+    canonical["members"][10]["name"] = canonical["members"][11]["name"] = "同名邻居"
+    canonical["evidence"][0]["npc_ids"] = ["event:person-01", "event:person-02"]
+    canonical["members"].reverse()
+    canonical["scoring_npc_ids"] = [member["npc_id"] for member in canonical["members"]]
+    original = deepcopy(canonical)
+    legend = (
+        ()
+        if empty_legend
+        else (
+            ("n-batch7-1", "event:person-07"),
+            ("n-batch7-19", "event:person-02"),
+            ("another-reference", "event:person-07"),
+            ("n-batch7-3", "other-event:person-01"),
+            ("e-batch7-1", "event:fact-7"),
+            ("n-shadow", "event:person-07"),
+            ("n-shadow", "event:person-20"),
+        )
+    )
+    payload = reply()
+    payload["covered_npc_ids"] = canonical["scoring_npc_ids"]
+    result, sent = await review_over_http(payload, canonical=canonical, legend=legend)
+    assert result.ok
+    assert len(sent) == result.usage.requests == 1
+    state = json.loads(sent[0]["messages"][1]["content"])
+    rows = state.pop("member_reference_index")
+    assert state == {
+        "canonical_input": original,
+        "draft": {
+            "reason": REASON,
+            "evidence_ids": ["event:fact-7"],
+            "covered_npc_ids": original["scoring_npc_ids"],
+        },
+        "draft_reference_legend": dict(legend),
+    }
+    assert canonical == original
+    assert len(rows) == 20
+    assert [row["name"] for row in rows] == [member["name"] for member in original["members"]]
+    assert [row["member_path"] for row in rows] == [f"/members/{index}" for index in range(20)]
+    assert rows[8]["name"] == rows[9]["name"] == "同名邻居"
+    references = [row["draft_references"] for row in rows]
+    if empty_legend:
+        assert references == [[] for _ in range(20)]
+    else:
+        assert references[0] == ["n-shadow"]
+        assert references[13] == ["n-batch7-1", "another-reference"]
+        assert references[18] == ["n-batch7-19"]
+        assert all(not value for index, value in enumerate(references) if index not in {0, 13, 18})
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize(
     "fault",
     [
@@ -133,6 +199,11 @@ async def test_complete_fact_and_supported_relationship_evaluation_keep_full_htt
         "reversed_spans",
         "duplicated_span",
         "nonexistent_path",
+        "nonexistent_relation",
+        "canonical_prefixed_path",
+        "navigation_path",
+        "wrong_evidence_id",
+        "wrong_member_id",
         "foreign_path_root",
         "duplicated_check_paths",
         "grounded_with_unsupported",
@@ -157,6 +228,16 @@ async def test_invalid_or_inconsistent_completed_review_is_not_adoptable(fault: 
         checks.append(deepcopy(checks[0]))
     elif fault == "nonexistent_path":
         checks[0]["evidence_paths"] = ["/members/0/memories/99/text"]
+    elif fault == "nonexistent_relation":
+        checks[0]["evidence_paths"] = ["/members/0/relations/event:npc-1"]
+    elif fault == "canonical_prefixed_path":
+        checks[0]["evidence_paths"] = ["/canonical_input/evidence/0"]
+    elif fault == "navigation_path":
+        checks[0]["evidence_paths"] = ["/member_reference_index/0"]
+    elif fault == "wrong_evidence_id":
+        payload["evidence_ids"] = ["e-batch7-1"]
+    elif fault == "wrong_member_id":
+        payload["covered_npc_ids"][0] = "n-batch7-1"
     elif fault == "foreign_path_root":
         checks[0]["evidence_paths"] = ["/batch_id"]
     elif fault == "duplicated_check_paths":

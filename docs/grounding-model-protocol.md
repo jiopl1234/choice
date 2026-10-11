@@ -9,3 +9,13 @@
 同日复查 Fireworks 文档，其 DeepSeek V4 默认档位列为 `low`。因此，当前网关下显式 `low` 与省略该字段的对照，只能报告实际请求和观察结果，不能预称降低了实际推理强度，也不能由一次差异推断网关默认档位。`none` 的结构化 16 例虽均返回完整响应，独立复核仍发现误放、误拒及错误引用；见 [结构化对照记录](reviews/phase6-grounding-structured.md)。该配置未作为生产默认。
 
 此前冻结的 DeepSeek 组件批次在单个 20 人案例中返回 HTTP 200、`finish_reason=length`、8192 个输出 tokens、空的可见内容，严格客户端保留了 `invalid_response`。这说明该次没有完成有效输出，不能当作正确拒绝或据此替其他历史失败定因。调参实验只在独立进程执行，保留全部失败、完整输入、原标签和用量；没有验证依据前不修改项目 `.env`。
+
+## 无损成员引用导航
+
+`grounding_input` 增加 `member_reference_index`，每个 canonical 成员按原列表顺序保留一行：`name` 是原姓名，`draft_references` 是实际 `dict(output_reference_legend)` 中值精确等于该成员 `npc_id` 的全部 alias，`member_path` 是相对于 canonical 输入的 `/members/i`。没有匹配 alias 时保留空列表；重名成员仍各有一行，非成员 alias 不借用，不按短号、`person` 编号或人物顺序推测身份。此字段只提供导航，不推断事实、关系、态度或结局。
+
+原 `canonical_input`、完整 `draft.reason`、草稿引用与 `draft_reference_legend` 保持原样，输入材料不因生成导航而被修改。提示文本、响应 schema、validator、模型、预算和 effort 档位保持不变。输出引用仍必须落在原 canonical 的真实证据或成员材料：新增导航不是可接受的证据来源，不接受 `/member_reference_index/...` 或 `/canonical_input/...` 前缀，不接受不存在的关系路径，也不借导航修正错误 ID。
+
+离线公开 HTTP 替身回归先出现 2 项缺字段失败，改后专属定向集为 27 passed（0.68 秒），覆盖逆序 20 人、不同短号与人物编号、多个 alias、实际字典覆盖、重名、空 legend 及上述严格拒绝边界。连同现有审计工具测试的定向集为 53 passed（4.41 秒），mypy、Ruff check/format 与 diff 检查通过；这些测试只验证传输和协议，不证明模型事实判断改善。
+
+冻结原 16 例逐一比较，新增输入只多 `member_reference_index`，其余三个原字段完全相等，3 人或 20 人名单全部保留。按原请求的 UTF-8 JSON 序列化，输入增加 331–2049 字节，HTTP 请求体增加 369–2291 字节；新增后最大请求体 172086 字节，原批次配置上限为 1500000 字节，没有扩大该上限。原语料 SHA256 `ec5345709d581a01057b29c8acce99040c5632d9925eb4a5e5c214f309d1dd98` 与原报告 SHA256 `20e84c186bf9b7264c77efd900b0b6791548d90df103505a03802d456c7e228e` 前后不变。此比较只核对已有冻结输入的增量，没有新模型调用、token 或费用测量，也没有修改原标签、失败或结论。
