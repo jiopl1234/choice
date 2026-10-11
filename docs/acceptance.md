@@ -208,3 +208,11 @@ v5 的 18 次真实定向复测取得 17 次完整回放，ZH30 declared 尚未�
 600 秒真实 20 人前台加三个后台观测取得 807 次请求、785 条采用，已知 5758437 tokens，8 条停止取消均未发送；没有 timeout/context_limit/invalid_response。前台及后台完成对话，但后半段没有新增对话，不声称持续社交。工单 11 的限定实测条件据此完成；一小时负载与整体体验仍属于工单 23。完整配置、延迟、后台滞后与静默区间见 [十分钟报告](reviews/phase6-capacity-10min.md)。
 
 在 `05a6233` 加共享工作树中的报告/语料编辑上，运行整个项目的 `python -m pytest -q --junitxml=artifacts/runtime/final-live-integration-regression.xml`：**416 passed，103.40 秒，0 failed/0 error/0 skipped**。JUnit 64888 bytes，SHA256 `f9dd7fcd059dff9d02f8761615d1995eb015d1acb135653a47a3401f17badd1a`；测试包含真实 Godot/本地 HTTP 与进程中断，模型网络仍受全局离线守卫控制。47 个源文件的 mypy 通过，backend/tests/tools 的 Ruff check 与 101 文件格式检查通过。仅对 `test_npc_approach.py` 六处 lambda 加格式括号，修改前后 AST 完全一致。该回归不替代独立真实模型评估或代表性负载。
+
+真实20人普通失败已取得 M25→20、完整事件/NPC/记忆归档及只读重入证据，见 [失败路径复核](reviews/phase6-live-failure.md)。两次真实生成分别完成内容校验、初评M55和同一身份重入；仍有水壶历史衔接、会议时段及理由局部错引，见 [生成复核](reviews/phase6-live-generation.md)。这些已执行事项不再列成“尚未运行”，也不抹去内容缺陷。
+
+`68fc2ce` 增加区分邀请/承诺、单方/双方、历史帮助与后续失约、未知与明确未发生的提示；固定审查见 [phase6e](reviews/phase6e.md)。裁判与版本档案两个文件回归51 passed（16.54秒），JUnit SHA256 `fd866c2a82982b3def54fc2aba29b94dbe3d53ca5a25e8c9ca468ae52f29dbbf`。这次定向结果独立于前述416项全仓结果，不冒称后者覆盖了后来六行提示。
+
+新提示的12次真实补验取得27条采用，但单方扩大为双方、未知写成不存在等仍有残留；一例后评结构失败，原M63保留且仍待评。[逐条依据与失败](reviews/phase6-summary-claims-live.md) 均保留。新20人首评一场M20归档、一场M24仍挑战，后者明确保留四条过去帮助再谈后来失约；仍有目的地、身份短号和材料可见性错误，见 [20人复核](reviews/phase6-summary-claims-twenty.md)。不同输入/时间下的分差不能归因于单独的名单顺序。
+
+临时候选模型的两例持久账累计14次结构失败、零采用，root停止其余对照；没有有效理由可比较语义能力，原默认模型不变，详情见 [中断对照](reviews/phase6-model-comparison.md)。2026-10-11用户明确要求继续提高可靠性、暂不视为首版完成。21/23状态保持，正在隔离开发下一段核对机制；原配置的一小时观测于11:24:38 UTC独立启动，产物完成前不宣称通过。
