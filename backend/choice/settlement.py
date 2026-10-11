@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
 from choice.ai import ModelResult
+from choice.ai._send_guard import guarded_stage
 from choice.ai.types import CompletionProvider, FailureCode, ModelCallCancelled, ModelFailure, State
 from choice.cognition import facts_for_npc
 from choice.judging import (
@@ -54,6 +55,18 @@ class BatchCollection:
     draft_call_id: str | None = None
     draft_result: ModelResult[dict[str, Any]] | None = None
     retained_workflow: bool = False
+
+
+class _StageDeferred(BaseException):
+    """Private scheduling signal; provider validators must not make it a failure."""
+
+
+@dataclass(frozen=True)
+class _DeferredWork:
+    """No provider was invoked; retain the collection and free this scheduler slot."""
+
+
+_DEFERRED = _DeferredWork()
 
 
 _TRANSIENT = {
@@ -162,11 +175,12 @@ class _ObservedJudgeProvider:
                 "",
                 failure=ModelFailure(FailureCode.INVALID_REQUEST, "本批评估已经失效。"),
             )
-        if (waiting := self.runtime.retry_after_wait()) is not None:
-            return waiting
+        if self.runtime.retry_after_wait() is not None:
+            raise _StageDeferred
         started = perf_counter()
         try:
-            raw = await self.provider.complete(role, state, instructions, schema)
+            with guarded_stage(partial(self.runtime.before_send, self.collection)):
+                raw = await self.provider.complete(role, state, instructions, schema)
         except ModelCallCancelled as error:
             await self.observe(role, state, error.result, started)
             # Already recorded: the scheduler must not manufacture a duplicate call.
@@ -225,6 +239,13 @@ class _ObservedJudgeProvider:
         accepted = await asyncio.shield(task)
         if role == "goodwill_judge":
             self.collection.draft_call_id = call_id
+            if accepted and raw.ok:
+                self.collection.draft_result = ModelResult(
+                    raw.payload,
+                    "retained",
+                    "",
+                    output_reference_legend=raw.output_reference_legend,
+                )
         return accepted
 
     async def aclose(self) -> None:
@@ -623,17 +644,39 @@ class SettlementRuntime:
             ):
                 collection.jobs[identity] = self.tasks.pending[key]
 
-    async def evaluate_grade(self, collection: BatchCollection) -> ModelResult[GoodwillJudgment]:
-        return await Judge(_ObservedJudgeProvider(self, collection)).evaluate(
-            collection.batch, draft_result=collection.draft_result
-        )
+    async def evaluate_grade(
+        self, collection: BatchCollection
+    ) -> ModelResult[GoodwillJudgment] | _DeferredWork:
+        try:
+            return await Judge(_ObservedJudgeProvider(self, collection)).evaluate(
+                collection.batch, draft_result=collection.draft_result
+            )
+        except _StageDeferred:
+            return _DEFERRED
+
+    async def before_send(self, collection: BatchCollection) -> None:
+        # A returned draft/review releases its provider slot before its short,
+        # shielded accounting task persists Retry-After. Let that publication
+        # finish before another admitted request can pass the send boundary.
+        while self.accounting_tasks:
+            for task in tuple(self.accounting_tasks):
+                await asyncio.shield(task)
+                # An already-done task need not yield to its removal callback.
+                self.accounting_tasks.discard(task)
+        async with self.authority.lock:
+            if not self.collection_current(collection) or self.retry_after_wait() is not None:
+                raise _StageDeferred
 
     async def evaluate_detection(
         self, collection: BatchCollection, candidate: DetectionCandidate, view: NPCDetectionView
-    ) -> ModelResult[DetectionVerdict]:
-        if (waiting := self.retry_after_wait()) is not None:
-            return ModelResult(None, waiting.provider, waiting.model, failure=waiting.failure)
-        return await self.judge.verify_detection(candidate, view)
+    ) -> ModelResult[DetectionVerdict] | _DeferredWork:
+        if self.retry_after_wait() is not None:
+            return _DEFERRED
+        try:
+            with guarded_stage(partial(self.before_send, collection)):
+                return await self.judge.verify_detection(candidate, view)
+        except _StageDeferred:
+            return _DEFERRED
 
     def collection_current(self, collection: BatchCollection) -> bool:
         session = self.authority
@@ -649,18 +692,29 @@ class SettlementRuntime:
         )
 
     async def complete_grade(
-        self, collection: BatchCollection, result: ModelResult[GoodwillJudgment]
+        self, collection: BatchCollection, result: ModelResult[GoodwillJudgment] | _DeferredWork
     ) -> bool | None:
         async with self.authority.lock:
             if not self.collection_current(collection):
+                return False
+            if isinstance(result, _DeferredWork):
+                collection.jobs.pop("grade", None)
+                collection.retained_workflow |= collection.draft_result is not None
                 return False
             collection.judgment = result
             return self.finish_collection(collection)
 
     async def complete_detection(
-        self, collection: BatchCollection, index: int, result: ModelResult[DetectionVerdict]
+        self,
+        collection: BatchCollection,
+        index: int,
+        result: ModelResult[DetectionVerdict] | _DeferredWork,
     ) -> bool | None:
         async with self.authority.lock:
+            if isinstance(result, _DeferredWork):
+                if self.collection_current(collection):
+                    collection.jobs.pop(f"detection:{index}", None)
+                return False
             self.remember_retry_after(collection.batch.event_id, result.failure)
             if not self.authority.record_model_result(
                 collection.batch.event_id, "detection_verifier", result, collection.batch.epoch

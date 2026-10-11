@@ -3,9 +3,11 @@
 import asyncio
 import json
 from collections.abc import Callable, Mapping, Sequence
+from contextvars import ContextVar
 from copy import deepcopy
 from datetime import UTC, datetime
 from email.utils import format_datetime
+from functools import partial
 from pathlib import Path
 from threading import Event, Lock
 from time import monotonic, sleep
@@ -23,6 +25,7 @@ from choice.ai.types import (
     State,
 )
 from choice.app import create_app
+from choice.scheduling import SchedulerConfig
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
@@ -58,6 +61,16 @@ class WaitingDecisionFixture:
         pass
 
 
+def grounding_checks(state: Mapping[str, Any], verdict: str = "grounded") -> list[dict[str, Any]]:
+    return [
+        {
+            "quote": state["draft"]["reason"],
+            "status": "supported" if verdict == "grounded" else verdict,
+            "evidence_paths": ["/evidence"],
+        }
+    ]
+
+
 class JudgingFixture:
     """Author only external replies; never calculate world state or set its score."""
 
@@ -90,6 +103,7 @@ class JudgingFixture:
             return ModelResult(
                 {
                     "verdict": "grounded",
+                    "checks": grounding_checks(state),
                     "reason": "作者提供的核对回复支持此理由。",
                     "evidence_ids": [canonical["evidence"][0]["id"]],
                     "covered_npc_ids": list(canonical["scoring_npc_ids"]),
@@ -373,6 +387,7 @@ class OrderedDetectionFixture(DetectionScenarioFixture):
             return ModelResult(
                 {
                     "verdict": "unsupported",
+                    "checks": grounding_checks(state, "unsupported"),
                     "reason": "理由包含无依据的共同表态。",
                     "evidence_ids": [canonical["evidence"][0]["id"]],
                     "covered_npc_ids": canonical["scoring_npc_ids"],
@@ -585,6 +600,7 @@ class RejectedGroundingFixture(JudgingFixture):
         return ModelResult(
             {
                 "verdict": self.verdict,
+                "checks": grounding_checks(state, self.verdict),
                 "reason": "理由将没有记载的共同表态写成已发生。",
                 "evidence_ids": [canonical["evidence"][0]["id"]],
                 "covered_npc_ids": list(canonical["scoring_npc_ids"]),
@@ -665,6 +681,7 @@ class RetryAfterHTTPFixture(DetectionScenarioFixture):
         repeat_failure: bool = False,
         after_reflection_only: bool = False,
         rejected_grade: bool = False,
+        provider_config: ProviderConfig | None = None,
     ) -> None:
         super().__init__(50.0, after_reflection_value=63.0)
         self.wall = wall
@@ -678,7 +695,10 @@ class RetryAfterHTTPFixture(DetectionScenarioFixture):
         self.failure_barriers: dict[int, asyncio.Event] = {}
         self.review_returned = asyncio.Event()
         self.http = LLMProvider(
-            ProviderConfig("fixture", "https://test.invalid/v1", "retry-wall-v1", max_attempts=1),
+            provider_config
+            or ProviderConfig(
+                "fixture", "https://test.invalid/v1", "retry-wall-v1", max_attempts=1
+            ),
             transport=httpx.MockTransport(self.reply),
         )
 
@@ -720,7 +740,11 @@ class RetryAfterHTTPFixture(DetectionScenarioFixture):
         payload = authored.payload
         if role == "goodwill_grounding" and self.rejected_grade and self.has_reflection(canonical):
             assert payload is not None
-            payload = {**payload, "verdict": "unsupported"}
+            payload = {
+                **payload,
+                "verdict": "unsupported",
+                "checks": grounding_checks(state, "unsupported"),
+            }
         if role == "goodwill_grounding" and self.has_reflection(canonical):
             self.review_returned.set()
         return httpx.Response(
@@ -838,12 +862,14 @@ def test_retry_after_still_requires_the_existing_simulation_cooldown(
 
 @pytest.mark.parametrize("review_limited", [False, True])
 @pytest.mark.parametrize("repeat_failure", [False, True])
+@pytest.mark.parametrize("configured_attempts", [1, 3])
 def test_verification_and_review_share_the_latest_real_retry_after_without_redraw(
     tmp_path: Path,
     nearby_neighbors: Path,
     monkeypatch: pytest.MonkeyPatch,
     review_limited: bool,
     repeat_failure: bool,
+    configured_attempts: int,
 ) -> None:
     clock, wall = ManualClock(), ManualClock()
     wall.advance(1_800_000_000)
@@ -857,6 +883,12 @@ def test_verification_and_review_share_the_latest_real_retry_after_without_redra
         repeat_failure=repeat_failure,
         after_reflection_only=True,
         rejected_grade=not review_limited,
+        provider_config=ProviderConfig(
+            "fixture",
+            "https://test.invalid/v1",
+            "retry-wall-v1",
+            max_attempts=configured_attempts,
+        ),
     )
     decision = ConversationDecisionFixture()
     with TestClient(
@@ -924,6 +956,15 @@ def test_verification_and_review_share_the_latest_real_retry_after_without_redra
             if c["role"] in {"goodwill_judge", "goodwill_grounding", "detection_verifier"}
         ]
         assert sum(c["requests"] for c in calls) == len(llm.http_requests)
+        verification_calls = [c for c in calls if c["role"] == "detection_verifier"]
+        assert len(verification_calls) == 2
+        assert all(c["provider"] == "llm" and c["requests"] == 1 for c in verification_calls)
+        assert sum(c["unknown_usage_requests"] for c in verification_calls) == (
+            2 if repeat_failure else 1
+        )
+        assert verification_calls[0]["failure"] == "rate_limit"
+        if repeat_failure:
+            assert verification_calls[1]["failure"] == "rate_limit"
         assert sum(c["unknown_usage_requests"] for c in calls) == (
             (2 if repeat_failure else 1) * (2 if review_limited else 1)
         )
@@ -1004,6 +1045,537 @@ def test_retry_after_survives_reopen_and_switching_events_without_offline_world_
         assert "retry_not_before_unix_ms" not in json.dumps(snapshot(client, first["event_id"]))
 
 
+class QueuedCooldownHTTPFixture(RetryAfterHTTPFixture):
+    def __init__(
+        self,
+        wall: ManualClock,
+        *,
+        defer_grounding: bool = False,
+        provider_config: ProviderConfig | None = None,
+    ) -> None:
+        super().__init__(wall, {}, provider_config=provider_config)
+        self.defer_grounding = defer_grounding
+        self.draft_count = 0
+        self.paired_drafts = asyncio.Event()
+        self.canonical_requests: list[dict[str, Any]] = []
+        self.call_state: ContextVar[Mapping[str, Any]] = ContextVar("queued_http_state")
+
+    async def complete(
+        self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
+    ) -> ModelResult[dict[str, Any]]:
+        assert isinstance(state, Mapping)
+        if role not in {"goodwill_judge", "goodwill_grounding", "detection_verifier"}:
+            return await super().complete(role, state, instructions, schema)
+        self.canonical_requests.append({"role": role, "state": deepcopy(dict(state))})
+        token = self.call_state.set(state)
+        try:
+            return await super().complete(role, state, instructions, schema)
+        finally:
+            self.call_state.reset(token)
+
+    async def reply(self, request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        role = json.loads(body["messages"][0]["content"])["role"]
+        if role == "goodwill_judge":
+            self.draft_count += 1
+            if self.defer_grounding and self.draft_count == 1:
+                await self.paired_drafts.wait()
+            elif self.draft_count == (2 if self.defer_grounding else 1):
+                self.http_requests.append(
+                    {
+                        "role": role,
+                        "state": json.loads(body["messages"][1]["content"]),
+                        "wall": self.wall(),
+                    }
+                )
+                self.paired_drafts.set()
+                return httpx.Response(429, headers={"Retry-After": "10"}, json={})
+        return await super().reply(request)
+
+
+class QueuedRecoveryHTTPFixture(QueuedCooldownHTTPFixture):
+    def __init__(
+        self,
+        wall: ManualClock,
+        recovery_role: str,
+        *,
+        provider_config: ProviderConfig | None = None,
+    ) -> None:
+        super().__init__(wall, provider_config=provider_config)
+        self.recovery_role = recovery_role
+        self.victim_event_id: str | None = None
+        self.initial_failure = False
+        self.blocked = Event()
+        self.release_blocker = Event()
+        self.blocker_failed = False
+        self.rejected_grade = recovery_role == "detection_verifier"
+
+    async def complete(
+        self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
+    ) -> ModelResult[dict[str, Any]]:
+        assert isinstance(state, Mapping)
+        if role == "npc_reflection" and not any(
+            memory["text"] == SOURCE_ADMISSION for memory in state["self"]["memories"]
+        ):
+            memory = state["self"]["memories"][-1]
+            return ModelResult(
+                {
+                    "memory": {
+                        "kind": "inference",
+                        "text": "我记得刚才看到的取茶动作。",
+                        "evidence_ids": (memory.get("evidence_ids") or [memory["id"]]),
+                    },
+                    "relation_updates": [],
+                    "detection": {"explicit": False, "claim": "", "evidence_ids": []},
+                },
+                "fixture",
+                "detection-scenario-v1",
+                ModelUsage(requests=1),
+            )
+        return await super().complete(role, state, instructions, schema)
+
+    async def reply(self, request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        role = json.loads(body["messages"][0]["content"])["role"]
+        state = self.call_state.get()
+        canonical = state.get("canonical_input", state)
+        event_id = canonical["event_id"]
+        if self.victim_event_id is None:
+            self.victim_event_id = event_id
+        failure_status: int | None = None
+        if (
+            event_id != self.victim_event_id
+            and role == "goodwill_judge"
+            and not self.blocker_failed
+        ):
+            self.blocked.set()
+            await asyncio.to_thread(self.release_blocker.wait)
+            self.blocker_failed = True
+            failure_status = 429
+        elif (
+            event_id == self.victim_event_id
+            and role == self.recovery_role
+            and not self.initial_failure
+        ):
+            self.initial_failure = True
+            failure_status = 408
+        if failure_status is not None:
+            self.http_requests.append(
+                {
+                    "role": role,
+                    "state": json.loads(body["messages"][1]["content"]),
+                    "wall": self.wall(),
+                }
+            )
+            return httpx.Response(
+                failure_status,
+                headers={"Retry-After": "10"} if failure_status == 429 else {},
+                json={},
+            )
+        return await RetryAfterHTTPFixture.reply(self, request)
+
+
+class DrinkOnceDecisionFixture(WaitingDecisionFixture):
+    """A legal facility action supplies new knowledge without an open dialogue."""
+
+    def __init__(self) -> None:
+        self.used = False
+
+    async def choose(self, state: State, question: str, options: Sequence[str]) -> ModelResult[str]:
+        assert isinstance(state, Mapping)
+        if state["npc_id"].endswith(":lin") and not self.used:
+            target = next((option for option in options if option.startswith("drink:")), None)
+            if target is not None:
+                self.used = True
+                return ModelResult(target, "fixture", "waiting-npc-v1")
+        return await super().choose(state, question, options)
+
+
+def internally_waiting_config(wait_kind: str) -> ProviderConfig:
+    return ProviderConfig(
+        "fixture",
+        "https://test.invalid/v1",
+        "retry-wall-v1",
+        max_attempts=1,
+        max_concurrency=1 if wait_kind == "concurrency" else 2,
+        max_requests_per_window=1 if wait_kind == "quota" else 100,
+        quota_window_seconds=0.1,
+    )
+
+
+class InternallyWaitingHTTPFixture(QueuedCooldownHTTPFixture):
+    def __init__(self, wall: ManualClock, wait_kind: str) -> None:
+        super().__init__(wall, provider_config=internally_waiting_config(wait_kind))
+        self.first_started, self.release_first = Event(), Event()
+        self.held = False
+
+    async def reply(self, request: httpx.Request) -> httpx.Response:
+        role = json.loads(json.loads(request.content)["messages"][0]["content"])["role"]
+        if role == "goodwill_judge" and not self.held:
+            self.held = True
+            self.first_started.set()
+            await asyncio.to_thread(self.release_first.wait)
+        return await super().reply(request)
+
+
+def deferred_events_template(tmp_path: Path) -> Path:
+    definition = json.loads(
+        (Path(__file__).parents[2] / "backend/choice/data/ordinary_day.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    for npc in definition["events"][0]["npcs"]:
+        npc["memories"] = []
+    other = deepcopy(definition["events"][0])
+    other["template_id"] = "deferred-evening"
+    definition["events"].append(other)
+    path = tmp_path / "deferred-events.json"
+    path.write_text(json.dumps(definition, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+@pytest.mark.parametrize("wait_kind", ["quota", "concurrency"])
+def test_provider_internal_wait_rechecks_shared_retry_after_before_http_send(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, wait_kind: str
+) -> None:
+    clock, wall = ManualClock(), ManualClock()
+    wall.advance(1_800_000_000)
+    monkeypatch.setattr("choice.settlement._wall_time_ms", lambda: int(wall() * 1000))
+    llm = InternallyWaitingHTTPFixture(wall, wait_kind)
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            template_path=deferred_events_template(tmp_path),
+            clock=clock,
+            providers=AIProviders(WaitingDecisionFixture(), llm, "fixture"),
+            scheduler_config=SchedulerConfig(max_active=2),
+            tick_interval_seconds=0.1,
+            heartbeat_timeout_seconds=300,
+        )
+    ) as client:
+        try:
+            client.post(
+                "/v1/session/pause",
+                headers=AUTH,
+                json={"paused": True, "request_id": "hold-internal-events"},
+            ).raise_for_status()
+            first = enter(client)
+            response = client.post(
+                "/v1/events",
+                headers=AUTH,
+                json={"template_id": "deferred-evening", "request_id": "second-internal-wait"},
+            )
+            response.raise_for_status()
+            second = response.json()
+            client.post(
+                "/v1/session/pause",
+                headers=AUTH,
+                json={"paused": False, "request_id": "start-internal-events"},
+            ).raise_for_status()
+            assert llm.first_started.wait(2.5)
+            wait_snapshot(
+                client,
+                first["event_id"],
+                lambda _: (
+                    llm.http.limits_snapshot().waiting_for_quota == 1
+                    if wait_kind == "quota"
+                    else llm.http.limits_snapshot().queued == 1
+                ),
+            )
+            llm.release_first.set()
+            wait_snapshot(
+                client,
+                first["event_id"],
+                lambda _: any(
+                    call["failure"] == "rate_limit"
+                    for call in client.get("/v1/usage", headers=AUTH).json()["calls"]
+                ),
+            )
+            sleep(0.15)
+            assert len(llm.http_requests) == 1
+            assert all(item["wall"] == 1_800_000_000 for item in llm.http_requests)
+            limits = llm.http.limits_snapshot()
+            assert (
+                limits.active_calls
+                == limits.in_flight
+                == limits.queued
+                == limits.waiting_for_quota
+                == 0
+            )
+            assert limits.window_requests == limits.window_tokens == limits.estimated_tokens == 0
+            clock.advance(6)
+            sleep(0.03)
+            assert len(llm.http_requests) == 1
+            wall.advance(10)
+            for event in (first, second):
+                wait_snapshot(client, event["event_id"], lambda item: not item["m"]["pending"])
+            calls = [
+                c
+                for c in client.get("/v1/usage", headers=AUTH).json()["calls"]
+                if c["role"] in {"goodwill_judge", "goodwill_grounding"}
+            ]
+            assert len(llm.http_requests) == len(calls) == sum(c["requests"] for c in calls) == 5
+            assert sum(c["unknown_usage_requests"] for c in calls) == 1
+            clock.advance(100)
+            wall.advance(100)
+            sleep(0.03)
+            assert len(llm.http_requests) == 5
+        finally:
+            llm.release_first.set()
+
+
+@pytest.mark.parametrize("defer_grounding", [False, True])
+def test_unstarted_queued_draft_or_grounding_resumes_without_spending_recovery(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, defer_grounding: bool
+) -> None:
+    clock, wall = ManualClock(), ManualClock()
+    wall.advance(1_800_000_000)
+    monkeypatch.setattr("choice.settlement._wall_time_ms", lambda: int(wall() * 1000))
+    llm = QueuedCooldownHTTPFixture(wall, defer_grounding=defer_grounding)
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            template_path=deferred_events_template(tmp_path),
+            clock=clock,
+            providers=AIProviders(WaitingDecisionFixture(), llm, "fixture"),
+            scheduler_config=SchedulerConfig(max_active=2 if defer_grounding else 1),
+            tick_interval_seconds=0.1,
+            heartbeat_timeout_seconds=300,
+        )
+    ) as client:
+        client.post(
+            "/v1/session/pause",
+            headers=AUTH,
+            json={"paused": True, "request_id": "enter-both-paused"},
+        ).raise_for_status()
+        first = enter(client)
+        response = client.post(
+            "/v1/events",
+            headers=AUTH,
+            json={"template_id": "deferred-evening", "request_id": "second-queued"},
+        )
+        response.raise_for_status()
+        second = response.json()
+        client.post(
+            "/v1/session/pause", headers=AUTH, json={"paused": False, "request_id": "start-both"}
+        ).raise_for_status()
+        wait_snapshot(
+            client,
+            first["event_id"],
+            lambda _: any(
+                c["role"] == "goodwill_judge" and c["failure"] == "rate_limit"
+                for c in client.get("/v1/usage", headers=AUTH).json()["calls"]
+            ),
+        )
+        sleep(0.05)
+        calls_before = deepcopy(llm.canonical_requests)
+        facts_before = {
+            item["event_id"]: snapshot(client, item["event_id"])["fact_version"]
+            for item in (first, second)
+        }
+        clock.advance(6)
+        sleep(0.05)
+        assert llm.canonical_requests == calls_before
+        wall.advance(10)
+        for item in (first, second):
+            wait_snapshot(client, item["event_id"], lambda current: not current["m"]["pending"])
+            assert (
+                snapshot(client, item["event_id"])["fact_version"] == facts_before[item["event_id"]]
+            )
+        assert len(llm.http_requests) == 5
+        calls = [
+            c
+            for c in client.get("/v1/usage", headers=AUTH).json()["calls"]
+            if c["role"] in {"goodwill_judge", "goodwill_grounding"}
+        ]
+        assert len(calls) == 5 and sum(c["requests"] for c in calls) == 5
+        assert sum(c["unknown_usage_requests"] for c in calls) == 1
+        assert all(c["provider"] != "local" for c in calls)
+        if defer_grounding:
+            reviewed_event = next(
+                r["state"]["canonical_input"]["event_id"]
+                for r in llm.canonical_requests
+                if r["role"] == "goodwill_grounding"
+            )
+            drafts = [
+                r
+                for r in llm.canonical_requests
+                if r["role"] == "goodwill_judge" and r["state"]["event_id"] == reviewed_event
+            ]
+            assert len(drafts) == 1
+        clock.advance(100)
+        wall.advance(100)
+        sleep(0.05)
+        assert len(llm.http_requests) == 5
+
+
+@pytest.mark.parametrize("recovery_role", ["goodwill_judge", "detection_verifier"])
+@pytest.mark.parametrize("wait_kind", ["scheduler", "quota", "concurrency"])
+def test_already_reserved_recovery_waits_without_closing_or_recharging_its_stage(
+    tmp_path: Path,
+    nearby_neighbors: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    recovery_role: str,
+    wait_kind: str,
+) -> None:
+    clock, wall = ManualClock(), ManualClock()
+    wall.advance(1_800_000_000)
+    monkeypatch.setattr("choice.settlement._wall_time_ms", lambda: int(wall() * 1000))
+    definition = json.loads(nearby_neighbors.read_text(encoding="utf-8"))
+    if recovery_role == "detection_verifier":
+        tea = next(prop for prop in definition["events"][0]["props"] if prop["id"] == "tea")
+        tea["x"], tea["y"] = 220.0, 200.0
+        tea["inventory"] = {"tea": 1}
+    other = deepcopy(definition["events"][0])
+    other["template_id"] = "deferred-evening"
+    for npc in other["npcs"]:
+        npc["memories"] = []
+    definition["events"].append(other)
+    nearby_neighbors.write_text(json.dumps(definition, ensure_ascii=False), encoding="utf-8")
+    llm = QueuedRecoveryHTTPFixture(
+        wall,
+        recovery_role,
+        provider_config=(
+            internally_waiting_config(wait_kind) if wait_kind != "scheduler" else None
+        ),
+    )
+    decision = (
+        DrinkOnceDecisionFixture()
+        if recovery_role == "detection_verifier"
+        else WaitingDecisionFixture()
+    )
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            template_path=nearby_neighbors,
+            clock=clock,
+            providers=AIProviders(decision, llm, "fixture"),
+            scheduler_config=SchedulerConfig(max_active=1 if wait_kind == "scheduler" else 2),
+            tick_interval_seconds=0.01,
+            heartbeat_timeout_seconds=300,
+        )
+    ) as client:
+        try:
+            victim = enter(client)
+            initial_wait = (
+                partial(drive_until, clock)
+                if recovery_role == "detection_verifier"
+                else wait_snapshot
+            )
+            initial_wait(
+                client,
+                victim["event_id"],
+                lambda _: (
+                    any(
+                        job["event_id"] == victim["event_id"]
+                        and job["role"] == recovery_role
+                        and job["status"] == "discarded"
+                        for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+                    )
+                    and (
+                        recovery_role == "goodwill_judge"
+                        or any(
+                            job["event_id"] == victim["event_id"]
+                            and job["role"] == "goodwill_judge"
+                            and job["failure"] == "ungrounded_response"
+                            and job["status"] == "discarded"
+                            for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+                        )
+                    )
+                ),
+            )
+            response = client.post(
+                "/v1/events",
+                headers=AUTH,
+                json={"template_id": "deferred-evening", "request_id": "queue-blocker-event"},
+            )
+            response.raise_for_status()
+            assert llm.blocked.wait(2.5)
+            clock.advance(6)
+            wait_snapshot(
+                client,
+                victim["event_id"],
+                lambda _: any(
+                    job["event_id"] == victim["event_id"]
+                    and job["role"] == recovery_role
+                    and job["status"] == ("queued" if wait_kind == "scheduler" else "active")
+                    for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+                ),
+            )
+            if wait_kind != "scheduler":
+                wait_snapshot(
+                    client,
+                    victim["event_id"],
+                    lambda _: (
+                        llm.http.limits_snapshot().waiting_for_quota == 1
+                        if wait_kind == "quota"
+                        else llm.http.limits_snapshot().queued == 1
+                    ),
+                )
+            before = deepcopy(llm.canonical_requests)
+            sent_before = deepcopy(llm.http_requests)
+            llm.release_blocker.set()
+            wait_snapshot(
+                client,
+                victim["event_id"],
+                lambda _: any(
+                    call["event_id"] != victim["event_id"] and call["failure"] == "rate_limit"
+                    for call in client.get("/v1/usage", headers=AUTH).json()["calls"]
+                ),
+            )
+            sleep(0.15 if wait_kind != "scheduler" else 0.03)
+            assert llm.canonical_requests == before
+            assert llm.http_requests[:-1] == sent_before
+            assert len(llm.http_requests) == len(sent_before) + 1  # The released blocker's 429.
+            wall.advance(10)
+            final = wait_snapshot(
+                client,
+                victim["event_id"],
+                lambda item: (
+                    item["outcome"] == "failure"
+                    if recovery_role == "detection_verifier"
+                    else not item["m"]["pending"]
+                ),
+            )
+            if recovery_role == "detection_verifier":
+                assert final["outcome"] == "failure" and final["m"]["value"] == 0
+            else:
+                assert final["outcome"] == "challenge" and final["m"]["value"] == 50
+            victim_requests = [
+                r
+                for r in llm.canonical_requests
+                if r["state"].get("canonical_input", r["state"])["event_id"] == victim["event_id"]
+            ]
+            retried = [r["state"] for r in victim_requests if r["role"] == recovery_role]
+            assert len(retried) == (2 if wait_kind == "scheduler" else 3)
+            assert all(state == retried[0] for state in retried)
+            if recovery_role == "detection_verifier":
+                assert sum(r["role"] == "goodwill_judge" for r in victim_requests) == 1
+                assert sum(r["role"] == "goodwill_grounding" for r in victim_requests) == 1
+            calls = [
+                call
+                for call in client.get("/v1/usage", headers=AUTH).json()["calls"]
+                if call["event_id"] == victim["event_id"]
+                and call["role"] in {"goodwill_judge", "goodwill_grounding", "detection_verifier"}
+            ]
+            actual_requests = len(victim_requests) - (0 if wait_kind == "scheduler" else 1)
+            assert len(calls) == sum(call["requests"] for call in calls) == actual_requests
+            assert sum(call["unknown_usage_requests"] for call in calls) == 1
+            clock.advance(100)
+            wall.advance(100)
+            sleep(0.03)
+            assert [
+                r
+                for r in llm.canonical_requests
+                if r["state"].get("canonical_input", r["state"])["event_id"] == victim["event_id"]
+            ] == victim_requests
+        finally:
+            llm.release_blocker.set()
+
+
 @pytest.mark.parametrize("recovery_succeeds", [True, False])
 def test_one_technical_recovery_reuses_the_exact_frozen_draft_and_input(
     tmp_path: Path, recovery_succeeds: bool
@@ -1070,6 +1642,7 @@ class NewFactsAfterRejectionFixture(DetectionScenarioFixture):
             return ModelResult(
                 {
                     "verdict": "unsupported",
+                    "checks": grounding_checks(state, "unsupported"),
                     "reason": "初稿有未被材料支持的断言。",
                     "evidence_ids": [canonical["evidence"][0]["id"]],
                     "covered_npc_ids": canonical["scoring_npc_ids"],
@@ -1305,6 +1878,7 @@ def test_scheduler_allows_two_separately_bounded_provider_stages(tmp_path: Path)
             canonical = state["canonical_input"]
             output = {
                 "verdict": "grounded",
+                "checks": grounding_checks(state),
                 "reason": "核对的作者回复。",
                 "evidence_ids": [canonical["evidence"][0]["id"]],
                 "covered_npc_ids": canonical["scoring_npc_ids"],
@@ -2069,7 +2643,17 @@ def test_invalid_verifier_cannot_supply_new_sources_or_turn_a_string_into_failur
             clock,
             client,
             event["event_id"],
-            lambda _: any(item["role"] == "detection_verifier" for item in llm.requests),
+            lambda _: (
+                any(item.get("output", {}).get("value") == 100.0 for item in llm.requests)
+                and any(
+                    job["role"] == "goodwill_judge" and job["status"] == "discarded"
+                    for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+                )
+                and any(
+                    call["role"] == "detection_verifier" and call["failure"] == "invalid_response"
+                    for call in client.get("/v1/usage", headers=AUTH).json()["calls"]
+                )
+            ),
         )
         assert any(item.get("output", {}).get("value") == 100.0 for item in llm.requests)
         assert current["outcome"] == "challenge"

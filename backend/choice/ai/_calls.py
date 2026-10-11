@@ -9,6 +9,7 @@ from email.utils import parsedate_to_datetime
 from typing import TypeVar
 
 from ._quota import AdmissionRejected, Quota
+from ._send_guard import check_send_guard, guarded_attempt_limit
 from .config import ProviderConfig
 from .types import (
     FailureCode,
@@ -98,7 +99,11 @@ class Calls:
     ) -> ModelResult[T]:
         if attempt_limit is not None and (type(attempt_limit) is not int or attempt_limit < 1):
             raise ValueError("The attempt limit must be a positive integer.")
-        max_attempts = min(self.config.max_attempts, attempt_limit or self.config.max_attempts)
+        max_attempts = min(
+            self.config.max_attempts,
+            attempt_limit or self.config.max_attempts,
+            guarded_attempt_limit() or self.config.max_attempts,
+        )
         attempts = 0
         usages: list[ModelUsage] = []
         reserved_tokens = 0
@@ -129,9 +134,14 @@ class Calls:
                 try:
                     for attempt in range(1, max_attempts + 1):
                         reservation = await self.quota.reserve(estimated_tokens)
-                        if asyncio.get_running_loop().time() >= deadline:
+                        try:
+                            await check_send_guard()
+                            if asyncio.get_running_loop().time() >= deadline:
+                                raise TimeoutError
+                        except BaseException:
+                            # No attempt or token accounting exists before mark_sent.
                             self.quota.finish(reservation, ModelUsage())
-                            raise TimeoutError
+                            raise
                         attempts = attempt
                         reserved_tokens += estimated_tokens
                         self.quota.mark_sent(reservation)
