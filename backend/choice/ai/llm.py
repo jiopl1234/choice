@@ -11,7 +11,7 @@ from choice.judge_wire import (
     CANONICAL_MAX_BYTES,
     JudgeWire,
     encode_goodwill,
-    is_evaluation_state,
+    uses_goodwill_wire,
     wire_prompt,
 )
 
@@ -60,9 +60,7 @@ class LLMProvider:
         try:
             if not role.strip() or not instructions.strip():
                 raise ValueError("A role and instructions are required.")
-            use_judge_wire = role.split(":", 1)[0] == "goodwill_judge" and is_evaluation_state(
-                state
-            )
+            use_judge_wire = uses_goodwill_wire(role, state)
             request = snapshot_json(
                 {
                     "role": role,

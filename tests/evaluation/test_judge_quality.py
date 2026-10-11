@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import sys
+from dataclasses import replace
 from pathlib import Path
 from threading import Event
 from time import monotonic
@@ -12,10 +13,86 @@ from time import monotonic
 import httpx
 import pytest
 from choice import evaluation_cases
+from choice.ai import FailureCode, ProviderConfig
 from choice.evaluation_cases import load_cases, run_evaluation
 from choice.judge_wire import CODEC_VERSION, encode_goodwill, wire_prompt
+from choice.judging import (
+    GOODWILL_INSTRUCTIONS,
+    GOODWILL_ROLE,
+    EvaluationBatch,
+    Evidence,
+    Judge,
+    _GoodwillPayload,
+    evaluation_input,
+)
+from choice.settlement import evaluation_batch
+from choice.templates import load_templates
 
 CORPUS = Path(__file__).resolve().parents[2] / "fixtures/evaluation/chinese_daily_cases.json"
+
+
+@pytest.fixture
+def oversized_batch() -> EvaluationBatch:
+    event = load_templates()["ordinary-afternoon"].instantiate("audit-large-batch")
+    frozen = evaluation_batch(event)
+    facts = tuple(
+        Evidence(
+            f"{event.event_id}:fact-{index}",
+            "experience",
+            "x" * 3000,
+            (frozen.members[0].npc_id,),
+            index * 1000,
+            True,
+            ("source-only",),
+        )
+        for index in range(700)
+    )
+    return replace(frozen, evidence=facts)
+
+
+@pytest.mark.asyncio
+async def test_large_canonical_call_keeps_typed_limit_failure_and_unsent_audit_record(
+    oversized_batch: EvaluationBatch,
+) -> None:
+    requests = 0
+
+    async def respond(request: httpx.Request) -> httpx.Response:
+        nonlocal requests
+        requests += 1
+        return httpx.Response(503)
+
+    corpus = await asyncio.to_thread(load_cases, CORPUS)
+    boundary = evaluation_cases.ReplayBoundary(
+        corpus.cases[0],
+        live_config=ProviderConfig(
+            "large-audit-fixture-key",
+            "https://evaluation.invalid/v1",
+            "large-audit-fixture",
+            max_context_bytes=160_000,
+            max_attempts=1,
+        ),
+        live_transport=httpx.MockTransport(respond),
+    )
+    canonical = evaluation_input(oversized_batch)
+    assert len(json.dumps(canonical).encode()) > 2_000_000
+    try:
+        assert boundary.live is not None
+        direct = await boundary.live.complete(
+            GOODWILL_ROLE, canonical, GOODWILL_INSTRUCTIONS, _GoodwillPayload.model_json_schema()
+        )
+        wrapped = await Judge(boundary).evaluate(oversized_batch)
+    finally:
+        await boundary.aclose()
+    assert direct.failure is not None and direct.failure.code == FailureCode.CONTEXT_LIMIT
+    assert wrapped.failure is not None and wrapped.failure.code == FailureCode.CONTEXT_LIMIT
+    assert direct.usage.requests == wrapped.usage.requests == requests == 0
+    assert len(boundary.calls) == 1
+    recorded = boundary.calls[0]
+    assert recorded["input"] == canonical
+    assert recorded["failure"]["code"] == FailureCode.CONTEXT_LIMIT
+    assert recorded["transport_status"] == "not_sent"
+    assert recorded["wire_audit_status"] == "unavailable"
+    assert "wire" not in recorded
 
 
 def test_chinese_case_replays_public_dialogue_reflection_and_production_judge(

@@ -20,7 +20,7 @@ from pydantic import Field, model_validator
 from choice.ai import AIConfig, AIProviders, JevDecisionProvider, LLMProvider, ProviderConfig
 from choice.ai.types import ModelCallCancelled, ModelResult, State
 from choice.app import create_app
-from choice.judge_wire import encode_goodwill, is_evaluation_state, wire_prompt
+from choice.judge_wire import encode_goodwill, uses_goodwill_wire, wire_prompt
 from choice.templates import load_templates
 from choice.values import ValueModel
 
@@ -519,27 +519,35 @@ class ReplayBoundary:
             if self.live is not None and role in JUDGE_ROLES
             else "scripted_fixture",
         }
+        with self.lock:
+            self.calls.append(record)
         provider = self.live if self.live is not None and role in JUDGE_ROLES else self.scripted
         if (
             isinstance(provider, LLMProvider)
-            and role.split(":", 1)[0] == "goodwill_judge"
-            and is_evaluation_state(state)
+            and uses_goodwill_wire(role, state)
             and isinstance(state, Mapping)
         ):
-            wire = encode_goodwill(state)
-            record["wire"] = {
-                **wire.audit_manifest(),
-                "instructions": wire_prompt(instructions),
-                "prompt_hash": fingerprint(wire_prompt(instructions)),
-                "input_reconstruction": "encode_goodwill(input).wire_json",
-                "status": "prepared_representation_not_transport_confirmation",
-            }
-        with self.lock:
-            self.calls.append(record)
+            try:
+                wire = encode_goodwill(state)
+                record["wire"] = {
+                    **wire.audit_manifest(),
+                    "instructions": wire_prompt(instructions),
+                    "prompt_hash": fingerprint(wire_prompt(instructions)),
+                    "input_reconstruction": "encode_goodwill(input).wire_json",
+                    "status": "prepared_representation_not_transport_confirmation",
+                }
+                record["wire_audit_status"] = "prepared"
+            except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
+                # Audit reconstruction cannot preempt the adapter's budget,
+                # credential checks or typed result, even for oversized inputs.
+                record["wire_audit_status"] = "unavailable"
         started = monotonic()
         try:
             result = await provider.complete(role, state, instructions, schema)
         except ModelCallCancelled as error:
+            record["transport_status"] = (
+                "transport_attempted" if error.result.usage.requests else "not_sent"
+            )
             if "wire" in record:
                 record["wire"].update(
                     status="transport_attempted" if error.result.usage.requests else "not_sent",
@@ -549,6 +557,7 @@ class ReplayBoundary:
                 asdict(error.result), status="cancelled", elapsed_seconds=monotonic() - started
             )
             raise
+        record["transport_status"] = "transport_attempted" if result.usage.requests else "not_sent"
         if "wire" in record:
             record["wire"].update(
                 status="transport_attempted" if result.usage.requests else "not_sent",

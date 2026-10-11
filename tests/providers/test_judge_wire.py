@@ -352,9 +352,15 @@ async def test_legacy_goodwill_state_is_not_reported_as_wire_by_role_alone() -> 
 
 
 @pytest.mark.asyncio
-async def test_malformed_canonical_batch_returns_invalid_request_without_transport() -> None:
+@pytest.mark.parametrize("invalid_field", ["text", "relations"])
+async def test_malformed_canonical_batch_returns_invalid_request_without_transport(
+    invalid_field: str,
+) -> None:
     state = evaluation_input(batch())
-    state["members"][0]["memories"][0]["text"] = 17
+    if invalid_field == "text":
+        state["members"][0]["memories"][0]["text"] = 17
+    else:
+        state["members"][0]["relations"] = []
     requests = 0
 
     async def respond(request: httpx.Request) -> httpx.Response:

@@ -41,6 +41,11 @@ def is_evaluation_state(state: object) -> bool:
     return isinstance(state, Mapping) and _BATCH_FIELDS <= state.keys()
 
 
+def uses_goodwill_wire(role: str, state: object) -> bool:
+    """Recognize a wire candidate; encode_goodwill validates its traversed shape."""
+    return role.split(":", 1)[0] == "goodwill_judge" and is_evaluation_state(state)
+
+
 def _json(value: object) -> str:
     return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
 
@@ -56,11 +61,32 @@ def _records(state: dict[str, Any]) -> list[dict[str, Any]]:
     ]
 
 
+def _validate_shape(state: dict[str, Any]) -> None:
+    """Validate containers used by the codec, leaving domain semantics to the judge."""
+    if not is_evaluation_state(state) or any(
+        not isinstance(state[field], list) for field in ("scoring_npc_ids", "evidence", "members")
+    ):
+        raise ValueError("Expected the frozen batch's ID and record lists.")
+    for member in state["members"]:
+        if (
+            not isinstance(member, dict)
+            or not isinstance(member.get("relations"), dict)
+            or not isinstance(member.get("memories"), list)
+        ):
+            raise ValueError("Members require a relation object and memory list.")
+    for record in _records(state):
+        if (
+            not isinstance(record, dict)
+            or not isinstance(record.get("text"), str)
+            or not isinstance(record.get("npc_ids"), list)
+            or not isinstance(record.get("source_ids"), list)
+        ):
+            raise ValueError("Evidence requires text and owner/source ID lists.")
+
+
 def _identifiers(state: dict[str, Any]) -> list[str]:
     values = [state["batch_id"], state["event_id"], *state["scoring_npc_ids"]]
     for record in _records(state):
-        if not isinstance(record["text"], str):
-            raise ValueError("Evidence text must be a string.")
         values.extend([record["id"], *record["npc_ids"], *record["source_ids"]])
     for member in state["members"]:
         values.extend([member["npc_id"], *member["relations"]])
@@ -157,8 +183,7 @@ def encode_goodwill(state: Mapping[str, Any]) -> JudgeWire:
     if len(canonical_json.encode("utf-8")) > CANONICAL_MAX_BYTES:
         raise ValueError("Canonical judge input exceeds the codec size ceiling.")
     canonical: dict[str, Any] = json.loads(canonical_json)
-    if not is_evaluation_state(canonical):
-        raise ValueError("Expected a frozen goodwill batch.")
+    _validate_shape(canonical)
     identifiers = _identifiers(canonical)
     records = _records(canonical)
     npc_ids = {
