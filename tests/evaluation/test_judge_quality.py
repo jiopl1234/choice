@@ -113,7 +113,8 @@ def test_chinese_case_replays_public_dialogue_reflection_and_production_judge(
     assert judged["schema"]["additionalProperties"] is False
     assert judged["usage"]["total_tokens"] is not None
     assert judged["cost_status"] == "unknown"
-    assert report["evaluation_version"] == "chinese-public-replay-4"
+    assert report["evaluation_version"] == "chinese-public-replay-5"
+    assert report["runner_version"] == "construct-then-drain-1"
     assert judged["input_representation"] == "canonical_provider_argument"
     assert judged["wire"]["codec_version"] == CODEC_VERSION
     assert judged["wire"]["prompt_hash"] == evaluation_cases.fingerprint(
@@ -296,6 +297,202 @@ def test_live_route_calls_only_judge_roles_through_injected_external_http(tmp_pa
         assert codec.restore_state(sent_input) == call["input"]
         assert call["output"]["covered_npc_ids"] == call["input"]["scoring_npc_ids"]
     assert "offline-test-key" not in json.dumps(report)
+
+
+@pytest.mark.parametrize("final_wall_time", [1.1, 2.0])
+def test_constructed_replay_waits_for_external_judge_without_advancing_world_time(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, final_wall_time: float
+) -> None:
+    clock = evaluation_cases.ReplayClock()
+    monkeypatch.setattr(evaluation_cases, "ReplayClock", lambda: clock)
+    wall_time = [0.0]
+    monkeypatch.setattr(evaluation_cases, "monotonic", lambda: wall_time[0])
+    advance = clock.advance
+
+    def construction_near_deadline(seconds: float) -> None:
+        advance(seconds)
+        if seconds == 0.5 and wall_time[0] == 0.0:
+            wall_time[0] = 0.9
+
+    monkeypatch.setattr(clock, "advance", construction_near_deadline)
+    case = next(case for case in load_cases(CORPUS).cases if case.id == "ZH04")
+    delayed = False
+
+    async def reply(request: httpx.Request) -> httpx.Response:
+        nonlocal delayed
+        state = json.loads(json.loads(request.content)["messages"][1]["content"])
+        memories = [memory for member in state["members"] for memory in member["memories"]]
+        constructed = sum(item["kind"] == "utterance" for item in state["evidence"]) == 2 and all(
+            any(case.reflection[seed] in item["text"] for item in memories)
+            for seed in ("lin", "chen")
+        )
+        if constructed and not delayed:
+            delayed = True
+            # The last request starts near the construction deadline. Let that
+            # deadline pass before replying or exhaust the fresh bounded drain.
+            wall_time[0] = 0.9
+            await asyncio.sleep(0.05)
+            wall_time[0] = final_wall_time
+            await asyncio.sleep(0.1)
+        return httpx.Response(
+            200,
+            json={
+                "model": "drain-judge-test",
+                "usage": {"total_tokens": 17},
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "value": 63.0,
+                                    "reason": "外部响应只验证完整构造后的合法结算。",
+                                    "evidence_ids": [memories[0]["id"]],
+                                    "covered_npc_ids": state["scoring_npc_ids"],
+                                },
+                                ensure_ascii=False,
+                            )
+                        },
+                    }
+                ],
+            },
+        )
+
+    report = run_evaluation(
+        CORPUS,
+        tmp_path,
+        case_ids=["ZH04"],
+        live=True,
+        environ={
+            "CHOICE_AI_MODE": "live",
+            "CHOICE_LLM_API_KEY": "offline-test-key",
+            "CHOICE_LLM_BASE_URL": "https://evaluation.invalid/v1",
+            "CHOICE_LLM_MODEL": "drain-judge-test",
+        },
+        live_transport=httpx.MockTransport(reply),
+        phase_timeout_seconds=1.0,
+    )
+    run = report["runs"][0]
+    assert delayed
+    constructed = next(
+        row["snapshot"] for row in run["snapshots"] if row["stage"] == "construction_completed"
+    )
+    final = run["snapshots"][-1]["snapshot"]
+    assert final["simulation_time_ms"] == constructed["simulation_time_ms"]
+    assert final["epoch"] == constructed["epoch"] == 1
+    assert final["paused"] is False
+    assert len(constructed["dialogue_turns"]) == 2
+    assert final["m"]["value"] == 63.0
+    if final_wall_time == 1.1:
+        assert run["status"] == "replayed", run.get("missing_checkpoints")
+        assert run["missing_checkpoints"] == []
+        assert final["m"]["pending"] is False
+    else:
+        assert run["status"] == "incomplete"
+        assert run["incomplete_reason"] == "deadline_exceeded"
+        assert run["incomplete_phase"] == "drain"
+        assert {"judged", "settled"} <= set(run["missing_checkpoints"])
+        assert run["construction_checkpoints"]["planned_dialogue"] is True
+        assert final["m"]["pending"] is True
+        assert any(
+            call["failure"]["code"] == "cancelled" for call in run["calls"] if call["failure"]
+        )
+    assert run["evidence_chain"]["valid"]
+    assert run["quality_preconditions"]["real_model_quality_executed"] is False
+
+
+def test_slow_rule_replay_retains_semantic_transitions_and_all_provider_calls(
+    tmp_path: Path,
+) -> None:
+    observed_batches: list[dict[str, object]] = []
+
+    async def reply(request: httpx.Request) -> httpx.Response:
+        state = json.loads(json.loads(request.content)["messages"][1]["content"])
+        observed_batches.append(state)
+        await asyncio.sleep(0.12)
+        return httpx.Response(
+            200,
+            json={
+                "model": "sampled-judge-test",
+                "usage": {"total_tokens": 17},
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "value": 62.0,
+                                    "reason": "固定响应只验证公开规则经历与报告采样。",
+                                    "evidence_ids": [state["evidence"][0]["id"]],
+                                    "covered_npc_ids": state["scoring_npc_ids"],
+                                },
+                                ensure_ascii=False,
+                            )
+                        },
+                    }
+                ],
+            },
+        )
+
+    report = run_evaluation(
+        CORPUS,
+        tmp_path,
+        case_ids=["ZH30"],
+        live=True,
+        environ={
+            "CHOICE_AI_MODE": "live",
+            "CHOICE_LLM_API_KEY": "offline-test-key",
+            "CHOICE_LLM_BASE_URL": "https://evaluation.invalid/v1",
+            "CHOICE_LLM_MODEL": "sampled-judge-test",
+        },
+        live_transport=httpx.MockTransport(reply),
+        phase_timeout_seconds=4.0,
+    )
+    run = report["runs"][0]
+    assert run["status"] == "replayed", run.get("missing_checkpoints")
+    final = run["snapshots"][-1]["snapshot"]
+    assert final["social"]["rules"] and len(final["dialogue_turns"]) == 2
+    stages = {row["stage"] for row in run["snapshots"]}
+    assert {"admitted", "initial_judgment", "construction_completed", "final"} <= stages
+    sampling = run["snapshot_sampling"]
+    progress = [row for row in run["snapshots"] if row["stage"] == "progress"]
+    assert sampling["retained_progress_snapshots"] == len(progress)
+    assert len(progress) < sampling["polled_progress_snapshots"] / 2
+    assert all(
+        {"revision", "simulation_time_ms", "facts", "npcs", "social"} <= row["snapshot"].keys()
+        for row in progress
+    )
+    calls = [call for call in run["calls"] if call["role"] == "goodwill_judge"]
+    assert len(calls) == len(observed_batches)
+    retained_versions = {row["snapshot"]["fact_version"] for row in run["snapshots"]}
+    assert {call["input"]["fact_version"] for call in calls} <= retained_versions
+    assert run["evidence_chain"]["valid"]
+    saved = json.loads((tmp_path / "report.json").read_text(encoding="utf-8"))
+    assert saved["runs"][0]["calls"] == run["calls"]
+    assert saved["runs"][0]["commands"] == run["commands"]
+
+
+def test_replay_finishes_planned_candidate_before_freezing_the_external_clock(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    clock = evaluation_cases.ReplayClock()
+    advance = clock.advance
+    monkeypatch.setattr(evaluation_cases, "ReplayClock", lambda: clock)
+    monkeypatch.setattr(clock, "advance", lambda seconds: advance(min(seconds, 0.25)))
+
+    report = run_evaluation(CORPUS, tmp_path, case_ids=["ZH26"], phase_timeout_seconds=2.0)
+    run = report["runs"][0]
+    assert run["status"] == "replayed", run.get("missing_checkpoints")
+    assert run["construction_checkpoints"]["candidate"] is True
+    assert any(call["role"] == "detection_verifier" for call in run["calls"])
+    constructed = next(
+        row["snapshot"] for row in run["snapshots"] if row["stage"] == "construction_completed"
+    )
+    final = run["snapshots"][-1]["snapshot"]
+    assert final["simulation_time_ms"] == constructed["simulation_time_ms"]
+    assert final["epoch"] == constructed["epoch"] == 1
+    assert len(constructed["dialogue_turns"]) == 2
+    assert run["evidence_chain"]["valid"]
 
 
 @pytest.mark.parametrize("delayed_phase", ["initial", "construction"])

@@ -3,6 +3,7 @@
 import asyncio
 import hashlib
 import json
+import math
 import sys
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict
@@ -24,7 +25,8 @@ from choice.judge_wire import encode_goodwill, uses_goodwill_wire, wire_prompt
 from choice.templates import load_templates
 from choice.values import ValueModel
 
-EVALUATION_VERSION = "chinese-public-replay-4"
+EVALUATION_VERSION = "chinese-public-replay-5"
+RUNNER_VERSION = "construct-then-drain-1"
 SCRIPT_VERSION = "authored-experience-transport-2"
 TOKEN = "evaluation-local-fixture-credential"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
@@ -642,6 +644,33 @@ def evidence_chain(snap: dict[str, Any], calls: list[dict[str, Any]]) -> dict[st
     return {"valid": not errors, "errors": errors, "facts": len(facts), "memories": len(memories)}
 
 
+def progress_snapshot_key(current: Mapping[str, Any], checkpoints: Mapping[str, bool]) -> str:
+    """Select report samples without projecting or modifying the stored snapshot."""
+    return fingerprint(
+        {
+            **{
+                field: current[field]
+                for field in (
+                    "epoch",
+                    "fact_version",
+                    "m",
+                    "outcome",
+                    "simulation_mode",
+                    "paused",
+                    "archive",
+                    "outcome_reason",
+                )
+            },
+            "interventions": [
+                (row["request_id"], row["status"]) for row in current["interventions"]
+            ],
+            "dialogue_turn_ids": [row["id"] for row in current["dialogue_turns"]],
+            "people": [(npc["id"], npc["x"], npc["y"], npc["activity"]) for npc in current["npcs"]],
+            "checkpoints": dict(checkpoints),
+        }
+    )
+
+
 def replay_case(
     case: EvaluationCase,
     directory: Path,
@@ -649,7 +678,12 @@ def replay_case(
     reverse: bool = False,
     live_config: ProviderConfig | None = None,
     live_transport: httpx.AsyncBaseTransport | None = None,
+    phase_timeout_seconds: float | None = None,
 ) -> dict[str, Any]:
+    phase_limit = 90.0 if live_config else 5.0
+    phase_timeout = phase_limit if phase_timeout_seconds is None else phase_timeout_seconds
+    if not math.isfinite(phase_timeout) or not 0 < phase_timeout <= phase_limit:
+        raise ValueError("Replay phase timeout must be positive and within the default limit.")
     directory.mkdir(parents=True, exist_ok=True)
     template = directory / "template.json"
     write_template(case, template, reverse=reverse)
@@ -673,6 +707,23 @@ def replay_case(
         "commands": [],
         "cost_status": "unknown",
         "template_hash": fingerprint(json.loads(template.read_text(encoding="utf-8"))),
+        "replay_protocol": {
+            "version": RUNNER_VERSION,
+            "construction_timeout_seconds": phase_timeout,
+            "drain_timeout_seconds": phase_timeout,
+            "clock_during_drain": "fixed_external_replay_clock",
+            "drain_started": False,
+        },
+        "snapshot_sampling": {
+            "version": "observed-semantic-transitions-1",
+            "selection": (
+                "epoch/facts/M/outcome/mode/pause/archive/intervention-status/"
+                "dialogue/positions/activity/checkpoints"
+            ),
+            "stored_representation": "original_complete_snapshot",
+            "polled_progress_snapshots": 0,
+            "retained_progress_snapshots": 0,
+        },
     }
     started = monotonic()
     with TestClient(
@@ -734,12 +785,14 @@ def replay_case(
                     "response": response.json(),
                 }
             )
-        previous_revision = -1
+        previous_progress_key: str | None = None
         late_cancelled = False
-        deadline = monotonic() + (90 if live_config else 5)
+        draining = False
+        deadline = monotonic() + phase_timeout
         while monotonic() < deadline:
             client.post("/v1/session/heartbeat", headers=AUTH).raise_for_status()
-            clock.advance(0.5)
+            if not draining:
+                clock.advance(0.5)
             sleep(0.015)
             current = snapshot(client, identity)
             if (
@@ -758,9 +811,6 @@ def replay_case(
                 report["superseded_epoch"] = boundary.late_epoch
                 boundary.late_release.set()
                 late_cancelled = True
-            if current["revision"] != previous_revision:
-                report["snapshots"].append({"stage": "progress", "snapshot": current})
-                previous_revision = current["revision"]
             archive_batch_id = (current["archive"] or {}).get("batch_id")
             judged = any(
                 call["role"] == "goodwill_judge"
@@ -816,6 +866,7 @@ def replay_case(
                         )
             report["construction_checkpoints"] = {
                 "built": built,
+                "planned_dialogue": len(current["dialogue_turns"]) >= len(case.speech),
                 "reflected": {"lin", "chen"} <= reflected,
                 "judged": judged,
                 "settled": settled,
@@ -824,6 +875,37 @@ def replay_case(
                 "social": social_done,
                 "lifecycle": case.scenario != "late" or late_cancelled,
             }
+            sampling = report["snapshot_sampling"]
+            sampling["polled_progress_snapshots"] += 1
+            progress_key = progress_snapshot_key(current, report["construction_checkpoints"])
+            if progress_key != previous_progress_key:
+                report["snapshots"].append({"stage": "progress", "snapshot": current})
+                sampling["retained_progress_snapshots"] += 1
+                previous_progress_key = progress_key
+            if not draining and all(
+                report["construction_checkpoints"][name]
+                for name in (
+                    "built",
+                    "planned_dialogue",
+                    "reflected",
+                    "candidate",
+                    "intervention",
+                    "social",
+                    "lifecycle",
+                )
+            ):
+                # This freezes only the evaluator's external clock. The public
+                # session stays active, keeps its epoch, and drains real replies.
+                draining = True
+                deadline = monotonic() + phase_timeout
+                report["replay_protocol"].update(
+                    drain_started=True,
+                    drain_started_elapsed_seconds=monotonic() - started,
+                    drain_simulation_time_ms=current["simulation_time_ms"],
+                    drain_epoch=current["epoch"],
+                    drain_fact_version=current["fact_version"],
+                )
+                report["snapshots"].append({"stage": "construction_completed", "snapshot": current})
             report["missing_checkpoints"] = [
                 name
                 for name, completed in report["construction_checkpoints"].items()
@@ -839,6 +921,7 @@ def replay_case(
         else:
             report["status"] = "incomplete"
             report["incomplete_reason"] = "deadline_exceeded"
+            report["incomplete_phase"] = "drain" if draining else "construction"
         report["snapshots"].append({"stage": "final", "snapshot": current})
         boundary.late_release.set()
         client.post(
@@ -979,9 +1062,15 @@ def run_evaluation(
     live: bool = False,
     environ: Mapping[str, str] | None = None,
     live_transport: httpx.AsyncBaseTransport | None = None,
+    phase_timeout_seconds: float | None = None,
 ) -> dict[str, Any]:
     if not 1 <= repeat <= 20 or not orders or not set(orders) <= {"declared", "reverse"}:
         raise ValueError("Repeat must be 1..20 and order must be declared/reverse.")
+    if phase_timeout_seconds is not None and (
+        not math.isfinite(phase_timeout_seconds)
+        or not 0 < phase_timeout_seconds <= (90 if live else 5)
+    ):
+        raise ValueError("Replay phase timeout must be positive and within the default limit.")
     if (output_dir / "report.json").exists():
         raise ValueError("The output already contains a report; preserve it and choose a new path.")
     corpus = load_cases(corpus_path)
@@ -993,6 +1082,7 @@ def run_evaluation(
     output_dir.mkdir(parents=True, exist_ok=True)
     report: dict[str, Any] = {
         "evaluation_version": EVALUATION_VERSION,
+        "runner_version": RUNNER_VERSION,
         "script_version": SCRIPT_VERSION,
         "corpus_version": corpus.version,
         "label_version": corpus.label_version,
@@ -1048,6 +1138,7 @@ def run_evaluation(
                         reverse=order == "reverse",
                         live_config=config,
                         live_transport=live_transport,
+                        phase_timeout_seconds=phase_timeout_seconds,
                     )
                 except Exception as error:
                     run = {
