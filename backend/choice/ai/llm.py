@@ -86,7 +86,7 @@ class LLMProvider:
         output_tokens = (
             self.config.max_output_tokens
             if role_kind == "event_generator"
-            else 2048
+            else max(2048, self.config.default_output_tokens)
             if role_kind == "goodwill_judge"
             else self.config.default_output_tokens
         )

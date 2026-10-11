@@ -1,6 +1,6 @@
 # 供应商调用限额
 
-本模块落实工单 11 的供应商边界。以下默认值是可配置的实施参数，不是测得的供应商容量、用户费用预算或约 20 人场景的最终容量验收。供应商端点与凭证仍由用户稍后配置；本段验证使用 HTTP MockTransport 和官方 Jev SDK 的可注入 HTTP transport，没有进行真实模型生成调用。
+本模块落实工单 11 的供应商边界。以下默认值是可配置的实施参数，不是测得的供应商容量、用户费用预算或约 20 人场景的最终容量验收。原边界回归使用 HTTP MockTransport 和官方 Jev SDK 的可注入 HTTP transport；2026-10-11 用户配置凭证后开始真实联调，结果另记入验收记录。
 
 ## 配置
 
@@ -19,7 +19,7 @@
 | MAX_OUTPUT_TOKENS | 8192 | 1–100000；LLM 输出硬配置上限 |
 | DEFAULT_OUTPUT_TOKENS | 1024 | 1–100000；普通角色输出申请，Jev 的输出预约估算 |
 
-LLM 按 `role` 的冒号前缀申请输出：`event_generator` 使用 MAX_OUTPUT_TOKENS；`goodwill_judge` 使用至多 2048；其余角色使用 DEFAULT_OUTPUT_TOKENS。所有申请都夹在 MAX_OUTPUT_TOKENS 上限内。`CHOICE_LLM_OUTPUT_TOKEN_PARAMETER` 只允许 `max_tokens`（第三方兼容默认）或 `max_completion_tokens`，每次只发送所选参数，不通过额外生成试探兼容性。OpenAI 已弃用 max_tokens，o-series 需要 max_completion_tokens，该新参数包括可见输出和 reasoning tokens。[官方 Chat Completions 文档](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
+LLM 按 `role` 的冒号前缀申请输出：`event_generator` 使用 MAX_OUTPUT_TOKENS；`goodwill_judge` 使用 2048 与 DEFAULT_OUTPUT_TOKENS 中的较大值；其余角色使用 DEFAULT_OUTPUT_TOKENS。所有申请都夹在 MAX_OUTPUT_TOKENS 上限内。`CHOICE_LLM_OUTPUT_TOKEN_PARAMETER` 只允许 `max_tokens`（第三方兼容默认）或 `max_completion_tokens`，每次只发送所选参数，不通过额外生成试探兼容性。OpenAI 已弃用 max_tokens，o-series 需要 max_completion_tokens，该新参数包括可见输出和 reasoning tokens。[官方 Chat Completions 文档](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
 
 模型报告超过申请的 completion_tokens，或报告小于 input/output 已知部分之和的 total_tokens，都会得到 `invalid_response`；有效但因长度停止的 JSON 同样不能成为裁判结果。端点需要支持所选输出参数和现有严格 JSON schema；未知 usage 不能证明实际生成 token 没有越额。Jev 只做有限选项选择，官方 SDK 没有在此路径设置生成输出 token 上限，其输出配置用于预约估算。
 

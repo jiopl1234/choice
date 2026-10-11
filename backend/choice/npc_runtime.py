@@ -122,6 +122,13 @@ class NPCRuntime:
         if (
             npc.knowledge_version > self.reflected_version.get(key, 0)
             and self.next_language.get((*key, "npc_reflection"), 0) <= event.simulation_time_ms
+            # A slow or invalid reflection must not repeatedly take the place of
+            # this member's first decision. Preserve one initial reflection
+            # opportunity, then let the decision use the NPC's current sources.
+            and (
+                npc.id in self.initial_round.get(event.event_id, set())
+                or (*key, "npc_reflection") not in self.next_language
+            )
             and self.authority.settlement.npc_admission_allowed(event, npc.id, "npc_reflection")
         ):
             reflection = language_request(event, npc)

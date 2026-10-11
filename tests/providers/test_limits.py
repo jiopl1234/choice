@@ -13,6 +13,7 @@ from choice.ai import (
     FailureCode,
     JevDecisionProvider,
     LLMProvider,
+    ModelResult,
     ProviderConfig,
     create_providers,
 )
@@ -63,11 +64,18 @@ async def test_oversized_evidence_is_rejected_without_truncation_or_transport_re
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    ("role", "output_limit"),
-    [("npc_dialogue:lin", 1024), ("goodwill_judge", 2048), ("event_generator", 8192)],
+    ("role", "default_limit", "total_limit", "output_limit"),
+    [
+        ("npc_dialogue:lin", 1024, 8192, 1024),
+        ("goodwill_judge", 1024, 8192, 2048),
+        ("event_generator", 1024, 8192, 8192),
+        ("goodwill_judge", 4096, 8192, 4096),
+        ("goodwill_judge", 4096, 3000, 3000),
+        ("goodwill_judge", 1024, 1536, 1536),
+    ],
 )
 async def test_role_output_budget_is_sent_to_the_real_completion_boundary(
-    role: str, output_limit: int
+    role: str, default_limit: int, total_limit: int, output_limit: int
 ) -> None:
     bodies: list[dict[str, Any]] = []
 
@@ -75,7 +83,10 @@ async def test_role_output_budget_is_sent_to_the_real_completion_boundary(
         bodies.append(json.loads(request.content))
         return response()
 
-    provider = LLMProvider(config(), transport=httpx.MockTransport(respond))
+    provider = LLMProvider(
+        config(default_output_tokens=default_limit, max_output_tokens=total_limit),
+        transport=httpx.MockTransport(respond),
+    )
     try:
         result = await provider.complete(role, {"npc_id": "lin"}, "Write JSON.", SCHEMA)
     finally:
@@ -454,6 +465,7 @@ async def test_transport_timeout_does_not_trigger_any_outer_or_sdk_retry(
         sent += 1
         raise httpx2.ReadTimeout("private diagnostic", request=request)
 
+    result: ModelResult[dict[str, Any]] | ModelResult[str]
     if provider_name == "llm":
         llm = LLMProvider(config(max_attempts=3), transport=httpx.MockTransport(llm_respond))
         try:
@@ -533,6 +545,7 @@ async def test_usage_above_reservation_is_preserved_as_debt_and_blocks_further_d
     try:
         first = await provider.complete("npc:lin", {}, "Speak.", SCHEMA)
         assert first.ok and first.usage.total_tokens == 5002
+        assert first.accounting.reported_tokens is not None
         assert first.accounting.estimated_tokens < first.accounting.reported_tokens
         status = provider.limits_snapshot()
         assert status.window_tokens == status.reported_tokens == 5002
