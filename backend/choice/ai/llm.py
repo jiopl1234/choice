@@ -2,6 +2,7 @@
 
 import json
 from collections.abc import Mapping
+from dataclasses import replace
 from typing import Any
 
 import httpx
@@ -24,7 +25,15 @@ from ._validation import (
     validate_output,
 )
 from .config import ProviderConfig
-from .types import FailureCode, ModelFailure, ModelResult, ModelUsage, ProviderLimitsSnapshot, State
+from .types import (
+    FailureCode,
+    ModelCallCancelled,
+    ModelFailure,
+    ModelResult,
+    ModelUsage,
+    ProviderLimitsSnapshot,
+    State,
+)
 
 
 class LLMProvider:
@@ -149,14 +158,22 @@ class LLMProvider:
                 self.config.model,
                 ModelFailure(FailureCode.INVALID_REQUEST, "Invalid complete model context."),
             )
-        return await self._calls.run(
-            lambda: self._complete_once(body, schema, wire),
-            provider="llm",
-            model=self.config.model,
-            role=role,
-            estimated_tokens=len(json.dumps(body, ensure_ascii=False).encode("utf-8"))
-            + output_limit,
-        )
+        legend = tuple(wire.alias_to_id.items()) if wire is not None else ()
+        try:
+            result = await self._calls.run(
+                lambda: self._complete_once(body, schema, wire),
+                provider="llm",
+                model=self.config.model,
+                role=role,
+                estimated_tokens=len(json.dumps(body, ensure_ascii=False).encode("utf-8"))
+                + output_limit,
+                attempt_limit=1 if role_kind in {"goodwill_judge", "goodwill_grounding"} else None,
+            )
+        except ModelCallCancelled as cancelled:
+            raise ModelCallCancelled(
+                replace(cancelled.result, output_reference_legend=legend), role=cancelled.role
+            ) from None
+        return replace(result, output_reference_legend=legend)
 
     async def _complete_once(
         self, body: dict[str, Any], schema: Mapping[str, Any], wire: JudgeWire | None = None

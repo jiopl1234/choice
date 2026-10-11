@@ -94,7 +94,11 @@ class Calls:
         model: str,
         role: str | None = None,
         estimated_tokens: int = 0,
+        attempt_limit: int | None = None,
     ) -> ModelResult[T]:
+        if attempt_limit is not None and (type(attempt_limit) is not int or attempt_limit < 1):
+            raise ValueError("The attempt limit must be a positive integer.")
+        max_attempts = min(self.config.max_attempts, attempt_limit or self.config.max_attempts)
         attempts = 0
         usages: list[ModelUsage] = []
         reserved_tokens = 0
@@ -123,7 +127,7 @@ class Calls:
             async with asyncio.timeout(self.config.timeout_seconds):
                 await self.quota.acquire_call()
                 try:
-                    for attempt in range(1, self.config.max_attempts + 1):
+                    for attempt in range(1, max_attempts + 1):
                         reservation = await self.quota.reserve(estimated_tokens)
                         if asyncio.get_running_loop().time() >= deadline:
                             self.quota.finish(reservation, ModelUsage())
@@ -146,7 +150,7 @@ class Calls:
                             result.failure is None
                             or not result.failure.retryable
                             or result.failure.code == FailureCode.TIMEOUT
-                            or attempt == self.config.max_attempts
+                            or attempt == max_attempts
                         ):
                             return result
                         delay = result.failure.retry_after_seconds

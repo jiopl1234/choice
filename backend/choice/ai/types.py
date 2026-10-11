@@ -14,6 +14,7 @@ class FailureCode(StrEnum):
     AUTHENTICATION = "authentication"
     INVALID_REQUEST = "invalid_request"
     INVALID_RESPONSE = "invalid_response"
+    UNGROUNDED_RESPONSE = "ungrounded_response"
     CONTEXT_LIMIT = "context_limit"
     QUEUE_FULL = "queue_full"
     RATE_LIMIT = "rate_limit"
@@ -82,6 +83,7 @@ class ModelResult[T]:
     usage: ModelUsage = field(default_factory=ModelUsage)
     failure: ModelFailure | None = None
     accounting: ModelAccounting = field(default_factory=ModelAccounting)
+    output_reference_legend: tuple[tuple[str, str], ...] = ()
 
     @property
     def ok(self) -> bool:
