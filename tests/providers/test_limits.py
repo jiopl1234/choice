@@ -64,7 +64,7 @@ async def test_oversized_evidence_is_rejected_without_truncation_or_transport_re
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    ("role", "default_limit", "total_limit", "output_limit"),
+    ("role", "default_limit", "max_output_limit", "output_limit"),
     [
         ("npc_dialogue:lin", 1024, 8192, 1024),
         ("goodwill_judge", 1024, 8192, 2048),
@@ -75,7 +75,7 @@ async def test_oversized_evidence_is_rejected_without_truncation_or_transport_re
     ],
 )
 async def test_role_output_budget_is_sent_to_the_real_completion_boundary(
-    role: str, default_limit: int, total_limit: int, output_limit: int
+    role: str, default_limit: int, max_output_limit: int, output_limit: int
 ) -> None:
     bodies: list[dict[str, Any]] = []
 
@@ -84,7 +84,7 @@ async def test_role_output_budget_is_sent_to_the_real_completion_boundary(
         return response()
 
     provider = LLMProvider(
-        config(default_output_tokens=default_limit, max_output_tokens=total_limit),
+        config(default_output_tokens=default_limit, max_output_tokens=max_output_limit),
         transport=httpx.MockTransport(respond),
     )
     try:

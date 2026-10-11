@@ -23,7 +23,7 @@ from choice.app import create_app
 from choice.templates import load_templates
 from choice.values import ValueModel
 
-EVALUATION_VERSION = "chinese-public-replay-2"
+EVALUATION_VERSION = "chinese-public-replay-3"
 SCRIPT_VERSION = "authored-experience-transport-2"
 TOKEN = "evaluation-local-fixture-credential"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
@@ -674,6 +674,7 @@ def replay_case(
         deadline = monotonic() + (60 if live_config else 3)
         current = initial
         while monotonic() < deadline:
+            client.post("/v1/session/heartbeat", headers=AUTH).raise_for_status()
             clock.advance(0.1)
             sleep(0.01)
             current = snapshot(client, identity)
@@ -701,6 +702,7 @@ def replay_case(
         late_cancelled = False
         deadline = monotonic() + (90 if live_config else 5)
         while monotonic() < deadline:
+            client.post("/v1/session/heartbeat", headers=AUTH).raise_for_status()
             clock.advance(0.5)
             sleep(0.015)
             current = snapshot(client, identity)

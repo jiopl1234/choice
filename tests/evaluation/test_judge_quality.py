@@ -1,13 +1,17 @@
 """Evaluation delivery through public replay and CLI boundaries."""
 
+import asyncio
 import json
 import os
 import subprocess
 import sys
 from pathlib import Path
+from threading import Event
+from time import monotonic
 
 import httpx
 import pytest
+from choice import evaluation_cases
 from choice.evaluation_cases import load_cases, run_evaluation
 
 CORPUS = Path(__file__).resolve().parents[2] / "fixtures/evaluation/chinese_daily_cases.json"
@@ -185,6 +189,112 @@ def test_live_route_calls_only_judge_roles_through_injected_external_http(tmp_pa
     assert run["snapshots"][-1]["snapshot"]["m"]["value"] == 76.0
     assert run["quality_preconditions"]["real_model_quality_executed"] is False
     assert "offline-test-key" not in json.dumps(report)
+
+
+@pytest.mark.parametrize("delayed_phase", ["initial", "construction"])
+def test_active_public_replay_completes_after_the_original_heartbeat_lease(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, delayed_phase: str
+) -> None:
+    # Move time near/across the production lease while an external reply waits.
+    # Keep ordinary construction at its normal pace so invitations do not expire.
+    clock = evaluation_cases.ReplayClock()
+    advance = clock.advance
+    initial_waiting = Event()
+    response_release = Event()
+    first_step = True
+
+    def advance_simulation(seconds: float) -> None:
+        nonlocal first_step
+        if delayed_phase == "initial" and (first_step or initial_waiting.is_set()):
+            advance(30.0)
+        elif delayed_phase == "construction" and first_step:
+            advance(270.0)
+        else:
+            advance(seconds)
+        first_step = False
+        if clock() >= 310.0:
+            response_release.set()
+
+    monkeypatch.setattr(clock, "advance", advance_simulation)
+    monkeypatch.setattr(evaluation_cases, "ReplayClock", lambda: clock)
+    started = monotonic()
+    monkeypatch.setattr(evaluation_cases, "monotonic", lambda: (monotonic() - started) * 30)
+    goodwill_calls = 0
+
+    async def reply(request: httpx.Request) -> httpx.Response:
+        nonlocal goodwill_calls
+        body = json.loads(request.content)
+        role = json.loads(body["messages"][0]["content"])["role"]
+        state = json.loads(body["messages"][1]["content"])
+        if role == "goodwill_judge":
+            goodwill_calls += 1
+            delayed_call = 1 if delayed_phase == "initial" else 2
+            if goodwill_calls == delayed_call:
+                initial_waiting.set()
+                try:
+                    await asyncio.to_thread(response_release.wait)
+                finally:
+                    initial_waiting.clear()
+            evidence = [record for member in state["members"] for record in member["memories"]]
+            output = {
+                "value": 50.0,
+                "reason": "只测试活客户端跨租约继续完成公开构造与结算。",
+                "evidence_ids": [evidence[0]["id"]],
+                "covered_npc_ids": state["scoring_npc_ids"],
+            }
+        else:
+            assert role == "detection_verifier"
+            output = {
+                "verified": False,
+                "reason": "离线接口替身保留正常公开组织的独立核验。",
+                "evidence_ids": state["candidate"]["evidence_ids"],
+            }
+        return httpx.Response(
+            200,
+            json={
+                "model": "heartbeat-judge-test",
+                "usage": {"total_tokens": 17},
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {"content": json.dumps(output, ensure_ascii=False)},
+                    }
+                ],
+            },
+        )
+
+    report = run_evaluation(
+        CORPUS,
+        tmp_path,
+        case_ids=["ZH26"],
+        live=True,
+        environ={
+            "CHOICE_AI_MODE": "live",
+            "CHOICE_LLM_API_KEY": "offline-test-key",
+            "CHOICE_LLM_BASE_URL": "https://evaluation.invalid/v1",
+            "CHOICE_LLM_MODEL": "heartbeat-judge-test",
+        },
+        live_transport=httpx.MockTransport(reply),
+    )
+    replay = report["runs"][0]
+    final = replay["snapshots"][-1]["snapshot"]
+    assert replay["status"] == "replayed", replay.get("missing_checkpoints")
+    assert final["simulation_time_ms"] > 300_000
+    assert final["simulation_mode"] == "foreground"
+    assert final["m"]["pending"] is False
+    assert len(final["dialogue_turns"]) == 2
+    assert all(replay["construction_checkpoints"].values())
+    assert replay["evidence_chain"]["valid"] is True
+    assert replay["provider_failures"] == []
+    if delayed_phase == "initial":
+        initial_judgment = next(
+            row["snapshot"] for row in replay["snapshots"] if row["stage"] == "initial_judgment"
+        )
+        assert initial_judgment["simulation_time_ms"] > 300_000
+    assert report["mode"] == "live_mock"
+    assert report["quality_status"] == "not_assessed_fixture"
+    assert replay["quality_preconditions"]["real_model_quality_executed"] is False
+    assert replay["usage_summary"]["goodwill_judge"]["usage_origin"] == "test_transport_fixture"
 
 
 def test_default_fixture_ignores_live_configuration_and_preserves_existing_report(
