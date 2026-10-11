@@ -95,8 +95,10 @@ def test_visible_person_can_be_reached_before_ai_separately_chooses_to_talk(tmp_
         moving = await_snapshot(
             client,
             event["event_id"],
-            lambda state: state["npcs"][0]["intent"] is not None
-            and state["npcs"][0]["intent"]["kind"] == "move",
+            lambda state: (
+                state["npcs"][0]["intent"] is not None
+                and state["npcs"][0]["intent"]["kind"] == "move"
+            ),
         )
         assert moving["dialogue_turns"] == []
         clock.advance(0.5)
@@ -262,8 +264,10 @@ def test_target_leaving_view_before_choice_returns_cannot_start_a_remote_approac
         await_snapshot(
             client,
             event["event_id"],
-            lambda state: state["npcs"][1]["intent"] is not None
-            and state["npcs"][1]["intent"]["kind"] == "move",
+            lambda state: (
+                state["npcs"][1]["intent"] is not None
+                and state["npcs"][1]["intent"]["kind"] == "move"
+            ),
         )
         clock.advance(2.5)
         departed = await_snapshot(
@@ -274,8 +278,10 @@ def test_target_leaving_view_before_choice_returns_cannot_start_a_remote_approac
         refreshed = await_snapshot(
             client,
             event["event_id"],
-            lambda state: state["npcs"][0]["intent"] is not None
-            and state["npcs"][0]["intent"]["kind"] == "wait",
+            lambda state: (
+                state["npcs"][0]["intent"] is not None
+                and state["npcs"][0]["intent"]["kind"] == "wait"
+            ),
         )
         assert refreshed["npcs"][0]["x"] == 100.0 and refreshed["dialogue_turns"] == []
         later = next(
@@ -309,16 +315,20 @@ def test_committed_approach_keeps_its_observed_destination_when_target_moves(
         committed = await_snapshot(
             client,
             event["event_id"],
-            lambda state: state["npcs"][0]["intent"] is not None
-            and state["npcs"][0]["intent"]["kind"] == "move",
+            lambda state: (
+                state["npcs"][0]["intent"] is not None
+                and state["npcs"][0]["intent"]["kind"] == "move"
+            ),
         )
         assert committed["npcs"][0]["intent"]["destination_x"] == 250.0
         models.release_target.set_result(None)
         await_snapshot(
             client,
             event["event_id"],
-            lambda state: state["npcs"][1]["intent"] is not None
-            and state["npcs"][1]["intent"]["kind"] == "move",
+            lambda state: (
+                state["npcs"][1]["intent"] is not None
+                and state["npcs"][1]["intent"]["kind"] == "move"
+            ),
         )
         clock.advance(3)
         arrived = await_snapshot(
@@ -360,8 +370,10 @@ def test_saved_approach_resumes_to_the_exact_observed_position(tmp_path: Path) -
         await_snapshot(
             client,
             identity,
-            lambda state: state["npcs"][0]["intent"] is not None
-            and state["npcs"][0]["intent"]["kind"] == "move",
+            lambda state: (
+                state["npcs"][0]["intent"] is not None
+                and state["npcs"][0]["intent"]["kind"] == "move"
+            ),
         )
         clock.advance(0.4)
         await_snapshot(client, identity, lambda state: 0.1 < state["npcs"][0]["x"] < 200.0)

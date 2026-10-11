@@ -22,7 +22,7 @@
 
 ## 配置 AI
 
-复制 `.env.example` 为项目根目录的 `.env`，填写 Jev 密钥、通用 LLM API 地址、模型名称与密钥，再将 `CHOICE_AI_MODE` 改为 `live`。`.env` 已被 Git 忽略。LLM 地址须包含服务的 API 前缀（常见为 `/v1`），适配器会追加 `/chat/completions`，并要求支持严格 JSON schema 输出。具体服务必须通过结构化输出和错误处理联调后才算验收。
+在项目根目录的 `.env` 中配置 Jev 密钥、通用 LLM API 地址、模型名称与密钥，并将 `CHOICE_AI_MODE` 设为 `live`；具体变量与有界配置见 [供应商限额](docs/provider-limits.md)。`.env` 已被 Git 忽略。LLM 地址须包含服务的 API 前缀（常见为 `/v1`），适配器会追加 `/chat/completions`，并要求支持严格 JSON schema 输出。具体服务必须通过结构化输出和错误处理联调后才算验收。
 
 默认 `unconfigured` 不请求外部模型，人物等待有效 AI 决定，M 保留已有值并显示待评估；不能把这一模式当作完整游戏体验。固定响应只用于明确标识的开发验证，不代表真实模型质量。Jev 与 LLM 凭证仅交给后端，不传入 Godot、NPC 知识或存档中的游戏内容。
 
@@ -59,7 +59,7 @@
 .venv\Scripts\python.exe -m ruff check backend tests tools
 ```
 
-主要回归通过公开游戏会话验证，不查询内部数据库表来代替玩家可见结果。真实中文判断质量、真实 API 费用与多事件长时间容量需要另行运行并记录，模拟响应通过不等于这些验证通过。
+主要回归通过公开游戏会话验证，不查询内部数据库表来代替玩家可见结果。2026-10-11 的最终整合回归为 416 passed（103.40 秒）；实际 Godot、进程故障恢复与存档测试包含在其中。真实中文判断质量、真实 API 费用与多事件长时间容量另行记录，模拟响应通过不等于这些验证通过。
 
 配送请求会显示排队、规划、执行和完成状态；已发生的步骤不会因取消而回滚。场景内可查看设施的实际占用与库存。完整信息模式显示人物的显式记忆、来源、需要和关系，切回有限模式立即隐藏私有内容；它不是模型的隐藏思维链。
 
@@ -76,7 +76,7 @@
 .venv\Scripts\python.exe tools\capacity_report.py --fixture --duration 20
 ```
 
-见 [中文判定回放](docs/judge-quality.md)、[容量报告说明](docs/capacity-report.md)、[恢复故障记录](docs/recovery-contract.md) 和 [V01–V15 证据索引](docs/validation-matrix.md)。真实调用必须另行显式启用并配置；已有小批真实裁判回放与短时多事件测量。上下文和持续调度、完整中文质量及一小时负载仍待验收。
+见 [中文判定回放](docs/judge-quality.md)、[容量报告说明](docs/capacity-report.md)、[恢复故障记录](docs/recovery-contract.md) 和 [V01–V15 证据索引](docs/validation-matrix.md)。真实调用必须另行显式启用并配置；已有 40 例裁判基线、18 次定向复测、20 人真实成功/普通失败及十分钟多事件测量。完整语义质量及一小时负载仍在验收，已发现的理由错误与未完成回放保留在报告中。
 
 ## 规则与设计
 

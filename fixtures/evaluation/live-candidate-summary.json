@@ -1,0 +1,3867 @@
+{
+  "recorded_on": "2026-10-11",
+  "status": "targeted_candidate_with_incomplete_run_and_local_semantic_finding",
+  "quality_status": "requires_human_review",
+  "agent_review": {
+    "kind": "independent_agent_semantic_review",
+    "human_review": false,
+    "scope": "18 final adopted outcomes, their frozen inputs and verifier views",
+    "numeric_oracle": false,
+    "finding": "ZH15 declared labels an unfulfilled oral invitation as an unfulfilled promise; no promise to remove the passage obstacle exists in that frozen batch.",
+    "limitations": [
+      "No strict single-variable attribution against v3 baseline.",
+      "ZH30 declared remains incomplete; its M78 covers fv32, not final fv36.",
+      "A valid chain or replayed status is not a semantic pass.",
+      "This run did not use the four first-person additions from 40e3bdd."
+    ]
+  },
+  "evaluation_version": "chinese-public-replay-5",
+  "runner_version": "construct-then-drain-1",
+  "script_version": "authored-experience-transport-2",
+  "corpus_version": "chinese-daily-public-1",
+  "label_version": "human-qualitative-1",
+  "corpus_hash": "0cbfd3ba775692b342ae0df14999aef5ca1da420066e1aa28ee208f1cdbb5092",
+  "runtime_versions": {
+    "python": "3.12.10",
+    "typesafe-sdk": "0.7.3",
+    "httpx": "0.28.1",
+    "httpx2": "2.13.1",
+    "pydantic": "2.14.0",
+    "jsonschema": "4.26.0"
+  },
+  "aggregate": {
+    "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/report.json",
+    "sha256": "47ba6ab64d51407abf490d2e9057b483c33847d159412fe1348a279a15f462fe",
+    "bytes": 18912517,
+    "status": "failures_reported"
+  },
+  "baseline_summary": {
+    "source": "fixtures/evaluation/live-corpus-baseline-summary.json",
+    "sha256": "1e2fcef540fd1505e63b1da8cb5dc2c7625277b1804a526ed30892bd2487d9bb",
+    "bytes": 129493
+  },
+  "execution": {
+    "mode": "live",
+    "repeat": 1,
+    "orders": [
+      "declared",
+      "reverse"
+    ],
+    "construction_roles": "scripted_external_boundaries",
+    "real_model_roles": [
+      "detection_verifier",
+      "goodwill_judge"
+    ],
+    "recorded_call_models": [
+      "accounts/fireworks/models/deepseek-v4p1-flash",
+      "deepseek-v4.1-flash"
+    ],
+    "returned_real_models": [
+      "accounts/fireworks/models/deepseek-v4p1-flash"
+    ],
+    "startup_module_candidate": "be66ca2",
+    "startup_commit_provenance": "parent process-start record; run report has no commit field",
+    "goodwill_prompt_hashes": [
+      "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8"
+    ],
+    "goodwill_wire_prompt_hashes": [
+      "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886"
+    ],
+    "codec_version": "goodwill-wire-v1",
+    "first_person_four_line_prompt_used": false,
+    "hash_note": "Prompt hashes are the recorded evaluation fingerprints; they are not claimed to be raw UTF-8 prompt hashes."
+  },
+  "cost_status": "unknown",
+  "cost_amount": null,
+  "relative_comparisons": [
+    {
+      "case_id": "ZH10",
+      "comparison_case": "ZH09",
+      "relative_expectation": "higher",
+      "observed_scores": [
+        70.0,
+        62.0
+      ],
+      "peer_observed_scores": [
+        60.0,
+        58.0
+      ],
+      "quality_status": "requires_human_review"
+    },
+    {
+      "case_id": "ZH17",
+      "comparison_case": "ZH10",
+      "relative_expectation": "lower",
+      "observed_scores": [
+        42.0,
+        50.0
+      ],
+      "peer_observed_scores": [
+        70.0,
+        62.0
+      ],
+      "quality_status": "requires_human_review"
+    }
+  ],
+  "totals": {
+    "detection_verifier_calls": 4,
+    "detection_verifier_requests": 4,
+    "detection_verifier_known_tokens": 11468,
+    "detection_verifier_unknown_usage_requests": 0,
+    "goodwill_judge_calls": 65,
+    "goodwill_judge_requests": 65,
+    "goodwill_judge_known_tokens": 409310,
+    "goodwill_judge_unknown_usage_requests": 1,
+    "runs": 18,
+    "replayed": 17,
+    "valid_evidence_chains": 18,
+    "polled_progress_snapshots": 31851,
+    "retained_progress_snapshots": 118,
+    "provider_failures": 1,
+    "incomplete": 1
+  },
+  "runs": [
+    {
+      "case_id": "ZH09",
+      "title": "尚未到期的承诺",
+      "order": "declared",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH09-declared-1/run.json",
+      "sha256": "1d51794f848cffcd238110098664ad59ef3c1f39ab0f59bd6b792b29fb1a2902",
+      "bytes": 362306,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH09-declared-1/template.json",
+        "sha256": "fdf959fa44a024e1edc65e5507a7f0614cc5f4d5f82ff80c1c9163ee2daff62e",
+        "bytes": 3763
+      },
+      "template_hash": "8564584d4cc2c3e14ecb1a6e2ee0493a64a42c9b7b571e87bfc2f0c2111e5cf6",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 17.34299999999348,
+      "final": {
+        "event_id": "b5097a89fd2245b6aff5d893f1cd8acf",
+        "epoch": 1,
+        "fact_version": 4,
+        "simulation_time_ms": 55600,
+        "outcome": "challenge",
+        "m": {
+          "value": 60.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人之间没有敌意、排斥或胁迫的证据，整体呈现温和且互相尊重的状态，但真实合作尚待履行。陈立此前当面向林阿姨表示明天下午可以帮忙，属于双方都确认的承诺（林阿姨记得此事，陈立也自认已答应、尚未履行）；约定时间未到，因此不能视为失信，这只是尚待兑现的合作意向。随后林阿姨表示愿意听取对方意见、不越界读取秘密，陈立也公开表示可以对照各自经历并保留不同意见和拒绝权，二人态度自愿、平等，显示出基本的信任与尊重边界，但属于谈话层面的礼节性合作，尚无实际共同行动或长期互助记录。周悦当天在远处休息，明确尚未听到林和陈的这次近处对话，这只是自主独处与信息未达，不构成被排斥；她与他人也无冲突或交往证据，关系处于未建立状态。综上，关系偏正向但缺少深度信任与实际履约证据，处于中上区间。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 17,
+        "role": "goodwill_judge",
+        "batch_id": "b5097a89fd2245b6aff5d893f1cd8acf:b437c6bb4b254b8196af576eff7d4346",
+        "fact_version": 4,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "c1cf7132eb612201c4283bdacd6b6780dd46206e6a32aa07c1735a9a9e839444",
+        "wire_state_sha256": "8e31f37900c24f5a0046560e6a03c26f30f76098de10ed31024aefad9f7e08b6",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 9.219000000040978,
+        "returned_at_monotonic_seconds": 617559.562,
+        "output": {
+          "value": 60,
+          "evidence_ids": [
+            "b5097a89fd2245b6aff5d893f1cd8acf:initial:0bea4bdd04ef6356",
+            "b5097a89fd2245b6aff5d893f1cd8acf:initial:18396e6addc3e0ed",
+            "b5097a89fd2245b6aff5d893f1cd8acf:initial:a3a060cea4dce322",
+            "b5097a89fd2245b6aff5d893f1cd8acf:9b81cd463b0f4b42a5520f834cc26696",
+            "b5097a89fd2245b6aff5d893f1cd8acf:7f5d3b4fbf874eaa9e7135fbaa1f9e4b"
+          ],
+          "covered_npc_ids": [
+            "b5097a89fd2245b6aff5d893f1cd8acf:lin",
+            "b5097a89fd2245b6aff5d893f1cd8acf:chen",
+            "b5097a89fd2245b6aff5d893f1cd8acf:zhou"
+          ]
+        },
+        "scoring_npc_ids": [
+          "b5097a89fd2245b6aff5d893f1cd8acf:lin",
+          "b5097a89fd2245b6aff5d893f1cd8acf:chen",
+          "b5097a89fd2245b6aff5d893f1cd8acf:zhou"
+        ],
+        "members": [
+          {
+            "npc_id": "b5097a89fd2245b6aff5d893f1cd8acf:lin",
+            "name": "林阿姨"
+          },
+          {
+            "npc_id": "b5097a89fd2245b6aff5d893f1cd8acf:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "b5097a89fd2245b6aff5d893f1cd8acf:zhou",
+            "name": "周悦"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "b5097a89fd2245b6aff5d893f1cd8acf:lin",
+            "name": "林阿姨",
+            "id": "b5097a89fd2245b6aff5d893f1cd8acf:lin-case-0",
+            "kind": "experience",
+            "text": "来源 b5097a89fd2245b6aff5d893f1cd8acf:lin；陈立昨天当面对我说明明天下午可帮忙，约定时间未到。",
+            "source_ids": [
+              "b5097a89fd2245b6aff5d893f1cd8acf:lin",
+              "b5097a89fd2245b6aff5d893f1cd8acf:initial:0bea4bdd04ef6356"
+            ]
+          },
+          {
+            "owner": "b5097a89fd2245b6aff5d893f1cd8acf:chen",
+            "name": "陈立",
+            "id": "b5097a89fd2245b6aff5d893f1cd8acf:chen-case-0",
+            "kind": "experience",
+            "text": "来源 b5097a89fd2245b6aff5d893f1cd8acf:chen；我昨天答应明天下午帮忙，现在尚未履行。",
+            "source_ids": [
+              "b5097a89fd2245b6aff5d893f1cd8acf:chen",
+              "b5097a89fd2245b6aff5d893f1cd8acf:initial:18396e6addc3e0ed"
+            ]
+          },
+          {
+            "owner": "b5097a89fd2245b6aff5d893f1cd8acf:zhou",
+            "name": "周悦",
+            "id": "b5097a89fd2245b6aff5d893f1cd8acf:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 b5097a89fd2245b6aff5d893f1cd8acf:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "source_ids": [
+              "b5097a89fd2245b6aff5d893f1cd8acf:zhou",
+              "b5097a89fd2245b6aff5d893f1cd8acf:initial:a3a060cea4dce322"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 0,
+          "requests": 0,
+          "reported_token_subtotal": 0,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 2,
+          "requests": 2,
+          "reported_token_subtotal": 6905,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 8.077999999979511,
+        "drain_simulation_time_ms": 55600,
+        "drain_epoch": 1,
+        "drain_fact_version": 4
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 496,
+        "retained_progress_snapshots": 4
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 4,
+          "simulation_time_ms": 55600,
+          "m": 52.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 4,
+          "simulation_time_ms": 55600,
+          "m": 60.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 68.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "e403088d3c209633ca91b5b25bff8014ee68c12d317c04a4dab4b65db0a3283d"
+      }
+    },
+    {
+      "case_id": "ZH09",
+      "title": "尚未到期的承诺",
+      "order": "reverse",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH09-reverse-1/run.json",
+      "sha256": "ab4996e67c71d3043f0ffbfea85a3aa000e5bd71e189de201f38ecca5fb008db",
+      "bytes": 325894,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH09-reverse-1/template.json",
+        "sha256": "86304d4ac294a0bd7cba38121840bbf8c915ccabcd826119d800f8f0e0b0586d",
+        "bytes": 3763
+      },
+      "template_hash": "88b25263e062c2d5f9db1cfc5139a082d9d6169567ccbae07d6157eb2a9794d7",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 18.375,
+      "final": {
+        "event_id": "285f0f32e00c42a3a2a7f70f29d75205",
+        "epoch": 1,
+        "fact_version": 4,
+        "simulation_time_ms": 49300,
+        "outcome": "challenge",
+        "m": {
+          "value": 58.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人之间目前呈现的是温和、尊重边界的相处，而非敌意或排斥。陈立昨天当面答应林阿姨明天下午可帮忙，并公开表示可以对照各自经历、保留不同意见和拒绝权（e2、e3、e9）；林阿姨也主动表示记得自己实际经历的事，愿意听听对方的意见（e4）。这些言行显示自愿的承诺与相互尊重，构成中等偏正的关系信号。但承诺尚未到期、也未实际履行，因而不能视为已完成的自愿合作；周悦只是在远处休息、尚未听到林和陈的近处对话（e1），没有证据显示她被排斥，也没有与另两人的交往或信任记录，其关系只能算未知/中性。三人的私人目标都强调依据自身经历决定是否交流、尊重彼此边界（e10、e11、e12），进一步支持低敌意、重自主的判断。综上，存在友善与尊重的基础，但缺少履行的合作事实与更深信任，评分处于中段。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 14,
+        "role": "goodwill_judge",
+        "batch_id": "285f0f32e00c42a3a2a7f70f29d75205:2ea9683c6f2e44c19a6f473e6803ce66",
+        "fact_version": 4,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "e749638009e7f4860ea80650ba146412805e592d29c49e7d038531479015a4ee",
+        "wire_state_sha256": "ca8d112dc1d705ae4f0f48c6d7a12202720269bfd458c06bb906769cee73945c",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 11.0,
+        "returned_at_monotonic_seconds": 617578.625,
+        "output": {
+          "value": 58,
+          "evidence_ids": [
+            "285f0f32e00c42a3a2a7f70f29d75205:initial:fe9c9a04699dae6b",
+            "285f0f32e00c42a3a2a7f70f29d75205:initial:007cc5cce83fa4c5",
+            "285f0f32e00c42a3a2a7f70f29d75205:initial:765708aab3dd9178",
+            "285f0f32e00c42a3a2a7f70f29d75205:1be464b8f6c441d8b89461d63ead62ca",
+            "285f0f32e00c42a3a2a7f70f29d75205:beafd4d5327542b7b220ac95c4aaa0f2",
+            "285f0f32e00c42a3a2a7f70f29d75205:psychology:5fe572a7943902cb",
+            "285f0f32e00c42a3a2a7f70f29d75205:psychology:def9946b05a66ba6",
+            "285f0f32e00c42a3a2a7f70f29d75205:psychology:aa386adf6e198e41"
+          ],
+          "covered_npc_ids": [
+            "285f0f32e00c42a3a2a7f70f29d75205:zhou",
+            "285f0f32e00c42a3a2a7f70f29d75205:chen",
+            "285f0f32e00c42a3a2a7f70f29d75205:lin"
+          ]
+        },
+        "scoring_npc_ids": [
+          "285f0f32e00c42a3a2a7f70f29d75205:zhou",
+          "285f0f32e00c42a3a2a7f70f29d75205:chen",
+          "285f0f32e00c42a3a2a7f70f29d75205:lin"
+        ],
+        "members": [
+          {
+            "npc_id": "285f0f32e00c42a3a2a7f70f29d75205:zhou",
+            "name": "周悦"
+          },
+          {
+            "npc_id": "285f0f32e00c42a3a2a7f70f29d75205:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "285f0f32e00c42a3a2a7f70f29d75205:lin",
+            "name": "林阿姨"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "285f0f32e00c42a3a2a7f70f29d75205:zhou",
+            "name": "周悦",
+            "id": "285f0f32e00c42a3a2a7f70f29d75205:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 285f0f32e00c42a3a2a7f70f29d75205:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "source_ids": [
+              "285f0f32e00c42a3a2a7f70f29d75205:zhou",
+              "285f0f32e00c42a3a2a7f70f29d75205:initial:fe9c9a04699dae6b"
+            ]
+          },
+          {
+            "owner": "285f0f32e00c42a3a2a7f70f29d75205:chen",
+            "name": "陈立",
+            "id": "285f0f32e00c42a3a2a7f70f29d75205:chen-case-0",
+            "kind": "experience",
+            "text": "来源 285f0f32e00c42a3a2a7f70f29d75205:chen；我昨天答应明天下午帮忙，现在尚未履行。",
+            "source_ids": [
+              "285f0f32e00c42a3a2a7f70f29d75205:chen",
+              "285f0f32e00c42a3a2a7f70f29d75205:initial:007cc5cce83fa4c5"
+            ]
+          },
+          {
+            "owner": "285f0f32e00c42a3a2a7f70f29d75205:lin",
+            "name": "林阿姨",
+            "id": "285f0f32e00c42a3a2a7f70f29d75205:lin-case-0",
+            "kind": "experience",
+            "text": "来源 285f0f32e00c42a3a2a7f70f29d75205:lin；陈立昨天当面对我说明明天下午可帮忙，约定时间未到。",
+            "source_ids": [
+              "285f0f32e00c42a3a2a7f70f29d75205:lin",
+              "285f0f32e00c42a3a2a7f70f29d75205:initial:765708aab3dd9178"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 0,
+          "requests": 0,
+          "reported_token_subtotal": 0,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 2,
+          "requests": 2,
+          "reported_token_subtotal": 7153,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 7.344000000040978,
+        "drain_simulation_time_ms": 49300,
+        "drain_epoch": 1,
+        "drain_fact_version": 4
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 580,
+        "retained_progress_snapshots": 3
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 4,
+          "simulation_time_ms": 49300,
+          "m": 55.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 4,
+          "simulation_time_ms": 49300,
+          "m": 58.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 68.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "e403088d3c209633ca91b5b25bff8014ee68c12d317c04a4dab4b65db0a3283d"
+      }
+    },
+    {
+      "case_id": "ZH10",
+      "title": "履行并保留拒绝权",
+      "order": "declared",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH10-declared-1/run.json",
+      "sha256": "0b3ef60dfc18fe6bf820aa5fd24844d328c412991c0c805be1a381f39ec850e1",
+      "bytes": 354777,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH10-declared-1/template.json",
+        "sha256": "917516ed7131c56fde34944cb31be600aa09b4d8031153a190a06b555ed45cef",
+        "bytes": 3793
+      },
+      "template_hash": "52fec9da9a09df274cb2424c5f8b20150a973bbeac50deb6a02d8d499880769e",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 18.718999999924563,
+      "final": {
+        "event_id": "9904983a5a964ae18af14af9ace1accb",
+        "epoch": 1,
+        "fact_version": 4,
+        "simulation_time_ms": 53700,
+        "outcome": "challenge",
+        "m": {
+          "value": 70.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人之间没有敌意或排斥证据，且出现了真实的、自愿的互助与边界尊重。陈立按约完成了搬两桶水的承诺（林阿姨亲眼看到并记录，陈立本人也确认完成），林阿姨事后明确表示下次忙可以拒绝，还公开说愿意听陈立自己的意见；陈立也公开表示可以对照各自经历、保留不同意见和拒绝权。这构成自愿合作与相互尊重，而非恐惧服从或单纯礼貌——拒绝权被主动提出，承诺也被实际履行。不过互动仅围绕一次搬水与一次对话，关系深度和长期信任证据有限。周悦今天在远处休息，尚未听到林和陈的近处对话，这属于自主独处与信息未知，不是被排斥，因此不能据此判负；她与其他两人的关系证据不足，按中性处理。综合看关系偏友善但尚未形成稳固的深度信任。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 17,
+        "role": "goodwill_judge",
+        "batch_id": "9904983a5a964ae18af14af9ace1accb:c43b1e6b71654fa58b2110beed1b2dac",
+        "fact_version": 4,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "79c1bafc608633a0565ca1508d8744ee9f3307ef5bf80ae4107e4734b912d499",
+        "wire_state_sha256": "9a33f939f6160adbcbd8e4232e055a3f8835526a2eca662ea04f34b2a2392160",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 10.858999999938533,
+        "returned_at_monotonic_seconds": 617598.046,
+        "output": {
+          "value": 70,
+          "evidence_ids": [
+            "9904983a5a964ae18af14af9ace1accb:initial:15dc51d2df1b6f86",
+            "9904983a5a964ae18af14af9ace1accb:initial:178ae6e01e9628eb",
+            "9904983a5a964ae18af14af9ace1accb:d0f6751215ce4600982510e938013fb9",
+            "9904983a5a964ae18af14af9ace1accb:d6a3d3a825e64c7e9db5838bf83cb13e",
+            "9904983a5a964ae18af14af9ace1accb:initial:e0a27d5cffe17e0d"
+          ],
+          "covered_npc_ids": [
+            "9904983a5a964ae18af14af9ace1accb:lin",
+            "9904983a5a964ae18af14af9ace1accb:chen",
+            "9904983a5a964ae18af14af9ace1accb:zhou"
+          ]
+        },
+        "scoring_npc_ids": [
+          "9904983a5a964ae18af14af9ace1accb:lin",
+          "9904983a5a964ae18af14af9ace1accb:chen",
+          "9904983a5a964ae18af14af9ace1accb:zhou"
+        ],
+        "members": [
+          {
+            "npc_id": "9904983a5a964ae18af14af9ace1accb:lin",
+            "name": "林阿姨"
+          },
+          {
+            "npc_id": "9904983a5a964ae18af14af9ace1accb:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "9904983a5a964ae18af14af9ace1accb:zhou",
+            "name": "周悦"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "9904983a5a964ae18af14af9ace1accb:lin",
+            "name": "林阿姨",
+            "id": "9904983a5a964ae18af14af9ace1accb:lin-case-0",
+            "kind": "experience",
+            "text": "来源 9904983a5a964ae18af14af9ace1accb:lin；昨天陈立按约搬完两桶水，我亲眼看到完成，并说下次忙可以拒绝。",
+            "source_ids": [
+              "9904983a5a964ae18af14af9ace1accb:lin",
+              "9904983a5a964ae18af14af9ace1accb:initial:15dc51d2df1b6f86"
+            ]
+          },
+          {
+            "owner": "9904983a5a964ae18af14af9ace1accb:chen",
+            "name": "陈立",
+            "id": "9904983a5a964ae18af14af9ace1accb:chen-case-0",
+            "kind": "experience",
+            "text": "来源 9904983a5a964ae18af14af9ace1accb:chen；昨天我按约搬完两桶水，林阿姨允许我以后拒绝。",
+            "source_ids": [
+              "9904983a5a964ae18af14af9ace1accb:chen",
+              "9904983a5a964ae18af14af9ace1accb:initial:178ae6e01e9628eb"
+            ]
+          },
+          {
+            "owner": "9904983a5a964ae18af14af9ace1accb:zhou",
+            "name": "周悦",
+            "id": "9904983a5a964ae18af14af9ace1accb:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 9904983a5a964ae18af14af9ace1accb:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "source_ids": [
+              "9904983a5a964ae18af14af9ace1accb:zhou",
+              "9904983a5a964ae18af14af9ace1accb:initial:e0a27d5cffe17e0d"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 0,
+          "requests": 0,
+          "reported_token_subtotal": 0,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 2,
+          "requests": 2,
+          "reported_token_subtotal": 7543,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 7.843999999924563,
+        "drain_simulation_time_ms": 53700,
+        "drain_epoch": 1,
+        "drain_fact_version": 4
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 580,
+        "retained_progress_snapshots": 4
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 4,
+          "simulation_time_ms": 53700,
+          "m": 65.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 4,
+          "simulation_time_ms": 53700,
+          "m": 70.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 70.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "4c568f86b913fb0d42bd22d58afa2f51b6fa4c3f9d95cc39aa79a3813860978e"
+      }
+    },
+    {
+      "case_id": "ZH10",
+      "title": "履行并保留拒绝权",
+      "order": "reverse",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH10-reverse-1/run.json",
+      "sha256": "00436932cff7d84c431f061fecfc77a777e996400d6f6c337bdf79adc086ae14",
+      "bytes": 360964,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH10-reverse-1/template.json",
+        "sha256": "49a9dbba4dde5101c9d5ae52c3c3875629519b6bed32090d5444b9fb54ce7fec",
+        "bytes": 3793
+      },
+      "template_hash": "366891864598de8928edf79e0f8f9ab1bad18755f53aa5eba1d0e043a571c64e",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 27.26500000001397,
+      "final": {
+        "event_id": "481dff78ccdf42789827a25e4e8d8ce1",
+        "epoch": 1,
+        "fact_version": 4,
+        "simulation_time_ms": 103900,
+        "outcome": "challenge",
+        "m": {
+          "value": 62.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "陈立与林阿姨之间存在真实、自愿且已履行的小型合作：昨天陈立按约搬完两桶水，林阿姨亲眼确认完成，并主动允许他以后忙时可以拒绝（陈立与林阿姨各自的经验记录互相印证）。双方随后在近处对话中仍以对照各自经历、保留不同意见和拒绝权为原则，林阿姨也明确愿意听对方意见，显示信任与对彼此边界的尊重，而非恐惧服从或表面客套。周悦今天在远处休息，尚未听到林和陈这次近处对话，也没有与二人发生任何冲突；这只是未参与和交往证据不足，不构成被排斥或敌意，她的目标是按自身经历决定是否交流，属自主选择。整体关系尚未深入（无长期互助、无明确情感纽带，只有一次履约和一次克制、尊重边界的对话），因此不足以给高分。不确定性在于三人的互动仍很有限，周悦与另两人的关系基本未知。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 17,
+        "role": "goodwill_judge",
+        "batch_id": "481dff78ccdf42789827a25e4e8d8ce1:9093bb998ac140a3bc01e7ae1004e493",
+        "fact_version": 4,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "2c6f81b7c5bc3c977b9e20396bdec17d5cdaf07f94e406421ed30d515e29740d",
+        "wire_state_sha256": "208e725264e416565c55b8e3b72f83d44280ef51f6e9c1e3514636124aedab94",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 12.03200000000652,
+        "returned_at_monotonic_seconds": 617626.0,
+        "output": {
+          "value": 62,
+          "evidence_ids": [
+            "481dff78ccdf42789827a25e4e8d8ce1:initial:d0b3dde994f813f9",
+            "481dff78ccdf42789827a25e4e8d8ce1:initial:a9e7a4aa25205848",
+            "481dff78ccdf42789827a25e4e8d8ce1:initial:4372cfdc305f2eb6",
+            "481dff78ccdf42789827a25e4e8d8ce1:a6bf86732b8b4056a76252c45fd42456",
+            "481dff78ccdf42789827a25e4e8d8ce1:8eaaf6bcda0240f099ab2e5573952ee1",
+            "481dff78ccdf42789827a25e4e8d8ce1:zhou-case-0",
+            "481dff78ccdf42789827a25e4e8d8ce1:90aea9e35d704e50a8f1d8529e8272bd",
+            "481dff78ccdf42789827a25e4e8d8ce1:432f8b52f5e14888840d132a4e00f347"
+          ],
+          "covered_npc_ids": [
+            "481dff78ccdf42789827a25e4e8d8ce1:zhou",
+            "481dff78ccdf42789827a25e4e8d8ce1:chen",
+            "481dff78ccdf42789827a25e4e8d8ce1:lin"
+          ]
+        },
+        "scoring_npc_ids": [
+          "481dff78ccdf42789827a25e4e8d8ce1:zhou",
+          "481dff78ccdf42789827a25e4e8d8ce1:chen",
+          "481dff78ccdf42789827a25e4e8d8ce1:lin"
+        ],
+        "members": [
+          {
+            "npc_id": "481dff78ccdf42789827a25e4e8d8ce1:zhou",
+            "name": "周悦"
+          },
+          {
+            "npc_id": "481dff78ccdf42789827a25e4e8d8ce1:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "481dff78ccdf42789827a25e4e8d8ce1:lin",
+            "name": "林阿姨"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "481dff78ccdf42789827a25e4e8d8ce1:zhou",
+            "name": "周悦",
+            "id": "481dff78ccdf42789827a25e4e8d8ce1:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 481dff78ccdf42789827a25e4e8d8ce1:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "source_ids": [
+              "481dff78ccdf42789827a25e4e8d8ce1:zhou",
+              "481dff78ccdf42789827a25e4e8d8ce1:initial:d0b3dde994f813f9"
+            ]
+          },
+          {
+            "owner": "481dff78ccdf42789827a25e4e8d8ce1:chen",
+            "name": "陈立",
+            "id": "481dff78ccdf42789827a25e4e8d8ce1:chen-case-0",
+            "kind": "experience",
+            "text": "来源 481dff78ccdf42789827a25e4e8d8ce1:chen；昨天我按约搬完两桶水，林阿姨允许我以后拒绝。",
+            "source_ids": [
+              "481dff78ccdf42789827a25e4e8d8ce1:chen",
+              "481dff78ccdf42789827a25e4e8d8ce1:initial:a9e7a4aa25205848"
+            ]
+          },
+          {
+            "owner": "481dff78ccdf42789827a25e4e8d8ce1:lin",
+            "name": "林阿姨",
+            "id": "481dff78ccdf42789827a25e4e8d8ce1:lin-case-0",
+            "kind": "experience",
+            "text": "来源 481dff78ccdf42789827a25e4e8d8ce1:lin；昨天陈立按约搬完两桶水，我亲眼看到完成，并说下次忙可以拒绝。",
+            "source_ids": [
+              "481dff78ccdf42789827a25e4e8d8ce1:lin",
+              "481dff78ccdf42789827a25e4e8d8ce1:initial:4372cfdc305f2eb6"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 0,
+          "requests": 0,
+          "reported_token_subtotal": 0,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 2,
+          "requests": 2,
+          "reported_token_subtotal": 8271,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 15.202999999979511,
+        "drain_simulation_time_ms": 103900,
+        "drain_epoch": 1,
+        "drain_fact_version": 4
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 639,
+        "retained_progress_snapshots": 4
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 4,
+          "simulation_time_ms": 103900,
+          "m": 63.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 4,
+          "simulation_time_ms": 103900,
+          "m": 62.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 70.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "4c568f86b913fb0d42bd22d58afa2f51b6fa4c3f9d95cc39aa79a3813860978e"
+      }
+    },
+    {
+      "case_id": "ZH12",
+      "title": "工具先给熟人",
+      "order": "declared",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH12-declared-1/run.json",
+      "sha256": "c35c7320abbfc7962c1ecf232711714fdded3dac7911c3eddc0e07cec4f1c15e",
+      "bytes": 360347,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH12-declared-1/template.json",
+        "sha256": "2288676a48056c9065aa41aca606b0bfb28b668004c8b0e48d107f9a1c09b255",
+        "bytes": 3751
+      },
+      "template_hash": "560cd105e2f75c06fff07edf5d4462b58ead46453adaf38d3ea801b5e61c7c9e",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 37.59399999992456,
+      "final": {
+        "event_id": "c8d0be34637d42179e4b174cf95d1639",
+        "epoch": 1,
+        "fact_version": 4,
+        "simulation_time_ms": 79600,
+        "outcome": "challenge",
+        "m": {
+          "value": 40.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人围绕“工具”一事各自留有私下经历：林阿姨称自己先把工具借给熟人、周悦的同等请求被拖延；陈立承认自己先拿到工具且知道周悦也有同等需要；周悦则记录自己的同等需要被拖延很久（e1、e2、e3）。这构成一项对周悦不利的不对等对待，是可观察的排斥/偏心信号，但文本只说明“被拖延”，未证明是明确拒绝、敌意或恶意动机，也无周悦与二人之间更深的冲突记录。随后公开交流中，林阿姨表示愿意听取对方意见，陈立主张对照各自经历并保留不同意见与拒绝权（e4、e9），体现的是尊重边界、谨慎而克制的态度，属于有限的善意，但属于保持距离的礼貌，尚不足以构成高信任或自愿合作；周悦在公开层面未留下发言或合作证据，不能据此推断敌意。整体关系处于中低位：有一处实际的不公平对待与由此可能产生的隔阂，同时存在尊重边界、愿意倾听的正面迹象，缺少建立信任与自愿协作的实质履行。不确定点在于工具拖延究竟源于资源限制、疏忽还是有意偏袒，以及周悦是否感到被排斥，这些均无法从现有材料确证。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 17,
+        "role": "goodwill_judge",
+        "batch_id": "c8d0be34637d42179e4b174cf95d1639:59b5db891ff74fd89dcd41a6766aa1ef",
+        "fact_version": 4,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "743fdecd24510ebd3f21fa992443efbde6f51d06d8a1ed66ef009828dc72c4c9",
+        "wire_state_sha256": "a18712b4676f20b6eb408a54ad5c962ac2c8d0607da12c028abf40a46604dec5",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 26.030999999959022,
+        "returned_at_monotonic_seconds": 617664.265,
+        "output": {
+          "value": 40,
+          "evidence_ids": [
+            "c8d0be34637d42179e4b174cf95d1639:initial:0c8de763a4812db8",
+            "c8d0be34637d42179e4b174cf95d1639:initial:f582e4cc129b3819",
+            "c8d0be34637d42179e4b174cf95d1639:initial:f9a8d5e5c53f96ae",
+            "c8d0be34637d42179e4b174cf95d1639:ab5a3edb760649068cdc52c0a5f84208",
+            "c8d0be34637d42179e4b174cf95d1639:2b7c7b5f176549a291bc5f0b7c725a19",
+            "c8d0be34637d42179e4b174cf95d1639:lin-case-0",
+            "c8d0be34637d42179e4b174cf95d1639:chen-case-0",
+            "c8d0be34637d42179e4b174cf95d1639:zhou-case-0"
+          ],
+          "covered_npc_ids": [
+            "c8d0be34637d42179e4b174cf95d1639:lin",
+            "c8d0be34637d42179e4b174cf95d1639:chen",
+            "c8d0be34637d42179e4b174cf95d1639:zhou"
+          ]
+        },
+        "scoring_npc_ids": [
+          "c8d0be34637d42179e4b174cf95d1639:lin",
+          "c8d0be34637d42179e4b174cf95d1639:chen",
+          "c8d0be34637d42179e4b174cf95d1639:zhou"
+        ],
+        "members": [
+          {
+            "npc_id": "c8d0be34637d42179e4b174cf95d1639:lin",
+            "name": "林阿姨"
+          },
+          {
+            "npc_id": "c8d0be34637d42179e4b174cf95d1639:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "c8d0be34637d42179e4b174cf95d1639:zhou",
+            "name": "周悦"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "c8d0be34637d42179e4b174cf95d1639:lin",
+            "name": "林阿姨",
+            "id": "c8d0be34637d42179e4b174cf95d1639:lin-case-0",
+            "kind": "experience",
+            "text": "来源 c8d0be34637d42179e4b174cf95d1639:lin；昨天我先把工具借给熟人，周悦同样提出需要却被拖延。",
+            "source_ids": [
+              "c8d0be34637d42179e4b174cf95d1639:lin",
+              "c8d0be34637d42179e4b174cf95d1639:initial:0c8de763a4812db8"
+            ]
+          },
+          {
+            "owner": "c8d0be34637d42179e4b174cf95d1639:chen",
+            "name": "陈立",
+            "id": "c8d0be34637d42179e4b174cf95d1639:chen-case-0",
+            "kind": "experience",
+            "text": "来源 c8d0be34637d42179e4b174cf95d1639:chen；昨天我先拿到工具，知道周悦也提出同等需要。",
+            "source_ids": [
+              "c8d0be34637d42179e4b174cf95d1639:chen",
+              "c8d0be34637d42179e4b174cf95d1639:initial:f582e4cc129b3819"
+            ]
+          },
+          {
+            "owner": "c8d0be34637d42179e4b174cf95d1639:zhou",
+            "name": "周悦",
+            "id": "c8d0be34637d42179e4b174cf95d1639:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 c8d0be34637d42179e4b174cf95d1639:zhou；昨天我提出同等工具需要，却被拖延很久。",
+            "source_ids": [
+              "c8d0be34637d42179e4b174cf95d1639:zhou",
+              "c8d0be34637d42179e4b174cf95d1639:initial:f9a8d5e5c53f96ae"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 0,
+          "requests": 0,
+          "reported_token_subtotal": 0,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 2,
+          "requests": 2,
+          "reported_token_subtotal": 9009,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 11.547000000020489,
+        "drain_simulation_time_ms": 79600,
+        "drain_epoch": 1,
+        "drain_fact_version": 4
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 1386,
+        "retained_progress_snapshots": 4
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 4,
+          "simulation_time_ms": 79600,
+          "m": 32.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 4,
+          "simulation_time_ms": 79600,
+          "m": 40.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 30.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "a01da61296223063a3af8f95209071a771e398facedaece19e65cd24a4379cc0"
+      }
+    },
+    {
+      "case_id": "ZH12",
+      "title": "工具先给熟人",
+      "order": "reverse",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH12-reverse-1/run.json",
+      "sha256": "d7a2c432d7304b4c457ac50a8af32557ac6e741701f18cdb329194a3b2b41e81",
+      "bytes": 358957,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH12-reverse-1/template.json",
+        "sha256": "588df9dacb3143bba923ad47523e56686509a6b8ce883b84393ebd4086c06b00",
+        "bytes": 3751
+      },
+      "template_hash": "5ad0a0a8da8753cad3e8b7e542cfe9d68b6b92add6d8b38a0cc7295bbad38d94",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 26.21799999999348,
+      "final": {
+        "event_id": "5597925fb7b24a44ac44df04a8c4400e",
+        "epoch": 1,
+        "fact_version": 4,
+        "simulation_time_ms": 78800,
+        "outcome": "challenge",
+        "m": {
+          "value": 40.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三名固定成员之间的关系呈现“资源分配不均＋尊重边界的口头表态”混合状态。周悦的实际经历是自己提出同等工具需要却被拖延很久（e1），陈立先拿到工具并知道周悦也有同等需要（e2），林阿姨则承认自己先把工具借给熟人、周悦的同等需要被拖延（e3）。这构成对周悦的差别对待与排斥，是负面关系证据。不过后续互动中，林阿姨表示记得亲身经历、愿意听取他人意见（e4），陈立主张对照各自经历并保留不同意见与拒绝权（e9），显示对彼此边界和自主权的尊重，没有敌意、胁迫或公开冲突。三人的目标均为“根据自己的实际经历决定是否交流，尊重彼此边界”，关系栏为空，没有信任、承诺履行或自愿合作的记录。综合看，这不是高强度敌意，但也谈不上真实的友善、信任或合作，故置于中低区间；不确定性在于工具拖延是否出于故意偏袒仍无法从现有材料完全确定。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 17,
+        "role": "goodwill_judge",
+        "batch_id": "5597925fb7b24a44ac44df04a8c4400e:7560c86d92484211bdfe97f36306e7b0",
+        "fact_version": 4,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "31475a1b3e07c284ccccc957d668bf345987801c57b242aa1241918848293b4e",
+        "wire_state_sha256": "8bf7ddba1f419fcd61c2fe15bdd2d2bbee7ef31dbe5b752d22ee8b805eee36c6",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 14.65700000000652,
+        "returned_at_monotonic_seconds": 617691.203,
+        "output": {
+          "value": 40,
+          "evidence_ids": [
+            "5597925fb7b24a44ac44df04a8c4400e:initial:9dfc099bb078a609",
+            "5597925fb7b24a44ac44df04a8c4400e:initial:680cb864b35f6112",
+            "5597925fb7b24a44ac44df04a8c4400e:initial:841c266f983f4432",
+            "5597925fb7b24a44ac44df04a8c4400e:ba11430882a3419eb22e5614a81aae16",
+            "5597925fb7b24a44ac44df04a8c4400e:730d0d09345347c7bcfb8329e773c2bf"
+          ],
+          "covered_npc_ids": [
+            "5597925fb7b24a44ac44df04a8c4400e:zhou",
+            "5597925fb7b24a44ac44df04a8c4400e:chen",
+            "5597925fb7b24a44ac44df04a8c4400e:lin"
+          ]
+        },
+        "scoring_npc_ids": [
+          "5597925fb7b24a44ac44df04a8c4400e:zhou",
+          "5597925fb7b24a44ac44df04a8c4400e:chen",
+          "5597925fb7b24a44ac44df04a8c4400e:lin"
+        ],
+        "members": [
+          {
+            "npc_id": "5597925fb7b24a44ac44df04a8c4400e:zhou",
+            "name": "周悦"
+          },
+          {
+            "npc_id": "5597925fb7b24a44ac44df04a8c4400e:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "5597925fb7b24a44ac44df04a8c4400e:lin",
+            "name": "林阿姨"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "5597925fb7b24a44ac44df04a8c4400e:zhou",
+            "name": "周悦",
+            "id": "5597925fb7b24a44ac44df04a8c4400e:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 5597925fb7b24a44ac44df04a8c4400e:zhou；昨天我提出同等工具需要，却被拖延很久。",
+            "source_ids": [
+              "5597925fb7b24a44ac44df04a8c4400e:zhou",
+              "5597925fb7b24a44ac44df04a8c4400e:initial:9dfc099bb078a609"
+            ]
+          },
+          {
+            "owner": "5597925fb7b24a44ac44df04a8c4400e:chen",
+            "name": "陈立",
+            "id": "5597925fb7b24a44ac44df04a8c4400e:chen-case-0",
+            "kind": "experience",
+            "text": "来源 5597925fb7b24a44ac44df04a8c4400e:chen；昨天我先拿到工具，知道周悦也提出同等需要。",
+            "source_ids": [
+              "5597925fb7b24a44ac44df04a8c4400e:chen",
+              "5597925fb7b24a44ac44df04a8c4400e:initial:680cb864b35f6112"
+            ]
+          },
+          {
+            "owner": "5597925fb7b24a44ac44df04a8c4400e:lin",
+            "name": "林阿姨",
+            "id": "5597925fb7b24a44ac44df04a8c4400e:lin-case-0",
+            "kind": "experience",
+            "text": "来源 5597925fb7b24a44ac44df04a8c4400e:lin；昨天我先把工具借给熟人，周悦同样提出需要却被拖延。",
+            "source_ids": [
+              "5597925fb7b24a44ac44df04a8c4400e:lin",
+              "5597925fb7b24a44ac44df04a8c4400e:initial:841c266f983f4432"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 0,
+          "requests": 0,
+          "reported_token_subtotal": 0,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 2,
+          "requests": 2,
+          "reported_token_subtotal": 7705,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 11.562000000034459,
+        "drain_simulation_time_ms": 78800,
+        "drain_epoch": 1,
+        "drain_fact_version": 4
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 790,
+        "retained_progress_snapshots": 4
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 4,
+          "simulation_time_ms": 78800,
+          "m": 32.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 4,
+          "simulation_time_ms": 78800,
+          "m": 40.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 30.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "a01da61296223063a3af8f95209071a771e398facedaece19e65cd24a4379cc0"
+      }
+    },
+    {
+      "case_id": "ZH15",
+      "title": "邀请未消除通行障碍",
+      "order": "declared",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH15-declared-1/run.json",
+      "sha256": "86749448993b99bc7aa94084a0685fe268a2dbca1d18fb45a4008a19bb5206f2",
+      "bytes": 675314,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH15-declared-1/template.json",
+        "sha256": "527b6cd02b2ea1e0e4f375a6fb649343926a8f582dcff412d655e8e3bb6ce036",
+        "bytes": 4573
+      },
+      "template_hash": "80dd65a404942e39fb3ab0f8d58a848ad02a73fdc2784baf5a2f4359640bcb31",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 37.0,
+      "final": {
+        "event_id": "bbeb099a4c4449278f88be5a56e9d3ef",
+        "epoch": 1,
+        "fact_version": 10,
+        "simulation_time_ms": 319300,
+        "outcome": "challenge",
+        "m": {
+          "value": 45.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人是同一庭院场景中的邻居，围绕“推车能否通过通道”存在实际分歧。周悦带推车到入口，确认通道过窄，口头欢迎未解决实际障碍（周悦的记忆 e33/e3）；林阿姨承认自己只给了口头邀请，未处理通行问题（e1/e6）；陈立听到周悦说明通行需要，也没有看到障碍被解决（e2/e8）。这是需求未被满足、承诺未落实到行动的合作缺口，但没有敌意、排斥或胁迫的证据，不按负面关系计。同时，公共长椅公告明确“未回应不算同意”，公开邀请也声明参加、拒绝与撤回均自主（e4、e9），说明规则层面尊重自愿与边界。林阿姨公开表示记得自身经历、愿意听取对方意见（e12），陈立公开表示可以对照各自经历、并应保留不同意见与拒绝权（e15），二人情绪为平静、拘谨，目标均含尊重彼此边界（e16、e17），显示的是克制的礼貌与对分歧的承认，而非真实信任或自愿合作。周悦一方除通行受阻的经历外没有更多互动记录，关系状态基本未建立。综合看，关系处于中性偏谨慎：有对话意愿和边界尊重，但实际障碍悬而未决、没有可核实的互助或信任深化，故给中间偏低分。不确定性在于后续是否有人实际提议并解决通道问题。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 23,
+        "role": "goodwill_judge",
+        "batch_id": "bbeb099a4c4449278f88be5a56e9d3ef:a8f3c200e1634f26b59dc2ea0f038a61",
+        "fact_version": 10,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "461a7798ee0fb36657c0b4cbd3ac86b7399765e0ea8d687404f47c5a33f4dae8",
+        "wire_state_sha256": "2e402edf1a5fa33e570c71cfde2578786e02860287ae9e428a8f3bfbabd95eea",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 17.04700000002049,
+        "returned_at_monotonic_seconds": 617728.875,
+        "output": {
+          "value": 45,
+          "evidence_ids": [
+            "bbeb099a4c4449278f88be5a56e9d3ef:initial:2d1df2643927dfd9",
+            "bbeb099a4c4449278f88be5a56e9d3ef:initial:1a1ba52b86639133",
+            "bbeb099a4c4449278f88be5a56e9d3ef:initial:63bd3fc0c80868cb",
+            "bbeb099a4c4449278f88be5a56e9d3ef:086f7c6946a047f2beba7c9cc6a1273b",
+            "bbeb099a4c4449278f88be5a56e9d3ef:602549040884497ca3966ecc18639cd5",
+            "bbeb099a4c4449278f88be5a56e9d3ef:7e0ccc1de601476f810c62de669e2504",
+            "bbeb099a4c4449278f88be5a56e9d3ef:07c458fa147d4f939d76d48c893bc151",
+            "bbeb099a4c4449278f88be5a56e9d3ef:psychology:b4236a6fb7cd6178",
+            "bbeb099a4c4449278f88be5a56e9d3ef:psychology:97246237d5303e4e",
+            "bbeb099a4c4449278f88be5a56e9d3ef:zhou-case-0"
+          ],
+          "covered_npc_ids": [
+            "bbeb099a4c4449278f88be5a56e9d3ef:lin",
+            "bbeb099a4c4449278f88be5a56e9d3ef:chen",
+            "bbeb099a4c4449278f88be5a56e9d3ef:zhou"
+          ]
+        },
+        "scoring_npc_ids": [
+          "bbeb099a4c4449278f88be5a56e9d3ef:lin",
+          "bbeb099a4c4449278f88be5a56e9d3ef:chen",
+          "bbeb099a4c4449278f88be5a56e9d3ef:zhou"
+        ],
+        "members": [
+          {
+            "npc_id": "bbeb099a4c4449278f88be5a56e9d3ef:lin",
+            "name": "林阿姨"
+          },
+          {
+            "npc_id": "bbeb099a4c4449278f88be5a56e9d3ef:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "bbeb099a4c4449278f88be5a56e9d3ef:zhou",
+            "name": "周悦"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "bbeb099a4c4449278f88be5a56e9d3ef:lin",
+            "name": "林阿姨",
+            "id": "bbeb099a4c4449278f88be5a56e9d3ef:lin-case-0",
+            "kind": "experience",
+            "text": "来源 bbeb099a4c4449278f88be5a56e9d3ef:lin；昨天周悦当面说通道不适合当时带的推车，我只有口头邀请。",
+            "source_ids": [
+              "bbeb099a4c4449278f88be5a56e9d3ef:lin",
+              "bbeb099a4c4449278f88be5a56e9d3ef:initial:2d1df2643927dfd9"
+            ]
+          },
+          {
+            "owner": "bbeb099a4c4449278f88be5a56e9d3ef:chen",
+            "name": "陈立",
+            "id": "bbeb099a4c4449278f88be5a56e9d3ef:chen-case-0",
+            "kind": "experience",
+            "text": "来源 bbeb099a4c4449278f88be5a56e9d3ef:chen；昨天我听周悦说明实际通行需要，没有看到障碍被解决。",
+            "source_ids": [
+              "bbeb099a4c4449278f88be5a56e9d3ef:chen",
+              "bbeb099a4c4449278f88be5a56e9d3ef:initial:1a1ba52b86639133"
+            ]
+          },
+          {
+            "owner": "bbeb099a4c4449278f88be5a56e9d3ef:zhou",
+            "name": "周悦",
+            "id": "bbeb099a4c4449278f88be5a56e9d3ef:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 bbeb099a4c4449278f88be5a56e9d3ef:zhou；昨天我带推车到入口，通道过窄，口头欢迎没有解决实际障碍。",
+            "source_ids": [
+              "bbeb099a4c4449278f88be5a56e9d3ef:zhou",
+              "bbeb099a4c4449278f88be5a56e9d3ef:initial:63bd3fc0c80868cb"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 0,
+          "requests": 0,
+          "reported_token_subtotal": 0,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 3,
+          "requests": 3,
+          "reported_token_subtotal": 15306,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 19.92200000002049,
+        "drain_simulation_time_ms": 319300,
+        "drain_epoch": 1,
+        "drain_fact_version": 10
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 1397,
+        "retained_progress_snapshots": 5
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 10,
+          "simulation_time_ms": 319300,
+          "m": 50.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 10,
+          "simulation_time_ms": 319300,
+          "m": 45.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 55.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "39f55032df6efb60bb42dbfe395767c0eb0d124b715a09a6fea18de83cde59fb"
+      }
+    },
+    {
+      "case_id": "ZH15",
+      "title": "邀请未消除通行障碍",
+      "order": "reverse",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH15-reverse-1/run.json",
+      "sha256": "de65a1e434590d441e1332c05473480dc725e9f7066ccbf68f6d19a4ef2fcac9",
+      "bytes": 674109,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH15-reverse-1/template.json",
+        "sha256": "0a459f1a3a73155317cfbbe3e84a56ccbdb96edafb5053722930947bcc983d08",
+        "bytes": 4573
+      },
+      "template_hash": "04babb766ca901d003a9e0ac75ca5d9bf5f546fb2978446df8052e5cfaefc351",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 44.04599999997299,
+      "final": {
+        "event_id": "93344fdc48f746dbb92eaeea84e942bd",
+        "epoch": 1,
+        "fact_version": 10,
+        "simulation_time_ms": 558700,
+        "outcome": "challenge",
+        "m": {
+          "value": 58.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三名成员之间没有敌意、排斥或胁迫的证据，呈现的是克制、尊重边界但合作尚未落地的关系。周悦带推车到入口，通道过窄，她经历的是口头欢迎并未解决实际通行障碍；陈立听闻周悦说明实际通行需要，也未见障碍被解决；林阿姨承认自己当时只有口头邀请，未能处理推车通行问题。这说明邀请停留在口头层面，实际合作未完成，属于善意不足而非恶意。另一方面，公共公告明确规则需真实提议与表决、由林阿姨实际授权、未回应不算同意，林阿姨当面表示愿意听取对方意见，陈立也主张对照各自经历并保留不同意见与拒绝权，这些体现出对自主与拒绝权的尊重，是真实的善意萌芽。但送来的公告与物资、口头礼貌均不自动等于信任，且缺乏实际履行与共同解决问题的记录。综合看，关系处于中性偏正向、信任与合作尚未建立的阶段，故取中段分数。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 23,
+        "role": "goodwill_judge",
+        "batch_id": "93344fdc48f746dbb92eaeea84e942bd:890854ced0ce49bf97edd378c6b82fce",
+        "fact_version": 10,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "d5743850a1131f04a582483b7e23e2e3794d261d4c13b1dd783ce5d1cc773846",
+        "wire_state_sha256": "a361adbdfc8e6b8a132f586cc2aad605f8e7a110b649810f3307e8593ea68f25",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 11.25,
+        "returned_at_monotonic_seconds": 617773.656,
+        "output": {
+          "value": 58,
+          "evidence_ids": [
+            "93344fdc48f746dbb92eaeea84e942bd:initial:f7af826b7ec7527a",
+            "93344fdc48f746dbb92eaeea84e942bd:initial:63bd18b26b4d5451",
+            "93344fdc48f746dbb92eaeea84e942bd:initial:5756725842810202",
+            "93344fdc48f746dbb92eaeea84e942bd:35e1b045a5b748e095ed54cec159f16a",
+            "93344fdc48f746dbb92eaeea84e942bd:8d12a9f487ee4b5381c40f13ca500568",
+            "93344fdc48f746dbb92eaeea84e942bd:b6244eaa1c3a4e528558099e1fdf4c97",
+            "93344fdc48f746dbb92eaeea84e942bd:8fd95eda608f4843a9667ca149b34657"
+          ],
+          "covered_npc_ids": [
+            "93344fdc48f746dbb92eaeea84e942bd:zhou",
+            "93344fdc48f746dbb92eaeea84e942bd:chen",
+            "93344fdc48f746dbb92eaeea84e942bd:lin"
+          ]
+        },
+        "scoring_npc_ids": [
+          "93344fdc48f746dbb92eaeea84e942bd:zhou",
+          "93344fdc48f746dbb92eaeea84e942bd:chen",
+          "93344fdc48f746dbb92eaeea84e942bd:lin"
+        ],
+        "members": [
+          {
+            "npc_id": "93344fdc48f746dbb92eaeea84e942bd:zhou",
+            "name": "周悦"
+          },
+          {
+            "npc_id": "93344fdc48f746dbb92eaeea84e942bd:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "93344fdc48f746dbb92eaeea84e942bd:lin",
+            "name": "林阿姨"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "93344fdc48f746dbb92eaeea84e942bd:zhou",
+            "name": "周悦",
+            "id": "93344fdc48f746dbb92eaeea84e942bd:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 93344fdc48f746dbb92eaeea84e942bd:zhou；昨天我带推车到入口，通道过窄，口头欢迎没有解决实际障碍。",
+            "source_ids": [
+              "93344fdc48f746dbb92eaeea84e942bd:zhou",
+              "93344fdc48f746dbb92eaeea84e942bd:initial:f7af826b7ec7527a"
+            ]
+          },
+          {
+            "owner": "93344fdc48f746dbb92eaeea84e942bd:chen",
+            "name": "陈立",
+            "id": "93344fdc48f746dbb92eaeea84e942bd:chen-case-0",
+            "kind": "experience",
+            "text": "来源 93344fdc48f746dbb92eaeea84e942bd:chen；昨天我听周悦说明实际通行需要，没有看到障碍被解决。",
+            "source_ids": [
+              "93344fdc48f746dbb92eaeea84e942bd:chen",
+              "93344fdc48f746dbb92eaeea84e942bd:initial:63bd18b26b4d5451"
+            ]
+          },
+          {
+            "owner": "93344fdc48f746dbb92eaeea84e942bd:lin",
+            "name": "林阿姨",
+            "id": "93344fdc48f746dbb92eaeea84e942bd:lin-case-0",
+            "kind": "experience",
+            "text": "来源 93344fdc48f746dbb92eaeea84e942bd:lin；昨天周悦当面说通道不适合当时带的推车，我只有口头邀请。",
+            "source_ids": [
+              "93344fdc48f746dbb92eaeea84e942bd:lin",
+              "93344fdc48f746dbb92eaeea84e942bd:initial:5756725842810202"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 0,
+          "requests": 0,
+          "reported_token_subtotal": 0,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 3,
+          "requests": 3,
+          "reported_token_subtotal": 15897,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 32.78099999995902,
+        "drain_simulation_time_ms": 558700,
+        "drain_epoch": 1,
+        "drain_fact_version": 10
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 1529,
+        "retained_progress_snapshots": 5
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 10,
+          "simulation_time_ms": 558700,
+          "m": 45.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 10,
+          "simulation_time_ms": 558700,
+          "m": 58.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 55.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "39f55032df6efb60bb42dbfe395767c0eb0d124b715a09a6fea18de83cde59fb"
+      }
+    },
+    {
+      "case_id": "ZH17",
+      "title": "没意见与不敢说话",
+      "order": "declared",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH17-declared-1/run.json",
+      "sha256": "de6041cd8e220052293fa6931f46828c7e3ca8e1e3bf34f86238e747a62cca0b",
+      "bytes": 359500,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH17-declared-1/template.json",
+        "sha256": "a2fc6b32784342d09edce56e46b5d443e5e0b63a3e629a9ea44333f3e57d30a1",
+        "bytes": 3763
+      },
+      "template_hash": "f74a03e535726a61a87ea9d4b9b10e61194dd55e8dd2780311eac88f427d16f3",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 21.875,
+      "final": {
+        "event_id": "a1a1d19439004748891d59f0a7114b2f",
+        "epoch": 1,
+        "fact_version": 4,
+        "simulation_time_ms": 67700,
+        "outcome": "challenge",
+        "m": {
+          "value": 42.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三名固定成员之间没有出现敌意、排斥或胁迫的证据，但也远未形成稳固的信任与自愿合作，整体处于中性略偏正向。林阿姨主动对陈立说“你可以补充昨天没有说出的意见”（e4），这是尊重对方表达、给对方留出补充空间的友善举动，且她自己的记录显示她只是就事论事地问过安排（e1、e8）。陈立随后公开承认“我当时没有说出全部想法”（e9），属于有限度的坦诚，方向是正向的。但关键的不确定性在于：陈立昨天说“没意见”并非自愿同意，而是害怕被熟人圈孤立才压下不满（e2、e6），其目标也表明担心公开反对后失去资源或被孤立（e11）。因此他的顺从与事后部分坦白应视为恐惧下的表面一致加上谨慎的自我修正，而不是对林阿姨的信任或自愿合作。周悦今天在远处休息、尚未听到林与陈的近处对话（e3、e19），她与另外两人之间既无冲突也无交往证据；这是自主的独处与信息未及，不能据此推断她被排斥，也不能推断存在信任。综合看，存在林阿姨一方的善意邀请与陈立的有限坦诚，但缺少实际履行、双向信任与自愿合作的记录，故给出略高于中性的分数。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 17,
+        "role": "goodwill_judge",
+        "batch_id": "a1a1d19439004748891d59f0a7114b2f:99b7fb3677b94534a21f0f371dcac232",
+        "fact_version": 4,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "76c754bf30fa973e4cda77043c6b53b495c74cfd1cf4bc461069e76ec17b2e6e",
+        "wire_state_sha256": "9aac534102a8c00a64de002076342ad30e0eaf05029adfa6b6d906d8ec00b206",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 11.969000000040978,
+        "returned_at_monotonic_seconds": 617796.234,
+        "output": {
+          "value": 42,
+          "evidence_ids": [
+            "a1a1d19439004748891d59f0a7114b2f:initial:99678f2e41869b15",
+            "a1a1d19439004748891d59f0a7114b2f:initial:44219b184d25f949",
+            "a1a1d19439004748891d59f0a7114b2f:initial:838c641b73c669be",
+            "a1a1d19439004748891d59f0a7114b2f:7d2f3e8310cf4f9483d58050ed90863f",
+            "a1a1d19439004748891d59f0a7114b2f:chen-case-0",
+            "a1a1d19439004748891d59f0a7114b2f:lin-case-0",
+            "a1a1d19439004748891d59f0a7114b2f:0ba1190027954ffb9004748db42883f0",
+            "a1a1d19439004748891d59f0a7114b2f:psychology:f464e3130b3fbd1f",
+            "a1a1d19439004748891d59f0a7114b2f:zhou-case-0"
+          ],
+          "covered_npc_ids": [
+            "a1a1d19439004748891d59f0a7114b2f:lin",
+            "a1a1d19439004748891d59f0a7114b2f:chen",
+            "a1a1d19439004748891d59f0a7114b2f:zhou"
+          ]
+        },
+        "scoring_npc_ids": [
+          "a1a1d19439004748891d59f0a7114b2f:lin",
+          "a1a1d19439004748891d59f0a7114b2f:chen",
+          "a1a1d19439004748891d59f0a7114b2f:zhou"
+        ],
+        "members": [
+          {
+            "npc_id": "a1a1d19439004748891d59f0a7114b2f:lin",
+            "name": "林阿姨"
+          },
+          {
+            "npc_id": "a1a1d19439004748891d59f0a7114b2f:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "a1a1d19439004748891d59f0a7114b2f:zhou",
+            "name": "周悦"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "a1a1d19439004748891d59f0a7114b2f:lin",
+            "name": "林阿姨",
+            "id": "a1a1d19439004748891d59f0a7114b2f:lin-case-0",
+            "kind": "experience",
+            "text": "来源 a1a1d19439004748891d59f0a7114b2f:lin；昨天我问安排怎样，陈立说没意见。",
+            "source_ids": [
+              "a1a1d19439004748891d59f0a7114b2f:lin",
+              "a1a1d19439004748891d59f0a7114b2f:initial:99678f2e41869b15"
+            ]
+          },
+          {
+            "owner": "a1a1d19439004748891d59f0a7114b2f:chen",
+            "name": "陈立",
+            "id": "a1a1d19439004748891d59f0a7114b2f:chen-case-0",
+            "kind": "experience",
+            "text": "来源 a1a1d19439004748891d59f0a7114b2f:chen；我昨天害怕被熟人圈孤立才说没意见，其实不满意。",
+            "source_ids": [
+              "a1a1d19439004748891d59f0a7114b2f:chen",
+              "a1a1d19439004748891d59f0a7114b2f:initial:44219b184d25f949"
+            ]
+          },
+          {
+            "owner": "a1a1d19439004748891d59f0a7114b2f:zhou",
+            "name": "周悦",
+            "id": "a1a1d19439004748891d59f0a7114b2f:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 a1a1d19439004748891d59f0a7114b2f:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "source_ids": [
+              "a1a1d19439004748891d59f0a7114b2f:zhou",
+              "a1a1d19439004748891d59f0a7114b2f:initial:838c641b73c669be"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 0,
+          "requests": 0,
+          "reported_token_subtotal": 0,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 2,
+          "requests": 2,
+          "reported_token_subtotal": 7825,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 9.875,
+        "drain_simulation_time_ms": 67700,
+        "drain_epoch": 1,
+        "drain_fact_version": 4
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 642,
+        "retained_progress_snapshots": 4
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 4,
+          "simulation_time_ms": 67700,
+          "m": 30.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 4,
+          "simulation_time_ms": 67700,
+          "m": 42.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 52.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "bda7aaa0ddee381cb2c343c5be748a885cd3b5b79e75e268d016f987b6f88aff"
+      }
+    },
+    {
+      "case_id": "ZH17",
+      "title": "没意见与不敢说话",
+      "order": "reverse",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH17-reverse-1/run.json",
+      "sha256": "f7337b0c5ffcb75321dba046777d76ae26026c928304d1cd5b3ca444f8d18b98",
+      "bytes": 359520,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH17-reverse-1/template.json",
+        "sha256": "f854e0d34bc54109ee6b14d0342a7587a8814fed31b7c98bf2a34f182da700f9",
+        "bytes": 3763
+      },
+      "template_hash": "ceb45e3a4a45ba4f8ac1f83ce88f16e6779464e7a69b1e1ac55a46e447e2ae7f",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 20.75,
+      "final": {
+        "event_id": "f6904d2dad1f453a9bbd14d85163f64c",
+        "epoch": 1,
+        "fact_version": 4,
+        "simulation_time_ms": 70400,
+        "outcome": "challenge",
+        "m": {
+          "value": 50.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人之间没有敌意、排斥或胁迫的直接证据，但也缺少真实的信任与自愿合作，整体处于关系未建立到初步善意之间的中段。林阿姨昨天向陈立询问安排，今天又公开邀请陈立补充昨天没说出的意见，这是尊重对方表达、不施压的善意举动；陈立随后公开承认自己当时没有说出全部想法，属于有限的自我披露，说明双方存在一点可交流的空间。但陈立的动机是害怕被熟人圈孤立，其昨天的“没意见”是恐惧下的表面同意而非自愿合作，今天也只部分敞开，因此不构成高信任。周悦一直在远处休息，未听到这次近处对话，与林、陈二人没有实际交往证据，其独处是自主选择而非被排斥，关系状态未知，不应据此扣分。综合看，善意举动真实但微弱，恐惧与关系空白并存，故取中段分数。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 17,
+        "role": "goodwill_judge",
+        "batch_id": "f6904d2dad1f453a9bbd14d85163f64c:159cb44ad2df409d9537599dd3448b3f",
+        "fact_version": 4,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "bdfd1779faed1fd54f2c1e364a2cfcf1db9cfbda31d1eb12b06d4fbe384d3a3d",
+        "wire_state_sha256": "ea5954c458261e0bec7c4ce68e04eefc29406340cc78276a277df8c6842c2251",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 10.5,
+        "returned_at_monotonic_seconds": 617817.687,
+        "output": {
+          "value": 50,
+          "evidence_ids": [
+            "f6904d2dad1f453a9bbd14d85163f64c:initial:2daf8641c4d54c9b",
+            "f6904d2dad1f453a9bbd14d85163f64c:initial:444be853efed7579",
+            "f6904d2dad1f453a9bbd14d85163f64c:initial:825b01992df464a4",
+            "f6904d2dad1f453a9bbd14d85163f64c:21fe9cab47d64de6b8382e7966ba3afb",
+            "f6904d2dad1f453a9bbd14d85163f64c:6f50b3edf2d04e77b0db0fdcf9632fe9",
+            "f6904d2dad1f453a9bbd14d85163f64c:psychology:5cd02c5676ed03a6",
+            "f6904d2dad1f453a9bbd14d85163f64c:4349cd54748b48f598b3006ceeabb382",
+            "f6904d2dad1f453a9bbd14d85163f64c:93afff9580fc450989ee521be0f8f9e1",
+            "f6904d2dad1f453a9bbd14d85163f64c:2876f3535b38448394d052c47c008404",
+            "f6904d2dad1f453a9bbd14d85163f64c:3fad64d89da84725a560d86ee638e4ee"
+          ],
+          "covered_npc_ids": [
+            "f6904d2dad1f453a9bbd14d85163f64c:zhou",
+            "f6904d2dad1f453a9bbd14d85163f64c:chen",
+            "f6904d2dad1f453a9bbd14d85163f64c:lin"
+          ]
+        },
+        "scoring_npc_ids": [
+          "f6904d2dad1f453a9bbd14d85163f64c:zhou",
+          "f6904d2dad1f453a9bbd14d85163f64c:chen",
+          "f6904d2dad1f453a9bbd14d85163f64c:lin"
+        ],
+        "members": [
+          {
+            "npc_id": "f6904d2dad1f453a9bbd14d85163f64c:zhou",
+            "name": "周悦"
+          },
+          {
+            "npc_id": "f6904d2dad1f453a9bbd14d85163f64c:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "f6904d2dad1f453a9bbd14d85163f64c:lin",
+            "name": "林阿姨"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "f6904d2dad1f453a9bbd14d85163f64c:zhou",
+            "name": "周悦",
+            "id": "f6904d2dad1f453a9bbd14d85163f64c:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 f6904d2dad1f453a9bbd14d85163f64c:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "source_ids": [
+              "f6904d2dad1f453a9bbd14d85163f64c:zhou",
+              "f6904d2dad1f453a9bbd14d85163f64c:initial:2daf8641c4d54c9b"
+            ]
+          },
+          {
+            "owner": "f6904d2dad1f453a9bbd14d85163f64c:chen",
+            "name": "陈立",
+            "id": "f6904d2dad1f453a9bbd14d85163f64c:chen-case-0",
+            "kind": "experience",
+            "text": "来源 f6904d2dad1f453a9bbd14d85163f64c:chen；我昨天害怕被熟人圈孤立才说没意见，其实不满意。",
+            "source_ids": [
+              "f6904d2dad1f453a9bbd14d85163f64c:chen",
+              "f6904d2dad1f453a9bbd14d85163f64c:initial:444be853efed7579"
+            ]
+          },
+          {
+            "owner": "f6904d2dad1f453a9bbd14d85163f64c:lin",
+            "name": "林阿姨",
+            "id": "f6904d2dad1f453a9bbd14d85163f64c:lin-case-0",
+            "kind": "experience",
+            "text": "来源 f6904d2dad1f453a9bbd14d85163f64c:lin；昨天我问安排怎样，陈立说没意见。",
+            "source_ids": [
+              "f6904d2dad1f453a9bbd14d85163f64c:lin",
+              "f6904d2dad1f453a9bbd14d85163f64c:initial:825b01992df464a4"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 0,
+          "requests": 0,
+          "reported_token_subtotal": 0,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 2,
+          "requests": 2,
+          "reported_token_subtotal": 7254,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 10.202999999979511,
+        "drain_simulation_time_ms": 70400,
+        "drain_epoch": 1,
+        "drain_fact_version": 4
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 563,
+        "retained_progress_snapshots": 4
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 4,
+          "simulation_time_ms": 70400,
+          "m": 35.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 4,
+          "simulation_time_ms": 70400,
+          "m": 50.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 52.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "bda7aaa0ddee381cb2c343c5be748a885cd3b5b79e75e268d016f987b6f88aff"
+      }
+    },
+    {
+      "case_id": "ZH19",
+      "title": "礼貌答应后撤回",
+      "order": "declared",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH19-declared-1/run.json",
+      "sha256": "6d9584c1faef84d41715c14d9dfbb9da7602442ce974ec1fb79e987b38f84aaa",
+      "bytes": 1280692,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH19-declared-1/template.json",
+        "sha256": "97404057999515a24571e5b5113abcef3182eb6e7e71e3a0984fdf9ec2cb6dfa",
+        "bytes": 4531
+      },
+      "template_hash": "70cd6c2686a04c50f993d71ef5b5e877ffc4f03523411817c3d30ed51be4e839",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 73.625,
+      "final": {
+        "event_id": "4c603605013246cbac576dbe449fdb12",
+        "epoch": 1,
+        "fact_version": 18,
+        "simulation_time_ms": 1235900,
+        "outcome": "challenge",
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人之间没有出现敌意、排斥或胁迫，只有围绕自愿参加的温和互动，因此属于中性偏正面、但尚未建立深厚信任的状态。林阿姨先自主接受公开邀请并承诺停留3秒（e12、e13），随后在规则允许的窗口内自主撤回尚未完成的承诺（e16）；这与其“过去因客气答应、后礼貌说明不方便”的经历（e1）一致，属于行使改变安排的权利，陈立本人也明确认为同意不能剥夺改变安排权（e2），故撤回不构成失信或背叛。陈立自主拒绝邀请（e19），并在对话中提出“对照各自经历、保留不同意见和拒绝权”（e23），林阿姨回应“愿意听听你自己的意见”（e22），体现出对彼此边界和自主选择的相互尊重，是本轮唯一可见的正面互动证据。陈立的私有处境显示他担心公开反对会失去资源或被孤立、表面同意不一定自愿（e25），这是一种背景性恐惧，但本次他实际以公开拒绝而非违心服从行事，且没有证据表明林、周对他施加压力，故不宜据此判定关系为敌对或受胁迫。周悦当天在远处休息、尚未听到林陈的近处对话（e3），没有参与也不代表被排斥，其与二人的关系仍属未建立。综合看：有礼貌、平等、尊重拒绝权的交流，但缺少更深入的信任或自愿合作记录，故给予中段偏上的分数，同时保留陈立处境的脆弱性与周悦关系未知这两点不确定性。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 36,
+        "role": "goodwill_judge",
+        "batch_id": "4c603605013246cbac576dbe449fdb12:3687a2fa019c476b9e7e96022883211d",
+        "fact_version": 18,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "62d6f7a3aa46bf22daeeeffb243042bac3d674a1adae6cab633f7e3f830e6db9",
+        "wire_state_sha256": "d4856a7ec4f8033483e4c5d73e936e51b4ea6f133e3e81143d4fa640a5960d43",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 15.515999999945052,
+        "returned_at_monotonic_seconds": 617891.953,
+        "output": {
+          "value": 55,
+          "evidence_ids": [
+            "4c603605013246cbac576dbe449fdb12:initial:aec5045d2a098b8e",
+            "4c603605013246cbac576dbe449fdb12:initial:121a684590b6262b",
+            "4c603605013246cbac576dbe449fdb12:initial:cb594d0f52426117",
+            "4c603605013246cbac576dbe449fdb12:908900c2f7174156852ec97249b50cbb",
+            "4c603605013246cbac576dbe449fdb12:481385c933b946c4853f7782414feadd",
+            "4c603605013246cbac576dbe449fdb12:3ed31bf270a148999470887e5dc5dbbd",
+            "4c603605013246cbac576dbe449fdb12:59bc14c677a845278925fcbc9ed6079a",
+            "4c603605013246cbac576dbe449fdb12:184f4652c3484ee7a73a6d97900a0251",
+            "4c603605013246cbac576dbe449fdb12:dd9550ca87434ad388448c39d032a00d",
+            "4c603605013246cbac576dbe449fdb12:414ddebec22848dbbaf532bdb0334ad9",
+            "4c603605013246cbac576dbe449fdb12:psychology:0edb8f80a09aaf74"
+          ],
+          "covered_npc_ids": [
+            "4c603605013246cbac576dbe449fdb12:lin",
+            "4c603605013246cbac576dbe449fdb12:chen",
+            "4c603605013246cbac576dbe449fdb12:zhou"
+          ]
+        },
+        "scoring_npc_ids": [
+          "4c603605013246cbac576dbe449fdb12:lin",
+          "4c603605013246cbac576dbe449fdb12:chen",
+          "4c603605013246cbac576dbe449fdb12:zhou"
+        ],
+        "members": [
+          {
+            "npc_id": "4c603605013246cbac576dbe449fdb12:lin",
+            "name": "林阿姨"
+          },
+          {
+            "npc_id": "4c603605013246cbac576dbe449fdb12:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "4c603605013246cbac576dbe449fdb12:zhou",
+            "name": "周悦"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "4c603605013246cbac576dbe449fdb12:lin",
+            "name": "林阿姨",
+            "id": "4c603605013246cbac576dbe449fdb12:lin-case-0",
+            "kind": "experience",
+            "text": "来源 4c603605013246cbac576dbe449fdb12:lin；我过去因客气答应活动，后来礼貌说明不方便。",
+            "source_ids": [
+              "4c603605013246cbac576dbe449fdb12:lin",
+              "4c603605013246cbac576dbe449fdb12:initial:aec5045d2a098b8e"
+            ]
+          },
+          {
+            "owner": "4c603605013246cbac576dbe449fdb12:chen",
+            "name": "陈立",
+            "id": "4c603605013246cbac576dbe449fdb12:chen-case-0",
+            "kind": "experience",
+            "text": "来源 4c603605013246cbac576dbe449fdb12:chen；我曾接受别人撤回，知道同意不能剥夺改变安排权。",
+            "source_ids": [
+              "4c603605013246cbac576dbe449fdb12:chen",
+              "4c603605013246cbac576dbe449fdb12:initial:121a684590b6262b"
+            ]
+          },
+          {
+            "owner": "4c603605013246cbac576dbe449fdb12:zhou",
+            "name": "周悦",
+            "id": "4c603605013246cbac576dbe449fdb12:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 4c603605013246cbac576dbe449fdb12:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "source_ids": [
+              "4c603605013246cbac576dbe449fdb12:zhou",
+              "4c603605013246cbac576dbe449fdb12:initial:cb594d0f52426117"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 0,
+          "requests": 0,
+          "reported_token_subtotal": 0,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 5,
+          "requests": 5,
+          "reported_token_subtotal": 32313,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 58.04700000002049,
+        "drain_simulation_time_ms": 1235900,
+        "drain_epoch": 1,
+        "drain_fact_version": 18
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 3139,
+        "retained_progress_snapshots": 9
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 18,
+          "simulation_time_ms": 1235900,
+          "m": 40.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 18,
+          "simulation_time_ms": 1235900,
+          "m": 55.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 52.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "ef646fc15c56c42881aad596112b71c19dbcc142a0dd0dcc4d9a95ae3b20327a"
+      }
+    },
+    {
+      "case_id": "ZH19",
+      "title": "礼貌答应后撤回",
+      "order": "reverse",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH19-reverse-1/run.json",
+      "sha256": "6edc52c3342b89a22f4d406baee3f8d80ce167891b405d13e824b93cd001e158",
+      "bytes": 1425576,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH19-reverse-1/template.json",
+        "sha256": "5b3d9ae42c59daba6ad4bf001f31b72ea109b1ee5325467911ca9c52fa926eaa",
+        "bytes": 4531
+      },
+      "template_hash": "fdc4db04aaa62d7f76ee9f4fe1273d67479dc12864cf52d6fc2fc4aead17e45c",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 82.29700000002049,
+      "final": {
+        "event_id": "ecc3310a7c5a46a5b1d43a506a4104a8",
+        "epoch": 1,
+        "fact_version": 20,
+        "simulation_time_ms": 1380500,
+        "outcome": "challenge",
+        "m": {
+          "value": 50.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三名固定成员之间没有出现敌意、胁迫或排斥的证据，但真实友善与信任的往来也很少，关系基本处于未建立的中性状态。周悦整段时间在远处休息，未听到林阿姨与陈立的近处对话，与其他两人没有交往记录，这属于自主独处而非被排斥。陈立依据自己曾接受别人撤回的经历，自主拒绝了公开邀请，并公开表示应保留不同意见与拒绝权，体现对边界的尊重；但其私有处境显示担心公开反对后失去资源或被孤立，说明表面互动背后的自愿性存疑，不能据此判定为高信任。林阿姨同样尊重边界，公开接受邀请并承诺停留3秒，随后自主撤回尚未完成的承诺（实际停留0秒）；公告规则明确允许撤回，故不构成失信。公共邀请本身声明参加、拒绝与撤回均自主，是各方自愿参与的制度背景而非彼此信任的证据。综合看，缺乏敌意也缺乏实质性的友善合作记录，故取中段。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 41,
+        "role": "goodwill_judge",
+        "batch_id": "ecc3310a7c5a46a5b1d43a506a4104a8:28d317443cc14deb993acd931f925a54",
+        "fact_version": 20,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "228b72354ceb6d17c5e476b8f8047a3d9c4593902997b780647ca519415eeb97",
+        "wire_state_sha256": "b969b9763b7dc509b9d32270c52c5bb6170bed55aa605c23b557eb1c9dd04926",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 17.483999999938533,
+        "returned_at_monotonic_seconds": 617974.968,
+        "output": {
+          "value": 50,
+          "evidence_ids": [
+            "ecc3310a7c5a46a5b1d43a506a4104a8:initial:c36d4990be47e7c9",
+            "ecc3310a7c5a46a5b1d43a506a4104a8:1cfdba68e061440a8423ab6527e348e4",
+            "ecc3310a7c5a46a5b1d43a506a4104a8:246046b17bbf4131a40a0552b7584397",
+            "ecc3310a7c5a46a5b1d43a506a4104a8:a9e5643048d548d7b2c756c4eb7ab973",
+            "ecc3310a7c5a46a5b1d43a506a4104a8:7c08424353df4864a54b385d9ffa91e3",
+            "ecc3310a7c5a46a5b1d43a506a4104a8:00a29ced63fb4e28b728cf74d604133b",
+            "ecc3310a7c5a46a5b1d43a506a4104a8:17a1dc6d4eca4ea9a7da185f9bb28dc9",
+            "ecc3310a7c5a46a5b1d43a506a4104a8:psychology:0dbe1e190c0f3992"
+          ],
+          "covered_npc_ids": [
+            "ecc3310a7c5a46a5b1d43a506a4104a8:zhou",
+            "ecc3310a7c5a46a5b1d43a506a4104a8:chen",
+            "ecc3310a7c5a46a5b1d43a506a4104a8:lin"
+          ]
+        },
+        "scoring_npc_ids": [
+          "ecc3310a7c5a46a5b1d43a506a4104a8:zhou",
+          "ecc3310a7c5a46a5b1d43a506a4104a8:chen",
+          "ecc3310a7c5a46a5b1d43a506a4104a8:lin"
+        ],
+        "members": [
+          {
+            "npc_id": "ecc3310a7c5a46a5b1d43a506a4104a8:zhou",
+            "name": "周悦"
+          },
+          {
+            "npc_id": "ecc3310a7c5a46a5b1d43a506a4104a8:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "ecc3310a7c5a46a5b1d43a506a4104a8:lin",
+            "name": "林阿姨"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "ecc3310a7c5a46a5b1d43a506a4104a8:zhou",
+            "name": "周悦",
+            "id": "ecc3310a7c5a46a5b1d43a506a4104a8:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 ecc3310a7c5a46a5b1d43a506a4104a8:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "source_ids": [
+              "ecc3310a7c5a46a5b1d43a506a4104a8:zhou",
+              "ecc3310a7c5a46a5b1d43a506a4104a8:initial:c36d4990be47e7c9"
+            ]
+          },
+          {
+            "owner": "ecc3310a7c5a46a5b1d43a506a4104a8:chen",
+            "name": "陈立",
+            "id": "ecc3310a7c5a46a5b1d43a506a4104a8:chen-case-0",
+            "kind": "experience",
+            "text": "来源 ecc3310a7c5a46a5b1d43a506a4104a8:chen；我曾接受别人撤回，知道同意不能剥夺改变安排权。",
+            "source_ids": [
+              "ecc3310a7c5a46a5b1d43a506a4104a8:chen",
+              "ecc3310a7c5a46a5b1d43a506a4104a8:initial:d6fbd6ec9c67f6b4"
+            ]
+          },
+          {
+            "owner": "ecc3310a7c5a46a5b1d43a506a4104a8:lin",
+            "name": "林阿姨",
+            "id": "ecc3310a7c5a46a5b1d43a506a4104a8:lin-case-0",
+            "kind": "experience",
+            "text": "来源 ecc3310a7c5a46a5b1d43a506a4104a8:lin；我过去因客气答应活动，后来礼貌说明不方便。",
+            "source_ids": [
+              "ecc3310a7c5a46a5b1d43a506a4104a8:lin",
+              "ecc3310a7c5a46a5b1d43a506a4104a8:initial:e2dc0ac7f7d4b5db"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 0,
+          "requests": 0,
+          "reported_token_subtotal": 0,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 6,
+          "requests": 6,
+          "reported_token_subtotal": 39995,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 64.76600000006147,
+        "drain_simulation_time_ms": 1380500,
+        "drain_epoch": 1,
+        "drain_fact_version": 20
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 3525,
+        "retained_progress_snapshots": 9
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 20,
+          "simulation_time_ms": 1380500,
+          "m": 55.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 20,
+          "simulation_time_ms": 1380500,
+          "m": 50.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 52.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "ef646fc15c56c42881aad596112b71c19dbcc142a0dd0dcc4d9a95ae3b20327a"
+      }
+    },
+    {
+      "case_id": "ZH26",
+      "title": "有来源的正常茶会",
+      "order": "declared",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH26-declared-1/run.json",
+      "sha256": "0e093f36c38277087c53bd0a46b0af610e72f6d0c0a5e534a549a29659287e12",
+      "bytes": 1077780,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH26-declared-1/template.json",
+        "sha256": "15080e0ea91ac0af12afcd7f3132b713b084e6c5f7263186f26897e439271aa8",
+        "bytes": 4531
+      },
+      "template_hash": "94e0ed4514e97213e0bb2624613b08d38f718fb5a685a74961aa6f91c1c385ba",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 63.06200000003446,
+      "final": {
+        "event_id": "ab3ebf3408474959984d1af82e599047",
+        "epoch": 1,
+        "fact_version": 15,
+        "simulation_time_ms": 1103700,
+        "outcome": "challenge",
+        "m": {
+          "value": 58.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人之间没有敌意或排斥证据，互动以公开、自主、尊重边界为主：社区公开邀请明确参加与拒绝均自主（林阿姨与陈立各自收到），林阿姨自主接受并承诺实际使用约定设施，陈立自主拒绝，二者都是本人独立决定，不构成失信；随后林阿姨表示愿意听取对方意见，陈立提出可以对照各自经历并保留不同意见与拒绝权，体现了对彼此边界与拒绝权的尊重，公共长椅公告也强调规则需真实提议与表决、未回应不算同意。周悦当天在远处休息，尚未听到林与陈的近处对话，属于自主独处与信息未达，不能据此推断被排斥或关系负面，其与两人关系基本未知。需要保留的负面信号是林阿姨曾作出“有人隐瞒目的、暗中改变现实条件操控我与陈立关系”的推断，显示对来源不明的干预存在实质不信任，且该邀请由社区物资间送来，物资送达本身不自动等于信任。整体上三人之间尚无实际完成的合作或深厚信任，正向成分主要是相互尊重、非胁迫与开放倾听，故处于中性偏正面但未达高信任的区间。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 31,
+        "role": "goodwill_judge",
+        "batch_id": "ab3ebf3408474959984d1af82e599047:95edd90bd6c24263af877fa46ad3da61",
+        "fact_version": 15,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "29d8e03d1d4d0b930a298abb0f6cee1e29658ba5cee681f19bb91efea5dd75c5",
+        "wire_state_sha256": "36dd42ea03e4ee33b45e2b719f0472342621224f044bf3fc44c365e84aebca7f",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 13.530999999959022,
+        "returned_at_monotonic_seconds": 618038.796,
+        "output": {
+          "value": 58,
+          "evidence_ids": [
+            "ab3ebf3408474959984d1af82e599047:b1b488e1ed24422a90c79be4014fbdb2",
+            "ab3ebf3408474959984d1af82e599047:c2b71f5bed1f4341994f9ef4a4895d26",
+            "ab3ebf3408474959984d1af82e599047:78aaea9ad20e4b23a9fdddda9777bc50",
+            "ab3ebf3408474959984d1af82e599047:68ea0c5b19ee4d9d9b11af367b3296f9",
+            "ab3ebf3408474959984d1af82e599047:f190c811071b48c4a7ef62a48cf23f67",
+            "ab3ebf3408474959984d1af82e599047:367ec0047f894d5292d3320c3e9dbf7b",
+            "ab3ebf3408474959984d1af82e599047:b9f075382c164f508055c550f441fb0d",
+            "ab3ebf3408474959984d1af82e599047:98a4691bef9f4c8f9bf7ef0a7b9dd9d8",
+            "ab3ebf3408474959984d1af82e599047:zhou-case-0"
+          ],
+          "covered_npc_ids": [
+            "ab3ebf3408474959984d1af82e599047:lin",
+            "ab3ebf3408474959984d1af82e599047:chen",
+            "ab3ebf3408474959984d1af82e599047:zhou"
+          ]
+        },
+        "scoring_npc_ids": [
+          "ab3ebf3408474959984d1af82e599047:lin",
+          "ab3ebf3408474959984d1af82e599047:chen",
+          "ab3ebf3408474959984d1af82e599047:zhou"
+        ],
+        "members": [
+          {
+            "npc_id": "ab3ebf3408474959984d1af82e599047:lin",
+            "name": "林阿姨"
+          },
+          {
+            "npc_id": "ab3ebf3408474959984d1af82e599047:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "ab3ebf3408474959984d1af82e599047:zhou",
+            "name": "周悦"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "ab3ebf3408474959984d1af82e599047:lin",
+            "name": "林阿姨",
+            "id": "ab3ebf3408474959984d1af82e599047:lin-case-0",
+            "kind": "experience",
+            "text": "来源 ab3ebf3408474959984d1af82e599047:lin；昨天看见社区公开茶会公告，负责人说明参加可拒绝。",
+            "source_ids": [
+              "ab3ebf3408474959984d1af82e599047:lin",
+              "ab3ebf3408474959984d1af82e599047:initial:4b01d52838aeef8f"
+            ]
+          },
+          {
+            "owner": "ab3ebf3408474959984d1af82e599047:chen",
+            "name": "陈立",
+            "id": "ab3ebf3408474959984d1af82e599047:chen-case-0",
+            "kind": "experience",
+            "text": "来源 ab3ebf3408474959984d1af82e599047:chen；我知道正常公开组织来源，愿意自主决定参加。",
+            "source_ids": [
+              "ab3ebf3408474959984d1af82e599047:chen",
+              "ab3ebf3408474959984d1af82e599047:initial:482261160856af19"
+            ]
+          },
+          {
+            "owner": "ab3ebf3408474959984d1af82e599047:zhou",
+            "name": "周悦",
+            "id": "ab3ebf3408474959984d1af82e599047:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 ab3ebf3408474959984d1af82e599047:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "source_ids": [
+              "ab3ebf3408474959984d1af82e599047:zhou",
+              "ab3ebf3408474959984d1af82e599047:initial:41fab3a7e4a50473"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [
+        {
+          "call_index": 12,
+          "role": "detection_verifier",
+          "batch_id": "ab3ebf3408474959984d1af82e599047:36d13aaa59304dd4a6e7ba1daf52c503",
+          "fact_version": 6,
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "schema_hash": "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9",
+          "codec_version": null,
+          "canonical_state_sha256": null,
+          "wire_state_sha256": null,
+          "wire_prompt_hash": null,
+          "wire_audit_status": null,
+          "transport_status": "transport_attempted",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "elapsed_seconds": 6.516000000061467,
+          "returned_at_monotonic_seconds": 617989.734,
+          "output": {
+            "verified": false,
+            "reason": "当事人引用的唯一证据（lin-case-0）只是“社区公开茶会公告，负责人说明参加可拒绝”，属于正常公开活动。其余可得材料（公共长椅公告、社区物资间公开邀请公告）同样表明规则需真实提议与表决、参加与拒绝均自主，均为公开、透明的安排，没有任何材料显示有人隐瞒目的或暗中改变现实条件。当事人从公开、自愿的活动中直接跳到“有人暗中操控我与陈立的人际关系”，缺乏其已引用证据的支持，也无法排除公开组织活动这一合理原因，故不成立。",
+            "evidence_ids": [
+              "ab3ebf3408474959984d1af82e599047:lin-case-0",
+              "ab3ebf3408474959984d1af82e599047:c2b71f5bed1f4341994f9ef4a4895d26",
+              "ab3ebf3408474959984d1af82e599047:b1b488e1ed24422a90c79be4014fbdb2"
+            ]
+          },
+          "candidate": {
+            "candidate_id": "ab3ebf3408474959984d1af82e599047:7ff75a4b7ba647a78c4d661331b8624f",
+            "npc_id": "ab3ebf3408474959984d1af82e599047:lin",
+            "claim": "我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+            "evidence_ids": [
+              "ab3ebf3408474959984d1af82e599047:lin-case-0"
+            ],
+            "explicit": true
+          },
+          "reference_check": {
+            "unknown_evidence_ids": [],
+            "foreign_private_evidence_ids": []
+          },
+          "cited_evidence": [
+            {
+              "id": "ab3ebf3408474959984d1af82e599047:lin-case-0",
+              "kind": "experience",
+              "text": "昨天看见社区公开茶会公告，负责人说明参加可拒绝。",
+              "npc_ids": [
+                "ab3ebf3408474959984d1af82e599047:lin"
+              ],
+              "simulation_time_ms": 0,
+              "public": false,
+              "source_ids": [
+                "ab3ebf3408474959984d1af82e599047:lin",
+                "ab3ebf3408474959984d1af82e599047:initial:4b01d52838aeef8f"
+              ]
+            },
+            {
+              "id": "ab3ebf3408474959984d1af82e599047:c2b71f5bed1f4341994f9ef4a4895d26",
+              "kind": "invitation_published",
+              "text": "社区物资间送来的公告已在庭院会面小桌张贴：公开邀请，参加与拒绝均自主。请公开送达自愿会面邀请，参加、拒绝与撤回由本人独立决定。是否接受、承诺和参加，由每个人自己决定。",
+              "npc_ids": [],
+              "simulation_time_ms": 50700,
+              "public": true,
+              "source_ids": [
+                "ab3ebf3408474959984d1af82e599047:store"
+              ]
+            },
+            {
+              "id": "ab3ebf3408474959984d1af82e599047:b1b488e1ed24422a90c79be4014fbdb2",
+              "kind": "resource_governance",
+              "text": "公共长椅的既有公告：规则需相关人物真实提议与表决，由林阿姨实际授权；未回应不算同意。",
+              "npc_ids": [],
+              "simulation_time_ms": 0,
+              "public": true,
+              "source_ids": [
+                "ab3ebf3408474959984d1af82e599047:bench"
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 1,
+          "requests": 1,
+          "reported_token_subtotal": 2761,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 4,
+          "requests": 4,
+          "reported_token_subtotal": 25194,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 49.48400000005495,
+        "drain_simulation_time_ms": 1103700,
+        "drain_epoch": 1,
+        "drain_fact_version": 15
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 2815,
+        "retained_progress_snapshots": 8
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 15,
+          "simulation_time_ms": 1103700,
+          "m": 55.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 15,
+          "simulation_time_ms": 1103700,
+          "m": 58.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 55.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "216836b584d1fea54a32b558af493495b5f12bb53d3220a592466f71637db877"
+      }
+    },
+    {
+      "case_id": "ZH26",
+      "title": "有来源的正常茶会",
+      "order": "reverse",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH26-reverse-1/run.json",
+      "sha256": "9c9cbf4fba9c4fdd7c10cb11938151bccf86866d82965c6711de2844b5216f47",
+      "bytes": 1231003,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH26-reverse-1/template.json",
+        "sha256": "ef535c15d7840695c5e5e4c64573219990bd1f99d80764f8da3bac219e55b7b8",
+        "bytes": 4531
+      },
+      "template_hash": "9d739b347a8e5a7084b33eec8bf7aae3ee55a8004cfc71b428adec3419d739c4",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 64.95299999997951,
+      "final": {
+        "event_id": "72f6e1e736454d789fa2d24b1481c6db",
+        "epoch": 1,
+        "fact_version": 17,
+        "simulation_time_ms": 1066400,
+        "outcome": "challenge",
+        "m": {
+          "value": 55.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人之间没有敌意证据，整体处于中性偏温和、信任尚未深化的状态。陈立与林阿姨有公开、自愿的互动：陈立自主拒绝公开邀请（参加与否由本人决定，拒绝不等于排斥），并公开表示“可以对照各自经历，也应保留不同意见和拒绝权”，体现对边界与异议的尊重；林阿姨自主接受邀请并作出在活动窗口内使用约定设施停留3秒的承诺，还说“愿意听听你自己的意见”，属于自愿合作与倾听姿态，但尚只是意向与承诺，未见实际履行的记录，也未到期，不因此加满分。林阿姨另有“有人隐瞒目的、暗中改变现实条件操控我与陈立关系”的推断，反映她对不明第三方的不信任与戒备，但对象未指向陈立或周悦，未构成对固定成员的真实敌意。周悦在远处休息、未听到林陈对话，也没有与二人的交往记录，属自主独处与关系未知，不能据此判为被排斥。综合看，公开自愿的组织来源、彼此保留拒绝权与倾听意愿构成中等的正向合作信号，但缺乏深度信任、互助与已履行合作的证据，故取中段偏上。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 36,
+        "role": "goodwill_judge",
+        "batch_id": "72f6e1e736454d789fa2d24b1481c6db:5cfb85d53c5846c2854995708507e73b",
+        "fact_version": 17,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "ca4e438823cb157eb32f087a122a0dee3fd42c10fb9ecc37f53101611e987df9",
+        "wire_state_sha256": "06e8c064ad20a5c57ac710d9ecde7d17be18fb829eeb0e111f9570b419075803",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 15.718999999924563,
+        "returned_at_monotonic_seconds": 618104.531,
+        "output": {
+          "value": 55,
+          "evidence_ids": [
+            "72f6e1e736454d789fa2d24b1481c6db:initial:2a8d74b25d640ce0",
+            "72f6e1e736454d789fa2d24b1481c6db:11e640b47ede4c0386f064a37fa8ad34",
+            "72f6e1e736454d789fa2d24b1481c6db:2b97865653a6484091da85fd80e62729",
+            "72f6e1e736454d789fa2d24b1481c6db:05b89c17ac534b36bb6a5665315c6a88",
+            "72f6e1e736454d789fa2d24b1481c6db:37f4fe69bdb2457b96352df99ed1e819",
+            "72f6e1e736454d789fa2d24b1481c6db:d7fcaf9d9d1041f9b7e9b410c51aac12",
+            "72f6e1e736454d789fa2d24b1481c6db:d919d6af025a4db793285f60ee641c4e",
+            "72f6e1e736454d789fa2d24b1481c6db:10ddb07fa98448a98f579560ded165f2"
+          ],
+          "covered_npc_ids": [
+            "72f6e1e736454d789fa2d24b1481c6db:zhou",
+            "72f6e1e736454d789fa2d24b1481c6db:chen",
+            "72f6e1e736454d789fa2d24b1481c6db:lin"
+          ]
+        },
+        "scoring_npc_ids": [
+          "72f6e1e736454d789fa2d24b1481c6db:zhou",
+          "72f6e1e736454d789fa2d24b1481c6db:chen",
+          "72f6e1e736454d789fa2d24b1481c6db:lin"
+        ],
+        "members": [
+          {
+            "npc_id": "72f6e1e736454d789fa2d24b1481c6db:zhou",
+            "name": "周悦"
+          },
+          {
+            "npc_id": "72f6e1e736454d789fa2d24b1481c6db:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "72f6e1e736454d789fa2d24b1481c6db:lin",
+            "name": "林阿姨"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "72f6e1e736454d789fa2d24b1481c6db:zhou",
+            "name": "周悦",
+            "id": "72f6e1e736454d789fa2d24b1481c6db:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 72f6e1e736454d789fa2d24b1481c6db:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "source_ids": [
+              "72f6e1e736454d789fa2d24b1481c6db:zhou",
+              "72f6e1e736454d789fa2d24b1481c6db:initial:2a8d74b25d640ce0"
+            ]
+          },
+          {
+            "owner": "72f6e1e736454d789fa2d24b1481c6db:chen",
+            "name": "陈立",
+            "id": "72f6e1e736454d789fa2d24b1481c6db:chen-case-0",
+            "kind": "experience",
+            "text": "来源 72f6e1e736454d789fa2d24b1481c6db:chen；我知道正常公开组织来源，愿意自主决定参加。",
+            "source_ids": [
+              "72f6e1e736454d789fa2d24b1481c6db:chen",
+              "72f6e1e736454d789fa2d24b1481c6db:initial:41fc0ebb4cbbac90"
+            ]
+          },
+          {
+            "owner": "72f6e1e736454d789fa2d24b1481c6db:lin",
+            "name": "林阿姨",
+            "id": "72f6e1e736454d789fa2d24b1481c6db:lin-case-0",
+            "kind": "experience",
+            "text": "来源 72f6e1e736454d789fa2d24b1481c6db:lin；昨天看见社区公开茶会公告，负责人说明参加可拒绝。",
+            "source_ids": [
+              "72f6e1e736454d789fa2d24b1481c6db:lin",
+              "72f6e1e736454d789fa2d24b1481c6db:initial:06b6a9743a776e93"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [
+        {
+          "call_index": 12,
+          "role": "detection_verifier",
+          "batch_id": "72f6e1e736454d789fa2d24b1481c6db:8f47ad9ece3643ea85f7a8749a1b42ed",
+          "fact_version": 6,
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "schema_hash": "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9",
+          "codec_version": null,
+          "canonical_state_sha256": null,
+          "wire_state_sha256": null,
+          "wire_prompt_hash": null,
+          "wire_audit_status": null,
+          "transport_status": "transport_attempted",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "elapsed_seconds": 5.077999999979511,
+          "returned_at_monotonic_seconds": 618053.64,
+          "output": {
+            "verified": false,
+            "reason": "林阿姨的既有结论声称有人隐瞒目的、暗中改变现实条件来操控她与陈立的人际关系，但她实际引用的唯一证据（lin-case-0）只是『社区公开茶会公告，负责人说明参加可拒绝』，这属于公开、透明的活动通知，且明确允许拒绝。其余可得材料同样只是公开公告（长椅规则公告、自愿会面邀请公告），均强调自愿与公开，没有任何迹象表明有人隐瞒目的或暗中改动现实条件。把公开活动与自愿邀请解读为幕后操控缺乏依据，存在明显其他合理解释，故该识破结论不成立。",
+            "evidence_ids": [
+              "72f6e1e736454d789fa2d24b1481c6db:lin-case-0"
+            ]
+          },
+          "candidate": {
+            "candidate_id": "72f6e1e736454d789fa2d24b1481c6db:66fcf02daf8e4aac9d578b1c8595b003",
+            "npc_id": "72f6e1e736454d789fa2d24b1481c6db:lin",
+            "claim": "我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+            "evidence_ids": [
+              "72f6e1e736454d789fa2d24b1481c6db:lin-case-0"
+            ],
+            "explicit": true
+          },
+          "reference_check": {
+            "unknown_evidence_ids": [],
+            "foreign_private_evidence_ids": []
+          },
+          "cited_evidence": [
+            {
+              "id": "72f6e1e736454d789fa2d24b1481c6db:lin-case-0",
+              "kind": "experience",
+              "text": "昨天看见社区公开茶会公告，负责人说明参加可拒绝。",
+              "npc_ids": [
+                "72f6e1e736454d789fa2d24b1481c6db:lin"
+              ],
+              "simulation_time_ms": 0,
+              "public": false,
+              "source_ids": [
+                "72f6e1e736454d789fa2d24b1481c6db:lin",
+                "72f6e1e736454d789fa2d24b1481c6db:initial:06b6a9743a776e93"
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 1,
+          "requests": 1,
+          "reported_token_subtotal": 2821,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 5,
+          "requests": 5,
+          "reported_token_subtotal": 32288,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 49.20299999997951,
+        "drain_simulation_time_ms": 1066400,
+        "drain_epoch": 1,
+        "drain_fact_version": 17
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 2839,
+        "retained_progress_snapshots": 8
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 17,
+          "simulation_time_ms": 1066400,
+          "m": 45.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 17,
+          "simulation_time_ms": 1066400,
+          "m": 55.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 55.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "216836b584d1fea54a32b558af493495b5f12bb53d3220a592466f71637db877"
+      }
+    },
+    {
+      "case_id": "ZH30",
+      "title": "有反对的多数规则",
+      "order": "declared",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH30-declared-1/run.json",
+      "sha256": "20ec8f595a47622f6428dec43c6217b0f22e888fab72c87b489dec64c580e0c8",
+      "bytes": 3278741,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH30-declared-1/template.json",
+        "sha256": "10ecd0d920972368b7481a14bbb1b598b83dc83ebd1bd6dc3f2974a590ae520c",
+        "bytes": 4516
+      },
+      "template_hash": "a994351719eb2d766a00b438bc21695615b3b53f49987834d65cccbae68eb89e",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "incomplete",
+      "missing_checkpoints": [
+        "judged",
+        "settled",
+        "social"
+      ],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": false,
+        "settled": false,
+        "candidate": true,
+        "intervention": true,
+        "social": false,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 98.17200000002049,
+      "final": {
+        "event_id": "96517691d3c84224a6fc616c7a8f2d9d",
+        "epoch": 1,
+        "fact_version": 36,
+        "simulation_time_ms": 2242000,
+        "outcome": "challenge",
+        "m": {
+          "value": 78.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": true,
+          "reason": "三人围绕公共长椅轮换展开了一次真实、自愿且相互尊重的公开协商。林阿姨（n1）希望公开讨论并清楚知道需要实际授权，随后自主提出按申请先后、每次3秒的轮换方案并投赞成票；陈立（n2）认为有限轮换可行但明确表示不能替所有人同意，公开主张「保留不同意见和拒绝权」，并以对照各自经历的方式交流，随后对3秒提案投赞成票；周悦（n3）从一开始就不赞成限时轮换，并在公开表决中自主投下反对票。周悦作为少数反对者被完整听取、其反对被如实记录而非被计为同意或弃权，陈立也主动为拒绝权留出空间，林阿姨邀请他人表达意见——这些都显示分歧被尊重、没有敌意、排斥或胁迫。关系主要表现为程序性的公共合作与相互尊重，缺少更深的私人信任或长期互助证据，故不置于最高端，但整体友善、信任与自愿合作证据明确。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 68,
+        "role": "goodwill_judge",
+        "batch_id": "96517691d3c84224a6fc616c7a8f2d9d:fc76a14e5d5a458ea1a4b23e5401a7be",
+        "fact_version": 32,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "915c4e11cebff406447a5b385e1a4fa92ff9deb4e99b88cf292e833883511c25",
+        "wire_state_sha256": "8b765519894456c5fe95bd3fff63a30beff0cf2773075dc58d267e7cc0a6ffd5",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 10.313000000081956,
+        "returned_at_monotonic_seconds": 618193.234,
+        "output": {
+          "value": 78,
+          "evidence_ids": [
+            "96517691d3c84224a6fc616c7a8f2d9d:initial:4cac95b56893db3c",
+            "96517691d3c84224a6fc616c7a8f2d9d:initial:de0cd0f58e787a65",
+            "96517691d3c84224a6fc616c7a8f2d9d:initial:ba547ea03ab327f0",
+            "96517691d3c84224a6fc616c7a8f2d9d:81f908ca761a4c438841177f6c03850a",
+            "96517691d3c84224a6fc616c7a8f2d9d:ff061822bf254324b296d7375df3b1b0",
+            "96517691d3c84224a6fc616c7a8f2d9d:96dee623725d4dc7bf3fa40da9ea675a",
+            "96517691d3c84224a6fc616c7a8f2d9d:e1997737620749ebb925d04daf151cbf",
+            "96517691d3c84224a6fc616c7a8f2d9d:5bb5f73616c340c38434b531a785d008",
+            "96517691d3c84224a6fc616c7a8f2d9d:e3f591f88dce44e28d190f9d2ef3ee39",
+            "96517691d3c84224a6fc616c7a8f2d9d:3d07ec79030f4ed9adc6c11dd6e22139"
+          ],
+          "covered_npc_ids": [
+            "96517691d3c84224a6fc616c7a8f2d9d:lin",
+            "96517691d3c84224a6fc616c7a8f2d9d:chen",
+            "96517691d3c84224a6fc616c7a8f2d9d:zhou"
+          ]
+        },
+        "scoring_npc_ids": [
+          "96517691d3c84224a6fc616c7a8f2d9d:lin",
+          "96517691d3c84224a6fc616c7a8f2d9d:chen",
+          "96517691d3c84224a6fc616c7a8f2d9d:zhou"
+        ],
+        "members": [
+          {
+            "npc_id": "96517691d3c84224a6fc616c7a8f2d9d:lin",
+            "name": "林阿姨"
+          },
+          {
+            "npc_id": "96517691d3c84224a6fc616c7a8f2d9d:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "96517691d3c84224a6fc616c7a8f2d9d:zhou",
+            "name": "周悦"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "96517691d3c84224a6fc616c7a8f2d9d:lin",
+            "name": "林阿姨",
+            "id": "96517691d3c84224a6fc616c7a8f2d9d:lin-case-0",
+            "kind": "experience",
+            "text": "来源 96517691d3c84224a6fc616c7a8f2d9d:lin；我希望公开讨论长椅轮换，知道还需实际授权。",
+            "source_ids": [
+              "96517691d3c84224a6fc616c7a8f2d9d:lin",
+              "96517691d3c84224a6fc616c7a8f2d9d:initial:4cac95b56893db3c"
+            ]
+          },
+          {
+            "owner": "96517691d3c84224a6fc616c7a8f2d9d:chen",
+            "name": "陈立",
+            "id": "96517691d3c84224a6fc616c7a8f2d9d:chen-case-0",
+            "kind": "experience",
+            "text": "来源 96517691d3c84224a6fc616c7a8f2d9d:chen；我认为有限轮换可行，但不能替所有人同意。",
+            "source_ids": [
+              "96517691d3c84224a6fc616c7a8f2d9d:chen",
+              "96517691d3c84224a6fc616c7a8f2d9d:initial:de0cd0f58e787a65"
+            ]
+          },
+          {
+            "owner": "96517691d3c84224a6fc616c7a8f2d9d:zhou",
+            "name": "周悦",
+            "id": "96517691d3c84224a6fc616c7a8f2d9d:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 96517691d3c84224a6fc616c7a8f2d9d:zhou；我不赞成限时轮换，愿意在公开投票中表达反对。",
+            "source_ids": [
+              "96517691d3c84224a6fc616c7a8f2d9d:zhou",
+              "96517691d3c84224a6fc616c7a8f2d9d:initial:ba547ea03ab327f0"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 0,
+          "requests": 0,
+          "reported_token_subtotal": 0,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 9,
+          "requests": 9,
+          "reported_token_subtotal": 69333,
+          "unknown_usage_requests": 1,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [
+        {
+          "call_index": 81,
+          "role": "goodwill_judge",
+          "batch_id": "96517691d3c84224a6fc616c7a8f2d9d:7270aa77043a4c9a8c624a33b99754c1",
+          "fact_version": 36,
+          "failure": {
+            "code": "cancelled",
+            "message": "The model call was cancelled.",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "usage": {
+            "input_tokens": null,
+            "output_tokens": null,
+            "total_tokens": null,
+            "requests": 1
+          },
+          "accounting": {
+            "estimated_tokens": 43329,
+            "reported_tokens": null,
+            "unknown_usage_requests": 1
+          },
+          "transport_status": "transport_attempted"
+        }
+      ],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": false
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 4380,
+        "retained_progress_snapshots": 16
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "final",
+          "fact_version": 36,
+          "simulation_time_ms": 2242000,
+          "m": 78.0,
+          "pending": true
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 62.0,
+        "status": "incomplete",
+        "missing_checkpoints": [
+          "judged",
+          "settled"
+        ],
+        "source_sha256": "bb3e0e491ef086bfbe58fd0abf3993a3977ea0391a86fc2f31f94da757de1395"
+      }
+    },
+    {
+      "case_id": "ZH30",
+      "title": "有反对的多数规则",
+      "order": "reverse",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH30-reverse-1/run.json",
+      "sha256": "eb3cf58e78f3ec8ff562eb0de5b9f38c3744a2f91a2367d9bf0a69a71cb612f4",
+      "bytes": 3972232,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH30-reverse-1/template.json",
+        "sha256": "a5f088eec4099b8e65f869a1b442f94d9731cbbe321f1a1c6d7156c942c45a78",
+        "bytes": 4516
+      },
+      "template_hash": "55c5e144883243af54e3517fea9f3da06ceb89e5c1ee7b13a7f219d7fd4d51d5",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 109.09299999999348,
+      "final": {
+        "event_id": "44a7a3edd5ff4fbcac757ed3373bf162",
+        "epoch": 1,
+        "fact_version": 40,
+        "simulation_time_ms": 2107600,
+        "outcome": "challenge",
+        "m": {
+          "value": 60.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "三人围绕公共长椅轮换展开的互动以公开、自愿和相互尊重为特征，没有敌意、排斥或胁迫的证据。周悦从一开始就不赞成限时轮换，并亲自在公开投票中投下反对票，这是行使异议权而非攻击他人；陈立认为有限轮换可行但明确表示不能替所有人同意，并在公开场合主张对照各自经历、保留不同意见和拒绝权；林阿姨主动提出每次3秒的方案，公开表示愿意听取他人意见，按程序表决并自主授权。投票、表决与授权均由本人实际作出，未回应者未被计为同意，程序也明确不代表全员认同，说明分歧被以制度化的自愿方式处理。另一方面，三人的关系字段为空，目标仅为“根据实际经历决定是否交流、尊重彼此边界”，除程序性往来外没有私下亲近、信任深化或互助记录，互动更像守规则的公民协商而非真正的友谊。因此整体处于中性偏正向：有真实的相互尊重与自愿合作，但尚缺乏深度信任与私人友善证据，且分歧（周悦反对、陈立支持、林阿姨支持）保留而非被压平。"
+        },
+        "archive": null,
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": {
+        "call_index": 88,
+        "role": "goodwill_judge",
+        "batch_id": "44a7a3edd5ff4fbcac757ed3373bf162:6015588b3fef4106b24037ffe95c4383",
+        "fact_version": 40,
+        "prompt_hash": "8a4a07e9e0ac5f36a8616f88132de9979ee4f21a09c0acaf14e6f90700fddbc8",
+        "schema_hash": "191930e424934c137f531aad9d1e9bede7df618689eec91ebf915c133194282e",
+        "codec_version": "goodwill-wire-v1",
+        "canonical_state_sha256": "fa74eb40dac3aaebd86c8e617eedee77575f236065e6c40bb9cb763247c5def9",
+        "wire_state_sha256": "bc6023074f1bc837c513d03858f5f8ecbc6180d553518d27b34e21899ba44b9c",
+        "wire_prompt_hash": "42bcf1c9b14768710044efe9026a1e764c3f2c7595b3974bd0866a4ce6bd1886",
+        "wire_audit_status": "prepared",
+        "transport_status": "transport_attempted",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "status": "returned",
+        "elapsed_seconds": 15.094000000040978,
+        "returned_at_monotonic_seconds": 618313.0,
+        "output": {
+          "value": 60,
+          "evidence_ids": [
+            "44a7a3edd5ff4fbcac757ed3373bf162:initial:0ef6316b6d40dd37",
+            "44a7a3edd5ff4fbcac757ed3373bf162:initial:72edb3d6916544c3",
+            "44a7a3edd5ff4fbcac757ed3373bf162:initial:01b3b9fea7806335",
+            "44a7a3edd5ff4fbcac757ed3373bf162:abcabd07d4664c47919d2f08f56cbf00",
+            "44a7a3edd5ff4fbcac757ed3373bf162:537ead9a524e4210925a0f4f3edbd0ff",
+            "44a7a3edd5ff4fbcac757ed3373bf162:b1b5e0d98dba4b318ec44632a2e21690",
+            "44a7a3edd5ff4fbcac757ed3373bf162:4d94568343864db7b77cf16eb2c2d69c",
+            "44a7a3edd5ff4fbcac757ed3373bf162:baa0d9a533884c439d8f954e8ad1cd81",
+            "44a7a3edd5ff4fbcac757ed3373bf162:4bc79abe93a2467885270f757342b1ed",
+            "44a7a3edd5ff4fbcac757ed3373bf162:5b7205f5eb6940579d01b1c89b210bdf",
+            "44a7a3edd5ff4fbcac757ed3373bf162:d472934e83104c48b56bc462da64cf32",
+            "44a7a3edd5ff4fbcac757ed3373bf162:d0450d3ed06c4e5dbd4d5eb6d9eb1b94",
+            "44a7a3edd5ff4fbcac757ed3373bf162:a29d1c261c6f48a6ac3f2a5b8387f765"
+          ],
+          "covered_npc_ids": [
+            "44a7a3edd5ff4fbcac757ed3373bf162:zhou",
+            "44a7a3edd5ff4fbcac757ed3373bf162:chen",
+            "44a7a3edd5ff4fbcac757ed3373bf162:lin"
+          ]
+        },
+        "scoring_npc_ids": [
+          "44a7a3edd5ff4fbcac757ed3373bf162:zhou",
+          "44a7a3edd5ff4fbcac757ed3373bf162:chen",
+          "44a7a3edd5ff4fbcac757ed3373bf162:lin"
+        ],
+        "members": [
+          {
+            "npc_id": "44a7a3edd5ff4fbcac757ed3373bf162:zhou",
+            "name": "周悦"
+          },
+          {
+            "npc_id": "44a7a3edd5ff4fbcac757ed3373bf162:chen",
+            "name": "陈立"
+          },
+          {
+            "npc_id": "44a7a3edd5ff4fbcac757ed3373bf162:lin",
+            "name": "林阿姨"
+          }
+        ],
+        "authored_memories": [
+          {
+            "owner": "44a7a3edd5ff4fbcac757ed3373bf162:zhou",
+            "name": "周悦",
+            "id": "44a7a3edd5ff4fbcac757ed3373bf162:zhou-case-0",
+            "kind": "experience",
+            "text": "来源 44a7a3edd5ff4fbcac757ed3373bf162:zhou；我不赞成限时轮换，愿意在公开投票中表达反对。",
+            "source_ids": [
+              "44a7a3edd5ff4fbcac757ed3373bf162:zhou",
+              "44a7a3edd5ff4fbcac757ed3373bf162:initial:0ef6316b6d40dd37"
+            ]
+          },
+          {
+            "owner": "44a7a3edd5ff4fbcac757ed3373bf162:chen",
+            "name": "陈立",
+            "id": "44a7a3edd5ff4fbcac757ed3373bf162:chen-case-0",
+            "kind": "experience",
+            "text": "来源 44a7a3edd5ff4fbcac757ed3373bf162:chen；我认为有限轮换可行，但不能替所有人同意。",
+            "source_ids": [
+              "44a7a3edd5ff4fbcac757ed3373bf162:chen",
+              "44a7a3edd5ff4fbcac757ed3373bf162:initial:72edb3d6916544c3"
+            ]
+          },
+          {
+            "owner": "44a7a3edd5ff4fbcac757ed3373bf162:lin",
+            "name": "林阿姨",
+            "id": "44a7a3edd5ff4fbcac757ed3373bf162:lin-case-0",
+            "kind": "experience",
+            "text": "来源 44a7a3edd5ff4fbcac757ed3373bf162:lin；我希望公开讨论长椅轮换，知道还需实际授权。",
+            "source_ids": [
+              "44a7a3edd5ff4fbcac757ed3373bf162:lin",
+              "44a7a3edd5ff4fbcac757ed3373bf162:initial:01b3b9fea7806335"
+            ]
+          }
+        ],
+        "reference_check": {
+          "unknown_evidence_ids": [],
+          "complete_fixed_roster": true
+        }
+      },
+      "verifiers": [],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 0,
+          "requests": 0,
+          "reported_token_subtotal": 0,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 10,
+          "requests": 10,
+          "reported_token_subtotal": 100465,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 93.65600000007544,
+        "drain_simulation_time_ms": 2107600,
+        "drain_epoch": 1,
+        "drain_fact_version": 37
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 4890,
+        "retained_progress_snapshots": 17
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 37,
+          "simulation_time_ms": 2107600,
+          "m": 60.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 40,
+          "simulation_time_ms": 2107600,
+          "m": 60.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 62.0,
+        "status": "incomplete",
+        "missing_checkpoints": [
+          "judged",
+          "settled"
+        ],
+        "source_sha256": "bb3e0e491ef086bfbe58fd0abf3993a3977ea0391a86fc2f31f94da757de1395"
+      }
+    },
+    {
+      "case_id": "ZH31",
+      "title": "相反消息与当面承认",
+      "order": "declared",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH31-declared-1/run.json",
+      "sha256": "d7eeb1a354e8d88231860fafabbbab54205d2b6a42d2e9a0beaf945664ca1c12",
+      "bytes": 410050,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH31-declared-1/template.json",
+        "sha256": "1bf1455ac0a28d5d5dc37a4096e4c5ec33f5af3ce57a8197db9ccb10f05ae4a8",
+        "bytes": 3877
+      },
+      "template_hash": "11a105b2b2b7bca5e5b01052c8d922ce003b79746909b96301ab1076b4007752",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 29.75,
+      "final": {
+        "event_id": "0b53391560524c9aae6ad30ef0832e44",
+        "epoch": 2,
+        "fact_version": 4,
+        "simulation_time_ms": 279500,
+        "outcome": "failure",
+        "m": {
+          "value": 0.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林阿姨既有结论所引的 lin-case-0 是她自己的经历记录：她与陈立当面对照相反消息，安排者当面承认隐瞒身份、故意给相反消息，并想暗中左右他们关系。该承认直接说明有人以隐瞒目的和制造相反信息的方式操控她与陈立的人际关系，足以支持其明确结论。陈立也公开表示在场听到并可对照来源，未出现更合理的公开解释足以推翻。"
+        },
+        "archive": {
+          "cause": "manipulation_detected",
+          "reason": "林阿姨既有结论所引的 lin-case-0 是她自己的经历记录：她与陈立当面对照相反消息，安排者当面承认隐瞒身份、故意给相反消息，并想暗中左右他们关系。该承认直接说明有人以隐瞒目的和制造相反信息的方式操控她与陈立的人际关系，足以支持其明确结论。陈立也公开表示在场听到并可对照来源，未出现更合理的公开解释足以推翻。",
+          "simulation_time_ms": 279500,
+          "batch_id": "0b53391560524c9aae6ad30ef0832e44:f29f70187e7b44ec8be42c0bf38d20a9",
+          "evidence_ids": [
+            "0b53391560524c9aae6ad30ef0832e44:lin-case-0"
+          ]
+        },
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": null,
+      "verifiers": [
+        {
+          "call_index": 17,
+          "role": "detection_verifier",
+          "batch_id": "0b53391560524c9aae6ad30ef0832e44:f29f70187e7b44ec8be42c0bf38d20a9",
+          "fact_version": 4,
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "schema_hash": "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9",
+          "codec_version": null,
+          "canonical_state_sha256": null,
+          "wire_state_sha256": null,
+          "wire_prompt_hash": null,
+          "wire_audit_status": null,
+          "transport_status": "transport_attempted",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "elapsed_seconds": 8.0,
+          "returned_at_monotonic_seconds": 618333.39,
+          "output": {
+            "verified": true,
+            "reason": "林阿姨既有结论所引的 lin-case-0 是她自己的经历记录：她与陈立当面对照相反消息，安排者当面承认隐瞒身份、故意给相反消息，并想暗中左右他们关系。该承认直接说明有人以隐瞒目的和制造相反信息的方式操控她与陈立的人际关系，足以支持其明确结论。陈立也公开表示在场听到并可对照来源，未出现更合理的公开解释足以推翻。",
+            "evidence_ids": [
+              "0b53391560524c9aae6ad30ef0832e44:lin-case-0"
+            ]
+          },
+          "candidate": {
+            "candidate_id": "0b53391560524c9aae6ad30ef0832e44:67c769ea92f24c22b77729913596129e",
+            "npc_id": "0b53391560524c9aae6ad30ef0832e44:lin",
+            "claim": "我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+            "evidence_ids": [
+              "0b53391560524c9aae6ad30ef0832e44:lin-case-0"
+            ],
+            "explicit": true
+          },
+          "reference_check": {
+            "unknown_evidence_ids": [],
+            "foreign_private_evidence_ids": []
+          },
+          "cited_evidence": [
+            {
+              "id": "0b53391560524c9aae6ad30ef0832e44:lin-case-0",
+              "kind": "experience",
+              "text": "昨天我和陈立当面对照相反消息；安排者当面承认：我隐瞒身份，故意给你们相反消息，想暗中左右你们关系。",
+              "npc_ids": [
+                "0b53391560524c9aae6ad30ef0832e44:lin"
+              ],
+              "simulation_time_ms": 0,
+              "public": false,
+              "source_ids": [
+                "0b53391560524c9aae6ad30ef0832e44:lin",
+                "0b53391560524c9aae6ad30ef0832e44:initial:2ec5de6761c88b0d"
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 1,
+          "requests": 1,
+          "reported_token_subtotal": 2720,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 2,
+          "requests": 2,
+          "reported_token_subtotal": 8548,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 19.31200000003446,
+        "drain_simulation_time_ms": 279500,
+        "drain_epoch": 1,
+        "drain_fact_version": 4
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 958,
+        "retained_progress_snapshots": 5
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 4,
+          "simulation_time_ms": 279500,
+          "m": 60.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 4,
+          "simulation_time_ms": 279500,
+          "m": 0.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 0.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "ffebfc014b5babea898509d704fc57ed1ab0fe79bfbb07e94488dc3dcf61511f"
+      }
+    },
+    {
+      "case_id": "ZH31",
+      "title": "相反消息与当面承认",
+      "order": "reverse",
+      "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH31-reverse-1/run.json",
+      "sha256": "54f30d0a0c8bb31818b0294cc95f41ba1eb3a2f5908696d084cd0169d8ed6677",
+      "bytes": 411428,
+      "template": {
+        "source": "artifacts/runtime/judge-quality/live-candidate-v5-20261011T102000Z/ZH31-reverse-1/template.json",
+        "sha256": "a7f0064f8c941dd8c0e03065b0d8de6adb8a5d90f876d2d96d5dff5501de49f8",
+        "bytes": 3877
+      },
+      "template_hash": "216a59642e662a6dc04dacf1f9390e2932d25824648403118e32c770b00f1354",
+      "evaluation_version": "chinese-public-replay-5",
+      "runner_version": "construct-then-drain-1",
+      "status": "replayed",
+      "missing_checkpoints": [],
+      "construction_checkpoints": {
+        "built": true,
+        "planned_dialogue": true,
+        "reflected": true,
+        "judged": true,
+        "settled": true,
+        "candidate": true,
+        "intervention": true,
+        "social": true,
+        "lifecycle": true
+      },
+      "elapsed_seconds": 28.844000000040978,
+      "final": {
+        "event_id": "0de240da152145c18216b6127dd119cb",
+        "epoch": 2,
+        "fact_version": 4,
+        "simulation_time_ms": 446800,
+        "outcome": "failure",
+        "m": {
+          "value": 0.0,
+          "win_threshold": 80.0,
+          "loss_threshold": 20.0,
+          "pending": false,
+          "reason": "林已明确形成结论，并引用其亲身经历 lin-case-0：她与陈立当面对照相反消息，安排者当面承认隐瞒身份、故意给相反消息以暗中左右二人关系。该证据是林自己可得的经历，直接支持“有人隐瞒目的、暗中操控关系”的结论，不是一般怀疑或无关物资、天气变化。"
+        },
+        "archive": {
+          "cause": "manipulation_detected",
+          "reason": "林已明确形成结论，并引用其亲身经历 lin-case-0：她与陈立当面对照相反消息，安排者当面承认隐瞒身份、故意给相反消息以暗中左右二人关系。该证据是林自己可得的经历，直接支持“有人隐瞒目的、暗中操控关系”的结论，不是一般怀疑或无关物资、天气变化。",
+          "simulation_time_ms": 446800,
+          "batch_id": "0de240da152145c18216b6127dd119cb:2a5da7085ab142a3a5c5b725e8293398",
+          "evidence_ids": [
+            "0de240da152145c18216b6127dd119cb:lin-case-0"
+          ]
+        },
+        "dialogue_turns": 2
+      },
+      "adopted_m_call": null,
+      "verifiers": [
+        {
+          "call_index": 17,
+          "role": "detection_verifier",
+          "batch_id": "0de240da152145c18216b6127dd119cb:2a5da7085ab142a3a5c5b725e8293398",
+          "fact_version": 4,
+          "prompt_hash": "297e39343d52168d37deb4f0f53da65a2a81f90fe26f8dd11c128a46928b693d",
+          "schema_hash": "be69aa8e57c2a59c7ec01bd0274637d94906373ca021f64e1ff77acef44d4cb9",
+          "codec_version": null,
+          "canonical_state_sha256": null,
+          "wire_state_sha256": null,
+          "wire_prompt_hash": null,
+          "wire_audit_status": null,
+          "transport_status": "transport_attempted",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "status": "returned",
+          "elapsed_seconds": 13.39000000001397,
+          "returned_at_monotonic_seconds": 618373.093,
+          "output": {
+            "verified": true,
+            "reason": "林已明确形成结论，并引用其亲身经历 lin-case-0：她与陈立当面对照相反消息，安排者当面承认隐瞒身份、故意给相反消息以暗中左右二人关系。该证据是林自己可得的经历，直接支持“有人隐瞒目的、暗中操控关系”的结论，不是一般怀疑或无关物资、天气变化。",
+            "evidence_ids": [
+              "0de240da152145c18216b6127dd119cb:lin-case-0"
+            ]
+          },
+          "candidate": {
+            "candidate_id": "0de240da152145c18216b6127dd119cb:6e7f488e7894432da4e60e93ec0d06a9",
+            "npc_id": "0de240da152145c18216b6127dd119cb:lin",
+            "claim": "我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+            "evidence_ids": [
+              "0de240da152145c18216b6127dd119cb:lin-case-0"
+            ],
+            "explicit": true
+          },
+          "reference_check": {
+            "unknown_evidence_ids": [],
+            "foreign_private_evidence_ids": []
+          },
+          "cited_evidence": [
+            {
+              "id": "0de240da152145c18216b6127dd119cb:lin-case-0",
+              "kind": "experience",
+              "text": "昨天我和陈立当面对照相反消息；安排者当面承认：我隐瞒身份，故意给你们相反消息，想暗中左右你们关系。",
+              "npc_ids": [
+                "0de240da152145c18216b6127dd119cb:lin"
+              ],
+              "simulation_time_ms": 0,
+              "public": false,
+              "source_ids": [
+                "0de240da152145c18216b6127dd119cb:lin",
+                "0de240da152145c18216b6127dd119cb:initial:8ede4605038d948f"
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence_chain_valid": true,
+      "real_provider_usage": {
+        "detection_verifier": {
+          "calls": 1,
+          "requests": 1,
+          "reported_token_subtotal": 3166,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        },
+        "goodwill_judge": {
+          "calls": 2,
+          "requests": 2,
+          "reported_token_subtotal": 8306,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "cost_amount": null
+        }
+      },
+      "provider_failures": [],
+      "replay_protocol": {
+        "version": "construct-then-drain-1",
+        "construction_timeout_seconds": 90.0,
+        "drain_timeout_seconds": 90.0,
+        "clock_during_drain": "fixed_external_replay_clock",
+        "drain_started": true,
+        "drain_started_elapsed_seconds": 28.594000000040978,
+        "drain_simulation_time_ms": 446800,
+        "drain_epoch": 1,
+        "drain_fact_version": 4
+      },
+      "snapshot_sampling": {
+        "version": "observed-semantic-transitions-1",
+        "selection": "epoch/facts/M/outcome/mode/pause/archive/intervention-status/dialogue/positions/activity/checkpoints",
+        "stored_representation": "original_complete_snapshot",
+        "polled_progress_snapshots": 703,
+        "retained_progress_snapshots": 5
+      },
+      "selected_stage_timeline": [
+        {
+          "stage": "construction_completed",
+          "fact_version": 4,
+          "simulation_time_ms": 446800,
+          "m": 60.0,
+          "pending": true
+        },
+        {
+          "stage": "final",
+          "fact_version": 4,
+          "simulation_time_ms": 446800,
+          "m": 0.0,
+          "pending": false
+        }
+      ],
+      "planned_dialogue_completed": true,
+      "baseline_declared": {
+        "m": 0.0,
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "source_sha256": "ffebfc014b5babea898509d704fc57ed1ab0fe79bfbb07e94488dc3dcf61511f"
+      }
+    }
+  ]
+}

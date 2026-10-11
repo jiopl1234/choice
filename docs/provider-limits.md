@@ -4,7 +4,9 @@
 
 ## 配置
 
-`ProviderConfig` 保留原来前 6 个位置参数：api_key、base_url、model、timeout_seconds、max_concurrency、max_attempts。新参数使用关键字。`AIConfig.from_env()` 读取下面的共享配置，每个配置都可用 `CHOICE_JEV_` 或 `CHOICE_LLM_` 替代 `CHOICE_AI_` 单独覆盖；空值沿用共享默认。示例见根目录 `.env.example`。
+在项目根目录 `.env` 设置 `CHOICE_AI_MODE=live`，以及 `CHOICE_JEV_API_KEY`、`CHOICE_JEV_BASE_URL`、`CHOICE_JEV_MODEL`、`CHOICE_LLM_API_KEY`、`CHOICE_LLM_BASE_URL`、`CHOICE_LLM_MODEL`。地址和模型按实际服务填写，密钥只保留在本地；不要把凭证写入示例、报告或版本控制。两个供应商必须同时配置完整才会启用真实模式。
+
+`ProviderConfig` 保留原来前 6 个位置参数：api_key、base_url、model、timeout_seconds、max_concurrency、max_attempts。新参数使用关键字。`AIConfig.from_env()` 读取下面的共享配置，每个配置都可用 `CHOICE_JEV_` 或 `CHOICE_LLM_` 替代 `CHOICE_AI_` 单独覆盖；空值沿用共享默认。
 
 | 环境变量后缀 | 默认 | 范围与含义 |
 | --- | ---: | --- |
