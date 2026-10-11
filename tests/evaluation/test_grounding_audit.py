@@ -1,0 +1,328 @@
+"""Mechanism and provenance checks; fixture verdicts do not test semantic accuracy."""
+
+import asyncio
+import json
+import tempfile
+from collections.abc import Iterator, Mapping
+from contextlib import contextmanager
+from copy import deepcopy
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
+
+import httpx
+import pytest
+from choice.ai.config import AIConfig, ProviderConfig
+from choice.ai.llm import LLMProvider
+from choice.ai.types import ModelCallCancelled, ModelResult
+from choice.grounding import FactGroundingReviewer, GroundingDraft, GroundingVerdict
+
+from tools import grounding_audit as audit
+
+CORPUS = Path(__file__).resolve().parents[2] / "fixtures/evaluation/grounding-audit-cases.json"
+
+
+def altered_suite(tmp_path: Path, data: dict[str, Any]) -> Path:
+    path = tmp_path / "suite.json"
+    path.write_text(json.dumps(data, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+    return path
+
+
+def test_suite_preserves_full_inputs_and_balanced_controls() -> None:
+    suite = audit.load_suite(CORPUS)
+    assert len(suite.cases) == 16
+    assert sum(c["expected"]["allowed_verdicts"] == ["grounded"] for c in suite.cases) == 8
+    assert sum(c["expected"]["allowed_verdicts"] == ["unsupported"] for c in suite.cases) == 6
+    assert (
+        sum(c["expected"]["allowed_verdicts"] == ["grounded", "uncertain"] for c in suite.cases)
+        == 2
+    )
+    for pair in {c["pair_id"] for c in suite.cases if c["pair_id"]}:
+        controls = [c for c in suite.cases if c["pair_id"] == pair]
+        assert len(controls) == 2
+        assert controls[0]["source_input_id"] == controls[1]["source_input_id"]
+    for source_id in ("twenty-declared-fv12", "twenty-reverse-fv24"):
+        batch = suite.batches[source_id]
+        assert len(batch.members) == len(batch.scoring_npc_ids) == 20
+        helps = [e for e in batch.evidence if "完成过约好的收桌轮值" in e.text]
+        assert len(helps) == 4
+        assert all("连续两次没有来" in e.text for e in helps)
+        assert any(not e.public for e in batch.evidence)
+        assert any(e.public for e in batch.evidence)
+
+
+@pytest.mark.parametrize(
+    "damage", ["member", "hash", "score", "coverage", "draft_m", "span", "pointer"]
+)
+def test_malformed_or_changed_inputs_are_rejected(tmp_path: Path, damage: str) -> None:
+    data = deepcopy(audit.load_suite(CORPUS).data)
+    source = data["sources"][0]
+    case = data["cases"][0]
+    if damage == "member":
+        source["canonical_input"]["members"].pop()
+        source["canonical_input_sha256"] = audit.object_hash(source["canonical_input"])
+    elif damage == "hash":
+        source["canonical_input"]["evidence"][0]["text"] = "changed"
+    elif damage == "score":
+        source["historical_judgment"]["value"] = True
+    elif damage == "coverage":
+        case["draft"]["covered_npc_ids"].pop()
+    elif damage == "draft_m":
+        case["draft"]["value"] = 100
+    elif damage == "span":
+        case["expected"]["claims"][0]["reason_excerpt"] = "not present"
+    else:
+        case["expected"]["claims"][0]["evidence"][0]["json_pointer"] = "/members/999/name"
+    with pytest.raises(ValueError):
+        audit.load_suite(altered_suite(tmp_path, data))
+
+
+def test_duplicate_json_keys_and_nonfinite_json_are_rejected(tmp_path: Path) -> None:
+    path = tmp_path / "bad.json"
+    for text in ('{"sources": [], "sources": []}', '{"sources": NaN}'):
+        path.write_text(text, encoding="utf-8")
+        with pytest.raises(ValueError):
+            audit.load_suite(path)
+
+
+def test_default_validation_never_reads_config_or_creates_provider(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def forbidden(*args: Any, **kwargs: Any) -> None:
+        raise AssertionError("Default validation must not read credentials or create a provider.")
+
+    monkeypatch.setattr(AIConfig, "from_env", forbidden)
+    monkeypatch.setattr(LLMProvider, "__init__", forbidden)
+    monkeypatch.setattr("dotenv.load_dotenv", forbidden)
+    monkeypatch.setattr("sys.argv", ["grounding_audit.py", "--corpus", str(CORPUS)])
+    assert audit.main() == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["mode"] == "validation_only"
+    assert report["semantic_quality_status"] == "not_run"
+    assert report["provider_requests"] == 0
+
+
+async def test_fixture_records_actual_prompts_without_scores_or_quality_claims(
+    tmp_path: Path,
+) -> None:
+    suite = audit.load_suite(CORPUS)
+    report = await audit._run(suite, tmp_path / "fixture", live=False, env_file=tmp_path / ".env")
+    assert report["status"] == "completed"
+    assert report["semantic_quality_status"] == "not_run"
+    assert report["semantic_quality_passed"] is None
+    assert report["provider_requests"] == 0
+    assert report["usage"]["origin"] == "synthetic_fixture"
+    assert report["usage"]["requests"] == 16
+    assert len(report["actual_calls"]) == 16
+    assert all(c["completion_calls"] == 1 for c in report["cases"])
+    assert all(c["expectation_match"] is None for c in report["cases"])
+    for case, call in zip(suite.cases, report["actual_calls"], strict=True):
+        source = suite.sources[case["source_input_id"]]
+        assert call["state"]["canonical_input"] == source["canonical_input"]
+        assert call["state"]["draft"] == case["draft"]
+        assert set(call["state"]["draft"]) == {"reason", "evidence_ids", "covered_npc_ids"}
+        assert "historical_judgment" not in call["state"]
+        assert "expected" not in call["state"]
+        request = call["transport_request"]
+        assert request["all_body_fields_captured"]
+        assert request["headers_and_endpoint_recorded"] is False
+        body = request["captured_body"]
+        assert json.loads(body["messages"][1]["content"]) == call["state"]
+    encoded = json.dumps(report, ensure_ascii=False)
+    assert "fixture-key" not in encoded
+    assert "fixture.invalid" not in encoded
+    assert "Authorization" not in encoded
+
+
+async def test_valid_unsupported_is_kept_as_a_verdict_and_429_is_not_retried(
+    tmp_path: Path,
+) -> None:
+    suite = audit.load_suite(CORPUS)
+    limited = audit.GroundingSuite(
+        suite.sha256, suite.data, suite.sources, suite.batches, suite.cases[:2]
+    )
+    sent = 0
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        nonlocal sent
+        sent += 1
+        if sent == 2:
+            return httpx.Response(429, text="raw provider diagnostics must not be recorded")
+        response = audit._fixture_response(request)
+        decoded = response.json()
+        payload = json.loads(decoded["choices"][0]["message"]["content"])
+        payload["verdict"] = "unsupported"
+        decoded["choices"][0]["message"]["content"] = json.dumps(payload)
+        return httpx.Response(200, json=decoded)
+
+    calls: list[dict[str, Any]] = []
+    provider = LLMProvider(
+        ProviderConfig(
+            api_key="test-key",
+            base_url="https://test.invalid/v1",
+            model="fixture",
+            max_attempts=3,
+            max_context_bytes=2_000_000,
+        ),
+        transport=audit.RecordedTransport(httpx.MockTransport(respond), calls),
+    )
+    output = tmp_path / "result"
+    output.mkdir()
+    report = await audit.evaluate_suite(limited, output, provider, calls, mode="fixture")
+    assert sent == 2
+    assert report["cases"][0]["status"] == "returned"
+    assert report["cases"][0]["result"]["payload"]["verdict"] == "unsupported"
+    failure = report["cases"][1]["result"]["failure"]
+    assert failure["code"] == "rate_limit"
+    assert failure["attempts"] == 1
+    assert report["usage"]["requests"] == 2
+    assert report["usage"]["unknown_usage_requests"] == 1
+    assert "raw provider diagnostics" not in json.dumps(report)
+    assert "message" not in failure
+
+
+async def test_existing_output_is_preserved_before_config_access(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    output = tmp_path / "existing"
+    output.mkdir()
+    report_path = output / "report.json"
+    report_path.write_text("frozen", encoding="utf-8")
+
+    def forbidden(*args: Any, **kwargs: Any) -> None:
+        raise AssertionError("Existing outputs must fail before any live config access.")
+
+    monkeypatch.setattr(AIConfig, "from_env", forbidden)
+    monkeypatch.setattr("dotenv.load_dotenv", forbidden)
+    with pytest.raises(FileExistsError):
+        await audit._run(audit.load_suite(CORPUS), output, live=True, env_file=tmp_path / ".env")
+    assert report_path.read_text(encoding="utf-8") == "frozen"
+
+
+async def test_inflight_prompt_is_durable_and_cancelled_usage_remains_unknown(
+    tmp_path: Path,
+) -> None:
+    suite = audit.load_suite(CORPUS)
+    limited = audit.GroundingSuite(
+        suite.sha256, suite.data, suite.sources, suite.batches, suite.cases[:1]
+    )
+    output = tmp_path / "cancelled"
+    output.mkdir()
+
+    async def cancel_after_dispatch(request: httpx.Request) -> httpx.Response:
+        persisted = json.loads((output / "report.json").read_text(encoding="utf-8"))
+        assert persisted["cases"][0]["status"] == "running"
+        assert persisted["actual_calls"][0]["transport_request"]["captured_body"]["messages"]
+        assert persisted["usage"]["requests"] == 1
+        assert persisted["usage"]["unknown_usage_requests"] == 1
+        raise asyncio.CancelledError
+
+    calls: list[dict[str, Any]] = []
+    transport = audit.RecordedTransport(httpx.MockTransport(cancel_after_dispatch), calls)
+    provider = LLMProvider(
+        ProviderConfig(api_key="test-key", base_url="https://test.invalid/v1", model="fixture"),
+        transport=transport,
+    )
+    with pytest.raises(ModelCallCancelled):
+        await audit.evaluate_suite(
+            limited, output, provider, calls, mode="fixture", transport=transport
+        )
+    persisted = json.loads((output / "report.json").read_text(encoding="utf-8"))
+    assert persisted["status"] == "cancelled"
+    assert persisted["cases"][0]["result"]["failure"]["code"] == "cancelled"
+    assert persisted["usage"]["requests"] == 1
+    assert persisted["usage"]["unknown_usage_requests"] == 1
+    assert persisted["usage"]["reported_token_subtotal"] == 0
+    assert persisted["usage"]["unaccounted_transport_attempts"] == 0
+
+
+@pytest.mark.parametrize("failure_point", ["partial_write", "replace"])
+def test_atomic_report_keeps_previous_call_evidence_on_write_failure(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, failure_point: str
+) -> None:
+    old = {
+        "status": "running",
+        "mode": "live",
+        "actual_calls": [
+            {
+                "result": {
+                    "usage": {"requests": 1},
+                    "accounting": {"reported_tokens": 18, "unknown_usage_requests": 0},
+                }
+            }
+        ],
+    }
+    audit._write_report(tmp_path, old)
+    original = (tmp_path / "report.json").read_bytes()
+    if failure_point == "replace":
+
+        def broken_replace(path: Path, target: Any) -> Path:
+            assert path.parent == tmp_path
+            assert json.loads(path.read_text(encoding="utf-8"))["status"] == "partial"
+            raise OSError("raw diagnostic must not replace prior evidence")
+
+        monkeypatch.setattr(Path, "replace", broken_replace)
+    else:
+        original_temporary = tempfile.NamedTemporaryFile
+
+        @contextmanager
+        def interrupted_write(*args: Any, **kwargs: Any) -> Iterator[SimpleNamespace]:
+            with original_temporary(*args, **kwargs) as stream:
+
+                def write_half(text: str) -> int:
+                    stream.write(text[: len(text) // 2])
+                    stream.flush()
+                    raise OSError("raw diagnostic during partial temporary write")
+
+                yield SimpleNamespace(
+                    name=stream.name,
+                    write=write_half,
+                    flush=stream.flush,
+                    fileno=stream.fileno,
+                )
+
+        monkeypatch.setattr(tempfile, "NamedTemporaryFile", interrupted_write)
+    with pytest.raises(OSError):
+        audit._write_report(tmp_path, {**old, "status": "partial"})
+    assert (tmp_path / "report.json").read_bytes() == original
+    assert json.loads(original)["usage"]["requests"] == 1
+    assert not list(tmp_path.glob(".report-*.tmp"))
+
+
+def test_main_reports_partial_after_midrun_exception_and_keeps_usage(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    original_review = FactGroundingReviewer.review
+    attempts = 0
+
+    async def fail_after_second_return(
+        self: FactGroundingReviewer, canonical: Mapping[str, Any], draft: GroundingDraft
+    ) -> ModelResult[GroundingVerdict]:
+        nonlocal attempts
+        attempts += 1
+        result = await original_review(self, canonical, draft)
+        if attempts == 2:
+            raise ValueError("api_key=raw diagnostic must not be printed")
+        return result
+
+    monkeypatch.setattr(FactGroundingReviewer, "review", fail_after_second_return)
+    output = tmp_path / "partial"
+    monkeypatch.setattr(
+        "sys.argv",
+        ["grounding_audit.py", "--fixture", "--corpus", str(CORPUS), "--output", str(output)],
+    )
+    assert audit.main() == 1
+    printed = capsys.readouterr().out
+    assert json.loads(printed)["status"] == "partial"
+    report = json.loads((output / "report.json").read_text(encoding="utf-8"))
+    assert report["status"] == "partial"
+    assert report["error_type"] == "ValueError"
+    assert report["finished_at"]
+    assert len(report["actual_calls"]) == 2
+    assert report["usage"]["requests"] == 2
+    assert report["usage"]["reported_token_subtotal"] == 36
+    assert report["usage"]["unknown_usage_requests"] == 0
+    assert [c["completion_calls"] for c in report["cases"]] == [1, 1]
+    assert report["cases"][0]["status"] == "returned"
+    assert report["cases"][1]["status"] == "failed"
+    assert "raw diagnostic" not in printed + json.dumps(report)
