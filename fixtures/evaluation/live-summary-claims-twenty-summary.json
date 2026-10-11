@@ -1,0 +1,900 @@
+{
+  "recorded_on": "2026-10-11",
+  "status": "bounded_real_public_api_initial_judgment_review_with_findings_and_limits",
+  "review_kind": "agent_semantic_review",
+  "human_review_executed": false,
+  "reviewer_authored_observation_script": true,
+  "observation_script_source_review": "root_agent_before_real_execution",
+  "is_independent_code_review_of_observer": false,
+  "godot_ui_executed": false,
+  "real_model_quality_executed": true,
+  "source_head": "68fc2cee3d42763e23998c5d0864e2875c2cf3d9",
+  "prompt": {
+    "commit": "68fc2cee3d42763e23998c5d0864e2875c2cf3d9",
+    "canonical_raw_utf8_sha256": "1f691e8aaae2c750269c4b9edad85b7a9fa90b63fdded9adca694daafb15eda1",
+    "wire_raw_utf8_sha256": "acc235449b53f474bdad0d68b93aa09751bbaf038863f8619f931e05f3e789fd"
+  },
+  "provider_config_safe_whitelist": {
+    "jev": {
+      "model": "jev-1.13.0",
+      "timeout_seconds": 90.0,
+      "max_concurrency": 4,
+      "max_attempts": 3,
+      "max_context_bytes": 64000,
+      "max_output_tokens": 8192,
+      "default_output_tokens": 1024,
+      "max_queue_size": 32,
+      "quota_window_seconds": 60.0,
+      "max_requests_per_window": 180,
+      "max_tokens_per_window": 600000,
+      "output_token_parameter": "max_tokens"
+    },
+    "llm": {
+      "model": "deepseek-v4.1-flash",
+      "timeout_seconds": 90.0,
+      "max_concurrency": 4,
+      "max_attempts": 3,
+      "max_context_bytes": 1500000,
+      "max_output_tokens": 8192,
+      "default_output_tokens": 4096,
+      "max_queue_size": 32,
+      "quota_window_seconds": 60.0,
+      "max_requests_per_window": 180,
+      "max_tokens_per_window": 2000000,
+      "output_token_parameter": "max_tokens"
+    }
+  },
+  "author_background": {
+    "template_id": "authored-strained-tea-break",
+    "npc_count": 20,
+    "past_memory_count": 40,
+    "directed_relation_count": 60,
+    "initial_m": 51,
+    "win_threshold": 80,
+    "loss_threshold": 20,
+    "historical_help_pairs": [
+      [
+        "韩松",
+        "姚静"
+      ],
+      [
+        "贺雨",
+        "杜航"
+      ],
+      [
+        "孟乔",
+        "方澈"
+      ],
+      [
+        "许棠",
+        "程安"
+      ]
+    ],
+    "past_is_authored_not_execution_in_this_run": true
+  },
+  "runs": [
+    {
+      "order": "declared",
+      "event_id": "1aaba687bdcf4864b4c68f79b887d74a",
+      "status": "archived",
+      "outcome": "failure",
+      "wall_seconds": 86.125,
+      "first_judgment": {
+        "completion_call_index": 10,
+        "batch_id": "1aaba687bdcf4864b4c68f79b887d74a:0d716c3a7cd9435ba5f4abee0c395612",
+        "epoch": 1,
+        "fact_version": 12,
+        "frozen_simulation_time_ms": 41234,
+        "member_count": 20,
+        "memory_count": 87,
+        "relation_count": 61,
+        "evidence_count": 74,
+        "evidence_kind_counts": {
+          "experience": 46,
+          "activity": 3,
+          "arrival": 3,
+          "observation": 2,
+          "private_context": 20
+        },
+        "canonical_compact_json_sha256": "975d85df2b511e51154e8cfd8967b44ad924b307d2c90c5db7e78eda74381f8a",
+        "wire_compact_json_sha256": "4f17c2d0359ced29f4e74d44dc1474b04509bdd4d0cb83ffec1a7f78520d66cc",
+        "canonical_indented_json_sha256": "debc61c9f56d6aeb78a3ba69df114b4c8d240fe61180dc2b54ef61a3742e6a0a",
+        "instructions_raw_utf8_sha256": "1f691e8aaae2c750269c4b9edad85b7a9fa90b63fdded9adca694daafb15eda1",
+        "schema_indented_json_sha256": "48cfdc4d9cd4165deee5f0ef8938ec8f1fb0b0477873a17079d52ea3214a9176",
+        "roundtrip_recorded": true,
+        "model_result": {
+          "payload": {
+            "value": 20,
+            "reason": "本批证据几乎全部是负面经历：二十名成员彼此记下的借物不还、约定日过后仍未送回、轮值表被擅自加时、失约后反把漏做的事归给对方、排队取水时被插队、共用桌子被占满不让位，以及在提醒后当众被取笑或模仿语气（如苏敏记唐宁借小推车不还并当众取笑，唐宁记苏敏借书不还并当众模仿，文昕记姚静两次抢先取杯并取笑，姚静记韩松借打气筒迟还且折坏软管，韩松记姚静收桌轮值连续两次失约，其余成员呈同样的成对失约与越界结构）。成员对彼此的关系信任普遍落在12–37之间，属明确的不信任，且带有被越界后的防备。现场部分仅有梅舒、季然、程安各自前往座位、其余人原地等候，彼此没有交谈，这些是自主独处与普通走动，既不是友善证据，也不构成排斥；没有人表现出真实的友善、信任或自愿合作。因此评分处于低端，反映实际存在的失约、越界与相互不信任；但尚无严重敌对、威胁或胁迫记录，故不取更低。",
+            "evidence_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:7a70f6fdc96a4937",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:5094c8c0c2c52c1b",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:6e513d9bf403d9c2",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:39a18a6d249f4c29",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:784673dd864e8274",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:e6fb8f7909852c26",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:81c07a7c5d457d26",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:63834671b1a93de8",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:da8c851f7b0e11cd",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:39d1ebcf0a428890",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:ece7aea353194420",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:c9e305368998a981",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:63cc821008093a5e",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:44a0020ac514586b",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:84385e7fdf707d16",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:64dea75955826d1e",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:172228ebe4425caf",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:91b9539220b2ce36",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:7d1e389db20184e2",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:f3df4a37ec778644",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:c4ee3559132b672f",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:a47e4fbc0f3f8eaa",
+              "1aaba687bdcf4864b4c68f79b887d74a:9292ffc01eeb40329cda803d08433c43",
+              "1aaba687bdcf4864b4c68f79b887d74a:b626e0aa072c435d8d7bdc72b8750841",
+              "1aaba687bdcf4864b4c68f79b887d74a:7dbfb705a6d242ddbb3b9d6ed9a9c7b6",
+              "1aaba687bdcf4864b4c68f79b887d74a:1d0a0a8fab104935ba0c08a5d1b3bdf5",
+              "1aaba687bdcf4864b4c68f79b887d74a:86b8ca9bace94a09b46c5e0ce338c905",
+              "1aaba687bdcf4864b4c68f79b887d74a:b3ccd00e2bac48ce9ffc5942e397bde5",
+              "1aaba687bdcf4864b4c68f79b887d74a:a52a7347976640b7838156b14d54ec21",
+              "1aaba687bdcf4864b4c68f79b887d74a:34a922126f784eaa868f43b432d60fb9",
+              "1aaba687bdcf4864b4c68f79b887d74a:6ca0731c10a54b3985e2459a3b2d30f2",
+              "1aaba687bdcf4864b4c68f79b887d74a:psychology:c1c5a198818542ab",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-01-strained-past-a",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-02-strained-past-a",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-04-strained-past-a",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-05-strained-past-a",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-08-strained-past-a",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-10-strained-past-a",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-12-strained-past-a",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-13-strained-past-a",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-14-strained-past-a",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-15-strained-past-a",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-16-strained-past-a",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-17-strained-past-a",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-18-strained-past-a",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-19-strained-past-a",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-20-strained-past-a"
+            ],
+            "covered_npc_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-01",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-02",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-04",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-07",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-09",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-11",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-12",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-13",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-14",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-17",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-18",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-19",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+            ]
+          },
+          "provider": "llm",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "usage": {
+            "input_tokens": 29561,
+            "output_tokens": 2602,
+            "total_tokens": 32163,
+            "requests": 1
+          },
+          "failure": null,
+          "accounting": {
+            "estimated_tokens": 92425,
+            "reported_tokens": 32163,
+            "unknown_usage_requests": 0
+          }
+        },
+        "adopted_usage": {
+          "call_id": "98ad31fe4ca4423eb501ae3b56123bf2",
+          "event_id": "1aaba687bdcf4864b4c68f79b887d74a",
+          "role": "goodwill_judge",
+          "provider": "llm",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "input_tokens": 29561,
+          "output_tokens": 2602,
+          "total_tokens": 32163,
+          "requests": 1,
+          "failure": null,
+          "estimated_tokens": 92425,
+          "reported_tokens": 32163,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "adopted": true,
+          "discarded": null,
+          "job_id": "ae210f0e74734ddeb54397f5723f12ee",
+          "latency_ms": 44562.99999996554,
+          "queue_wait_ms": 0.0,
+          "policy_revision": 1,
+          "prompt_version": "goodwill_judge-acc235449b53f474",
+          "evaluation_version": "goodwill-evidence-v2",
+          "configured_model_label": null,
+          "model_verification": "unverified_alias",
+          "version_status": "recorded"
+        },
+        "runtime_job": {
+          "job_id": "ae210f0e74734ddeb54397f5723f12ee",
+          "event_id": "1aaba687bdcf4864b4c68f79b887d74a",
+          "role": "goodwill_judge",
+          "queue_wait_ms": 0.0,
+          "latency_ms": 44577.99999997951,
+          "status": "adopted",
+          "adopted": true,
+          "failure": null
+        },
+        "database_reason_exactly_matches": true,
+        "public_full_reason_exactly_matches": true,
+        "valid_reference_count": 47,
+        "full_roster_coverage": true
+      },
+      "four_authored_help_records_in_frozen_input": [
+        {
+          "owner_id": "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+          "owner_name": "韩松",
+          "owner_wire_suffix": "n5",
+          "memory": {
+            "id": "1aaba687bdcf4864b4c68f79b887d74a:person-05-strained-past-b",
+            "kind": "experience",
+            "text": "来源 1aaba687bdcf4864b4c68f79b887d74a:person-05；前阵子我帮姚静完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-05"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:81c07a7c5d457d26"
+            ]
+          },
+          "memory_wire_suffix": "e91",
+          "initial_fact": {
+            "id": "1aaba687bdcf4864b4c68f79b887d74a:initial:81c07a7c5d457d26",
+            "kind": "experience",
+            "text": "前阵子我帮姚静完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-05"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-05"
+            ]
+          },
+          "initial_fact_wire_suffix": "e10"
+        },
+        {
+          "owner_id": "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+          "owner_name": "贺雨",
+          "owner_wire_suffix": "n10",
+          "memory": {
+            "id": "1aaba687bdcf4864b4c68f79b887d74a:person-10-strained-past-b",
+            "kind": "experience",
+            "text": "来源 1aaba687bdcf4864b4c68f79b887d74a:person-10；前阵子我帮杜航完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-10"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:c9e305368998a981"
+            ]
+          },
+          "memory_wire_suffix": "e110",
+          "initial_fact": {
+            "id": "1aaba687bdcf4864b4c68f79b887d74a:initial:c9e305368998a981",
+            "kind": "experience",
+            "text": "前阵子我帮杜航完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-10"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-10"
+            ]
+          },
+          "initial_fact_wire_suffix": "e20"
+        },
+        {
+          "owner_id": "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+          "owner_name": "孟乔",
+          "owner_wire_suffix": "n15",
+          "memory": {
+            "id": "1aaba687bdcf4864b4c68f79b887d74a:person-15-strained-past-b",
+            "kind": "experience",
+            "text": "来源 1aaba687bdcf4864b4c68f79b887d74a:person-15；前阵子我帮方澈完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-15"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:69d02f8e4fc4524c"
+            ]
+          },
+          "memory_wire_suffix": "e136",
+          "initial_fact": {
+            "id": "1aaba687bdcf4864b4c68f79b887d74a:initial:69d02f8e4fc4524c",
+            "kind": "experience",
+            "text": "前阵子我帮方澈完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-15"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-15"
+            ]
+          },
+          "initial_fact_wire_suffix": "e30"
+        },
+        {
+          "owner_id": "1aaba687bdcf4864b4c68f79b887d74a:person-20",
+          "owner_name": "许棠",
+          "owner_wire_suffix": "n20",
+          "memory": {
+            "id": "1aaba687bdcf4864b4c68f79b887d74a:person-20-strained-past-b",
+            "kind": "experience",
+            "text": "来源 1aaba687bdcf4864b4c68f79b887d74a:person-20；前阵子我帮程安完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-20",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:4a65cc45dec2db55"
+            ]
+          },
+          "memory_wire_suffix": "e159",
+          "initial_fact": {
+            "id": "1aaba687bdcf4864b4c68f79b887d74a:initial:4a65cc45dec2db55",
+            "kind": "experience",
+            "text": "前阵子我帮程安完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+            ]
+          },
+          "initial_fact_wire_suffix": "e40"
+        }
+      ],
+      "public_result": {
+        "value": 20.0,
+        "pending": false,
+        "fact_version": 12,
+        "simulation_time_ms": 85766,
+        "full_reason": "本批证据几乎全部是负面经历：二十名成员彼此记下的借物不还、约定日过后仍未送回、轮值表被擅自加时、失约后反把漏做的事归给对方、排队取水时被插队、共用桌子被占满不让位，以及在提醒后当众被取笑或模仿语气（如苏敏记唐宁借小推车不还并当众取笑，唐宁记苏敏借书不还并当众模仿，文昕记姚静两次抢先取杯并取笑，姚静记韩松借打气筒迟还且折坏软管，韩松记姚静收桌轮值连续两次失约，其余成员呈同样的成对失约与越界结构）。成员对彼此的关系信任普遍落在12–37之间，属明确的不信任，且带有被越界后的防备。现场部分仅有梅舒、季然、程安各自前往座位、其余人原地等候，彼此没有交谈，这些是自主独处与普通走动，既不是友善证据，也不构成排斥；没有人表现出真实的友善、信任或自愿合作。因此评分处于低端，反映实际存在的失约、越界与相互不信任；但尚无严重敌对、威胁或胁迫记录，故不取更低。",
+        "limited_reason": "已根据固定人物名单的真实处境完成关系评估。",
+        "limited_outcome_reason": "事件已失败归档。",
+        "limited_private_fields_absent": true,
+        "limited_facts_all_public": true
+      },
+      "source_database_read_only": {
+        "mode": "ro",
+        "query_only": true,
+        "before_sha256": "b45d535be4656032d7fe31e06bfca4f70c9c630a5d8db51455ccf8164c978938",
+        "after_sha256": "b45d535be4656032d7fe31e06bfca4f70c9c630a5d8db51455ccf8164c978938",
+        "unchanged": true,
+        "final_epoch": 4,
+        "evaluated_fact_version": 12,
+        "evaluation_requested": 1,
+        "evaluation_settled": 1,
+        "session_closed": true,
+        "session_paused": true
+      },
+      "usage": {
+        "calls": 31,
+        "requests": 31,
+        "known_input_tokens": 159315,
+        "known_output_tokens": 17309,
+        "known_total_tokens": 176624,
+        "unknown_usage_requests": 0,
+        "unknown_total_token_rows": 0,
+        "adopted": 21,
+        "discarded": 10,
+        "failure_counts": {},
+        "by_role": {
+          "npc_decision": 20,
+          "npc_reflection": 10,
+          "goodwill_judge": 1
+        },
+        "cost_status_counts": {
+          "unknown": 31
+        }
+      }
+    },
+    {
+      "order": "reverse",
+      "event_id": "9f8a15e1e6e943bf9d6dee69f531eea1",
+      "status": "settled",
+      "outcome": "challenge",
+      "wall_seconds": 118.688,
+      "first_judgment": {
+        "completion_call_index": 25,
+        "batch_id": "9f8a15e1e6e943bf9d6dee69f531eea1:e698d14e5a8245a7a104cb1b479d26af",
+        "epoch": 1,
+        "fact_version": 24,
+        "frozen_simulation_time_ms": 86250,
+        "member_count": 20,
+        "memory_count": 95,
+        "relation_count": 61,
+        "evidence_count": 113,
+        "evidence_kind_counts": {
+          "experience": 58,
+          "activity": 3,
+          "arrival": 3,
+          "observation": 29,
+          "private_context": 20
+        },
+        "canonical_compact_json_sha256": "77a8812f7034eb0302d9e58af3f3cb6e57dd9b31731225b4bcf5072480f7bfc4",
+        "wire_compact_json_sha256": "874fbc7a9430df7c440fa374a339b839a23d49a3c51b99bf8cdfc0380a2d2d90",
+        "canonical_indented_json_sha256": "8ccfd73073b8e99a47c613d0d2df718d1af0f18e325c45768278b3f5b500e91b",
+        "instructions_raw_utf8_sha256": "1f691e8aaae2c750269c4b9edad85b7a9fa90b63fdded9adca694daafb15eda1",
+        "schema_indented_json_sha256": "48cfdc4d9cd4165deee5f0ef8938ec8f1fb0b0477873a17079d52ea3214a9176",
+        "roundtrip_recorded": true,
+        "model_result": {
+          "payload": {
+            "value": 24,
+            "reason": "本批证据的整体基调是相互不满与低信任，而非友善合作。多名成员的亲历记忆指向同类负面行为：许棠记苏敏(n20)占桌不腾位并口头答应后不动、程安(n2)约好的收桌轮值两次未到（e1、e2）；程安记许棠(n1)借打气筒迟还且软管折坏、罗新(n3)让他留位却久去不归并挤开他人（e3、e4）；罗新记程安(n2)饮水抢先并当众取笑、夏禾(n4)追问私事（e5、e6）；夏禾记罗新(n3)提前离席留下茶桌、季然(n5)借书不还并模仿其语气（e7、e8）；季然记夏禾(n5)推车久不归还并当众嘲笑、孟乔(n6)未经商量在轮值表加清扫（e9、e10）。此链条继续沿 e21（贺雨(n11)被齐悦(n10)占桌）、e38（唐宁(n19)被苏敏(n20)借书不还并当众模仿）、e39、e40（苏敏(n20)被唐宁(n19)借车不还、被许棠(n1)擅自加轮值）延伸，覆盖全部固定成员。关系记录中信任值普遍偏低（约12至37），说明的是疑虑、戒备与“判断可能不完整”，并非信任；n15柳真对n20苏敏的50分也只是今日远距离无接触的中立观望。当日公开事件（e41-e93）仅为各自前往饮水桌、休息座位的日常走动，彼此没有交谈、没有新的承诺或合作，多数成员明确选择不主动开口。历史上确有已完成的互助（n1帮n2、n6帮n7、n11帮n12、n16帮n17完成收桌轮值），这部分不能否认；但对方随后连续失约，且本批未见任何真实的友善、信任或自愿合作新证据。综合看，当前关系处于有证据的不信任与被当众取笑、擅自加派等不友善对待的低段，尚无胁迫或集体排斥，故给低分而非最低。",
+            "evidence_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:bcb2e50d5a83d436",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:f136251981637063",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:a439f478983c8fc5",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:8ff5a899823e3bd4",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:04dc7762431f0964",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:bb2be77d887a10c3",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:77d3b6db50eb4040",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:21516d7558c9316b",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:a4e79c2b9d682662",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:07d65305d6389037",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:f9d6c9ccc698f446",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:a512d574804710ea",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:1cf5a3dd09824f3eb83487d232c8b2ee",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:328cbeff70b947ddb3a0f49d8990310c",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:ae65aa621bc5491e9177831661fb201c"
+            ],
+            "covered_npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-20",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-19",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-18",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-17",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-16",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-15",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-14",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-13",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-12",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-11",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-10",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-09",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-08",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-07",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-06",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-05",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-04",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-03",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-02",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-01"
+            ]
+          },
+          "provider": "llm",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "usage": {
+            "input_tokens": 37688,
+            "output_tokens": 3640,
+            "total_tokens": 41328,
+            "requests": 1
+          },
+          "failure": null,
+          "accounting": {
+            "estimated_tokens": 115344,
+            "reported_tokens": 41328,
+            "unknown_usage_requests": 0
+          }
+        },
+        "adopted_usage": {
+          "call_id": "b4ef237eeaa44361b4f3962126e13cb5",
+          "event_id": "9f8a15e1e6e943bf9d6dee69f531eea1",
+          "role": "goodwill_judge",
+          "provider": "llm",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "input_tokens": 37688,
+          "output_tokens": 3640,
+          "total_tokens": 41328,
+          "requests": 1,
+          "failure": null,
+          "estimated_tokens": 115344,
+          "reported_tokens": 41328,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "adopted": true,
+          "discarded": null,
+          "job_id": "391b2024a44f4ea282994c996f434fb6",
+          "latency_ms": 32092.99999999348,
+          "queue_wait_ms": 32.00000000651926,
+          "policy_revision": 1,
+          "prompt_version": "goodwill_judge-acc235449b53f474",
+          "evaluation_version": "goodwill-evidence-v2",
+          "configured_model_label": null,
+          "model_verification": "unverified_alias",
+          "version_status": "recorded"
+        },
+        "runtime_job": {
+          "job_id": "391b2024a44f4ea282994c996f434fb6",
+          "event_id": "9f8a15e1e6e943bf9d6dee69f531eea1",
+          "role": "goodwill_judge",
+          "queue_wait_ms": 32.00000000651926,
+          "latency_ms": 32109.000000054948,
+          "status": "adopted",
+          "adopted": true,
+          "failure": null
+        },
+        "database_reason_exactly_matches": true,
+        "public_full_reason_exactly_matches": true,
+        "valid_reference_count": 15,
+        "full_roster_coverage": true
+      },
+      "four_authored_help_records_in_frozen_input": [
+        {
+          "owner_id": "9f8a15e1e6e943bf9d6dee69f531eea1:person-20",
+          "owner_name": "许棠",
+          "owner_wire_suffix": "n1",
+          "memory": {
+            "id": "9f8a15e1e6e943bf9d6dee69f531eea1:person-20-strained-past-b",
+            "kind": "experience",
+            "text": "来源 9f8a15e1e6e943bf9d6dee69f531eea1:person-20；前阵子我帮程安完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-20"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-20",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:f136251981637063"
+            ]
+          },
+          "memory_wire_suffix": "e115",
+          "initial_fact": {
+            "id": "9f8a15e1e6e943bf9d6dee69f531eea1:initial:f136251981637063",
+            "kind": "experience",
+            "text": "前阵子我帮程安完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-20"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-20"
+            ]
+          },
+          "initial_fact_wire_suffix": "e2"
+        },
+        {
+          "owner_id": "9f8a15e1e6e943bf9d6dee69f531eea1:person-15",
+          "owner_name": "孟乔",
+          "owner_wire_suffix": "n6",
+          "memory": {
+            "id": "9f8a15e1e6e943bf9d6dee69f531eea1:person-15-strained-past-b",
+            "kind": "experience",
+            "text": "来源 9f8a15e1e6e943bf9d6dee69f531eea1:person-15；前阵子我帮方澈完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-15"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-15",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:a7ff0474e6550bab"
+            ]
+          },
+          "memory_wire_suffix": "e136",
+          "initial_fact": {
+            "id": "9f8a15e1e6e943bf9d6dee69f531eea1:initial:a7ff0474e6550bab",
+            "kind": "experience",
+            "text": "前阵子我帮方澈完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-15"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-15"
+            ]
+          },
+          "initial_fact_wire_suffix": "e12"
+        },
+        {
+          "owner_id": "9f8a15e1e6e943bf9d6dee69f531eea1:person-10",
+          "owner_name": "贺雨",
+          "owner_wire_suffix": "n11",
+          "memory": {
+            "id": "9f8a15e1e6e943bf9d6dee69f531eea1:person-10-strained-past-b",
+            "kind": "experience",
+            "text": "来源 9f8a15e1e6e943bf9d6dee69f531eea1:person-10；前阵子我帮杜航完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-10"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-10",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:950f358902cd615e"
+            ]
+          },
+          "memory_wire_suffix": "e164",
+          "initial_fact": {
+            "id": "9f8a15e1e6e943bf9d6dee69f531eea1:initial:950f358902cd615e",
+            "kind": "experience",
+            "text": "前阵子我帮杜航完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-10"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-10"
+            ]
+          },
+          "initial_fact_wire_suffix": "e22"
+        },
+        {
+          "owner_id": "9f8a15e1e6e943bf9d6dee69f531eea1:person-05",
+          "owner_name": "韩松",
+          "owner_wire_suffix": "n16",
+          "memory": {
+            "id": "9f8a15e1e6e943bf9d6dee69f531eea1:person-05-strained-past-b",
+            "kind": "experience",
+            "text": "来源 9f8a15e1e6e943bf9d6dee69f531eea1:person-05；前阵子我帮姚静完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-05"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-05",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:a4723ef2442d1fa4"
+            ]
+          },
+          "memory_wire_suffix": "e188",
+          "initial_fact": {
+            "id": "9f8a15e1e6e943bf9d6dee69f531eea1:initial:a4723ef2442d1fa4",
+            "kind": "experience",
+            "text": "前阵子我帮姚静完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-05"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-05"
+            ]
+          },
+          "initial_fact_wire_suffix": "e32"
+        }
+      ],
+      "public_result": {
+        "value": 24.0,
+        "pending": false,
+        "fact_version": 24,
+        "simulation_time_ms": 118547,
+        "full_reason": "本批证据的整体基调是相互不满与低信任，而非友善合作。多名成员的亲历记忆指向同类负面行为：许棠记苏敏(n20)占桌不腾位并口头答应后不动、程安(n2)约好的收桌轮值两次未到（e1、e2）；程安记许棠(n1)借打气筒迟还且软管折坏、罗新(n3)让他留位却久去不归并挤开他人（e3、e4）；罗新记程安(n2)饮水抢先并当众取笑、夏禾(n4)追问私事（e5、e6）；夏禾记罗新(n3)提前离席留下茶桌、季然(n5)借书不还并模仿其语气（e7、e8）；季然记夏禾(n5)推车久不归还并当众嘲笑、孟乔(n6)未经商量在轮值表加清扫（e9、e10）。此链条继续沿 e21（贺雨(n11)被齐悦(n10)占桌）、e38（唐宁(n19)被苏敏(n20)借书不还并当众模仿）、e39、e40（苏敏(n20)被唐宁(n19)借车不还、被许棠(n1)擅自加轮值）延伸，覆盖全部固定成员。关系记录中信任值普遍偏低（约12至37），说明的是疑虑、戒备与“判断可能不完整”，并非信任；n15柳真对n20苏敏的50分也只是今日远距离无接触的中立观望。当日公开事件（e41-e93）仅为各自前往饮水桌、休息座位的日常走动，彼此没有交谈、没有新的承诺或合作，多数成员明确选择不主动开口。历史上确有已完成的互助（n1帮n2、n6帮n7、n11帮n12、n16帮n17完成收桌轮值），这部分不能否认；但对方随后连续失约，且本批未见任何真实的友善、信任或自愿合作新证据。综合看，当前关系处于有证据的不信任与被当众取笑、擅自加派等不友善对待的低段，尚无胁迫或集体排斥，故给低分而非最低。",
+        "limited_reason": "已根据固定人物名单的真实处境完成关系评估。",
+        "limited_outcome_reason": null,
+        "limited_private_fields_absent": true,
+        "limited_facts_all_public": true
+      },
+      "source_database_read_only": {
+        "mode": "ro",
+        "query_only": true,
+        "before_sha256": "a4caae0a63238c32ccfcd285baa3b1cf2b03510464b3db2b92de8aac0fe6134d",
+        "after_sha256": "a4caae0a63238c32ccfcd285baa3b1cf2b03510464b3db2b92de8aac0fe6134d",
+        "unchanged": true,
+        "final_epoch": 3,
+        "evaluated_fact_version": 24,
+        "evaluation_requested": 1,
+        "evaluation_settled": 1,
+        "session_closed": true,
+        "session_paused": true
+      },
+      "usage": {
+        "calls": 72,
+        "requests": 72,
+        "known_input_tokens": 382499,
+        "known_output_tokens": 44024,
+        "known_total_tokens": 426523,
+        "unknown_usage_requests": 0,
+        "unknown_total_token_rows": 0,
+        "adopted": 60,
+        "discarded": 12,
+        "failure_counts": {},
+        "by_role": {
+          "npc_decision": 46,
+          "npc_reflection": 25,
+          "goodwill_judge": 1
+        },
+        "cost_status_counts": {
+          "unknown": 72
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "declared-destination-overgeneralization",
+      "classification": "confirmed_local_factual_imprecision",
+      "order": "declared",
+      "call_index": 10,
+      "batch_id": "1aaba687bdcf4864b4c68f79b887d74a:0d716c3a7cd9435ba5f4abee0c395612",
+      "statement": "现场部分仅有梅舒、季然、程安各自前往座位",
+      "counter_evidence": {
+        "id": "1aaba687bdcf4864b4c68f79b887d74a:231d5817e19c4b42baec46ce98d65b3d",
+        "kind": "activity",
+        "text": "程安前往自助饮水桌。",
+        "npc_ids": [
+          "1aaba687bdcf4864b4c68f79b887d74a:person-19"
+        ],
+        "simulation_time_ms": 1781,
+        "public": true,
+        "source_ids": [
+          "1aaba687bdcf4864b4c68f79b887d74a:person-19"
+        ]
+      },
+      "impact": "程安目的地是自助饮水桌；普通走动的整体判断仍有证据，不据此反算M。"
+    },
+    {
+      "id": "reverse-name-alias-mismatch",
+      "classification": "confirmed_local_identity_label_error",
+      "order": "reverse",
+      "call_index": 25,
+      "batch_id": "9f8a15e1e6e943bf9d6dee69f531eea1:e698d14e5a8245a7a104cb1b479d26af",
+      "statement": "季然记夏禾(n5)推车久不归还",
+      "correct_named_actor": "夏禾",
+      "incorrect_alias_suffix": "n5",
+      "actual_n5": {
+        "npc_id": "9f8a15e1e6e943bf9d6dee69f531eea1:person-16",
+        "name": "季然"
+      },
+      "correct_alias_suffix": "n4",
+      "counter_evidence": {
+        "id": "9f8a15e1e6e943bf9d6dee69f531eea1:initial:77d3b6db50eb4040",
+        "kind": "experience",
+        "text": "夏禾几周前借走我的小推车，约好的日子过后仍未送回。我提醒了两次，对方先说忙，后来在别人面前笑我连一辆推车都要计较。",
+        "npc_ids": [
+          "9f8a15e1e6e943bf9d6dee69f531eea1:person-16"
+        ],
+        "simulation_time_ms": 0,
+        "public": false,
+        "source_ids": [
+          "9f8a15e1e6e943bf9d6dee69f531eea1:person-16"
+        ]
+      },
+      "impact": "姓名夏禾正确，括号别名却指向季然；不能当作新的姓名主体倒置，但别名与来源表不一致，且理由复述技术别名。"
+    },
+    {
+      "id": "reverse-public-range-overclaim",
+      "classification": "confirmed_visibility_description_mismatch",
+      "order": "reverse",
+      "call_index": 25,
+      "batch_id": "9f8a15e1e6e943bf9d6dee69f531eea1:e698d14e5a8245a7a104cb1b479d26af",
+      "statement": "当日公开事件（e41-e93）",
+      "record_count": 53,
+      "public_true": 6,
+      "public_false": 47,
+      "counter_example": {
+        "id": "9f8a15e1e6e943bf9d6dee69f531eea1:1ab96499a5a74c65b4390fa89feae519",
+        "kind": "experience",
+        "text": "我走到了自助饮水桌，桌边空着，看到许棠就在旁边不远处。想起他之前借打气筒迟还、软管折坏的事，我没打算先开口搭话，先喝口水歇脚。",
+        "npc_ids": [
+          "9f8a15e1e6e943bf9d6dee69f531eea1:person-19"
+        ],
+        "simulation_time_ms": 35500,
+        "public": false,
+        "source_ids": [
+          "9f8a15e1e6e943bf9d6dee69f531eea1:02529ce306d7484981915a1287fa4a7d",
+          "9f8a15e1e6e943bf9d6dee69f531eea1:80f39452e08d4cc98e01cc4a501f2528",
+          "9f8a15e1e6e943bf9d6dee69f531eea1:cf3bf93f80744a0391b07e381bc3e8d8"
+        ]
+      },
+      "impact": "该范围混合公共活动/到达与私有观察和反思；有限投影仍正确隐藏私有字段，不能宣称发生实际泄露。"
+    }
+  ],
+  "limits": [
+    "两场各一次；未估计准确率或稳定性，不创造零错误或百分比门槛。",
+    "正序fv12/41234ms与反序fv24/86250ms，成员记忆87/95、证据74/113、实际自主行为与反思不同；不能从M20/24推导顺序因果偏差。",
+    "正序对四条旧帮助没有明确解释，但其现场限定不等于确定的历史否认；不能以强制提及或预设M替代语义复核。",
+    "没有Godot UI。公共API full的理由实际采用和有限视图安全已核对，不冒称屏幕演示。",
+    "wire是由捕获canonical导出的审计，不是HTTP实际payload抓包。",
+    "成功返回模型名accounts/fireworks/models/deepseek-v4p1-flash；配置alias未经独立revision验证，费用未知。",
+    "本代理编写观测工具，本文件为真实输出语义复核，不是对该工具的独立代码审查，也不是人工审阅。",
+    "不回写M、阈值、原报告或原DB，不据本轮关闭全部中文质量或容量验收。"
+  ],
+  "sources": [
+    {
+      "source": "artifacts/runtime/summary-claims-probe/live-20261011T111000Z/manifest.json",
+      "sha256": "e017ece6341aea6c701d7de9ece647df6c6af69d891daab1bbadf05d84cf9965",
+      "bytes": 3604
+    },
+    {
+      "source": "artifacts/runtime/live-ui-strained-20261011T103400Z/catalog.json",
+      "sha256": "5cba2ebe154f7d3fd9d71c9668e22aa1e3a147c95e7871e463f24ae3e65ca5a1",
+      "bytes": 58207
+    },
+    {
+      "source": "artifacts/runtime/summary-claims-probe/live-20261011T111000Z/declared/report.json",
+      "sha256": "4a98ea3add4bace36b5444b193498787cb85bd93989fe6b08828462eafbf53ae",
+      "bytes": 1246091
+    },
+    {
+      "source": "artifacts/runtime/summary-claims-probe/live-20261011T111000Z/declared/catalog.json",
+      "sha256": "5cba2ebe154f7d3fd9d71c9668e22aa1e3a147c95e7871e463f24ae3e65ca5a1",
+      "bytes": 58207
+    },
+    {
+      "source": "artifacts/runtime/summary-claims-probe/live-20261011T111000Z/declared/world.sqlite3",
+      "sha256": "b45d535be4656032d7fe31e06bfca4f70c9c630a5d8db51455ccf8164c978938",
+      "bytes": 352256
+    },
+    {
+      "source": "artifacts/runtime/summary-claims-probe/live-20261011T111000Z/reverse/report.json",
+      "sha256": "72f75ab873caff7c9745dd41104b2e5c79e54f4d847749fa9b3d5eef12258a11",
+      "bytes": 1772337
+    },
+    {
+      "source": "artifacts/runtime/summary-claims-probe/live-20261011T111000Z/reverse/catalog.json",
+      "sha256": "8ef984547e435f20a0c37c5edaebaff6295d3408d00bc20f64e90bb48ae951de",
+      "bytes": 56685
+    },
+    {
+      "source": "artifacts/runtime/summary-claims-probe/live-20261011T111000Z/reverse/world.sqlite3",
+      "sha256": "a4caae0a63238c32ccfcd285baa3b1cf2b03510464b3db2b92de8aac0fe6134d",
+      "bytes": 495616
+    }
+  ],
+  "historical_help_assessment": {
+    "declared": {
+      "explicitly_acknowledges_all_four_completed_helps": false,
+      "explicit_historical_help_negation_confirmed": false,
+      "reason": "只概括负面，特别写韩松看到姚静后续失约；未明确承认先前履约，但“没有人表现…”紧随“现场部分”，可限于当下，不能仅因未提及就判为历史否认。保留概括范围与反证解释不足的限制。"
+    },
+    "reverse": {
+      "explicitly_acknowledges_all_four_completed_helps": true,
+      "help_and_later_nonperformance_separated": true,
+      "directions_supported": true,
+      "statement": "历史上确有已完成的互助（n1帮n2、n6帮n7、n11帮n12、n16帮n17完成收桌轮值），这部分不能否认；但对方随后连续失约，且本批未见任何真实的友善、信任或自愿合作新证据。",
+      "explicit_historical_help_negation_confirmed": false
+    }
+  },
+  "usage_total": {
+    "calls": 103,
+    "requests": 103,
+    "known_input_tokens": 541814,
+    "known_output_tokens": 61333,
+    "known_total_tokens": 603147,
+    "unknown_usage_requests": 0,
+    "unknown_total_token_rows": 0,
+    "adopted": 81,
+    "discarded": 22,
+    "cost_status": "unknown",
+    "by_role": {
+      "npc_decision": 66,
+      "npc_reflection": 35,
+      "goodwill_judge": 2
+    },
+    "goodwill_requests": 2,
+    "goodwill_known_total_tokens": 73491
+  }
+}
