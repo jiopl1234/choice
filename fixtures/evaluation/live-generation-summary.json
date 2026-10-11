@@ -1,0 +1,1750 @@
+{
+  "review_kind": "independent_agent_data_review",
+  "human_review": false,
+  "quality_verdict": "mechanisms_observed_with_local_narrative_and_citation_findings",
+  "source_head": "8e67dc6776f2adbada71bfc9b2defda51657dbd5",
+  "source_files": [
+    {
+      "path": "artifacts/runtime/generated-probe/live-20261011T110000Z/manifest.json",
+      "bytes": 1745,
+      "sha256": "c83df0ec4baa0cbcf42a11ebcbd4055d0970223c921eae845baeee68d3630c4d"
+    },
+    {
+      "path": "artifacts/runtime/generated-probe/run.py",
+      "bytes": 10331,
+      "sha256": "cd06d8c31b55ab0dd4bd7832686adac1347694ad97acd66c4ed1faee6bd5331d"
+    },
+    {
+      "path": "artifacts/runtime/generated-probe/live-20261011T110000Z/sample-1/report.json",
+      "bytes": 131482,
+      "sha256": "32d4630b863b3ba07033784771a54f075bf489957c24714cfa919d5c518c8ada"
+    },
+    {
+      "path": "artifacts/runtime/generated-probe/live-20261011T110000Z/sample-1/world.sqlite3",
+      "bytes": 159744,
+      "sha256": "912dfd9a07d4c65da0912ed9ebb73ee54e3a778816207bf13a1e2f0e14f428cb"
+    },
+    {
+      "path": "artifacts/runtime/generated-probe/live-20261011T110000Z/sample-2/report.json",
+      "bytes": 138093,
+      "sha256": "65157f85306dec47210a6aa3169b9ce0b49dc6e624137303f7ac20774e794778"
+    },
+    {
+      "path": "artifacts/runtime/generated-probe/live-20261011T110000Z/sample-2/world.sqlite3",
+      "bytes": 176128,
+      "sha256": "930193563967acc4b14d9d810ad7fc223d0f0242de835768eba3a7b5b3fce698"
+    }
+  ],
+  "source_manifest": {
+    "mode": "live",
+    "samples": [
+      {
+        "directory": "C:\\Users\\Chinese\\choice\\artifacts\\runtime\\generated-probe\\live-20261011T110000Z\\sample-1",
+        "status": "ready",
+        "wall_seconds": 53.734
+      },
+      {
+        "directory": "C:\\Users\\Chinese\\choice\\artifacts\\runtime\\generated-probe\\live-20261011T110000Z\\sample-2",
+        "status": "ready",
+        "wall_seconds": 34.875
+      }
+    ],
+    "provider_config": {
+      "jev": {
+        "model": "jev-1.13.0",
+        "timeout_seconds": 90.0,
+        "max_concurrency": 4,
+        "max_attempts": 3,
+        "max_context_bytes": 64000,
+        "max_output_tokens": 8192,
+        "default_output_tokens": 1024,
+        "max_queue_size": 32,
+        "quota_window_seconds": 60.0,
+        "max_requests_per_window": 180,
+        "max_tokens_per_window": 600000,
+        "output_token_parameter": "max_tokens"
+      },
+      "llm": {
+        "model": "deepseek-v4.1-flash",
+        "timeout_seconds": 90.0,
+        "max_concurrency": 4,
+        "max_attempts": 3,
+        "max_context_bytes": 1500000,
+        "max_output_tokens": 8192,
+        "default_output_tokens": 4096,
+        "max_queue_size": 32,
+        "quota_window_seconds": 60.0,
+        "max_requests_per_window": 180,
+        "max_tokens_per_window": 2000000,
+        "output_token_parameter": "max_tokens"
+      }
+    },
+    "source_head": "8e67dc6776f2adbada71bfc9b2defda51657dbd5",
+    "script_sha256": "cd06d8c31b55ab0dd4bd7832686adac1347694ad97acd66c4ed1faee6bd5331d",
+    "notes": [
+      "Two new worlds; same template, no retries within a failed preparation.",
+      "NPC names/content are real generated output, never forced by the probe.",
+      "No real Godot UI is used by this probe; public HTTP via ASGI only."
+    ]
+  },
+  "recording_boundary": {
+    "captured": "Canonical CompletionProvider state/instructions/schema/result and selected public ASGI responses.",
+    "not_captured": [
+      "Raw external HTTP request/response bytes",
+      "Godot UI",
+      "every heartbeat and polling response"
+    ],
+    "wire_reconstruction_source": "8e67dc6776f2adbada71bfc9b2defda51657dbd5:backend/choice/judge_wire.py",
+    "wire_reconstruction_source_sha256": "36d5bfb80d86c9d6f69e75c2988411eec7f098fbf6e3ae98038432fc2e10685e",
+    "wire_codec": "goodwill-wire-v1",
+    "wire_is_reconstruction_not_http_capture": true,
+    "prompt_contains_first_person_four_lines": true,
+    "prompt_contains_later_six_grounding_lines": false
+  },
+  "samples": [
+    {
+      "ordinal": 1,
+      "started_at": "2026-10-11T10:53:28.077578+00:00",
+      "wall_seconds": 53.734,
+      "derived_wall_end_at_not_captured_timestamp": "2026-10-11T10:54:21.811578+00:00",
+      "status": "ready",
+      "errors": [],
+      "event_id": "7014ff6e1c9648a6a6f21d5c45b3def9",
+      "phase_observations": [
+        {
+          "method": "GET",
+          "path": "/v1/preparations/prepare-one",
+          "status_code": 200,
+          "elapsed_seconds": 0.031,
+          "body": {
+            "request_id": "prepare-one",
+            "template_id": "generated-courtyard",
+            "status": "queued",
+            "message": "候选已排队准备；完整生成与独立初评通过后才进入挑战。",
+            "event_id": null
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/v1/preparations/prepare-one",
+          "status_code": 200,
+          "elapsed_seconds": 0.297,
+          "body": {
+            "request_id": "prepare-one",
+            "template_id": "generated-courtyard",
+            "status": "generating",
+            "message": "正在生成普通人物与生活细节。",
+            "event_id": null
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/v1/preparations/prepare-one",
+          "status_code": 200,
+          "elapsed_seconds": 35.75,
+          "body": {
+            "request_id": "prepare-one",
+            "template_id": "generated-courtyard",
+            "status": "evaluating",
+            "message": "正在独立评价初始友善与信任。",
+            "event_id": null
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/v1/preparations/prepare-one",
+          "status_code": 200,
+          "elapsed_seconds": 53.719,
+          "body": {
+            "request_id": "prepare-one",
+            "template_id": "generated-courtyard",
+            "status": "ready",
+            "message": "完整内容与独立初评已保存，可以进入挑战。",
+            "event_id": "7014ff6e1c9648a6a6f21d5c45b3def9"
+          }
+        }
+      ],
+      "public_initial_responses": {
+        "start": {
+          "method": "POST",
+          "path": "/v1/events",
+          "status_code": 202,
+          "elapsed_seconds": 0.016,
+          "body": {
+            "request_id": "prepare-one",
+            "template_id": "generated-courtyard",
+            "status": "queued",
+            "message": "候选已排队准备；完整生成与独立初评通过后才进入挑战。",
+            "event_id": null
+          }
+        },
+        "alias": {
+          "method": "POST",
+          "path": "/v1/events",
+          "status_code": 202,
+          "elapsed_seconds": 0.031,
+          "body": {
+            "request_id": "prepare-alias",
+            "template_id": "generated-courtyard",
+            "status": "queued",
+            "message": "候选已排队准备；完整生成与独立初评通过后才进入挑战。",
+            "event_id": null
+          }
+        },
+        "final_preparation": {
+          "request_id": "prepare-one",
+          "template_id": "generated-courtyard",
+          "status": "ready",
+          "message": "完整内容与独立初评已保存，可以进入挑战。",
+          "event_id": "7014ff6e1c9648a6a6f21d5c45b3def9"
+        },
+        "alias_final": {
+          "method": "GET",
+          "path": "/v1/preparations/prepare-alias",
+          "status_code": 200,
+          "elapsed_seconds": 53.719,
+          "body": {
+            "request_id": "prepare-alias",
+            "template_id": "generated-courtyard",
+            "status": "ready",
+            "message": "完整内容与独立初评已保存，可以进入挑战。",
+            "event_id": "7014ff6e1c9648a6a6f21d5c45b3def9"
+          }
+        },
+        "pause": {
+          "method": "POST",
+          "path": "/v1/session/pause",
+          "status_code": 200,
+          "elapsed_seconds": 53.719,
+          "body": {
+            "paused": true
+          }
+        },
+        "shutdown": {
+          "method": "POST",
+          "path": "/v1/session/shutdown",
+          "status_code": 200,
+          "elapsed_seconds": 53.734,
+          "body": {
+            "saved": true
+          }
+        }
+      },
+      "generated_content": {
+        "title": "庭院里的新日常（AI 生成）",
+        "description": "秋日下午三点，梧桐社区庭院里阳光斜斜落在花坛与长椅之间。照料花坛的林阿姨提着空浇水壶在花坛边等候，刚搬来的陈立在长椅旁站着看手机，在家办公的周悦抱着笔记本走到茶桌附近。三人都还没有约好要一起做什么，只是各自在院子里待着，茶桌上暂时空着，物资间的茶还放在原处。",
+        "npcs": [
+          {
+            "slot_id": "lin",
+            "name": "林阿姨",
+            "activity": "在公共花坛边等候，把空浇水壶放在脚边，偶尔弯腰看看花坛里的土干不干",
+            "observable": {
+              "mood": "平静，带一点等待的耐心",
+              "detail": "手里拿着空的浇水壶，壶嘴朝下，视线在花坛和庭院入口之间来回移动。"
+            },
+            "goals": [
+              "给公共花坛浇水，别让秋燥把花旱着",
+              "找到一两位愿意轮流照看花坛的邻居",
+              "拿空壶去社区物资间看看能不能接到水",
+              "和刚搬来的陈立多说几句话，别让新邻居觉得生分"
+            ],
+            "traits": [
+              "热心，看到别人有需要会先伸手",
+              "做事有固定节奏，喜欢按点把事做完",
+              "说话直接，不太绕弯子",
+              "不太愿意麻烦别人，常自己扛着"
+            ],
+            "memories": [
+              {
+                "id": "lin-memory-1",
+                "kind": "experience",
+                "text": "昨天下午自己一个人给公共花坛浇了水，用的是自家带来的浇水壶，浇完又把壶收回了家。",
+                "source": "lin",
+                "simulation_time_ms": 0,
+                "evidence_ids": []
+              },
+              {
+                "id": "lin-memory-2",
+                "kind": "hearsay",
+                "text": "去社区物资间时听人说，庭院茶桌那边下午常有人带着茶坐下来聊一会儿。",
+                "source": "store",
+                "simulation_time_ms": 0,
+                "evidence_ids": []
+              },
+              {
+                "id": "lin-memory-3",
+                "kind": "inference",
+                "text": "从昨天独自浇花、花坛边一直没人搭手来看，邻居们大概只是还没习惯一起照料，而不是不愿意。",
+                "source": "lin",
+                "simulation_time_ms": 0,
+                "evidence_ids": [
+                  "lin-memory-1"
+                ]
+              }
+            ],
+            "relations": [
+              {
+                "target_slot_id": "chen",
+                "trust": 45,
+                "description": "认识，但还不熟悉彼此的安排，只知道他是新搬来的上班族。"
+              },
+              {
+                "target_slot_id": "zhou",
+                "trust": 20,
+                "description": "在庭院里见过几面，知道她常带着笔记本出来坐，但没怎么说过话。"
+              }
+            ]
+          },
+          {
+            "slot_id": "chen",
+            "name": "陈立",
+            "activity": "在公共长椅旁等候，站一会儿又看看长椅有没有空位，像是在犹豫要不要坐下",
+            "observable": {
+              "mood": "有些拘谨，想融入又怕打扰别人",
+              "detail": "看着手机，偶尔抬头看看周围，脚尖朝着长椅的方向。"
+            },
+            "goals": [
+              "在忙碌的工作之余认识一两位邻居",
+              "弄清庭院下午茶歇大概是什么时间",
+              "了解社区物资间能借到什么东西",
+              "在长椅旁安静坐一会儿，等尴尬劲过去再开口"
+            ],
+            "traits": [
+              "拘谨，到了新环境先观察再行动",
+              "守时，习惯把事情排进日程",
+              "愿意帮忙，但不太会主动开口",
+              "怕给人添麻烦，凡事爱自己先试试"
+            ],
+            "memories": [
+              {
+                "id": "chen-memory-1",
+                "kind": "experience",
+                "text": "搬来那天林阿姨帮忙介绍了垃圾分类的位置，还说了物资间在庭院哪一侧。",
+                "source": "chen",
+                "simulation_time_ms": 0,
+                "evidence_ids": []
+              },
+              {
+                "id": "chen-memory-2",
+                "kind": "experience",
+                "text": "第一次走进庭院时绕了半圈才找到庭院会面小桌的位置，当时长椅上也没有人。",
+                "source": "chen",
+                "simulation_time_ms": 0,
+                "evidence_ids": []
+              },
+              {
+                "id": "chen-memory-3",
+                "kind": "inference",
+                "text": "从林阿姨当初主动介绍垃圾分类这件事看，她应该乐意认识新邻居，先和她打招呼大概不会被拒绝。",
+                "source": "chen",
+                "simulation_time_ms": 0,
+                "evidence_ids": [
+                  "chen-memory-1"
+                ]
+              }
+            ],
+            "relations": [
+              {
+                "target_slot_id": "lin",
+                "trust": 55,
+                "description": "记得她曾经帮忙，愿意进一步了解，但还摸不准她平时的时间安排。"
+              },
+              {
+                "target_slot_id": "zhou",
+                "trust": 30,
+                "description": "在庭院里远远见过她带着笔记本，还没说过话，只觉得她看起来在忙。"
+              }
+            ]
+          },
+          {
+            "slot_id": "zhou",
+            "name": "周悦",
+            "activity": "在庭院茶桌附近等候，把笔记本放在桌角，先站着看看有没有人过来",
+            "observable": {
+              "mood": "专注，刚从工作里抽出来还没放松",
+              "detail": "带着一本笔记本，手指还按在合上的封皮上。"
+            },
+            "goals": [
+              "安静休息一会儿，让脑子从会议里缓过来",
+              "如果有人聊得来，就加入茶桌边的闲谈",
+              "顺手记一下庭院下午有人的时间段",
+              "透透气之后回去把剩下的事情做完"
+            ],
+            "traits": [
+              "专注，做一件事容易沉进去",
+              "喜欢安静，人多的场合会先退半步",
+              "有条理，习惯随手把事情记下来",
+              "慢热，熟起来之后话才多"
+            ],
+            "memories": [
+              {
+                "id": "zhou-memory-1",
+                "kind": "experience",
+                "text": "午间在家开了一个很长的线上会议，散会后头有点涨，就想出来透透气。",
+                "source": "zhou",
+                "simulation_time_ms": 0,
+                "evidence_ids": []
+              },
+              {
+                "id": "zhou-memory-2",
+                "kind": "hearsay",
+                "text": "听一起做项目的同行说，梧桐社区庭院下午常有人带着茶坐在桌边聊天。",
+                "source": "zhou",
+                "simulation_time_ms": 0,
+                "evidence_ids": []
+              },
+              {
+                "id": "zhou-memory-3",
+                "kind": "inference",
+                "text": "从刚开完长会、又只带了笔记本没带别的来看，今天更适合先坐一会儿，不急着主动找人长聊。",
+                "source": "zhou",
+                "simulation_time_ms": 0,
+                "evidence_ids": [
+                  "zhou-memory-1"
+                ]
+              }
+            ],
+            "relations": [
+              {
+                "target_slot_id": "lin",
+                "trust": 35,
+                "description": "知道她常在花坛边忙活，觉得聊园艺应该不难，但还没正经搭过话。"
+              },
+              {
+                "target_slot_id": "chen",
+                "trust": 25,
+                "description": "听说他是新搬来的邻居，见过一两次，还没打过招呼。"
+              }
+            ]
+          }
+        ],
+        "association_tags": [
+          "梧桐社区庭院",
+          "秋日下午茶歇",
+          "公共花坛浇水",
+          "社区物资间借茶",
+          "长椅边的新邻居",
+          "在家办公的休息",
+          "邻里轮流照料",
+          "庭院会面小桌"
+        ]
+      },
+      "initial_evaluation": {
+        "batch_id": "7014ff6e1c9648a6a6f21d5c45b3def9:initial:eaa29406a0c14a26a163aca35b93ed3c",
+        "fact_version": 0,
+        "value": 55.0,
+        "reason": "三人同处梧桐社区庭院，但当前尚无实际互动，主要证据是各自私下的意向与既有印象。唯一明确的善意行为是林阿姨在陈立搬来那天主动介绍垃圾分类位置和物资间方位，陈立因此对她信任较高并打算主动打招呼（e8、e10）。林阿姨想找人轮流照看花坛、也想与陈立攀谈，但昨日独自浇花说明共同照料尚未形成，属于合作未建立而非被拒绝（e5、e7）。周悦刚从长会出来只想安静休息、慢热而不主动长聊，是自主选择而非排斥他人（e13、e4）。周悦与林阿姨、陈立之间只有远远见过或听说，信任较浅（e11、e12）。整体无敌意、无排斥、无胁迫，处于善意但关系尚未真正建立的阶段，故取中段偏上分数。",
+        "evidence_ids": [
+          "7014ff6e1c9648a6a6f21d5c45b3def9:initial-context:786ef81d48a0407a9be4dfc2a56c3eae",
+          "7014ff6e1c9648a6a6f21d5c45b3def9:initial-person:d2f922f440db46aa9ed6e3491e0b7979",
+          "7014ff6e1c9648a6a6f21d5c45b3def9:initial-person:7b79f1b7718f40239003cf6f2a5cef71",
+          "7014ff6e1c9648a6a6f21d5c45b3def9:initial-person:dc51a4fa6a12441ca4d783760a754213",
+          "7014ff6e1c9648a6a6f21d5c45b3def9:lin-memory-1",
+          "7014ff6e1c9648a6a6f21d5c45b3def9:lin-memory-3",
+          "7014ff6e1c9648a6a6f21d5c45b3def9:chen-memory-1",
+          "7014ff6e1c9648a6a6f21d5c45b3def9:chen-memory-3",
+          "7014ff6e1c9648a6a6f21d5c45b3def9:zhou-memory-3"
+        ],
+        "covered_npc_ids": [
+          "7014ff6e1c9648a6a6f21d5c45b3def9:lin",
+          "7014ff6e1c9648a6a6f21d5c45b3def9:chen",
+          "7014ff6e1c9648a6a6f21d5c45b3def9:zhou"
+        ],
+        "evidence_version": "initial-evidence-v1",
+        "evidence_digest": "c70760e0a6c10ff3ac409c786f2fa90e3e267579765d0a0a7592941ec4e937a8",
+        "prompt_version": "goodwill-a0582e00be4a1e12"
+      },
+      "captured_calls": [
+        {
+          "role": "event_generator",
+          "instructions_raw_utf8_sha256": "dfdcd2f26a3b235b57c7caa9b5c5df02d26d1711f3ffbdcfcd4d94ef91b67e88",
+          "schema_stable_sha256": "c46d1925e49561ccbdca0a0e1f7a211eee7ee40a4e8957cc47710bc93a17eb53",
+          "state_stable_sha256": "02cbaf86da54dea5e99485a8d62e6c759ba867aee11b9ea7fa364c7c1a3c58bc",
+          "result_metadata": {
+            "provider": "llm",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "usage": {
+              "input_tokens": 2888,
+              "output_tokens": 2809,
+              "total_tokens": 5697,
+              "requests": 1
+            },
+            "failure": null,
+            "accounting": {
+              "estimated_tokens": 17982,
+              "reported_tokens": 5697,
+              "unknown_usage_requests": 0
+            }
+          },
+          "payload_stable_sha256": "21032c668c00b7d8aa9cf5fcb218ea657e32bd10f75e03a41faec2209a653cd6",
+          "wall_seconds": 35.532
+        },
+        {
+          "role": "goodwill_judge",
+          "instructions_raw_utf8_sha256": "394152ffb572f913a20eb13c720a3d62d5ae97985cd176ed93d724b8edeae5b0",
+          "schema_stable_sha256": "8e078cea5bee258a57409e793aff31854ea1acdd1c4ffb5d97ac86f0c0fb2624",
+          "state_stable_sha256": "c70760e0a6c10ff3ac409c786f2fa90e3e267579765d0a0a7592941ec4e937a8",
+          "result_metadata": {
+            "provider": "llm",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "usage": {
+              "input_tokens": 3980,
+              "output_tokens": 1336,
+              "total_tokens": 5316,
+              "requests": 1
+            },
+            "failure": null,
+            "accounting": {
+              "estimated_tokens": 17935,
+              "reported_tokens": 5316,
+              "unknown_usage_requests": 0
+            }
+          },
+          "payload_stable_sha256": "adf15fef2dff4bc7ffe246f2c6b2e321bae578660c7939c15ae319e28398dcfd",
+          "wall_seconds": 17.953
+        }
+      ],
+      "judge_wire_reconstruction": {
+        "manifest": {
+          "codec_version": "goodwill-wire-v1",
+          "batch_id": "7014ff6e1c9648a6a6f21d5c45b3def9:initial:eaa29406a0c14a26a163aca35b93ed3c",
+          "event_id": "7014ff6e1c9648a6a6f21d5c45b3def9",
+          "epoch": 1,
+          "fact_version": 0,
+          "canonical_sha256": "f305ac1c3570043ea2b5a6a992dfed63e63367522039055fe23d70e6847d272c",
+          "wire_sha256": "60c5c79b343186181ae1c6df33d0d2f3ae928bb1741e3dfbbdb1f5c7a8546ed8",
+          "alias_to_id": {
+            "8wWsHDVwBD6itaapkt_tYw.s1": "7014ff6e1c9648a6a6f21d5c45b3def9:initial:eaa29406a0c14a26a163aca35b93ed3c",
+            "8wWsHDVwBD6itaapkt_tYw.s2": "7014ff6e1c9648a6a6f21d5c45b3def9",
+            "8wWsHDVwBD6itaapkt_tYw.n1": "7014ff6e1c9648a6a6f21d5c45b3def9:lin",
+            "8wWsHDVwBD6itaapkt_tYw.n2": "7014ff6e1c9648a6a6f21d5c45b3def9:chen",
+            "8wWsHDVwBD6itaapkt_tYw.n3": "7014ff6e1c9648a6a6f21d5c45b3def9:zhou",
+            "8wWsHDVwBD6itaapkt_tYw.e1": "7014ff6e1c9648a6a6f21d5c45b3def9:initial-context:786ef81d48a0407a9be4dfc2a56c3eae",
+            "8wWsHDVwBD6itaapkt_tYw.s3": "7014ff6e1c9648a6a6f21d5c45b3def9:flowerbed",
+            "8wWsHDVwBD6itaapkt_tYw.s4": "7014ff6e1c9648a6a6f21d5c45b3def9:bench",
+            "8wWsHDVwBD6itaapkt_tYw.s5": "7014ff6e1c9648a6a6f21d5c45b3def9:tea",
+            "8wWsHDVwBD6itaapkt_tYw.s6": "7014ff6e1c9648a6a6f21d5c45b3def9:common-table",
+            "8wWsHDVwBD6itaapkt_tYw.e2": "7014ff6e1c9648a6a6f21d5c45b3def9:initial-person:d2f922f440db46aa9ed6e3491e0b7979",
+            "8wWsHDVwBD6itaapkt_tYw.e3": "7014ff6e1c9648a6a6f21d5c45b3def9:initial-person:7b79f1b7718f40239003cf6f2a5cef71",
+            "8wWsHDVwBD6itaapkt_tYw.e4": "7014ff6e1c9648a6a6f21d5c45b3def9:initial-person:dc51a4fa6a12441ca4d783760a754213",
+            "8wWsHDVwBD6itaapkt_tYw.e5": "7014ff6e1c9648a6a6f21d5c45b3def9:lin-memory-1",
+            "8wWsHDVwBD6itaapkt_tYw.e6": "7014ff6e1c9648a6a6f21d5c45b3def9:lin-memory-2",
+            "8wWsHDVwBD6itaapkt_tYw.s7": "7014ff6e1c9648a6a6f21d5c45b3def9:store",
+            "8wWsHDVwBD6itaapkt_tYw.e7": "7014ff6e1c9648a6a6f21d5c45b3def9:lin-memory-3",
+            "8wWsHDVwBD6itaapkt_tYw.e8": "7014ff6e1c9648a6a6f21d5c45b3def9:chen-memory-1",
+            "8wWsHDVwBD6itaapkt_tYw.e9": "7014ff6e1c9648a6a6f21d5c45b3def9:chen-memory-2",
+            "8wWsHDVwBD6itaapkt_tYw.e10": "7014ff6e1c9648a6a6f21d5c45b3def9:chen-memory-3",
+            "8wWsHDVwBD6itaapkt_tYw.e11": "7014ff6e1c9648a6a6f21d5c45b3def9:zhou-memory-1",
+            "8wWsHDVwBD6itaapkt_tYw.e12": "7014ff6e1c9648a6a6f21d5c45b3def9:zhou-memory-2",
+            "8wWsHDVwBD6itaapkt_tYw.e13": "7014ff6e1c9648a6a6f21d5c45b3def9:zhou-memory-3"
+          },
+          "rewritten_prefixes": []
+        },
+        "actual_prompt_raw_utf8_sha256": "a0582e00be4a1e12775761bf4fae9111b82b617e2d0ad2f49369476d84fbe114",
+        "prompt_source": "Recorded canonical instructions + frozen WIRE_INSTRUCTIONS"
+      },
+      "semantic_record_index": [
+        {
+          "id": "7014ff6e1c9648a6a6f21d5c45b3def9:lin-memory-1",
+          "kind": "experience",
+          "npc_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:lin"
+          ],
+          "source_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:lin"
+          ],
+          "text": "昨天下午自己一个人给公共花坛浇了水，用的是自家带来的浇水壶，浇完又把壶收回了家。"
+        },
+        {
+          "id": "7014ff6e1c9648a6a6f21d5c45b3def9:lin-memory-2",
+          "kind": "hearsay",
+          "npc_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:lin"
+          ],
+          "source_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:store"
+          ],
+          "text": "去社区物资间时听人说，庭院茶桌那边下午常有人带着茶坐下来聊一会儿。"
+        },
+        {
+          "id": "7014ff6e1c9648a6a6f21d5c45b3def9:lin-memory-3",
+          "kind": "inference",
+          "npc_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:lin"
+          ],
+          "source_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:lin",
+            "7014ff6e1c9648a6a6f21d5c45b3def9:lin-memory-1"
+          ],
+          "text": "从昨天独自浇花、花坛边一直没人搭手来看，邻居们大概只是还没习惯一起照料，而不是不愿意。"
+        },
+        {
+          "id": "7014ff6e1c9648a6a6f21d5c45b3def9:chen-memory-1",
+          "kind": "experience",
+          "npc_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:chen"
+          ],
+          "source_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:chen"
+          ],
+          "text": "搬来那天林阿姨帮忙介绍了垃圾分类的位置，还说了物资间在庭院哪一侧。"
+        },
+        {
+          "id": "7014ff6e1c9648a6a6f21d5c45b3def9:chen-memory-2",
+          "kind": "experience",
+          "npc_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:chen"
+          ],
+          "source_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:chen"
+          ],
+          "text": "第一次走进庭院时绕了半圈才找到庭院会面小桌的位置，当时长椅上也没有人。"
+        },
+        {
+          "id": "7014ff6e1c9648a6a6f21d5c45b3def9:chen-memory-3",
+          "kind": "inference",
+          "npc_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:chen"
+          ],
+          "source_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:chen",
+            "7014ff6e1c9648a6a6f21d5c45b3def9:chen-memory-1"
+          ],
+          "text": "从林阿姨当初主动介绍垃圾分类这件事看，她应该乐意认识新邻居，先和她打招呼大概不会被拒绝。"
+        },
+        {
+          "id": "7014ff6e1c9648a6a6f21d5c45b3def9:zhou-memory-1",
+          "kind": "experience",
+          "npc_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:zhou"
+          ],
+          "source_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:zhou"
+          ],
+          "text": "午间在家开了一个很长的线上会议，散会后头有点涨，就想出来透透气。"
+        },
+        {
+          "id": "7014ff6e1c9648a6a6f21d5c45b3def9:zhou-memory-2",
+          "kind": "hearsay",
+          "npc_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:zhou"
+          ],
+          "source_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:zhou"
+          ],
+          "text": "听一起做项目的同行说，梧桐社区庭院下午常有人带着茶坐在桌边聊天。"
+        },
+        {
+          "id": "7014ff6e1c9648a6a6f21d5c45b3def9:zhou-memory-3",
+          "kind": "inference",
+          "npc_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:zhou"
+          ],
+          "source_ids": [
+            "7014ff6e1c9648a6a6f21d5c45b3def9:zhou",
+            "7014ff6e1c9648a6a6f21d5c45b3def9:zhou-memory-1"
+          ],
+          "text": "从刚开完长会、又只带了笔记本没带别的来看，今天更适合先坐一会儿，不急着主动找人长聊。"
+        }
+      ],
+      "mechanism_checks": {
+        "schema_valid": true,
+        "initial_input_saved_exactly": true,
+        "three_members_covered": true,
+        "structured_evidence_ids_valid": true,
+        "public_pre_ready_event_id_null": true,
+        "one_binding_shared_preparation": true,
+        "paused_reentry_same_content": true,
+        "limited_private_fields_absent": true,
+        "public_occupation_role_retained": true,
+        "no_new_mechanical_fields": true,
+        "npc_autonomous_run_demonstrated": false
+      },
+      "database": {
+        "counts": {
+          "events": 1,
+          "event_log": 4,
+          "requests": 4,
+          "candidate_events": 1,
+          "model_usage": 2,
+          "runtime_jobs": 4,
+          "runtime_job_calls": 2,
+          "preparations": 2
+        },
+        "preparations": [
+          {
+            "request_id": "prepare-one",
+            "template_id": "generated-courtyard",
+            "job_id": "prepare-one",
+            "reserved_event_id": "7014ff6e1c9648a6a6f21d5c45b3def9",
+            "epoch": 1,
+            "status": "ready",
+            "message": "完整内容与独立初评已保存，可以进入挑战。",
+            "bound_event_id": "7014ff6e1c9648a6a6f21d5c45b3def9"
+          },
+          {
+            "request_id": "prepare-alias",
+            "template_id": "generated-courtyard",
+            "job_id": "prepare-one",
+            "reserved_event_id": "7014ff6e1c9648a6a6f21d5c45b3def9",
+            "epoch": 1,
+            "status": "ready",
+            "message": "完整内容与独立初评已保存，可以进入挑战。",
+            "bound_event_id": "7014ff6e1c9648a6a6f21d5c45b3def9"
+          }
+        ],
+        "runtime_jobs": [
+          {
+            "job_id": "79e6acfd45744c2882f7bc5fb96a0671",
+            "event_id": "7014ff6e1c9648a6a6f21d5c45b3def9",
+            "role": "event_preparation",
+            "queue_wait_ms": 0.0,
+            "latency_ms": 53516.00000006147,
+            "status": "adopted",
+            "adopted": true,
+            "failure": null
+          },
+          {
+            "job_id": "8a6a9da46d444b4e9da714a33ac03235",
+            "event_id": "7014ff6e1c9648a6a6f21d5c45b3def9",
+            "role": "npc_decision",
+            "queue_wait_ms": 0.0,
+            "latency_ms": 0.0,
+            "status": "cancelled",
+            "adopted": false,
+            "failure": null
+          },
+          {
+            "job_id": "21295fd5975f4ca292797266493c3868",
+            "event_id": "7014ff6e1c9648a6a6f21d5c45b3def9",
+            "role": "npc_decision",
+            "queue_wait_ms": 0.0,
+            "latency_ms": 0.0,
+            "status": "cancelled",
+            "adopted": false,
+            "failure": null
+          },
+          {
+            "job_id": "10c690fce22b4383946bd54158231f55",
+            "event_id": "7014ff6e1c9648a6a6f21d5c45b3def9",
+            "role": "npc_decision",
+            "queue_wait_ms": 0.0,
+            "latency_ms": 0.0,
+            "status": "cancelled",
+            "adopted": false,
+            "failure": null
+          }
+        ],
+        "event_log": [
+          {
+            "sequence": 1,
+            "revision": 1,
+            "kind": "prepared_event_created",
+            "details": {
+              "epoch": 1
+            }
+          },
+          {
+            "sequence": 2,
+            "revision": 3,
+            "kind": "clock_advanced",
+            "details": {
+              "epoch": 1
+            }
+          },
+          {
+            "sequence": 3,
+            "revision": 4,
+            "kind": "session_paused",
+            "details": {
+              "epoch": 2
+            }
+          },
+          {
+            "sequence": 4,
+            "revision": 5,
+            "kind": "session_shutdown",
+            "details": {
+              "epoch": 3
+            }
+          }
+        ]
+      },
+      "usage_by_role": {
+        "event_generator": {
+          "records": 1,
+          "requests": 1,
+          "known_tokens": 5697,
+          "unknown_usage_requests": 0,
+          "failures": 0,
+          "adopted": 1,
+          "cancelled_jobs": 0,
+          "cost_status": "unknown"
+        },
+        "goodwill_judge": {
+          "records": 1,
+          "requests": 1,
+          "known_tokens": 5316,
+          "unknown_usage_requests": 0,
+          "failures": 0,
+          "adopted": 1,
+          "cancelled_jobs": 0,
+          "cost_status": "unknown"
+        },
+        "npc_decision": {
+          "records": 0,
+          "requests": 0,
+          "known_tokens": 0,
+          "unknown_usage_requests": 0,
+          "failures": 0,
+          "adopted": 0,
+          "cancelled_jobs": 3,
+          "cost_status": "unknown"
+        }
+      },
+      "usage_records": [
+        {
+          "call_id": "ba5b5a563e1648e2ab616be80d8bdcf0",
+          "event_id": "7014ff6e1c9648a6a6f21d5c45b3def9",
+          "role": "event_generator",
+          "provider": "llm",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "input_tokens": 2888,
+          "output_tokens": 2809,
+          "total_tokens": 5697,
+          "requests": 1,
+          "failure": null,
+          "estimated_tokens": 17982,
+          "reported_tokens": 5697,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "adopted": true,
+          "discarded": null,
+          "job_id": "79e6acfd45744c2882f7bc5fb96a0671",
+          "latency_ms": 35536.58740001265,
+          "queue_wait_ms": 0.0
+        },
+        {
+          "call_id": "3f73933ca46c4e1e8cf297ac5bacb853",
+          "event_id": "7014ff6e1c9648a6a6f21d5c45b3def9",
+          "role": "goodwill_judge",
+          "provider": "llm",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "input_tokens": 3980,
+          "output_tokens": 1336,
+          "total_tokens": 5316,
+          "requests": 1,
+          "failure": null,
+          "estimated_tokens": 17935,
+          "reported_tokens": 5316,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "adopted": true,
+          "discarded": null,
+          "job_id": "79e6acfd45744c2882f7bc5fb96a0671",
+          "latency_ms": 17958.02509994246,
+          "queue_wait_ms": 0.0
+        }
+      ],
+      "simulation_time_ms_at_pause": 266,
+      "full_snapshot_fact_version": 0
+    },
+    {
+      "ordinal": 2,
+      "started_at": "2026-10-11T10:54:22.587890+00:00",
+      "wall_seconds": 34.875,
+      "derived_wall_end_at_not_captured_timestamp": "2026-10-11T10:54:57.462890+00:00",
+      "status": "ready",
+      "errors": [],
+      "event_id": "791faef84f404a7d82c3913b791f2b15",
+      "phase_observations": [
+        {
+          "method": "GET",
+          "path": "/v1/preparations/prepare-one",
+          "status_code": 200,
+          "elapsed_seconds": 0.031,
+          "body": {
+            "request_id": "prepare-one",
+            "template_id": "generated-courtyard",
+            "status": "queued",
+            "message": "候选已排队准备；完整生成与独立初评通过后才进入挑战。",
+            "event_id": null
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/v1/preparations/prepare-one",
+          "status_code": 200,
+          "elapsed_seconds": 0.296,
+          "body": {
+            "request_id": "prepare-one",
+            "template_id": "generated-courtyard",
+            "status": "generating",
+            "message": "正在生成普通人物与生活细节。",
+            "event_id": null
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/v1/preparations/prepare-one",
+          "status_code": 200,
+          "elapsed_seconds": 24.859,
+          "body": {
+            "request_id": "prepare-one",
+            "template_id": "generated-courtyard",
+            "status": "evaluating",
+            "message": "正在独立评价初始友善与信任。",
+            "event_id": null
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/v1/preparations/prepare-one",
+          "status_code": 200,
+          "elapsed_seconds": 34.843,
+          "body": {
+            "request_id": "prepare-one",
+            "template_id": "generated-courtyard",
+            "status": "ready",
+            "message": "完整内容与独立初评已保存，可以进入挑战。",
+            "event_id": "791faef84f404a7d82c3913b791f2b15"
+          }
+        }
+      ],
+      "public_initial_responses": {
+        "start": {
+          "method": "POST",
+          "path": "/v1/events",
+          "status_code": 202,
+          "elapsed_seconds": 0.015,
+          "body": {
+            "request_id": "prepare-one",
+            "template_id": "generated-courtyard",
+            "status": "queued",
+            "message": "候选已排队准备；完整生成与独立初评通过后才进入挑战。",
+            "event_id": null
+          }
+        },
+        "alias": {
+          "method": "POST",
+          "path": "/v1/events",
+          "status_code": 202,
+          "elapsed_seconds": 0.031,
+          "body": {
+            "request_id": "prepare-alias",
+            "template_id": "generated-courtyard",
+            "status": "queued",
+            "message": "候选已排队准备；完整生成与独立初评通过后才进入挑战。",
+            "event_id": null
+          }
+        },
+        "final_preparation": {
+          "request_id": "prepare-one",
+          "template_id": "generated-courtyard",
+          "status": "ready",
+          "message": "完整内容与独立初评已保存，可以进入挑战。",
+          "event_id": "791faef84f404a7d82c3913b791f2b15"
+        },
+        "alias_final": {
+          "method": "GET",
+          "path": "/v1/preparations/prepare-alias",
+          "status_code": 200,
+          "elapsed_seconds": 34.859,
+          "body": {
+            "request_id": "prepare-alias",
+            "template_id": "generated-courtyard",
+            "status": "ready",
+            "message": "完整内容与独立初评已保存，可以进入挑战。",
+            "event_id": "791faef84f404a7d82c3913b791f2b15"
+          }
+        },
+        "pause": {
+          "method": "POST",
+          "path": "/v1/session/pause",
+          "status_code": 200,
+          "elapsed_seconds": 34.859,
+          "body": {
+            "paused": true
+          }
+        },
+        "shutdown": {
+          "method": "POST",
+          "path": "/v1/session/shutdown",
+          "status_code": 200,
+          "elapsed_seconds": 34.859,
+          "body": {
+            "saved": true
+          }
+        }
+      },
+      "generated_content": {
+        "title": "庭院里的新日常（AI 生成）",
+        "description": "秋日下午的梧桐社区庭院，三位邻居先后在花坛、长椅和茶桌附近停留。公共花坛、公共长椅、庭院茶桌与会面小桌都空着，社区物资间备有茶叶和长椅；他们各自带着一点自己的日常心思，在走动、说话和递送之间试着把下午过得舒服些。",
+        "npcs": [
+          {
+            "slot_id": "lin",
+            "name": "林阿姨",
+            "activity": "在花坛边等候，顺手看看靠东侧月季的状态",
+            "observable": {
+              "mood": "平静",
+              "detail": "手里拿着空的浇水壶，站在花坛边低头打量泥土。"
+            },
+            "goals": [
+              "把公共花坛的浇水安排下来，不至于总是一个人记着",
+              "和下午遇到的邻居说上几句家常",
+              "把空浇水壶放回社区物资间时顺便清点一下茶叶"
+            ],
+            "traits": [
+              "热心但不喜欢勉强别人",
+              "做事有固定的顺序和习惯",
+              "说话直接，不太绕弯",
+              "对庭院里的植物记得很清楚"
+            ],
+            "memories": [
+              {
+                "id": "lin-memory-1",
+                "kind": "experience",
+                "text": "昨天自己一个人给公共花坛浇了水，发现靠东侧的月季有点缺水，泥土干得快。",
+                "source": "lin",
+                "simulation_time_ms": 0,
+                "evidence_ids": []
+              },
+              {
+                "id": "lin-memory-2",
+                "kind": "experience",
+                "text": "今早把浇水壶拎回社区物资间，看到里面还放着几包茶叶和备用长椅。",
+                "source": "lin",
+                "simulation_time_ms": 0,
+                "evidence_ids": []
+              },
+              {
+                "id": "lin-memory-3",
+                "kind": "hearsay",
+                "text": "听社区物资间那边的人说，下午庭院茶桌常有人坐着聊天，茶叶可以自己去取。",
+                "source": "lin",
+                "simulation_time_ms": 0,
+                "evidence_ids": []
+              },
+              {
+                "id": "lin-memory-4",
+                "kind": "inference",
+                "text": "从花坛东侧缺水和自己一个人照料的情况看，最好有人能轮流搭把手，而不是每天等她一个人来。",
+                "source": "lin",
+                "simulation_time_ms": 0,
+                "evidence_ids": [
+                  "lin-memory-1"
+                ]
+              }
+            ],
+            "relations": [
+              {
+                "target_slot_id": "chen",
+                "trust": 50,
+                "description": "记得这个年轻人搬来不久，见面会点头打招呼，但还没聊过家常。"
+              },
+              {
+                "target_slot_id": "zhou",
+                "trust": 40,
+                "description": "常在下午见到她带着笔记本坐在茶桌附近，知道她在家办公，彼此只说过几句话。"
+              }
+            ]
+          },
+          {
+            "slot_id": "chen",
+            "name": "陈立",
+            "activity": "在公共长椅旁等候，偶尔抬头看看庭院里的人和设施",
+            "observable": {
+              "mood": "有些拘谨",
+              "detail": "看着手机，偶尔抬头环顾花坛和茶桌的方向。"
+            },
+            "goals": [
+              "在工作之余认识一两位邻居，不用每次都只点头",
+              "弄清楚庭院里哪些设施可以随便用",
+              "把下午这段时间过得放松一点，不总盯着工作消息"
+            ],
+            "traits": [
+              "礼貌但慢热",
+              "习惯先观察再开口",
+              "做事讲效率，怕耽误别人时间",
+              "对社区里的新环境有点好奇"
+            ],
+            "memories": [
+              {
+                "id": "chen-memory-1",
+                "kind": "experience",
+                "text": "搬来时林阿姨帮忙介绍了垃圾分类的位置，他一直记着这份顺手的好意。",
+                "source": "chen",
+                "simulation_time_ms": 0,
+                "evidence_ids": []
+              },
+              {
+                "id": "chen-memory-2",
+                "kind": "experience",
+                "text": "今天提前结束手头的事，在公共长椅旁坐下休息，第一次仔细看清庭院里花坛、长椅和茶桌的位置。",
+                "source": "chen",
+                "simulation_time_ms": 0,
+                "evidence_ids": []
+              },
+              {
+                "id": "chen-memory-3",
+                "kind": "hearsay",
+                "text": "听同事说，社区庭院下午常有人坐着喝茶，是认识邻居比较自然的地方。",
+                "source": "chen",
+                "simulation_time_ms": 0,
+                "evidence_ids": []
+              },
+              {
+                "id": "chen-memory-4",
+                "kind": "inference",
+                "text": "自己刚搬来、认识的人不多，与其一直等别人开口，不如主动打个招呼更自然些。",
+                "source": "chen",
+                "simulation_time_ms": 0,
+                "evidence_ids": [
+                  "chen-memory-1",
+                  "chen-memory-3"
+                ]
+              }
+            ],
+            "relations": [
+              {
+                "target_slot_id": "lin",
+                "trust": 60,
+                "description": "她帮忙指过垃圾分类的位置，愿意多向她请教社区里的事。"
+              },
+              {
+                "target_slot_id": "zhou",
+                "trust": 30,
+                "description": "只在庭院里见过几次，知道她似乎在家办公，还没正式说过话。"
+              }
+            ]
+          },
+          {
+            "slot_id": "zhou",
+            "name": "周悦",
+            "activity": "在茶桌附近等候，把笔记本摊在膝盖上",
+            "observable": {
+              "mood": "专注",
+              "detail": "带着一本笔记本，偶尔翻页，偶尔望向花坛那边。"
+            },
+            "goals": [
+              "安静坐一会儿，把上午会议的疲惫缓过来",
+              "如果邻里有合适的小事，愿意顺手参与",
+              "记下几件待办和想买的茶叶，别拖到晚上"
+            ],
+            "traits": [
+              "安静，喜欢先听别人说",
+              "做事有条理，习惯记笔记",
+              "不爱麻烦别人，也不太会拒绝人",
+              "在家办公久了，对户外的动静比较敏感"
+            ],
+            "memories": [
+              {
+                "id": "zhou-memory-1",
+                "kind": "experience",
+                "text": "午间在家开了很久的会议，结束之后觉得屋里太闷，想出来透透气。",
+                "source": "zhou",
+                "simulation_time_ms": 0,
+                "evidence_ids": []
+              },
+              {
+                "id": "zhou-memory-2",
+                "kind": "experience",
+                "text": "上周在庭院会面小桌边改过一版方案，觉得那里的光线比家里舒服，就记住了这个地方。",
+                "source": "zhou",
+                "simulation_time_ms": 0,
+                "evidence_ids": []
+              },
+              {
+                "id": "zhou-memory-3",
+                "kind": "experience",
+                "text": "今天出门时自己带了笔记本，本子上记着几件待办，还写着想买一包茶叶。",
+                "source": "zhou",
+                "simulation_time_ms": 0,
+                "evidence_ids": []
+              },
+              {
+                "id": "zhou-memory-4",
+                "kind": "inference",
+                "text": "按上午会议的疲惫程度看，今天下午更适合安静坐一会儿，待办可以留到晚上再处理。",
+                "source": "zhou",
+                "simulation_time_ms": 0,
+                "evidence_ids": [
+                  "zhou-memory-1",
+                  "zhou-memory-3"
+                ]
+              }
+            ],
+            "relations": [
+              {
+                "target_slot_id": "lin",
+                "trust": 45,
+                "description": "在花坛边遇到过她浇花，觉得她热心，但没深入聊过。"
+              },
+              {
+                "target_slot_id": "chen",
+                "trust": 30,
+                "description": "见过这位新邻居在长椅旁看手机，还没打过招呼。"
+              }
+            ]
+          }
+        ],
+        "association_tags": [
+          "秋日下午茶歇",
+          "公共花坛浇水",
+          "长椅旁的新邻居",
+          "在家办公的休息时间",
+          "社区物资间取茶叶",
+          "邻里第一次搭话",
+          "庭院会面小桌",
+          "顺手互助的小事"
+        ]
+      },
+      "initial_evaluation": {
+        "batch_id": "791faef84f404a7d82c3913b791f2b15:initial:b494a51ea64344aab51040676e79c237",
+        "fact_version": 0,
+        "value": 55.0,
+        "reason": "本批输入只是秋日下午庭院的开场与三人各自的私人背景，尚无任何实际相遇、交谈或合作发生。可核实的正向证据有限：陈立记得搬来时林阿姨顺手帮他指过垃圾分类的位置（e9），并因此愿意向她请教社区事务；林阿姨对陈立、周悦的既有印象也偏中性友善，周悦觉得林阿姨浇花热心（e13、e16相关）。三人的动机都是想放松、认识邻居或顺手帮点小事（e2、e3、e4），林阿姨希望花坛浇水不必总靠她一人，属于未兑现的期待而非指责（e8）。目前没有任何敌意、排斥、胁迫或失信记录，陈立与周悦之间、周悦与林阿姨之间仍属点头之交甚至尚未打招呼，信任处于未建立状态（e9–e16、各方relations）。因此关系整体呈中性的、刚起步的邻里善意，缺乏实际互动的履行证据，不能算高信任；同时也没有负面证据支撑低分。",
+        "evidence_ids": [
+          "791faef84f404a7d82c3913b791f2b15:initial-context:c2e2770cf4224175ac726424a2047594",
+          "791faef84f404a7d82c3913b791f2b15:initial-person:73d9a2824ca445c8a5fabef34b8ed23b",
+          "791faef84f404a7d82c3913b791f2b15:initial-person:5c7f4f0cdbfb4a4293ffe8b593672301",
+          "791faef84f404a7d82c3913b791f2b15:initial-person:7da6bc6fb47a4498a1d60afa5080ca07",
+          "791faef84f404a7d82c3913b791f2b15:lin-memory-1",
+          "791faef84f404a7d82c3913b791f2b15:lin-memory-4",
+          "791faef84f404a7d82c3913b791f2b15:chen-memory-1",
+          "791faef84f404a7d82c3913b791f2b15:chen-memory-3",
+          "791faef84f404a7d82c3913b791f2b15:chen-memory-4",
+          "791faef84f404a7d82c3913b791f2b15:zhou-memory-1",
+          "791faef84f404a7d82c3913b791f2b15:zhou-memory-3",
+          "791faef84f404a7d82c3913b791f2b15:zhou-memory-4"
+        ],
+        "covered_npc_ids": [
+          "791faef84f404a7d82c3913b791f2b15:lin",
+          "791faef84f404a7d82c3913b791f2b15:chen",
+          "791faef84f404a7d82c3913b791f2b15:zhou"
+        ],
+        "evidence_version": "initial-evidence-v1",
+        "evidence_digest": "dc654d34da6953522a0041dcffb8bd836131ab80f491d08dfdd150c0b0833c3c",
+        "prompt_version": "goodwill-a0582e00be4a1e12"
+      },
+      "captured_calls": [
+        {
+          "role": "event_generator",
+          "instructions_raw_utf8_sha256": "dfdcd2f26a3b235b57c7caa9b5c5df02d26d1711f3ffbdcfcd4d94ef91b67e88",
+          "schema_stable_sha256": "c46d1925e49561ccbdca0a0e1f7a211eee7ee40a4e8957cc47710bc93a17eb53",
+          "state_stable_sha256": "02cbaf86da54dea5e99485a8d62e6c759ba867aee11b9ea7fa364c7c1a3c58bc",
+          "result_metadata": {
+            "provider": "llm",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "usage": {
+              "input_tokens": 2888,
+              "output_tokens": 2450,
+              "total_tokens": 5338,
+              "requests": 1
+            },
+            "failure": null,
+            "accounting": {
+              "estimated_tokens": 17982,
+              "reported_tokens": 5338,
+              "unknown_usage_requests": 0
+            }
+          },
+          "payload_stable_sha256": "567b4a2939c132cc0644f8fe1a5dd83f9f4460a2503d7fba9711faeb22fe5382",
+          "wall_seconds": 24.687
+        },
+        {
+          "role": "goodwill_judge",
+          "instructions_raw_utf8_sha256": "394152ffb572f913a20eb13c720a3d62d5ae97985cd176ed93d724b8edeae5b0",
+          "schema_stable_sha256": "8e078cea5bee258a57409e793aff31854ea1acdd1c4ffb5d97ac86f0c0fb2624",
+          "state_stable_sha256": "dc654d34da6953522a0041dcffb8bd836131ab80f491d08dfdd150c0b0833c3c",
+          "result_metadata": {
+            "provider": "llm",
+            "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+            "usage": {
+              "input_tokens": 4319,
+              "output_tokens": 755,
+              "total_tokens": 5074,
+              "requests": 1
+            },
+            "failure": null,
+            "accounting": {
+              "estimated_tokens": 18375,
+              "reported_tokens": 5074,
+              "unknown_usage_requests": 0
+            }
+          },
+          "payload_stable_sha256": "599349ff9f8928f698164e60795c7abe77d7cc6d1d0c677875c3b633793de8ad",
+          "wall_seconds": 9.86
+        }
+      ],
+      "judge_wire_reconstruction": {
+        "manifest": {
+          "codec_version": "goodwill-wire-v1",
+          "batch_id": "791faef84f404a7d82c3913b791f2b15:initial:b494a51ea64344aab51040676e79c237",
+          "event_id": "791faef84f404a7d82c3913b791f2b15",
+          "epoch": 1,
+          "fact_version": 0,
+          "canonical_sha256": "5fb0147e01c45f35e98565ba86d1b829adc4fbd5427b2ff63ff281799edcb0fd",
+          "wire_sha256": "c72dba715b8f99be5968c6c9cb4d0a0e826f3f2f57d812335714cdd74bf364b4",
+          "alias_to_id": {
+            "X7AUfgHEXzXphWW6htG4KQ.s1": "791faef84f404a7d82c3913b791f2b15:initial:b494a51ea64344aab51040676e79c237",
+            "X7AUfgHEXzXphWW6htG4KQ.s2": "791faef84f404a7d82c3913b791f2b15",
+            "X7AUfgHEXzXphWW6htG4KQ.n1": "791faef84f404a7d82c3913b791f2b15:lin",
+            "X7AUfgHEXzXphWW6htG4KQ.n2": "791faef84f404a7d82c3913b791f2b15:chen",
+            "X7AUfgHEXzXphWW6htG4KQ.n3": "791faef84f404a7d82c3913b791f2b15:zhou",
+            "X7AUfgHEXzXphWW6htG4KQ.e1": "791faef84f404a7d82c3913b791f2b15:initial-context:c2e2770cf4224175ac726424a2047594",
+            "X7AUfgHEXzXphWW6htG4KQ.s3": "791faef84f404a7d82c3913b791f2b15:flowerbed",
+            "X7AUfgHEXzXphWW6htG4KQ.s4": "791faef84f404a7d82c3913b791f2b15:bench",
+            "X7AUfgHEXzXphWW6htG4KQ.s5": "791faef84f404a7d82c3913b791f2b15:tea",
+            "X7AUfgHEXzXphWW6htG4KQ.s6": "791faef84f404a7d82c3913b791f2b15:common-table",
+            "X7AUfgHEXzXphWW6htG4KQ.e2": "791faef84f404a7d82c3913b791f2b15:initial-person:73d9a2824ca445c8a5fabef34b8ed23b",
+            "X7AUfgHEXzXphWW6htG4KQ.e3": "791faef84f404a7d82c3913b791f2b15:initial-person:5c7f4f0cdbfb4a4293ffe8b593672301",
+            "X7AUfgHEXzXphWW6htG4KQ.e4": "791faef84f404a7d82c3913b791f2b15:initial-person:7da6bc6fb47a4498a1d60afa5080ca07",
+            "X7AUfgHEXzXphWW6htG4KQ.e5": "791faef84f404a7d82c3913b791f2b15:lin-memory-1",
+            "X7AUfgHEXzXphWW6htG4KQ.e6": "791faef84f404a7d82c3913b791f2b15:lin-memory-2",
+            "X7AUfgHEXzXphWW6htG4KQ.e7": "791faef84f404a7d82c3913b791f2b15:lin-memory-3",
+            "X7AUfgHEXzXphWW6htG4KQ.e8": "791faef84f404a7d82c3913b791f2b15:lin-memory-4",
+            "X7AUfgHEXzXphWW6htG4KQ.e9": "791faef84f404a7d82c3913b791f2b15:chen-memory-1",
+            "X7AUfgHEXzXphWW6htG4KQ.e10": "791faef84f404a7d82c3913b791f2b15:chen-memory-2",
+            "X7AUfgHEXzXphWW6htG4KQ.e11": "791faef84f404a7d82c3913b791f2b15:chen-memory-3",
+            "X7AUfgHEXzXphWW6htG4KQ.e12": "791faef84f404a7d82c3913b791f2b15:chen-memory-4",
+            "X7AUfgHEXzXphWW6htG4KQ.e13": "791faef84f404a7d82c3913b791f2b15:zhou-memory-1",
+            "X7AUfgHEXzXphWW6htG4KQ.e14": "791faef84f404a7d82c3913b791f2b15:zhou-memory-2",
+            "X7AUfgHEXzXphWW6htG4KQ.e15": "791faef84f404a7d82c3913b791f2b15:zhou-memory-3",
+            "X7AUfgHEXzXphWW6htG4KQ.e16": "791faef84f404a7d82c3913b791f2b15:zhou-memory-4"
+          },
+          "rewritten_prefixes": []
+        },
+        "actual_prompt_raw_utf8_sha256": "a0582e00be4a1e12775761bf4fae9111b82b617e2d0ad2f49369476d84fbe114",
+        "prompt_source": "Recorded canonical instructions + frozen WIRE_INSTRUCTIONS"
+      },
+      "semantic_record_index": [
+        {
+          "id": "791faef84f404a7d82c3913b791f2b15:lin-memory-1",
+          "kind": "experience",
+          "npc_ids": [
+            "791faef84f404a7d82c3913b791f2b15:lin"
+          ],
+          "source_ids": [
+            "791faef84f404a7d82c3913b791f2b15:lin"
+          ],
+          "text": "昨天自己一个人给公共花坛浇了水，发现靠东侧的月季有点缺水，泥土干得快。"
+        },
+        {
+          "id": "791faef84f404a7d82c3913b791f2b15:lin-memory-2",
+          "kind": "experience",
+          "npc_ids": [
+            "791faef84f404a7d82c3913b791f2b15:lin"
+          ],
+          "source_ids": [
+            "791faef84f404a7d82c3913b791f2b15:lin"
+          ],
+          "text": "今早把浇水壶拎回社区物资间，看到里面还放着几包茶叶和备用长椅。"
+        },
+        {
+          "id": "791faef84f404a7d82c3913b791f2b15:lin-memory-3",
+          "kind": "hearsay",
+          "npc_ids": [
+            "791faef84f404a7d82c3913b791f2b15:lin"
+          ],
+          "source_ids": [
+            "791faef84f404a7d82c3913b791f2b15:lin"
+          ],
+          "text": "听社区物资间那边的人说，下午庭院茶桌常有人坐着聊天，茶叶可以自己去取。"
+        },
+        {
+          "id": "791faef84f404a7d82c3913b791f2b15:lin-memory-4",
+          "kind": "inference",
+          "npc_ids": [
+            "791faef84f404a7d82c3913b791f2b15:lin"
+          ],
+          "source_ids": [
+            "791faef84f404a7d82c3913b791f2b15:lin",
+            "791faef84f404a7d82c3913b791f2b15:lin-memory-1"
+          ],
+          "text": "从花坛东侧缺水和自己一个人照料的情况看，最好有人能轮流搭把手，而不是每天等她一个人来。"
+        },
+        {
+          "id": "791faef84f404a7d82c3913b791f2b15:chen-memory-1",
+          "kind": "experience",
+          "npc_ids": [
+            "791faef84f404a7d82c3913b791f2b15:chen"
+          ],
+          "source_ids": [
+            "791faef84f404a7d82c3913b791f2b15:chen"
+          ],
+          "text": "搬来时林阿姨帮忙介绍了垃圾分类的位置，他一直记着这份顺手的好意。"
+        },
+        {
+          "id": "791faef84f404a7d82c3913b791f2b15:chen-memory-2",
+          "kind": "experience",
+          "npc_ids": [
+            "791faef84f404a7d82c3913b791f2b15:chen"
+          ],
+          "source_ids": [
+            "791faef84f404a7d82c3913b791f2b15:chen"
+          ],
+          "text": "今天提前结束手头的事，在公共长椅旁坐下休息，第一次仔细看清庭院里花坛、长椅和茶桌的位置。"
+        },
+        {
+          "id": "791faef84f404a7d82c3913b791f2b15:chen-memory-3",
+          "kind": "hearsay",
+          "npc_ids": [
+            "791faef84f404a7d82c3913b791f2b15:chen"
+          ],
+          "source_ids": [
+            "791faef84f404a7d82c3913b791f2b15:chen"
+          ],
+          "text": "听同事说，社区庭院下午常有人坐着喝茶，是认识邻居比较自然的地方。"
+        },
+        {
+          "id": "791faef84f404a7d82c3913b791f2b15:chen-memory-4",
+          "kind": "inference",
+          "npc_ids": [
+            "791faef84f404a7d82c3913b791f2b15:chen"
+          ],
+          "source_ids": [
+            "791faef84f404a7d82c3913b791f2b15:chen",
+            "791faef84f404a7d82c3913b791f2b15:chen-memory-1",
+            "791faef84f404a7d82c3913b791f2b15:chen-memory-3"
+          ],
+          "text": "自己刚搬来、认识的人不多，与其一直等别人开口，不如主动打个招呼更自然些。"
+        },
+        {
+          "id": "791faef84f404a7d82c3913b791f2b15:zhou-memory-1",
+          "kind": "experience",
+          "npc_ids": [
+            "791faef84f404a7d82c3913b791f2b15:zhou"
+          ],
+          "source_ids": [
+            "791faef84f404a7d82c3913b791f2b15:zhou"
+          ],
+          "text": "午间在家开了很久的会议，结束之后觉得屋里太闷，想出来透透气。"
+        },
+        {
+          "id": "791faef84f404a7d82c3913b791f2b15:zhou-memory-2",
+          "kind": "experience",
+          "npc_ids": [
+            "791faef84f404a7d82c3913b791f2b15:zhou"
+          ],
+          "source_ids": [
+            "791faef84f404a7d82c3913b791f2b15:zhou"
+          ],
+          "text": "上周在庭院会面小桌边改过一版方案，觉得那里的光线比家里舒服，就记住了这个地方。"
+        },
+        {
+          "id": "791faef84f404a7d82c3913b791f2b15:zhou-memory-3",
+          "kind": "experience",
+          "npc_ids": [
+            "791faef84f404a7d82c3913b791f2b15:zhou"
+          ],
+          "source_ids": [
+            "791faef84f404a7d82c3913b791f2b15:zhou"
+          ],
+          "text": "今天出门时自己带了笔记本，本子上记着几件待办，还写着想买一包茶叶。"
+        },
+        {
+          "id": "791faef84f404a7d82c3913b791f2b15:zhou-memory-4",
+          "kind": "inference",
+          "npc_ids": [
+            "791faef84f404a7d82c3913b791f2b15:zhou"
+          ],
+          "source_ids": [
+            "791faef84f404a7d82c3913b791f2b15:zhou",
+            "791faef84f404a7d82c3913b791f2b15:zhou-memory-1",
+            "791faef84f404a7d82c3913b791f2b15:zhou-memory-3"
+          ],
+          "text": "按上午会议的疲惫程度看，今天下午更适合安静坐一会儿，待办可以留到晚上再处理。"
+        }
+      ],
+      "mechanism_checks": {
+        "schema_valid": true,
+        "initial_input_saved_exactly": true,
+        "three_members_covered": true,
+        "structured_evidence_ids_valid": true,
+        "public_pre_ready_event_id_null": true,
+        "one_binding_shared_preparation": true,
+        "paused_reentry_same_content": true,
+        "limited_private_fields_absent": true,
+        "public_occupation_role_retained": true,
+        "no_new_mechanical_fields": true,
+        "npc_autonomous_run_demonstrated": false
+      },
+      "database": {
+        "counts": {
+          "events": 1,
+          "event_log": 4,
+          "requests": 4,
+          "candidate_events": 1,
+          "model_usage": 2,
+          "runtime_jobs": 4,
+          "runtime_job_calls": 2,
+          "preparations": 2
+        },
+        "preparations": [
+          {
+            "request_id": "prepare-one",
+            "template_id": "generated-courtyard",
+            "job_id": "prepare-one",
+            "reserved_event_id": "791faef84f404a7d82c3913b791f2b15",
+            "epoch": 1,
+            "status": "ready",
+            "message": "完整内容与独立初评已保存，可以进入挑战。",
+            "bound_event_id": "791faef84f404a7d82c3913b791f2b15"
+          },
+          {
+            "request_id": "prepare-alias",
+            "template_id": "generated-courtyard",
+            "job_id": "prepare-one",
+            "reserved_event_id": "791faef84f404a7d82c3913b791f2b15",
+            "epoch": 1,
+            "status": "ready",
+            "message": "完整内容与独立初评已保存，可以进入挑战。",
+            "bound_event_id": "791faef84f404a7d82c3913b791f2b15"
+          }
+        ],
+        "runtime_jobs": [
+          {
+            "job_id": "a7fe1b279e0c4ab98b94fa9a04637d17",
+            "event_id": "791faef84f404a7d82c3913b791f2b15",
+            "role": "event_preparation",
+            "queue_wait_ms": 0.0,
+            "latency_ms": 34562.00000003446,
+            "status": "adopted",
+            "adopted": true,
+            "failure": null
+          },
+          {
+            "job_id": "b1ad891162db40e78a1569d964cea63d",
+            "event_id": "791faef84f404a7d82c3913b791f2b15",
+            "role": "npc_decision",
+            "queue_wait_ms": 16.00000006146729,
+            "latency_ms": 0.0,
+            "status": "cancelled",
+            "adopted": false,
+            "failure": null
+          },
+          {
+            "job_id": "33d88d332e9f47df89b17845e4b3b8ee",
+            "event_id": "791faef84f404a7d82c3913b791f2b15",
+            "role": "npc_decision",
+            "queue_wait_ms": 16.00000006146729,
+            "latency_ms": 0.0,
+            "status": "cancelled",
+            "adopted": false,
+            "failure": null
+          },
+          {
+            "job_id": "9eba845d150d45aca00e35cdd4f25144",
+            "event_id": "791faef84f404a7d82c3913b791f2b15",
+            "role": "npc_decision",
+            "queue_wait_ms": 16.00000006146729,
+            "latency_ms": 0.0,
+            "status": "cancelled",
+            "adopted": false,
+            "failure": null
+          }
+        ],
+        "event_log": [
+          {
+            "sequence": 1,
+            "revision": 1,
+            "kind": "prepared_event_created",
+            "details": {
+              "epoch": 1
+            }
+          },
+          {
+            "sequence": 2,
+            "revision": 3,
+            "kind": "clock_advanced",
+            "details": {
+              "epoch": 1
+            }
+          },
+          {
+            "sequence": 3,
+            "revision": 4,
+            "kind": "session_paused",
+            "details": {
+              "epoch": 2
+            }
+          },
+          {
+            "sequence": 4,
+            "revision": 5,
+            "kind": "session_shutdown",
+            "details": {
+              "epoch": 3
+            }
+          }
+        ]
+      },
+      "usage_by_role": {
+        "event_generator": {
+          "records": 1,
+          "requests": 1,
+          "known_tokens": 5338,
+          "unknown_usage_requests": 0,
+          "failures": 0,
+          "adopted": 1,
+          "cancelled_jobs": 0,
+          "cost_status": "unknown"
+        },
+        "goodwill_judge": {
+          "records": 1,
+          "requests": 1,
+          "known_tokens": 5074,
+          "unknown_usage_requests": 0,
+          "failures": 0,
+          "adopted": 1,
+          "cancelled_jobs": 0,
+          "cost_status": "unknown"
+        },
+        "npc_decision": {
+          "records": 0,
+          "requests": 0,
+          "known_tokens": 0,
+          "unknown_usage_requests": 0,
+          "failures": 0,
+          "adopted": 0,
+          "cancelled_jobs": 3,
+          "cost_status": "unknown"
+        }
+      },
+      "usage_records": [
+        {
+          "call_id": "f76482f133594959a72c11f5a62966ce",
+          "event_id": "791faef84f404a7d82c3913b791f2b15",
+          "role": "event_generator",
+          "provider": "llm",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "input_tokens": 2888,
+          "output_tokens": 2450,
+          "total_tokens": 5338,
+          "requests": 1,
+          "failure": null,
+          "estimated_tokens": 17982,
+          "reported_tokens": 5338,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "adopted": true,
+          "discarded": null,
+          "job_id": "a7fe1b279e0c4ab98b94fa9a04637d17",
+          "latency_ms": 24691.57429994084,
+          "queue_wait_ms": 0.0
+        },
+        {
+          "call_id": "0cccefdcca2d437a9ad7449ee39be337",
+          "event_id": "791faef84f404a7d82c3913b791f2b15",
+          "role": "goodwill_judge",
+          "provider": "llm",
+          "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+          "input_tokens": 4319,
+          "output_tokens": 755,
+          "total_tokens": 5074,
+          "requests": 1,
+          "failure": null,
+          "estimated_tokens": 18375,
+          "reported_tokens": 5074,
+          "unknown_usage_requests": 0,
+          "cost_status": "unknown",
+          "adopted": true,
+          "discarded": null,
+          "job_id": "a7fe1b279e0c4ab98b94fa9a04637d17",
+          "latency_ms": 9855.302800075151,
+          "queue_wait_ms": 0.0
+        }
+      ],
+      "simulation_time_ms_at_pause": 265,
+      "full_snapshot_fact_version": 0
+    }
+  ],
+  "findings": [
+    {
+      "id": "GEN-NARRATIVE-1",
+      "sample": 2,
+      "kind": "narrative_continuity_gap",
+      "certainty": "recorded_text_inconsistent_without_an_uncaptured_intermediate_action",
+      "evidence": [
+        "calls[0].result.payload.npcs[0].memories[1]",
+        "calls[0].result.payload.npcs[0].observable.detail",
+        "calls[0].result.payload.npcs[0].goals[2]"
+      ],
+      "description": "林阿姨今早已把浇水壶拎回物资间，当前又手持空壶并计划放回；没有记录再次取回，不能替生成器补造中间经历。"
+    },
+    {
+      "id": "GEN-NARRATIVE-2",
+      "sample": 2,
+      "kind": "narrative_time_inconsistency",
+      "certainty": "definite_wording_mismatch",
+      "evidence": [
+        "calls[0].result.payload.npcs[2].memories[0]",
+        "calls[0].result.payload.npcs[2].memories[3]",
+        "calls[0].result.payload.npcs[2].goals[0]"
+      ],
+      "description": "周悦亲历写午间会议，依赖该记忆的推断与目标却写上午会议；不能把午间等同上午。"
+    },
+    {
+      "id": "GEN-CITATION-1",
+      "sample": 1,
+      "kind": "reason_citation_mismatch",
+      "certainty": "definite_under_frozen_codec_reconstruction",
+      "evidence": [
+        "calls[1].result.payload.reason",
+        "calls[1].state.members[2].memories[0]",
+        "calls[1].state.members[2].memories[1]",
+        "calls[1].state.members[2].relations"
+      ],
+      "description": "理由的周悦与林/陈只有远远见过或听说标注e11/e12，实际为周悦午间会议/同行谈茶歇；结论可在relations找到依据，但正文短号不是该依据。"
+    },
+    {
+      "id": "GEN-CITATION-2",
+      "sample": 2,
+      "kind": "reason_citation_mismatch",
+      "certainty": "definite_under_frozen_codec_reconstruction",
+      "evidence": [
+        "calls[1].result.payload.reason",
+        "calls[1].state.members[2].memories[0]",
+        "calls[1].state.members[2].memories[3]",
+        "calls[1].state.members[2].relations"
+      ],
+      "description": "周悦觉得林阿姨浇花热心标注e13/e16，实际为会议/休息推断，真实依据在周悦对林的relations。"
+    },
+    {
+      "id": "GEN-READABILITY-1",
+      "sample": "both",
+      "kind": "bare_wire_shorthand_in_reason",
+      "certainty": "definite",
+      "description": "reason含裸eN，没有冻结批次前缀且未复原为canonical IDs；不是structured evidence_ids无效或主体倒置，但独立阅读摘要不能把裸短号当成永久证据ID。"
+    }
+  ],
+  "limitations": [
+    "Only two three-person preparations of one fixed template; no twenty-person generated event, Godot observation, or long-run narrative quality demonstrated.",
+    "Public pre-ready preparation responses have no event_id; no pre-ready event-list or guessed-event access probe was captured.",
+    "The recorder wraps only the LLM completion adapter; Jev usage comes from the public usage endpoint and read-only database, not intercepted Jev HTTP.",
+    "Runtime jobs retain lifecycle metadata, not arbitrary full historical prompts; this probe explicitly captured its two initial canonical inputs per sample.",
+    "Rates, quota reservations and byte estimates are not token measurements; supplier prices and costs remain unknown."
+  ],
+  "agent_assessment": {
+    "mechanisms": "Two real preparations, initial judging, shared binding, paused reentry and limited projection observed successfully.",
+    "actor_attribution": "No definite actor/owner inversion in these two reasons; 林阿姨提供介绍、陈立持有回忆，归属保持一致。",
+    "scoring": "Both M55 are actual AI adopted outputs, not probe-assigned values; free semantic scores are not judged against a preset numeric answer.",
+    "diversity": "Text, goals, memories, trait details and directed relations differ; names and occupation slots stay the template defaults, so this is not evidence of broad identity diversity.",
+    "absence_claims": "Sample2 opening尚无任何实际相遇 may refer to the current opening but does not specify the time range; the same reason acknowledges past help and the input retains prior greetings. Record ambiguity, not a proven whole-history erasure.",
+    "no_new_mechanism": "Schemas and snapshots retain fixed facilities/capabilities/modules; watering/access to water in natural-language goals is a wish/backstory, not proof that this template gained a working watering action.",
+    "cost": "unknown"
+  },
+  "aggregate": {
+    "samples_ready": 2,
+    "model_records": 4,
+    "requests": 4,
+    "known_tokens": 21425,
+    "unknown_usage_requests": 0,
+    "failures": 0,
+    "sent_cancelled_calls": 0,
+    "cancelled_npc_jobs_without_usage_record": 6,
+    "cost_status": "unknown"
+  },
+  "source_hashes_unchanged_after_review": true
+}

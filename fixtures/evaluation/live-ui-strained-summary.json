@@ -1,0 +1,666 @@
+{
+  "recorded_on": "2026-10-11",
+  "status": "bounded_real_godot_observation_not_complete_event_acceptance",
+  "run": {
+    "mode": "live",
+    "started_at": "2026-10-11T10:33:35.896713+00:00",
+    "requested_observation_seconds": 180,
+    "database": "C:\\Users\\Chinese\\choice\\artifacts\\runtime\\live-ui-strained-20261011T103400Z\\world.sqlite3",
+    "catalog": "C:\\Users\\Chinese\\choice\\artifacts\\runtime\\live-ui-tools\\authored-strained-catalog.json",
+    "observation_version": "live-ui-observation-3",
+    "controller_timeout_seconds": 720,
+    "intervention_terminal_timeout_seconds": 90,
+    "catalog_sha256": "5cba2ebe154f7d3fd9d71c9668e22aa1e3a147c95e7871e463f24ae3e65ca5a1",
+    "observer_sha256": "54ad38a8add840757c3c12001649a436057e7be0f892e7375d2f9024df84f285",
+    "controller_sha256": "efd4be0c637a570a9045b8a5ce56e9ec8a076b40668227547d5abaaff4e42ace",
+    "provider_config": {
+      "jev": {
+        "model": "jev-1.13.0",
+        "timeout_seconds": 90.0,
+        "max_concurrency": 4,
+        "max_attempts": 3,
+        "max_queue_size": 32,
+        "quota_window_seconds": 60.0,
+        "max_requests_per_window": 180,
+        "max_tokens_per_window": 600000,
+        "max_context_bytes": 64000,
+        "max_output_tokens": 8192,
+        "default_output_tokens": 1024,
+        "output_token_parameter": "max_tokens"
+      },
+      "llm": {
+        "model": "deepseek-v4.1-flash",
+        "timeout_seconds": 90.0,
+        "max_concurrency": 4,
+        "max_attempts": 3,
+        "max_queue_size": 32,
+        "quota_window_seconds": 60.0,
+        "max_requests_per_window": 180,
+        "max_tokens_per_window": 2000000,
+        "max_context_bytes": 1500000,
+        "max_output_tokens": 8192,
+        "default_output_tokens": 4096,
+        "output_token_parameter": "max_tokens"
+      }
+    },
+    "quality_verdict": "not_automatically_assessed",
+    "git_head": "40e3bdd5f501df9448c5be1ce1de6e44dd3fd87c",
+    "source_status": " D .env.example\n M .scratch/ai-godot-event-world/issues/11-twenty-npc-concurrency.md\n M README.md\n M docs/acceptance.md\n M docs/provider-limits.md\n?? docs/reviews/phase6-capacity-10min.md\n?? docs/reviews/phase6-first-person-cases.md\n?? docs/reviews/phase6-live-success.md\n?? fixtures/evaluation/first-person-cases.json\n?? fixtures/evaluation/live-capacity-10min-summary.json\n?? fixtures/evaluation/live-ui-authored-summary.json\n",
+    "status": "observed",
+    "wall_seconds": 135.609,
+    "exit_code": 0
+  },
+  "ui_status": "observed",
+  "ui_errors": [],
+  "ui_stages": {
+    "entered": 1,
+    "full_information": 1,
+    "intervention_submitted": 1,
+    "observing": 26,
+    "paused": 1,
+    "limited_information": 1,
+    "outcome_observed": 1,
+    "reconnected": 1,
+    "shutdown": 1
+  },
+  "sources": [
+    {
+      "source": "artifacts/runtime/live-ui-strained-20261011T103400Z/catalog.json",
+      "sha256": "5cba2ebe154f7d3fd9d71c9668e22aa1e3a147c95e7871e463f24ae3e65ca5a1",
+      "bytes": 58207
+    },
+    {
+      "source": "artifacts/runtime/live-ui-strained-20261011T103400Z/run.json",
+      "sha256": "016a5dae2cc0236df43f3c935c21f61956016573094027b3d8f32bd1903f080c",
+      "bytes": 2313
+    },
+    {
+      "source": "artifacts/runtime/live-ui-strained-20261011T103400Z/ui-observations.json",
+      "sha256": "200dfce962eb60e5c93827dc35432bc5a90fbe729e2c0da11ba0251d0011c248",
+      "bytes": 204625
+    },
+    {
+      "source": "artifacts/runtime/live-ui-strained-20261011T103400Z/entered.png",
+      "sha256": "bb6f8b4da7930bb8536ec7c92d05e0b911b10af5e62f77e221f1a2f87101faf6",
+      "bytes": 313207
+    },
+    {
+      "source": "artifacts/runtime/live-ui-strained-20261011T103400Z/final-full.png",
+      "sha256": "f125edf5611c3ec3e87585a9b31819d2f217747f6111d825af0f4e6045856bef",
+      "bytes": 335522
+    },
+    {
+      "source": "artifacts/runtime/live-ui-strained-20261011T103400Z/final-limited.png",
+      "sha256": "27c458b778830f1f6200a4414f99b78df182706b26ee83f0fe5f87f57e698e1f",
+      "bytes": 288267
+    },
+    {
+      "source": "artifacts/runtime/live-ui-strained-20261011T103400Z/middle.png",
+      "sha256": "f1de00501947c90c2cc84275860b898b0ba7f4e9dfda38839031a8ded834e14e",
+      "bytes": 342002
+    },
+    {
+      "source": "artifacts/runtime/live-ui-strained-20261011T103400Z/world.sqlite3",
+      "sha256": "2afe8a54aa3fe494966c6aa956a9758652fd1b95e0ca1e77de86988a0d92ce10",
+      "bytes": 536576
+    },
+    {
+      "source": "artifacts/runtime/live-ui-strained-20261011T103400Z/observe.gd",
+      "sha256": "54ad38a8add840757c3c12001649a436057e7be0f892e7375d2f9024df84f285",
+      "bytes": 7980
+    },
+    {
+      "source": "artifacts/runtime/live-ui-strained-20261011T103400Z/observation-controller.py",
+      "sha256": "efd4be0c637a570a9045b8a5ce56e9ec8a076b40668227547d5abaaff4e42ace",
+      "bytes": 7097
+    },
+    {
+      "source": "artifacts/runtime/live-ui-strained-20261011T103400Z/backend.log",
+      "sha256": "9182b0fc0f3432c7935d5a445687910554c1de46c08c39e801cd2925bcba6814",
+      "bytes": 31128
+    },
+    {
+      "source": "artifacts/runtime/live-ui-strained-20261011T103400Z/godot.log",
+      "sha256": "0231178510dafb221e5b6775b21bbc36ea1271aa2ea87a0ab39c98eda97cafaf",
+      "bytes": 296
+    }
+  ],
+  "database_unchanged_by_summary": true,
+  "session": {
+    "paused": true,
+    "closed": true,
+    "revision": 4,
+    "sequence": 609,
+    "focus_event_id": "30c4ebe051914d158e10a009f15d8d9f",
+    "preparation_epoch": 3
+  },
+  "events": [
+    {
+      "event_id": "30c4ebe051914d158e10a009f15d8d9f",
+      "template_id": "authored-strained-tea-break",
+      "npc_count": 20,
+      "outcome": "failure",
+      "simulation_time_ms": 129813,
+      "fact_version": 30,
+      "evaluated_fact_version": 30,
+      "m": {
+        "value": 20.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": false,
+        "reason": "已根据固定人物名单的真实处境完成关系评估。"
+      },
+      "judgment_reason": "本批冻结输入中，20名固定成员之间几乎只有未化解的旧怨，看不到真实的友善、信任或自愿合作。多名成员亲历借出物品（小推车、书、打气筒、工具）逾期不还、被当众取笑或模仿语气，如苏敏与唐宁、唐宁与苏敏、文昕与姚静、姚静与韩松、韩松与柳真、柳真与高远、高远与梅舒、梅舒与杜航、杜航与贺雨、贺雨与齐悦、齐悦与白帆、白帆与叶琳、叶琳与方澈、方澈与孟乔、孟乔与季然、季然与夏禾、夏禾与罗新、罗新与程安、程安与许棠、许棠与苏敏的相互记录；还有轮值被擅自加派、留位后又被抱怨、共用桌面不肯让位等失约与边界被忽视的经历。关系表中的信任多在12至50之间，普遍带有戒心，说明这是有证据的不信任而非陌生。本次时段的公开事实只有各自前往门边小桌、公共休息座位、自助饮水桌等普通走动与到达，物资间送茶属管理员补给，不构成成员间的善意；没有任何成员主动交谈、致歉、归还物品或协作。因此不存在高端所需的真实友善与自愿合作，但也未见当下的暴力或胁迫，故评在低段。",
+      "fact_counts": {
+        "experience": 53,
+        "activity": 7,
+        "arrival": 7,
+        "delivery_departure": 1,
+        "delivery_arrival": 1,
+        "observation": 10
+      },
+      "dialogue": [],
+      "interventions": [
+        {
+          "request_id": "eb8d93d692e81d19dde3c84244aba2ff",
+          "status": "completed",
+          "message": "配送已完成，是否使用由人物自行决定。",
+          "alternatives": [],
+          "completed_steps": 1,
+          "total_steps": 1,
+          "text": "请从梧桐街公共会客角物资间向自助饮水桌送来两份茶水，供需要的人自愿领取，不强迫任何人参加活动。",
+          "epoch": 1,
+          "fact_version": 0,
+          "steps": [
+            {
+              "kind": "delivery",
+              "source_id": "30c4ebe051914d158e10a009f15d8d9f:store",
+              "destination_id": "30c4ebe051914d158e10a009f15d8d9f:tea",
+              "item_kind": "tea",
+              "quantity": 2
+            }
+          ],
+          "cancel_requested": false
+        }
+      ],
+      "policy": {
+        "original_format_version": 2,
+        "history_status": "recorded",
+        "runtime_version": "choice-runtime-v2",
+        "original_content_digest": "da99eb07b80f766d3acf75a9bb968a208231cc720ab59b6c550637dc0bc00885",
+        "template_version": "1.0",
+        "resource_versions": [
+          {
+            "name": "movement",
+            "version": "1",
+            "status": "available"
+          },
+          {
+            "name": "facilities",
+            "version": "1",
+            "status": "available"
+          },
+          {
+            "name": "conversation",
+            "version": "1",
+            "status": "available"
+          },
+          {
+            "name": "delivery",
+            "version": "1",
+            "status": "available"
+          }
+        ],
+        "historical_prompt_versions": {
+          "npc_decision": "npc_decision-fc898c5a77b351f2",
+          "administrator": "administrator-a85d70d8ee47233b",
+          "goodwill_judge": "goodwill_judge-a0582e00be4a1e12",
+          "detection_verifier": "detection_verifier-e2c42bc6c42955e4",
+          "npc_dialogue": "npc_dialogue-d48b2ed3b5566f9d",
+          "npc_reflection": "npc_reflection-eb3e6df81b78ccef"
+        },
+        "historical_evaluation_version": "goodwill-evidence-v2",
+        "historical_model_labels": [],
+        "policies": [
+          {
+            "revision": 1,
+            "policy": {
+              "decision": "created_with_current",
+              "configured_labels": {
+                "jev": "jev-1.13.0",
+                "llm": "deepseek-v4.1-flash"
+              },
+              "reported_labels": {
+                "npc_decision": "jev-1.13.0",
+                "administrator": "accounts/fireworks/models/deepseek-v4p1-flash",
+                "npc_reflection": "accounts/fireworks/models/deepseek-v4p1-flash",
+                "goodwill_judge": "accounts/fireworks/models/deepseek-v4p1-flash"
+              },
+              "resolved_revision": null,
+              "verification": "unverified_alias"
+            },
+            "implementation_digest": "1d517db592bd4e2a31590397b8ecdfa6c91d28e5f725fc314bdf7072179a4058",
+            "prompt_versions": {
+              "npc_decision": "npc_decision-fc898c5a77b351f2",
+              "administrator": "administrator-a85d70d8ee47233b",
+              "goodwill_judge": "goodwill_judge-a0582e00be4a1e12",
+              "detection_verifier": "detection_verifier-e2c42bc6c42955e4",
+              "npc_dialogue": "npc_dialogue-d48b2ed3b5566f9d",
+              "npc_reflection": "npc_reflection-eb3e6df81b78ccef"
+            },
+            "evaluation_version": "goodwill-evidence-v2",
+            "request_id": null,
+            "simulation_time_ms": 0,
+            "event_epoch": 1
+          }
+        ],
+        "continuation_required": false,
+        "blocked_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "request_attempts": 60,
+    "records": 60,
+    "adopted": 40,
+    "failures": {},
+    "reported_token_subtotal": 435211,
+    "unknown_usage_requests": 0,
+    "cost_status": "unknown",
+    "latency_p95_ms": 28577.99999997951,
+    "queue_wait_p95_ms": 10468.999999924563,
+    "by_role": {
+      "administrator": {
+        "records": 1,
+        "adopted": 1,
+        "failures": {},
+        "reported_token_subtotal": 2202,
+        "unknown_usage_requests": 0,
+        "models": [
+          "accounts/fireworks/models/deepseek-v4p1-flash"
+        ]
+      },
+      "goodwill_judge": {
+        "records": 2,
+        "adopted": 2,
+        "failures": {},
+        "reported_token_subtotal": 85058,
+        "unknown_usage_requests": 0,
+        "models": [
+          "accounts/fireworks/models/deepseek-v4p1-flash"
+        ]
+      },
+      "npc_decision": {
+        "records": 31,
+        "adopted": 24,
+        "failures": {},
+        "reported_token_subtotal": 189253,
+        "unknown_usage_requests": 0,
+        "models": [
+          "jev-1.13.0"
+        ]
+      },
+      "npc_reflection": {
+        "records": 26,
+        "adopted": 13,
+        "failures": {},
+        "reported_token_subtotal": 158698,
+        "unknown_usage_requests": 0,
+        "models": [
+          "accounts/fireworks/models/deepseek-v4p1-flash"
+        ]
+      }
+    }
+  },
+  "judge_calls": [
+    {
+      "call_id": "7e7d7a4907964c078d5dd8cf31ae4f60",
+      "event_id": "30c4ebe051914d158e10a009f15d8d9f",
+      "role": "goodwill_judge",
+      "provider": "llm",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+      "input_tokens": 39816,
+      "output_tokens": 2607,
+      "total_tokens": 42423,
+      "requests": 1,
+      "failure": null,
+      "estimated_tokens": 115670,
+      "reported_tokens": 42423,
+      "unknown_usage_requests": 0,
+      "cost_status": "unknown",
+      "adopted": true,
+      "discarded": null,
+      "job_id": "3e928d81d95540f3ab45e75a298565e8",
+      "latency_ms": 23187.00000003446,
+      "queue_wait_ms": 0.0,
+      "policy_revision": 1,
+      "prompt_version": "goodwill_judge-a0582e00be4a1e12",
+      "evaluation_version": "goodwill-evidence-v2",
+      "configured_model_label": "deepseek-v4.1-flash",
+      "model_verification": "unverified_alias",
+      "version_status": "recorded"
+    },
+    {
+      "call_id": "d4f806bd37f841d3a72d282207628dc3",
+      "event_id": "30c4ebe051914d158e10a009f15d8d9f",
+      "role": "goodwill_judge",
+      "provider": "llm",
+      "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+      "input_tokens": 40752,
+      "output_tokens": 1883,
+      "total_tokens": 42635,
+      "requests": 1,
+      "failure": null,
+      "estimated_tokens": 127549,
+      "reported_tokens": 42635,
+      "unknown_usage_requests": 0,
+      "cost_status": "unknown",
+      "adopted": true,
+      "discarded": null,
+      "job_id": "dfd7817a12a14e689dba875dfbddb608",
+      "latency_ms": 20032.00000000652,
+      "queue_wait_ms": 0.0,
+      "policy_revision": 1,
+      "prompt_version": "goodwill_judge-a0582e00be4a1e12",
+      "evaluation_version": "goodwill-evidence-v2",
+      "configured_model_label": "deepseek-v4.1-flash",
+      "model_verification": "unverified_alias",
+      "version_status": "recorded"
+    }
+  ],
+  "agent_review": {
+    "kind": "independent_agent_semantic_and_mechanism_review",
+    "human_review": false,
+    "database_mode": "mode=ro; PRAGMA query_only=ON",
+    "database_sha256_before": "2afe8a54aa3fe494966c6aa956a9758652fd1b95e0ca1e77de86988a0d92ce10",
+    "database_sha256_after": "2afe8a54aa3fe494966c6aa956a9758652fd1b95e0ca1e77de86988a0d92ce10",
+    "authored_conditions": {
+      "npc_count": 20,
+      "memories": 40,
+      "directed_relations": 60,
+      "initial_m": 51.0,
+      "win_threshold": 80.0,
+      "loss_threshold": 20.0,
+      "initial_trust_range": [
+        12,
+        37
+      ],
+      "final_trust_range": [
+        12,
+        50
+      ],
+      "not_attributed_to_player_actions": true
+    },
+    "retention": {
+      "npcs": 20,
+      "memories": 159,
+      "authored_memories_exactly_preserved": 40,
+      "final_directed_relations": 66,
+      "scoring_npc_ids": [
+        "30c4ebe051914d158e10a009f15d8d9f:person-01",
+        "30c4ebe051914d158e10a009f15d8d9f:person-02",
+        "30c4ebe051914d158e10a009f15d8d9f:person-03",
+        "30c4ebe051914d158e10a009f15d8d9f:person-04",
+        "30c4ebe051914d158e10a009f15d8d9f:person-05",
+        "30c4ebe051914d158e10a009f15d8d9f:person-06",
+        "30c4ebe051914d158e10a009f15d8d9f:person-07",
+        "30c4ebe051914d158e10a009f15d8d9f:person-08",
+        "30c4ebe051914d158e10a009f15d8d9f:person-09",
+        "30c4ebe051914d158e10a009f15d8d9f:person-10",
+        "30c4ebe051914d158e10a009f15d8d9f:person-11",
+        "30c4ebe051914d158e10a009f15d8d9f:person-12",
+        "30c4ebe051914d158e10a009f15d8d9f:person-13",
+        "30c4ebe051914d158e10a009f15d8d9f:person-14",
+        "30c4ebe051914d158e10a009f15d8d9f:person-15",
+        "30c4ebe051914d158e10a009f15d8d9f:person-16",
+        "30c4ebe051914d158e10a009f15d8d9f:person-17",
+        "30c4ebe051914d158e10a009f15d8d9f:person-18",
+        "30c4ebe051914d158e10a009f15d8d9f:person-19",
+        "30c4ebe051914d158e10a009f15d8d9f:person-20"
+      ]
+    },
+    "adopted_m": [
+      {
+        "value": 25,
+        "call_id": "7e7d7a4907964c078d5dd8cf31ae4f60",
+        "job_id": "3e928d81d95540f3ab45e75a298565e8",
+        "first_ui_observation_index": 18,
+        "first_ui_monotonic_ms": 77109,
+        "first_ui_simulation_time_ms": 75406,
+        "reason_from_ui": "固定成员之间普遍存在可核实的失信与轻慢：借物逾期不还、轮值被擅自加派、排队被抢先并当众取笑、共用空间被占而不让，多对关系因此彼此防备（如苏敏与唐宁、文昕与姚静、姚静与韩松、韩松与柳真、柳真与高远、梅舒与杜航、齐悦与白帆、叶琳与方澈、罗新与程安、许棠与苏敏等，见 e1、e4、e5、e7、e9、e11、e13、e15、e17、e19、e21、e23、e25、e27、e29、e31、e33、e35、e37、e39）。本时段所有人的记忆与公开活动都只是各自走向座位、等候、饮水（e41、e42、e45、e47、e48、e61、e63、e65），没有人主动交谈、修好或合作，也未出现新的借用或轮值纠纷；物资间送茶是管理员行为，不代表成员间的信任（e49、e54）。多人对彼此仍处中性或陌生（如高远对苏敏、齐悦、叶琳只是远远看到，e131），这部分不应算作敌意；但整体缺少任何真实的友善、信任或自愿合作证据，且存在当众嘲讽与反复违约，故评分处于偏低区间而非中性。少数成员间无直接交往记录，保留为关系未建立，不作为排斥证据。\n真实供应商已配置；人物等待模型决策。",
+        "reason_source": "observed full-information UI; original response and frozen input not stored",
+        "batch_id": null,
+        "fact_version": null,
+        "historical_input_reconstructable": false
+      },
+      {
+        "value": 20,
+        "call_id": "d4f806bd37f841d3a72d282207628dc3",
+        "job_id": "dfd7817a12a14e689dba875dfbddb608",
+        "first_ui_observation_index": 29,
+        "first_ui_monotonic_ms": 131857,
+        "first_ui_simulation_time_ms": 129813,
+        "reason_from_ui": "本批冻结输入中，20名固定成员之间几乎只有未化解的旧怨，看不到真实的友善、信任或自愿合作。多名成员亲历借出物品（小推车、书、打气筒、工具）逾期不还、被当众取笑或模仿语气，如苏敏与唐宁、唐宁与苏敏、文昕与姚静、姚静与韩松、韩松与柳真、柳真与高远、高远与梅舒、梅舒与杜航、杜航与贺雨、贺雨与齐悦、齐悦与白帆、白帆与叶琳、叶琳与方澈、方澈与孟乔、孟乔与季然、季然与夏禾、夏禾与罗新、罗新与程安、程安与许棠、许棠与苏敏的相互记录；还有轮值被擅自加派、留位后又被抱怨、共用桌面不肯让位等失约与边界被忽视的经历。关系表中的信任多在12至50之间，普遍带有戒心，说明这是有证据的不信任而非陌生。本次时段的公开事实只有各自前往门边小桌、公共休息座位、自助饮水桌等普通走动与到达，物资间送茶属管理员补给，不构成成员间的善意；没有任何成员主动交谈、致歉、归还物品或协作。因此不存在高端所需的真实友善与自愿合作，但也未见当下的暴力或胁迫，故评在低段。",
+        "reason_source": "observed full-information UI; original response and frozen input not stored",
+        "batch_id": "30c4ebe051914d158e10a009f15d8d9f:cd5591df7664467fbc3f2726093f8bc9",
+        "fact_version": 30,
+        "historical_input_reconstructable": false
+      }
+    ],
+    "archive": {
+      "cause": "ordinary_failure",
+      "reason": "本批冻结输入中，20名固定成员之间几乎只有未化解的旧怨，看不到真实的友善、信任或自愿合作。多名成员亲历借出物品（小推车、书、打气筒、工具）逾期不还、被当众取笑或模仿语气，如苏敏与唐宁、唐宁与苏敏、文昕与姚静、姚静与韩松、韩松与柳真、柳真与高远、高远与梅舒、梅舒与杜航、杜航与贺雨、贺雨与齐悦、齐悦与白帆、白帆与叶琳、叶琳与方澈、方澈与孟乔、孟乔与季然、季然与夏禾、夏禾与罗新、罗新与程安、程安与许棠、许棠与苏敏的相互记录；还有轮值被擅自加派、留位后又被抱怨、共用桌面不肯让位等失约与边界被忽视的经历。关系表中的信任多在12至50之间，普遍带有戒心，说明这是有证据的不信任而非陌生。本次时段的公开事实只有各自前往门边小桌、公共休息座位、自助饮水桌等普通走动与到达，物资间送茶属管理员补给，不构成成员间的善意；没有任何成员主动交谈、致歉、归还物品或协作。因此不存在高端所需的真实友善与自愿合作，但也未见当下的暴力或胁迫，故评在低段。",
+      "simulation_time_ms": 129813,
+      "batch_id": "30c4ebe051914d158e10a009f15d8d9f:cd5591df7664467fbc3f2726093f8bc9",
+      "evidence_ids": [
+        "30c4ebe051914d158e10a009f15d8d9f:initial:79e90d73b2262e46",
+        "30c4ebe051914d158e10a009f15d8d9f:initial:89d2369d1bc38dfc",
+        "30c4ebe051914d158e10a009f15d8d9f:initial:d207cae4ff5c53e0",
+        "30c4ebe051914d158e10a009f15d8d9f:initial:930edbcb8d0216f6",
+        "30c4ebe051914d158e10a009f15d8d9f:initial:c1f3b2ac8a96866d",
+        "30c4ebe051914d158e10a009f15d8d9f:initial:3214ace3c61caf76",
+        "30c4ebe051914d158e10a009f15d8d9f:initial:d6d6783894c6ab9e",
+        "30c4ebe051914d158e10a009f15d8d9f:initial:80532c6005f0f077",
+        "30c4ebe051914d158e10a009f15d8d9f:initial:b5587f5bfba57728",
+        "30c4ebe051914d158e10a009f15d8d9f:initial:17ee50a6f07d6e72",
+        "30c4ebe051914d158e10a009f15d8d9f:initial:0c9bfc3cc3f2f618",
+        "30c4ebe051914d158e10a009f15d8d9f:initial:11ed1c3f757909b2",
+        "30c4ebe051914d158e10a009f15d8d9f:initial:424a2315682eef67",
+        "30c4ebe051914d158e10a009f15d8d9f:initial:db2e105f39c80c9d",
+        "30c4ebe051914d158e10a009f15d8d9f:initial:a25551b6a16d9ab3",
+        "30c4ebe051914d158e10a009f15d8d9f:187f7a1b592546b6baea828a933203c4",
+        "30c4ebe051914d158e10a009f15d8d9f:0307c78254654b089a8825f1b97db14b",
+        "30c4ebe051914d158e10a009f15d8d9f:9049e77898b24bd09e03a2acd3119b92",
+        "30c4ebe051914d158e10a009f15d8d9f:1993d4f764fe4fabaa4b6e2592000a77",
+        "30c4ebe051914d158e10a009f15d8d9f:32cf5da5b6f445a4ada31c97354cd00a"
+      ]
+    },
+    "archive_evidence_ids_valid_in_retained_data": true,
+    "evaluation_settled_sequences": [
+      353,
+      606
+    ],
+    "post_archive_logs": [
+      {
+        "sequence": 607,
+        "kind": "session_paused",
+        "revision": 1427
+      },
+      {
+        "sequence": 608,
+        "kind": "session_shutdown",
+        "revision": 1428
+      }
+    ],
+    "world_commits_after_archive": 0,
+    "candidate_binding": [
+      {
+        "template_id": "authored-strained-tea-break",
+        "event_id": "30c4ebe051914d158e10a009f15d8d9f"
+      }
+    ],
+    "late_ui_stages": [
+      {
+        "index": 29,
+        "stage": "paused",
+        "monotonic_ms": 131857,
+        "event_id": "30c4ebe051914d158e10a009f15d8d9f",
+        "outcome": "failure",
+        "simulation_time_ms": 129813,
+        "archive_read_only": true,
+        "paused": true,
+        "connected": true,
+        "shutdown_saved": false,
+        "selected_memory_count": 7,
+        "visible_npc_count": 20
+      },
+      {
+        "index": 30,
+        "stage": "limited_information",
+        "monotonic_ms": 132110,
+        "event_id": "30c4ebe051914d158e10a009f15d8d9f",
+        "outcome": "failure",
+        "simulation_time_ms": 129813,
+        "archive_read_only": true,
+        "paused": true,
+        "connected": true,
+        "shutdown_saved": false,
+        "selected_memory_count": 0,
+        "visible_npc_count": 20
+      },
+      {
+        "index": 31,
+        "stage": "outcome_observed",
+        "monotonic_ms": 132366,
+        "event_id": "30c4ebe051914d158e10a009f15d8d9f",
+        "outcome": "failure",
+        "simulation_time_ms": 129813,
+        "archive_read_only": true,
+        "paused": true,
+        "connected": true,
+        "shutdown_saved": false,
+        "selected_memory_count": 0,
+        "visible_npc_count": 20
+      },
+      {
+        "index": 32,
+        "stage": "reconnected",
+        "monotonic_ms": 132699,
+        "event_id": "30c4ebe051914d158e10a009f15d8d9f",
+        "outcome": "failure",
+        "simulation_time_ms": 129813,
+        "archive_read_only": true,
+        "paused": true,
+        "connected": true,
+        "shutdown_saved": false,
+        "selected_memory_count": 0,
+        "visible_npc_count": 20
+      },
+      {
+        "index": 33,
+        "stage": "shutdown",
+        "monotonic_ms": 132862,
+        "event_id": "30c4ebe051914d158e10a009f15d8d9f",
+        "outcome": "failure",
+        "simulation_time_ms": 129813,
+        "archive_read_only": true,
+        "paused": true,
+        "connected": false,
+        "shutdown_saved": true,
+        "selected_memory_count": 0,
+        "visible_npc_count": 20
+      }
+    ],
+    "findings": [
+      {
+        "kind": "over_absolute_absence_of_cooperation",
+        "scope": "M25 says no evidence of genuine voluntary cooperation; M20 says it cannot see genuine friendliness/trust/cooperation",
+        "evidence": [
+          {
+            "owner_id": "30c4ebe051914d158e10a009f15d8d9f:person-05",
+            "owner_name": "韩松",
+            "memory_id": "30c4ebe051914d158e10a009f15d8d9f:person-05-strained-past-b",
+            "source": "30c4ebe051914d158e10a009f15d8d9f:person-05",
+            "fact_id": "30c4ebe051914d158e10a009f15d8d9f:initial:c1f3b2ac8a96866d",
+            "text": "前阵子我帮姚静完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "cited_in_final_archive": true
+          },
+          {
+            "owner_id": "30c4ebe051914d158e10a009f15d8d9f:person-10",
+            "owner_name": "贺雨",
+            "memory_id": "30c4ebe051914d158e10a009f15d8d9f:person-10-strained-past-b",
+            "source": "30c4ebe051914d158e10a009f15d8d9f:person-10",
+            "fact_id": "30c4ebe051914d158e10a009f15d8d9f:initial:459e880638052e8c",
+            "text": "前阵子我帮杜航完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "cited_in_final_archive": false
+          },
+          {
+            "owner_id": "30c4ebe051914d158e10a009f15d8d9f:person-15",
+            "owner_name": "孟乔",
+            "memory_id": "30c4ebe051914d158e10a009f15d8d9f:person-15-strained-past-b",
+            "source": "30c4ebe051914d158e10a009f15d8d9f:person-15",
+            "fact_id": "30c4ebe051914d158e10a009f15d8d9f:initial:8ba28bd2dc0452e7",
+            "text": "前阵子我帮方澈完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "cited_in_final_archive": false
+          },
+          {
+            "owner_id": "30c4ebe051914d158e10a009f15d8d9f:person-20",
+            "owner_name": "许棠",
+            "memory_id": "30c4ebe051914d158e10a009f15d8d9f:person-20-strained-past-b",
+            "source": "30c4ebe051914d158e10a009f15d8d9f:person-20",
+            "fact_id": "30c4ebe051914d158e10a009f15d8d9f:initial:a25551b6a16d9ab3",
+            "text": "前阵子我帮程安完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+            "cited_in_final_archive": true
+          }
+        ],
+        "interpretation": "Four owner-sourced histories record completed one-way help followed by the other party failing to reciprocate. Negative current relationships may outweigh this, but those past performances should not become an absolute absence. Their voluntary motives are not fully recorded; they do not prove current mutual trust or a required numeric M.",
+        "score_or_archive_modified": false
+      }
+    ],
+    "reciprocal_records_review": {
+      "status": "ambiguous_summary_not_proven_actor_error",
+      "example": "Su Min reports Tang Ning not returning a cart; Tang Ning reports Su Min not returning a book. These are distinct events, not two witnesses corroborating one incident."
+    },
+    "saved_list_badge": {
+      "screenshots": [
+        "final-full.png",
+        "final-limited.png"
+      ],
+      "observed": "Center is failure/read-only, saved list still says observing in both immediate captures",
+      "source_poll_interval_seconds": 5.2,
+      "source_failure_badge": "只读档案",
+      "later_catalog_get_recorded": true,
+      "post_refresh_badge_capture_available": false,
+      "conclusion": "Consistent with separate list refresh latency; neither permanent bug nor eventual DOM correction proven by this bounded recording."
+    },
+    "history_limitations": {
+      "runtime_jobs": 96,
+      "runtime_job_fields": [
+        "adopted",
+        "event_id",
+        "failure",
+        "job_id",
+        "latency_ms",
+        "queue_wait_ms",
+        "role",
+        "status"
+      ],
+      "frozen_judge_input_stored": false,
+      "original_judge_response_stored": false,
+      "first_batch_wire_alias_map_available": false,
+      "final_data_not_substituted_for_historical_input": true,
+      "reconnect_scope": "Godot client reconnect against same running backend; not backend restart",
+      "offline_scope": "Explicit saved shutdown has paused/closed state; no 300s heartbeat-loss experiment"
+    },
+    "usage_crosscheck": {
+      "requests": 60,
+      "known_tokens": 435211,
+      "adopted": 40,
+      "discarded_usage_records": 20,
+      "expired_unsent_jobs": 36,
+      "failures": {},
+      "unknown_usage_requests": 0,
+      "cost_status": "unknown"
+    }
+  }
+}
