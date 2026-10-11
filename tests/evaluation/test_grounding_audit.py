@@ -3,7 +3,7 @@
 import asyncio
 import json
 import tempfile
-from collections.abc import Iterator, Mapping
+from collections.abc import AsyncIterator, Iterator, Mapping
 from contextlib import contextmanager
 from copy import deepcopy
 from pathlib import Path
@@ -152,6 +152,7 @@ async def test_valid_unsupported_is_kept_as_a_verdict_and_429_is_not_retried(
         decoded = response.json()
         payload = json.loads(decoded["choices"][0]["message"]["content"])
         payload["verdict"] = "unsupported"
+        payload["checks"][0]["status"] = "unsupported"
         decoded["choices"][0]["message"]["content"] = json.dumps(payload)
         return httpx.Response(200, json=decoded)
 
@@ -179,6 +180,146 @@ async def test_valid_unsupported_is_kept_as_a_verdict_and_429_is_not_retried(
     assert report["usage"]["unknown_usage_requests"] == 1
     assert "raw provider diagnostics" not in json.dumps(report)
     assert "message" not in failure
+
+
+@pytest.mark.parametrize(
+    "fault", ["length", "invalid_json", "schema", "unknown_finish", "oversize", "nested_content"]
+)
+async def test_wire_diagnostics_keep_effort_and_failure_shape_without_remote_text(
+    tmp_path: Path, fault: str
+) -> None:
+    suite = audit.load_suite(CORPUS)
+    limited = audit.GroundingSuite(
+        suite.sha256, suite.data, suite.sources, suite.batches, suite.cases[:1]
+    )
+    secret = "remote-sensitive-diagnostic"
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        decoded = audit._fixture_response(request).json()
+        choice = decoded["choices"][0]
+        choice["message"]["reasoning_content"] = secret
+        if fault == "length":
+            choice["finish_reason"] = "length"
+            choice["message"]["content"] = ""
+        elif fault == "invalid_json":
+            choice["message"]["content"] = "{"
+        elif fault == "schema":
+            choice["message"]["content"] = "{}"
+        elif fault == "unknown_finish":
+            choice["finish_reason"] = secret
+        elif fault == "nested_content":
+            choice["message"]["content"] = "[" * 4000 + "0" + "]" * 4000
+        else:
+            choice["message"]["reasoning_content"] = secret * 100_000
+        return httpx.Response(200, json=decoded)
+
+    calls: list[dict[str, Any]] = []
+    transport = audit.RecordedTransport(httpx.MockTransport(respond), calls)
+    provider = LLMProvider(
+        ProviderConfig(
+            api_key="test-key",
+            base_url="https://test.invalid/v1",
+            model="fixture",
+            max_attempts=1,
+            max_context_bytes=2_000_000,
+            grounding_reasoning_effort="none",
+        ),
+        transport=transport,
+    )
+    output = tmp_path / fault
+    output.mkdir()
+    report = await audit.evaluate_suite(
+        limited, output, provider, calls, mode="fixture", transport=transport
+    )
+    assert len(calls) == report["usage"]["requests"] == 1
+    if fault == "nested_content":
+        result = report["cases"][0]["result"]
+        assert result["usage"]["requests"] == 1
+        assert result["failure"]["code"] == "invalid_response"
+        assert result["accounting"]["reported_tokens"] == 18
+    request = calls[0]["transport_request"]
+    assert request["captured_body"]["reasoning_effort"] == "none"
+    assert request["all_body_fields_captured"]
+    response = calls[0]["transport_response"]
+    assert response["http_status"] == 200
+    assert response["body_bytes"] > 0
+    if fault == "oversize":
+        assert response["diagnostic_status"] == "body_too_large"
+        assert response["visible_content_chars"] is None
+    else:
+        assert response["diagnostic_status"] == "parsed"
+        assert response["reasoning_content_chars"] == len(secret)
+        assert response["visible_content_type"] == "string"
+        assert response["finish_reason"] == (
+            "length" if fault == "length" else "other" if fault == "unknown_finish" else "stop"
+        )
+        assert response["visible_content_json_valid"] is (fault in {"schema", "unknown_finish"})
+        assert response["grounding_schema_valid"] is (fault == "unknown_finish")
+    encoded = json.dumps(report, ensure_ascii=False)
+    assert secret not in encoded and "test-key" not in encoded and "test.invalid" not in encoded
+
+
+@pytest.mark.parametrize("fault", ["read_error", "decoding_error", "cancelled"])
+async def test_response_read_failure_or_cancellation_closes_stream_and_keeps_provider_result(
+    fault: str,
+) -> None:
+    results: list[ModelResult[dict[str, Any]]] = []
+    for recorded in (False, True):
+
+        class BrokenStream(httpx.AsyncByteStream):
+            closed = False
+
+            async def __aiter__(self) -> AsyncIterator[bytes]:
+                yield b"not-gzip" if fault == "decoding_error" else b"{"
+                if fault == "cancelled":
+                    raise asyncio.CancelledError
+                raise httpx.ReadError("remote text must not escape")
+
+            async def aclose(self) -> None:
+                self.closed = True
+
+        stream = BrokenStream()
+
+        def respond(request: httpx.Request, stream: BrokenStream = stream) -> httpx.Response:
+            headers = {"content-encoding": "gzip"} if fault == "decoding_error" else {}
+            return httpx.Response(200, headers=headers, stream=stream)
+
+        transport: httpx.AsyncBaseTransport = httpx.MockTransport(respond)
+        if recorded:
+            transport = audit.RecordedTransport(transport, [{}])
+        provider = LLMProvider(
+            ProviderConfig(
+                api_key="test-key",
+                base_url="https://test.invalid/v1",
+                model="fixture",
+                max_attempts=1,
+            ),
+            transport=transport,
+        )
+        try:
+            result = await provider.complete(
+                "goodwill_grounding",
+                {},
+                "shape check",
+                {
+                    "type": "object",
+                    "properties": {"ok": {"type": "boolean"}},
+                    "required": ["ok"],
+                    "additionalProperties": False,
+                },
+            )
+        except ModelCallCancelled as cancelled:
+            assert fault == "cancelled"
+            result = cancelled.result
+        finally:
+            await provider.aclose()
+        assert stream.closed
+        assert result.usage.requests == 1
+        assert result.accounting.unknown_usage_requests == 1
+        results.append(result)
+    assert results[0].failure == results[1].failure
+    assert results[0].usage == results[1].usage
+    assert results[0].accounting == results[1].accounting
 
 
 async def test_existing_output_is_preserved_before_config_access(

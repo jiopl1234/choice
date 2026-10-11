@@ -23,6 +23,7 @@ from choice.ai.llm import LLMProvider
 from choice.ai.types import CompletionProvider, ModelCallCancelled, ModelResult, State
 from choice.grounding import FactGroundingReviewer, GroundingDraft, GroundingVerdict
 from choice.judging import EvaluationBatch, Evidence, JudgeNPCView, RelationView, evaluation_input
+from pydantic import ValidationError
 
 SUITE_VERSION = "grounding-audit-cases-1"
 VERDICTS = {"grounded", "unsupported", "uncertain"}
@@ -318,8 +319,79 @@ def _result_record(result: ModelResult[Any]) -> dict[str, Any]:
     }
 
 
+def _response_metadata(response: httpx.Response) -> dict[str, Any]:
+    """Keep bounded shape diagnostics, never provider text or hidden reasoning."""
+    result: dict[str, Any] = {
+        "http_status": response.status_code,
+        "body_bytes": len(response.content),
+        "diagnostic_status": "body_too_large",
+        "finish_reason": None,
+        "visible_content_type": None,
+        "visible_content_chars": None,
+        "visible_content_json_valid": None,
+        "grounding_schema_valid": None,
+        "reasoning_content_chars": None,
+    }
+    if len(response.content) > 2_000_000:
+        return result
+    try:
+        decoded = json.loads(response.content)
+    except (ValueError, UnicodeError, RecursionError):
+        result["diagnostic_status"] = "invalid_envelope_json"
+        return result
+    if not isinstance(decoded, dict) or not isinstance(decoded.get("choices"), list):
+        result["diagnostic_status"] = "invalid_envelope_shape"
+        return result
+    choices = decoded["choices"]
+    if not choices or not isinstance(choices[0], dict):
+        result["diagnostic_status"] = "invalid_envelope_shape"
+        return result
+    result["diagnostic_status"] = "parsed"
+    finish = choices[0].get("finish_reason")
+    result["finish_reason"] = (
+        finish
+        if isinstance(finish, str)
+        and finish in {"stop", "length", "content_filter", "tool_calls", "function_call"}
+        else None
+        if finish is None
+        else "other"
+    )
+    message = choices[0].get("message")
+    if not isinstance(message, dict):
+        result["diagnostic_status"] = "invalid_envelope_shape"
+        return result
+    content = message.get("content")
+    result["visible_content_type"] = {
+        str: "string",
+        list: "array",
+        dict: "object",
+        int: "number",
+        float: "number",
+        bool: "boolean",
+        type(None): "null",
+    }[type(content)]
+    reasoning = message.get("reasoning_content")
+    if isinstance(reasoning, str):
+        result["reasoning_content_chars"] = len(reasoning)
+    if isinstance(content, str):
+        result["visible_content_chars"] = len(content)
+        result["visible_content_json_valid"] = False
+        result["grounding_schema_valid"] = False
+        try:
+            payload = json.loads(content)
+        except (ValueError, UnicodeError, RecursionError):
+            return result
+        result["visible_content_json_valid"] = True
+        try:
+            GroundingVerdict.model_validate(payload)
+        except ValidationError:
+            return result
+        result["grounding_schema_valid"] = True
+    return result
+
+
 class RecordedTransport(httpx.AsyncBaseTransport):
-    """Capture the actual request prompt, with no URL, headers or response body."""
+    """Capture prompts and safe response shape, with no URL, headers or response text."""
 
     def __init__(self, inner: httpx.AsyncBaseTransport, calls: list[dict[str, Any]]) -> None:
         self.inner = inner
@@ -328,9 +400,17 @@ class RecordedTransport(httpx.AsyncBaseTransport):
 
     async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
-        allowed = {"model", "messages", "response_format", "max_tokens", "max_completion_tokens"}
+        allowed = {
+            "model",
+            "messages",
+            "response_format",
+            "max_tokens",
+            "max_completion_tokens",
+            "reasoning_effort",
+        }
         captured = {key: value for key, value in body.items() if key in allowed}
-        self.calls[-1]["transport_request"] = {
+        record = self.calls[-1]
+        record["transport_request"] = {
             "body_sha256": hashlib.sha256(request.content).hexdigest(),
             "captured_body": captured,
             "all_body_fields_captured": set(body) <= allowed,
@@ -338,7 +418,31 @@ class RecordedTransport(httpx.AsyncBaseTransport):
         }
         if self.on_record is not None:
             self.on_record()
-        return await self.inner.handle_async_request(request)
+        response = await self.inner.handle_async_request(request)
+        record["transport_response"] = {
+            "http_status": response.status_code,
+            "diagnostic_status": "body_not_read",
+        }
+        try:
+            await response.aread()
+        except BaseException:
+            # Until this method returns, the wrapper owns the response; HTTPX
+            # cannot close it after a failed read or cancellation on our behalf.
+            await response.aclose()
+            raise
+        try:
+            record["transport_response"] = _response_metadata(response)
+        except Exception:
+            # Optional observation must never replace the adapter's typed
+            # result, known usage or cancellation behavior.
+            record["transport_response"] = {
+                "http_status": response.status_code,
+                "body_bytes": len(response.content),
+                "diagnostic_status": "unavailable",
+            }
+        if self.on_record is not None:
+            self.on_record()
+        return response
 
     async def aclose(self) -> None:
         await self.inner.aclose()
@@ -396,6 +500,13 @@ def _fixture_response(request: httpx.Request) -> httpx.Response:
         "evidence_ids": [canonical["evidence"][0]["id"]],
         "covered_npc_ids": canonical["scoring_npc_ids"],
         "evidence_paths": ["/evidence/0/text"],
+        "checks": [
+            {
+                "quote": state["draft"]["reason"],
+                "status": "supported",
+                "evidence_paths": ["/evidence/0/text"],
+            }
+        ],
     }
     return httpx.Response(
         200,
@@ -464,7 +575,15 @@ class AuditCancelled(ModelCallCancelled):
 
 def _runtime_sources() -> dict[str, str]:
     result: dict[str, str] = {}
-    for name in (__name__, "choice.grounding", "choice.ai.llm"):
+    for name in (
+        __name__,
+        "choice.grounding",
+        "choice.ai.llm",
+        "choice.ai.config",
+        "choice.ai._calls",
+        "choice.ai._quota",
+        "choice.ai._send_guard",
+    ):
         module = sys.modules.get(name)
         path = getattr(module, "__file__", None)
         if isinstance(path, str):
@@ -650,6 +769,7 @@ async def _run(
             "max_requests_per_window",
             "max_tokens_per_window",
             "quota_window_seconds",
+            "grounding_reasoning_effort",
         )
     }
     recorded_transport = RecordedTransport(inner, calls)
