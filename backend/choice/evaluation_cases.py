@@ -25,8 +25,8 @@ from choice.judge_wire import encode_goodwill, uses_goodwill_wire, wire_prompt
 from choice.templates import load_templates
 from choice.values import ValueModel
 
-EVALUATION_VERSION = "chinese-public-replay-7"
-RUNNER_VERSION = "construct-then-audit-drain-3"
+EVALUATION_VERSION = "chinese-public-replay-8"
+RUNNER_VERSION = "construct-then-bounded-admission-drain-4"
 SCRIPT_VERSION = "authored-experience-transport-2"
 TOKEN = "evaluation-local-fixture-credential"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
@@ -719,7 +719,8 @@ def replay_case(
     initial_timeout = max(60.0, 2 * live_config.timeout_seconds + 5) if live_config else 3.0
     # Both later phases may observe a sequential draft and grounding request.
     # This finite observation budget does not guarantee all world actions or a
-    # technical recovery; drain still leaves the external simulation clock fixed.
+    # technical recovery. Drain has one bounded scoring-admission observation
+    # before fixing the external simulation clock for outstanding replies.
     default_phase_timeout = (
         max(phase_limit, 2 * live_config.timeout_seconds + 5) if live_config else phase_limit
     )
@@ -756,8 +757,13 @@ def replay_case(
             "construction_timeout_seconds": phase_timeout,
             "drain_timeout_seconds": drain_timeout,
             "scoring_stages": ["goodwill_judge", "goodwill_grounding"],
-            "clock_during_drain": "fixed_external_replay_clock",
+            "clock_during_drain": "bounded_scoring_admission_then_fixed_external_replay_clock",
             "drain_started": False,
+            "admission_limit_simulation_ms": 5000,
+            "admission_advanced_simulation_ms": 0,
+            "admission_status": "not_started",
+            "admission_steps": [],
+            "clock_frozen": False,
         },
         "snapshot_sampling": {
             "version": "observed-semantic-transitions-1",
@@ -839,13 +845,44 @@ def replay_case(
         previous_progress_key: str | None = None
         late_cancelled = False
         draining = False
+        admission_clock_start: float | None = None
         deadline = monotonic() + phase_timeout
         while monotonic() < deadline:
             client.post("/v1/session/heartbeat", headers=AUTH).raise_for_status()
+            admission_step_ms = 0
             if not draining:
                 clock.advance(0.5)
+            elif not report["replay_protocol"]["clock_frozen"]:
+                protocol = report["replay_protocol"]
+                admission_step_ms = min(
+                    500,
+                    protocol["admission_limit_simulation_ms"]
+                    - protocol["admission_advanced_simulation_ms"],
+                )
+                if admission_step_ms:
+                    clock.advance(admission_step_ms / 1000)
+                    assert admission_clock_start is not None
+                    protocol["admission_advanced_simulation_ms"] = round(
+                        (clock() - admission_clock_start) * 1000
+                    )
             sleep(0.015)
             current = snapshot(client, identity)
+            if admission_step_ms:
+                report["replay_protocol"]["admission_steps"].append(
+                    {
+                        "requested_simulation_ms": admission_step_ms,
+                        "advanced_total_simulation_ms": report["replay_protocol"][
+                            "admission_advanced_simulation_ms"
+                        ],
+                        "elapsed_seconds": monotonic() - started,
+                        "simulation_time_ms": current["simulation_time_ms"],
+                        "epoch": current["epoch"],
+                        "fact_version": current["fact_version"],
+                    }
+                )
+                report["snapshots"].append(
+                    {"stage": "scoring_admission_progress", "snapshot": current}
+                )
             if (
                 case.scenario == "late"
                 and live_config is None
@@ -886,6 +923,31 @@ def replay_case(
                     or call.get("batch_id") == archive_batch_id
                 )
             }
+            current_grade_call = next(
+                (
+                    call
+                    for call in boundary.calls
+                    if call["role"] in {"goodwill_judge", "goodwill_grounding"}
+                    and call["input"].get("canonical_input", call["input"])["fact_version"]
+                    == current["fact_version"]
+                    and (
+                        call["input"].get("canonical_input", call["input"])["epoch"]
+                        == current["epoch"]
+                        or call["input"].get("canonical_input", call["input"])["batch_id"]
+                        == archive_batch_id
+                    )
+                ),
+                None,
+            )
+            current_grade_job = next(
+                (
+                    job
+                    for job in jobs
+                    if job["job_id"] in current_grade_jobs
+                    and job["status"] in {"active", "adopted", "discarded", "failed"}
+                ),
+                None,
+            )
             workflow_failed = any(
                 job["job_id"] in current_grade_jobs
                 and job.get("failure")
@@ -986,18 +1048,60 @@ def replay_case(
                     "lifecycle",
                 )
             ):
-                # This freezes only the evaluator's external clock. The public
-                # session stays active, keeps its epoch, and drains real replies.
+                # Observe admission using ordinary time steps only if this
+                # current evidence has not started scoring. This allowance is
+                # shared across all subsequent fact versions, never refilled.
                 draining = True
+                admission_clock_start = clock()
                 deadline = monotonic() + drain_timeout
                 report["replay_protocol"].update(
                     drain_started=True,
+                    admission_status="waiting_for_current_scoring",
                     drain_started_elapsed_seconds=monotonic() - started,
                     drain_simulation_time_ms=current["simulation_time_ms"],
                     drain_epoch=current["epoch"],
                     drain_fact_version=current["fact_version"],
                 )
                 report["snapshots"].append({"stage": "construction_completed", "snapshot": current})
+            if draining and not report["replay_protocol"]["clock_frozen"]:
+                protocol = report["replay_protocol"]
+                scoring_started = current_grade_call is not None or current_grade_job is not None
+                admission_exhausted = (
+                    protocol["admission_advanced_simulation_ms"]
+                    >= protocol["admission_limit_simulation_ms"]
+                )
+                if (
+                    scoring_started
+                    or admission_exhausted
+                    or current["simulation_mode"] == "stopped"
+                ):
+                    protocol.update(
+                        clock_frozen=True,
+                        clock_frozen_elapsed_seconds=monotonic() - started,
+                        clock_frozen_simulation_time_ms=current["simulation_time_ms"],
+                        clock_frozen_epoch=current["epoch"],
+                        clock_frozen_fact_version=current["fact_version"],
+                        admission_status="current_scoring_observed"
+                        if scoring_started
+                        else "simulation_budget_exhausted"
+                        if admission_exhausted
+                        else "event_stopped",
+                    )
+                    if scoring_started:
+                        protocol["scoring_observation"] = {
+                            "source": "provider_boundary"
+                            if current_grade_call is not None
+                            else "public_diagnostics",
+                            "role": current_grade_call["role"]
+                            if current_grade_call is not None
+                            else current_grade_job["role"]
+                            if current_grade_job
+                            else None,
+                            "job_id": current_grade_job["job_id"] if current_grade_job else None,
+                            "epoch": current["epoch"],
+                            "fact_version": current["fact_version"],
+                        }
+                    report["snapshots"].append({"stage": "drain_clock_frozen", "snapshot": current})
             report["missing_checkpoints"] = [
                 name
                 for name, completed in report["construction_checkpoints"].items()
@@ -1014,6 +1118,8 @@ def replay_case(
             report["status"] = "incomplete"
             report["incomplete_reason"] = "deadline_exceeded"
             report["incomplete_phase"] = "drain" if draining else "construction"
+            if draining and not report["replay_protocol"]["clock_frozen"]:
+                report["replay_protocol"]["admission_status"] = "wall_deadline_exceeded"
         report["snapshots"].append({"stage": "final", "snapshot": current})
         boundary.late_release.set()
         client.post(

@@ -138,3 +138,17 @@ v5 最终定向集为 34 passed（26.68 秒），覆盖完整 40 例 fixture、�
 公开入口与 HTTP 替身回归先重现旧构造 90 秒期限：`T=120`、已有对话后的合法审校在可控现实时间 91 秒返回前被取消，ZH30 保留 `missing_checkpoints=[judged, settled, social]`。改后该回放完成；新的 245 秒期限真正耗尽及显式 1 秒期限耗尽仍记录 `incomplete/deadline_exceeded`、构造阶段、缺失检查点和原始 pending。所有已发送请求照常记账，取消审校保留未知用量。这些固定响应只验证时间预算和记录机制，不构成真实 AI 语义或负载证据。
 
 v7 评价回放定向集为 18 passed（35.14 秒），包含完整 40 例 fixture、原公开租约回归、固定时钟等待以及上述三种预算边界。评价源码 mypy、两个 Python 文件的 Ruff check/format 与 diff 检查通过；本次未调用真实 API。
+
+## 构造后的有界评分准入观察（v8）
+
+`chinese-public-replay-8` / `construct-then-bounded-admission-drain-4` 保留 v7 的有限现实时间预算和全部检查点。构造完成仍保存完整的 `construction_completed` 快照，随后共用原 drain 预算：若公开 provider 调用记录或与用量关联的公开 diagnostics 尚未显示当前 epoch/fact_version 的评分流程已开始，继续原有每步 0.5 秒的普通模拟时间推进，整个准入观察最多额外推进 5000ms。新事实、行动或事实版本变化不重新补满额度；不读取 runtime 私有 gate，不主动重发已拒绝版本，不改变生产 5 秒节流、M、阈值、裁判或技术恢复规则。
+
+一旦观察到对应版本的草稿/审校已进入 provider 边界，或关联的评分工作已实际执行，即固定外部 `ReplayClock`，继续公开心跳和有限现实时间等待。该观察表示流程已开始，不保证 HTTP 已发送、理由通过或 M 已采用；排队在 provider 内的请求仍可能等待、失败或取消。已观察到的对应版本失败也不会触发额外模拟推进来重抽。模拟额度用尽时同样固定时钟；现实期限先耗尽则如实保存 `incomplete/deadline_exceeded`、drain 阶段及缺失检查点。供应商真实 Retry-After 不因模拟时间推进缩短，预算仍不保证同批两轮恢复完成。
+
+`replay_protocol.clock_during_drain` 现在为 `bounded_scoring_admission_then_fixed_external_replay_clock`。`drain_simulation_time_ms`、`drain_epoch`、`drain_fact_version` 继续标明构造完成、drain 开始的原始状态；实际冻结状态另存 `clock_frozen_*`。`admission_limit_simulation_ms`、`admission_advanced_simulation_ms`、`admission_status`、`admission_steps` 与 `scoring_observation` 记录一次额度、实际步进、耗时、当前版本和公开观察来源。每个准入步都保存原始完整 `scoring_admission_progress` 快照，冻结时保存 `drain_clock_frozen`；新行动、事实、调用、命令、失败和已发送账目全部保留，没有只选有利结果或删除副作用。
+
+初评语义拒绝后，合法新对话/反思可形成新事实版本，准入观察让正常节流到期后该版本开始评分。公开 HTTP 替身回归分别保留首次 `unsupported` 后的新版本采用，以及持续 `uncertain` 时的原 M/pending；两者都不再次抽取相同被拒版本。另一边界以真实 429/Retry-After 替身验证 5000ms 用尽后仍保留 incomplete、唯一已发送失败和未知用量。固定响应仅验证调度和记录机制，不证明真实语义修复或质量达标。
+
+`judged` / `settled` 的既有终端定义保持不变：流程失败仍可能得到 `replayed` 且 final M/pending 为 true，不能据 status 宣称成功、恢复耗尽或质量通过。v7 及更早报告、失败、用量和固定时钟实验永久保留原版本；v8 结果须作为新的独立运行记录，不能回填或并入旧协议结果。
+
+修改前，两项公开回归都在模拟时间固定于 2600ms 时记录 incomplete，缺少 judged/settled；首次拒绝、同版本不重复请求和账目保留断言已通过。修改后 `test_grounding_drain.py` 为 3 passed（2.55 秒），含两项转绿回归及 5000ms 用尽边界；现有 `test_judge_quality.py` 为 18 passed（33.83 秒），保留完整 40 例 fixture、租约、固定响应等待与真正截止的取消账目检查。三个 Python 文件的 mypy、Ruff check/format 及对应 diff 检查通过；本次零真实 API，未跑全仓测试。
