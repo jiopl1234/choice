@@ -104,7 +104,7 @@ def _coverage_index(reason: str) -> list[str]:
     """Bounded, lossless navigation only; punctuation does not identify facts."""
     parts: list[str] = []
     start = 0
-    for boundary in re.finditer(r"[，。！？；,;!?\n]+[”’」』]*", reason):
+    for boundary in re.finditer(r"[。！？；;!?\n]+[”’」』]*", reason):
         part = reason[start : boundary.end()]
         if part.strip():
             parts.append(part)

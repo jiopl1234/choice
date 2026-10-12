@@ -576,3 +576,13 @@ def test_coverage_navigation_preserves_every_character_without_changing_the_froz
     assert all(part.strip() not in {"”", "’", "」", "』"} for part in parts)
     assert "".join(parts) == wire["draft"]["reason"] == reason
     assert codec.restore_state(wire) == original == untouched
+
+
+def test_coverage_navigation_keeps_comma_scope_and_its_statement_in_one_piece() -> None:
+    canonical = frozen_input()
+    reason = "旧记录有帮助完成；仅就今天这些现场活动，材料没有新增帮助完成的记载。"
+    draft = GroundingDraft(reason, (), tuple(canonical["scoring_npc_ids"]))
+    codec = encode_grounding(grounding_input(canonical, draft))
+    parts = json.loads(codec.wire_json)["draft_coverage_index"]
+    assert "仅就今天这些现场活动，材料没有新增帮助完成的记载。" in parts
+    assert "".join(parts) == reason
