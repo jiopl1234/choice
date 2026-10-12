@@ -1147,8 +1147,22 @@ def test_real_npc_conversation_during_planning_does_not_invalidate_unchanged_log
             release_admin.set()
             executing = wait_for_request(client, event_id, "talk-and-deliver", "executing")
             assert len(executing["deliveries"]) == 1
-            clock.advance(2)
-            completed = wait_for_request(client, event_id, "talk-and-deliver", "completed")
+            # A concurrent scoring batch may briefly freeze shipping. Keep
+            # advancing ordinary time after it settles instead of spending the
+            # entire travel interval inside that hold and then stopping time.
+            completed = executing
+            for _ in range(50):
+                expected_ms = completed["simulation_time_ms"] + 100
+                clock.advance(0.1)
+                completed = wait_for_world_time(client, event_id, expected_ms)
+                if any(
+                    item["request_id"] == "talk-and-deliver" and item["status"] == "completed"
+                    for item in completed["interventions"]
+                ):
+                    break
+            else:
+                raise AssertionError(f"Concurrent delivery did not complete: {completed}")
+            assert completed["deliveries"][0]["status"] == "delivered"
             assert completed["supply_sources"][0]["inventory"]["tea"] == 2
             assert len(admin_contexts) == 1
         finally:
