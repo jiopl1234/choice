@@ -73,6 +73,14 @@ def current_policy(
         implementation.update(source.relative_to(package).as_posix().encode() + b"\0")
         implementation.update(source.read_text(encoding="utf-8").encode() + b"\0")
     mode = providers.mode
+    efforts = (
+        {
+            "goodwill_judge": providers.llm.config.scoring_reasoning_effort,
+            "goodwill_grounding": providers.llm.config.grounding_reasoning_effort,
+        }
+        if isinstance(providers.llm, LLMProvider)
+        else {}
+    )
     return PolicyRevision(
         revision=len(event.provenance.policies) + 1 if event.provenance else 1,
         policy=ModelPolicy(
@@ -84,6 +92,11 @@ def current_policy(
                 "llm": providers.llm.config.model
                 if isinstance(providers.llm, LLMProvider)
                 else None,
+            },
+            configured_reasoning_efforts={
+                role: efforts[role.split(":", 1)[0]]
+                for role in prompts
+                if role.split(":", 1)[0] in efforts
             },
             verification="unverified_alias" if mode == "live" else mode,
         ),
@@ -158,6 +171,7 @@ def recovered_event(event: EventState, providers: AIProviders) -> EventState:
         or latest.prompt_versions != now.prompt_versions
         or latest.evaluation_version != now.evaluation_version
         or latest.policy.configured_labels != now.policy.configured_labels
+        or latest.policy.configured_reasoning_efforts != now.policy.configured_reasoning_efforts
         or latest.policy.verification != now.policy.verification
         or latest.policy.verification == "unverified_alias"
     ):

@@ -47,6 +47,17 @@ SDK 重试固定为 0，常规供应商调用由 `Calls` 管理有限重试。42
 
 ## 公开接入
 
+`CHOICE_LLM_SCORING_REASONING_EFFORT` 只控制 `goodwill_judge` 及其冒号后缀角色；
+`CHOICE_LLM_GROUNDING_REASONING_EFFORT` 独立控制 `goodwill_grounding` 及其后缀角色。
+两者可选 `none`、`low`、`high`、`max`，未设置时不发送 `reasoning_effort`。
+非法值在本地拒绝，错误不回显原配置。它们不更换模型，也不改变 NPC、管理员、
+事件生成和识破核验请求。供应商接受字段不代表其内部实现已获核实；真实质量须单独评测。
+本轮只增加可选配置，默认值和主工作区 `.env` 未改变。
+
+存档政策按当前实际评分/复核角色保存 `configured_reasoning_efforts`：`null` 表示已知未显式发送，
+空映射表示旧记录或适配器配置未知。变更后重开需要按既有版本政策接口明确选择今后的口径；
+原 M、历史政策和用量不重写。此字段不含凭证或接口地址。
+
 `CompletionProvider.complete(role, state, instructions, schema)` 和 `DecisionProvider.choose(state, question, options)` 的协议签名保持不变。调用不会共享对话、扩充知识视图或混合 NPC 上下文。
 
 `ModelResult.usage` 只保存供应商真实报告的 input_tokens/output_tokens/total_tokens 与尝试数 requests。多次尝试中某项未知，该项累计值仍为 None。尾部新增 `ModelResult.accounting: ModelAccounting`：

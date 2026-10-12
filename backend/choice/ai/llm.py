@@ -181,6 +181,8 @@ class LLMProvider:
         }
         if role_kind == "goodwill_grounding" and self.config.grounding_reasoning_effort is not None:
             body["reasoning_effort"] = self.config.grounding_reasoning_effort
+        if role_kind == "goodwill_judge" and self.config.scoring_reasoning_effort is not None:
+            body["reasoning_effort"] = self.config.scoring_reasoning_effort
         return PreparedCompletion(
             body, canonical_schema, schema, wire, output_limit, canonical_instructions
         )
