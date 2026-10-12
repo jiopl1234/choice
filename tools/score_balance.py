@@ -104,6 +104,8 @@ class _BalanceAdapter:
             "enum": allowed
             + ["member:" + member["npc_id"] for member in state["canonical_input"]["members"]],
         }
+        balanced_schema["$defs"]["BalanceSourceReference"] = reference["items"]
+        reference["items"] = {"$ref": "#/$defs/BalanceSourceReference"}
         reference.pop("title", None)
         assessment["required"].remove("evidence_ids")
         for name in _BUCKETS:
