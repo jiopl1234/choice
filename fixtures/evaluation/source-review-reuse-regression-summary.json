@@ -1,0 +1,247 @@
+{
+  "version": "source-review-reuse-regression-1",
+  "commit": "8ad95c6d7686a61c32e76627069b422858151de9",
+  "full_run": "760 passed in 174.13s",
+  "checks": {
+    "focused": "40 passed",
+    "mypy": "56 source files passed",
+    "ruff": "changed files passed"
+  },
+  "implementation_files": [
+    {
+      "path": "backend/choice/reviewed_score.py",
+      "sha256": "eea083769c45fd4b27acb8258cc9871981982750b24cb8e07fdba131db9a41c5",
+      "bytes": 8523
+    },
+    {
+      "path": "tests/runtime/test_reviewed_score_session.py",
+      "sha256": "dbac7eba60ad4cef3c8b4332a7566c815b878a0d544394c74667e5c2233dc9a3",
+      "bytes": 29045
+    }
+  ],
+  "program_evidence": [
+    {
+      "path": "artifacts/runtime/source-review-reuse-red-20261012.xml",
+      "sha256": "f62edd9ceaa4fe46d38bf23645e6f8b412d86ae0cfbf177eada1bb98259ffa05",
+      "bytes": 4825,
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "1",
+          "skipped": "0",
+          "tests": "1",
+          "time": "4.917",
+          "timestamp": "2026-10-12T05:59:34.595620-07:00",
+          "hostname": "DESKTOP-4PKCI03"
+        }
+      ],
+      "failures": [
+        {
+          "test": "test_identical_evidence_is_reviewed_once_before_the_original_m_is_adopted",
+          "message": "AssertionError: Expected reviewed score was not observed: {'value': 50.0, 'win_threshold': 80.0, 'loss_threshold': 20.0, 'pending': True, 'reason': '关系依据未通过复核；保留最近有效值，等待新事实。'}"
+        }
+      ]
+    },
+    {
+      "path": "artifacts/runtime/source-review-reuse-red-20261012-02.xml",
+      "sha256": "54110afdac561da04a3877acbde4df8ba466ea9bb584ebc3e170ddf760b11414",
+      "bytes": 3600,
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "1",
+          "skipped": "0",
+          "tests": "1",
+          "time": "1.010",
+          "timestamp": "2026-10-12T06:00:12.063990-07:00",
+          "hostname": "DESKTOP-4PKCI03"
+        }
+      ],
+      "failures": [
+        {
+          "test": "test_identical_evidence_is_reviewed_once_before_the_original_m_is_adopted",
+          "message": "AssertionError: assert ('challenge' == 'success'\n  \n  - success\n  + challenge)"
+        }
+      ]
+    },
+    {
+      "path": "artifacts/runtime/source-review-reuse-green-20261012.xml",
+      "sha256": "4e3538c7d34ef0430ca850a6dc1ac3976af6194bd1efaa00944c2e2d49d5698c",
+      "bytes": 411,
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "1",
+          "time": "0.725",
+          "timestamp": "2026-10-12T06:00:23.738571-07:00",
+          "hostname": "DESKTOP-4PKCI03"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "path": "artifacts/runtime/source-review-reuse-focused-20261012.xml",
+      "sha256": "273bd81088a8507833943beaf39310b458dd9869380469848fb0c27d1729d384",
+      "bytes": 6667,
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "40",
+          "time": "2.866",
+          "timestamp": "2026-10-12T06:01:33.565364-07:00",
+          "hostname": "DESKTOP-4PKCI03"
+        }
+      ],
+      "failures": []
+    },
+    {
+      "path": "artifacts/runtime/source-review-reuse-full-20261012.xml",
+      "sha256": "34499db7676f9596d1421ef1dc63d2aa626ff4782fdb7a556fa7472c2d05b61f",
+      "bytes": 125830,
+      "suites": [
+        {
+          "name": "pytest",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0",
+          "tests": "760",
+          "time": "174.115",
+          "timestamp": "2026-10-12T06:02:11.272609-07:00",
+          "hostname": "DESKTOP-4PKCI03"
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "original_live_audit": {
+    "path": "artifacts/runtime/reviewed-context-session-20261012-01/verified-session.json",
+    "sha256": "c35f6ab2bfbae3335424b67ceebe638f55a6421d58aa315067b59075cb9d5e14",
+    "bytes": 434132
+  },
+  "original_repeated_questions": [
+    {
+      "case_id": "ZH31",
+      "batch_id": "4a2ec7d35b7b4fceae9b809241fd25a1:6e016a23aa5d4e15acb21781007d4019",
+      "identical_claim_without_id": {
+        "dimension": "trust",
+        "npc_ids": [
+          "4a2ec7d35b7b4fceae9b809241fd25a1:lin",
+          "4a2ec7d35b7b4fceae9b809241fd25a1:chen"
+        ],
+        "polarity": "positive",
+        "selected_sources": [
+          {
+            "id": "4a2ec7d35b7b4fceae9b809241fd25a1:initial:90e00b1e22102da5",
+            "kind": "evidence"
+          }
+        ]
+      },
+      "opinions": [
+        {
+          "question_id": "a00-positive.s1",
+          "output": {
+            "checks": {
+              "a00-positive.s1": {
+                "status": "supported",
+                "basis_kind": "direct_relationship_action",
+                "basis_refs": [
+                  "dufagiSIMEJYYMuimLTAWw.e2",
+                  "dufagiSIMEJYYMuimLTAWw.e1"
+                ]
+              }
+            }
+          },
+          "failure": null
+        },
+        {
+          "question_id": "a06-positive.s0",
+          "output": {
+            "checks": {
+              "a06-positive.s0": {
+                "status": "supported",
+                "basis_kind": "direct_relationship_action",
+                "basis_refs": [
+                  "dufagiSIMEJYYMuimLTAWw.e2",
+                  "dufagiSIMEJYYMuimLTAWw.e1"
+                ]
+              }
+            }
+          },
+          "failure": null
+        }
+      ],
+      "disagreeing_statuses": false
+    },
+    {
+      "case_id": "ZH31",
+      "batch_id": "4a2ec7d35b7b4fceae9b809241fd25a1:6e016a23aa5d4e15acb21781007d4019",
+      "identical_claim_without_id": {
+        "dimension": "trust",
+        "npc_ids": [
+          "4a2ec7d35b7b4fceae9b809241fd25a1:lin",
+          "4a2ec7d35b7b4fceae9b809241fd25a1:chen"
+        ],
+        "polarity": "positive",
+        "selected_sources": [
+          {
+            "id": "4a2ec7d35b7b4fceae9b809241fd25a1:3d4cd17809ac4aeaa6b17c02f1886c15",
+            "kind": "evidence"
+          }
+        ]
+      },
+      "opinions": [
+        {
+          "question_id": "a00-positive.s2",
+          "output": {
+            "checks": {
+              "a00-positive.s2": {
+                "status": "supported",
+                "basis_kind": "direct_relationship_action",
+                "basis_refs": [
+                  "dufagiSIMEJYYMuimLTAWw.e10",
+                  "dufagiSIMEJYYMuimLTAWw.e1"
+                ]
+              }
+            }
+          },
+          "failure": null
+        },
+        {
+          "question_id": "a06-positive.s1",
+          "output": {
+            "checks": {
+              "a06-positive.s1": {
+                "status": "unsupported",
+                "basis_kind": "background_only",
+                "basis_refs": [
+                  "dufagiSIMEJYYMuimLTAWw.e10"
+                ]
+              }
+            }
+          },
+          "failure": null
+        }
+      ],
+      "disagreeing_statuses": true
+    }
+  ],
+  "behavior": "One opinion per identical dimension, polarity, ordered member scope, source kind and source id within one frozen scoring batch. Different questions remain separate; original M and assessments are unchanged.",
+  "scope": [
+    "Public HTTP game session and actual provider HTTP boundary, with external fixed responses.",
+    "All tests retain actual request/token accounting and visible M/outcome assertions.",
+    "First red run waited for a technical error instead of the visible business rejection. After adjusting only the wait predicate, the second red failed directly on challenge versus success.",
+    "No real calls were repeated after this change, no stored game event was retried, and no model quality or price claim is made.",
+    "Independent review and tickets 22/23 remain open."
+  ],
+  "live_calls_after_fix": 0,
+  "semantic_quality_passed": null,
+  "independent_review": "pending_account_quota"
+}

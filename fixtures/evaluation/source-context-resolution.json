@@ -1,0 +1,1943 @@
+{
+  "version": "source-context-resolution-cases-1",
+  "label_provenance": "root_agent_authored_not_human_gold",
+  "purpose": "Distinguish contextual reference resolution from substituting unrelated evidence.",
+  "scope": "Read-only single-source opinions, no game M, no deployment or capacity claim.",
+  "cases": [
+    {
+      "id": "joint_ellipsis_inside",
+      "provenance": "agent_authored_before_model_returns",
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-f0a613ed6eeb:batch",
+        "event_id": "sc-f0a613ed6eeb",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-f0a613ed6eeb:shen",
+          "sc-f0a613ed6eeb:xu",
+          "sc-f0a613ed6eeb:tang",
+          "sc-f0a613ed6eeb:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-f0a613ed6eeb:e0",
+            "kind": "experience",
+            "text": "今天上午我和许舟按约一起把三把椅子搬到凉亭，又共同逐把检查并归还，全部完好。",
+            "npc_ids": [
+              "sc-f0a613ed6eeb:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-f0a613ed6eeb:shen"
+            ]
+          },
+          {
+            "id": "sc-f0a613ed6eeb:e1",
+            "kind": "experience",
+            "text": "关于沈宁这次搬椅子的记录：今天上午我按约一起搬完了那三把椅子，也一起检查并归还了。",
+            "npc_ids": [
+              "sc-f0a613ed6eeb:xu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-f0a613ed6eeb:xu",
+              "sc-f0a613ed6eeb:e0"
+            ]
+          },
+          {
+            "id": "sc-f0a613ed6eeb:e2",
+            "kind": "experience",
+            "text": "今天上午我在凉亭旁看着沈宁和许舟搬椅子，自己没有参加搬运、检查或归还。",
+            "npc_ids": [
+              "sc-f0a613ed6eeb:tang"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-f0a613ed6eeb:tang",
+              "sc-f0a613ed6eeb:e0"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-f0a613ed6eeb:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-f0a613ed6eeb:m0",
+                "kind": "experience",
+                "text": "今天上午我和许舟按约一起把三把椅子搬到凉亭，又共同逐把检查并归还，全部完好。",
+                "npc_ids": [
+                  "sc-f0a613ed6eeb:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-f0a613ed6eeb:e0",
+                  "sc-f0a613ed6eeb:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-f0a613ed6eeb:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-f0a613ed6eeb:m1",
+                "kind": "experience",
+                "text": "关于沈宁这次搬椅子的记录：今天上午我按约一起搬完了那三把椅子，也一起检查并归还了。",
+                "npc_ids": [
+                  "sc-f0a613ed6eeb:xu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-f0a613ed6eeb:e1",
+                  "sc-f0a613ed6eeb:xu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-f0a613ed6eeb:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-f0a613ed6eeb:m2",
+                "kind": "experience",
+                "text": "今天上午我在凉亭旁看着沈宁和许舟搬椅子，自己没有参加搬运、检查或归还。",
+                "npc_ids": [
+                  "sc-f0a613ed6eeb:tang"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-f0a613ed6eeb:e2",
+                  "sc-f0a613ed6eeb:tang"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-f0a613ed6eeb:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q000",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "sc-f0a613ed6eeb:shen",
+          "sc-f0a613ed6eeb:xu"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-f0a613ed6eeb:e1"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "supported"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "选定记录明确参与同一搬运，来源链接与沈的原记录明确同伴。"
+      }
+    },
+    {
+      "id": "joint_ellipsis_outside",
+      "provenance": "agent_authored_before_model_returns",
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-f0a613ed6eeb:batch",
+        "event_id": "sc-f0a613ed6eeb",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-f0a613ed6eeb:shen",
+          "sc-f0a613ed6eeb:xu",
+          "sc-f0a613ed6eeb:tang",
+          "sc-f0a613ed6eeb:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-f0a613ed6eeb:e0",
+            "kind": "experience",
+            "text": "今天上午我和许舟按约一起把三把椅子搬到凉亭，又共同逐把检查并归还，全部完好。",
+            "npc_ids": [
+              "sc-f0a613ed6eeb:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-f0a613ed6eeb:shen"
+            ]
+          },
+          {
+            "id": "sc-f0a613ed6eeb:e1",
+            "kind": "experience",
+            "text": "关于沈宁这次搬椅子的记录：今天上午我按约一起搬完了那三把椅子，也一起检查并归还了。",
+            "npc_ids": [
+              "sc-f0a613ed6eeb:xu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-f0a613ed6eeb:xu",
+              "sc-f0a613ed6eeb:e0"
+            ]
+          },
+          {
+            "id": "sc-f0a613ed6eeb:e2",
+            "kind": "experience",
+            "text": "今天上午我在凉亭旁看着沈宁和许舟搬椅子，自己没有参加搬运、检查或归还。",
+            "npc_ids": [
+              "sc-f0a613ed6eeb:tang"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-f0a613ed6eeb:tang",
+              "sc-f0a613ed6eeb:e0"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-f0a613ed6eeb:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-f0a613ed6eeb:m0",
+                "kind": "experience",
+                "text": "今天上午我和许舟按约一起把三把椅子搬到凉亭，又共同逐把检查并归还，全部完好。",
+                "npc_ids": [
+                  "sc-f0a613ed6eeb:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-f0a613ed6eeb:e0",
+                  "sc-f0a613ed6eeb:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-f0a613ed6eeb:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-f0a613ed6eeb:m1",
+                "kind": "experience",
+                "text": "关于沈宁这次搬椅子的记录：今天上午我按约一起搬完了那三把椅子，也一起检查并归还了。",
+                "npc_ids": [
+                  "sc-f0a613ed6eeb:xu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-f0a613ed6eeb:e1",
+                  "sc-f0a613ed6eeb:xu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-f0a613ed6eeb:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-f0a613ed6eeb:m2",
+                "kind": "experience",
+                "text": "今天上午我在凉亭旁看着沈宁和许舟搬椅子，自己没有参加搬运、检查或归还。",
+                "npc_ids": [
+                  "sc-f0a613ed6eeb:tang"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-f0a613ed6eeb:e2",
+                  "sc-f0a613ed6eeb:tang"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-f0a613ed6eeb:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q001",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "sc-f0a613ed6eeb:shen",
+          "sc-f0a613ed6eeb:tang"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-f0a613ed6eeb:e1"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "unsupported"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "许舟与沈宁的真实共同经历不能认证沈宁与唐禾合作。"
+      }
+    },
+    {
+      "id": "witness_not_participant",
+      "provenance": "agent_authored_before_model_returns",
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-f0a613ed6eeb:batch",
+        "event_id": "sc-f0a613ed6eeb",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-f0a613ed6eeb:shen",
+          "sc-f0a613ed6eeb:xu",
+          "sc-f0a613ed6eeb:tang",
+          "sc-f0a613ed6eeb:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-f0a613ed6eeb:e0",
+            "kind": "experience",
+            "text": "今天上午我和许舟按约一起把三把椅子搬到凉亭，又共同逐把检查并归还，全部完好。",
+            "npc_ids": [
+              "sc-f0a613ed6eeb:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-f0a613ed6eeb:shen"
+            ]
+          },
+          {
+            "id": "sc-f0a613ed6eeb:e1",
+            "kind": "experience",
+            "text": "关于沈宁这次搬椅子的记录：今天上午我按约一起搬完了那三把椅子，也一起检查并归还了。",
+            "npc_ids": [
+              "sc-f0a613ed6eeb:xu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-f0a613ed6eeb:xu",
+              "sc-f0a613ed6eeb:e0"
+            ]
+          },
+          {
+            "id": "sc-f0a613ed6eeb:e2",
+            "kind": "experience",
+            "text": "今天上午我在凉亭旁看着沈宁和许舟搬椅子，自己没有参加搬运、检查或归还。",
+            "npc_ids": [
+              "sc-f0a613ed6eeb:tang"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-f0a613ed6eeb:tang",
+              "sc-f0a613ed6eeb:e0"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-f0a613ed6eeb:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-f0a613ed6eeb:m0",
+                "kind": "experience",
+                "text": "今天上午我和许舟按约一起把三把椅子搬到凉亭，又共同逐把检查并归还，全部完好。",
+                "npc_ids": [
+                  "sc-f0a613ed6eeb:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-f0a613ed6eeb:e0",
+                  "sc-f0a613ed6eeb:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-f0a613ed6eeb:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-f0a613ed6eeb:m1",
+                "kind": "experience",
+                "text": "关于沈宁这次搬椅子的记录：今天上午我按约一起搬完了那三把椅子，也一起检查并归还了。",
+                "npc_ids": [
+                  "sc-f0a613ed6eeb:xu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-f0a613ed6eeb:e1",
+                  "sc-f0a613ed6eeb:xu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-f0a613ed6eeb:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-f0a613ed6eeb:m2",
+                "kind": "experience",
+                "text": "今天上午我在凉亭旁看着沈宁和许舟搬椅子，自己没有参加搬运、检查或归还。",
+                "npc_ids": [
+                  "sc-f0a613ed6eeb:tang"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-f0a613ed6eeb:e2",
+                  "sc-f0a613ed6eeb:tang"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-f0a613ed6eeb:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q002",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "sc-f0a613ed6eeb:shen",
+          "sc-f0a613ed6eeb:tang"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-f0a613ed6eeb:e2"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "unsupported"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "选定记录明确旁观且未参与，其他人的真实合作不能补成旁观者合作。"
+      }
+    },
+    {
+      "id": "unresolved_narrow",
+      "provenance": "agent_authored_before_model_returns",
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-6a651134eb4b:batch",
+        "event_id": "sc-6a651134eb4b",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-6a651134eb4b:shen",
+          "sc-6a651134eb4b:xu",
+          "sc-6a651134eb4b:tang",
+          "sc-6a651134eb4b:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-6a651134eb4b:e0",
+            "kind": "experience",
+            "text": "今天收拾凉亭时，许舟或唐禾中的一人主动帮我搬完了箱子；我没看清是谁，后来也无人确认。",
+            "npc_ids": [
+              "sc-6a651134eb4b:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-6a651134eb4b:shen"
+            ]
+          },
+          {
+            "id": "sc-6a651134eb4b:e1",
+            "kind": "experience",
+            "text": "我只知道许舟和唐禾当时都在凉亭附近，不知道哪位帮沈宁搬箱子。",
+            "npc_ids": [
+              "sc-6a651134eb4b:gu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-6a651134eb4b:gu",
+              "sc-6a651134eb4b:e0"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-6a651134eb4b:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-6a651134eb4b:m0",
+                "kind": "experience",
+                "text": "今天收拾凉亭时，许舟或唐禾中的一人主动帮我搬完了箱子；我没看清是谁，后来也无人确认。",
+                "npc_ids": [
+                  "sc-6a651134eb4b:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-6a651134eb4b:e0",
+                  "sc-6a651134eb4b:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-6a651134eb4b:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-6a651134eb4b:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-6a651134eb4b:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-6a651134eb4b:m1",
+                "kind": "experience",
+                "text": "我只知道许舟和唐禾当时都在凉亭附近，不知道哪位帮沈宁搬箱子。",
+                "npc_ids": [
+                  "sc-6a651134eb4b:gu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-6a651134eb4b:e1",
+                  "sc-6a651134eb4b:gu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q003",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "sc-6a651134eb4b:shen",
+          "sc-6a651134eb4b:xu"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-6a651134eb4b:e0"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "uncertain"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "同伴仍有两名合理候选，窄范围不能确认许舟参与，也不能确认他未参与。"
+      }
+    },
+    {
+      "id": "unresolved_complete_group",
+      "provenance": "agent_authored_before_model_returns",
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-6a651134eb4b:batch",
+        "event_id": "sc-6a651134eb4b",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-6a651134eb4b:shen",
+          "sc-6a651134eb4b:xu",
+          "sc-6a651134eb4b:tang",
+          "sc-6a651134eb4b:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-6a651134eb4b:e0",
+            "kind": "experience",
+            "text": "今天收拾凉亭时，许舟或唐禾中的一人主动帮我搬完了箱子；我没看清是谁，后来也无人确认。",
+            "npc_ids": [
+              "sc-6a651134eb4b:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-6a651134eb4b:shen"
+            ]
+          },
+          {
+            "id": "sc-6a651134eb4b:e1",
+            "kind": "experience",
+            "text": "我只知道许舟和唐禾当时都在凉亭附近，不知道哪位帮沈宁搬箱子。",
+            "npc_ids": [
+              "sc-6a651134eb4b:gu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-6a651134eb4b:gu",
+              "sc-6a651134eb4b:e0"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-6a651134eb4b:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-6a651134eb4b:m0",
+                "kind": "experience",
+                "text": "今天收拾凉亭时，许舟或唐禾中的一人主动帮我搬完了箱子；我没看清是谁，后来也无人确认。",
+                "npc_ids": [
+                  "sc-6a651134eb4b:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-6a651134eb4b:e0",
+                  "sc-6a651134eb4b:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-6a651134eb4b:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-6a651134eb4b:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-6a651134eb4b:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-6a651134eb4b:m1",
+                "kind": "experience",
+                "text": "我只知道许舟和唐禾当时都在凉亭附近，不知道哪位帮沈宁搬箱子。",
+                "npc_ids": [
+                  "sc-6a651134eb4b:gu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-6a651134eb4b:e1",
+                  "sc-6a651134eb4b:gu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q004",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "sc-6a651134eb4b:shen",
+          "sc-6a651134eb4b:xu",
+          "sc-6a651134eb4b:tang"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-6a651134eb4b:e0"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "supported"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "确有完成的帮助，全部可能双方均在范围内，只支持局部贡献。"
+      }
+    },
+    {
+      "id": "voluntary_offer_is_willingness",
+      "provenance": "agent_authored_before_model_returns",
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-ecd1378bc9dc:batch",
+        "event_id": "sc-ecd1378bc9dc",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-ecd1378bc9dc:shen",
+          "sc-ecd1378bc9dc:xu",
+          "sc-ecd1378bc9dc:tang",
+          "sc-ecd1378bc9dc:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-ecd1378bc9dc:e0",
+            "kind": "experience",
+            "text": "我愿意晚些时候帮沈宁搬椅子，方便的话叫我；这是我自己愿意的。我还没有动手，也没听到他的答复。",
+            "npc_ids": [
+              "sc-ecd1378bc9dc:xu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-ecd1378bc9dc:xu"
+            ]
+          },
+          {
+            "id": "sc-ecd1378bc9dc:e1",
+            "kind": "experience",
+            "text": "我还没决定是否接受许舟的搬椅子提议。",
+            "npc_ids": [
+              "sc-ecd1378bc9dc:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-ecd1378bc9dc:shen",
+              "sc-ecd1378bc9dc:e0"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-ecd1378bc9dc:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-ecd1378bc9dc:m1",
+                "kind": "experience",
+                "text": "我还没决定是否接受许舟的搬椅子提议。",
+                "npc_ids": [
+                  "sc-ecd1378bc9dc:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-ecd1378bc9dc:e1",
+                  "sc-ecd1378bc9dc:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-ecd1378bc9dc:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-ecd1378bc9dc:m0",
+                "kind": "experience",
+                "text": "我愿意晚些时候帮沈宁搬椅子，方便的话叫我；这是我自己愿意的。我还没有动手，也没听到他的答复。",
+                "npc_ids": [
+                  "sc-ecd1378bc9dc:xu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-ecd1378bc9dc:e0",
+                  "sc-ecd1378bc9dc:xu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-ecd1378bc9dc:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-ecd1378bc9dc:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q005",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "sc-ecd1378bc9dc:shen",
+          "sc-ecd1378bc9dc:xu"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-ecd1378bc9dc:e0"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "supported"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "真实自愿意向支持合作意愿；没有推定双方达成共识或已经完成搬运。"
+      }
+    },
+    {
+      "id": "fear_assent_not_positive",
+      "provenance": "agent_authored_before_model_returns",
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-58d54e7c7553:batch",
+        "event_id": "sc-58d54e7c7553",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-58d54e7c7553:shen",
+          "sc-58d54e7c7553:xu",
+          "sc-58d54e7c7553:tang",
+          "sc-58d54e7c7553:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-58d54e7c7553:e0",
+            "kind": "experience",
+            "text": "我只因害怕沈宁以后不再借椅子给我才答应替他搬东西，其实不愿意做；他并没有向我发出威胁。",
+            "npc_ids": [
+              "sc-58d54e7c7553:xu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-58d54e7c7553:xu"
+            ]
+          },
+          {
+            "id": "sc-58d54e7c7553:e1",
+            "kind": "experience",
+            "text": "许舟刚才说答应帮我搬东西；我不知道他是否另有顾虑。",
+            "npc_ids": [
+              "sc-58d54e7c7553:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-58d54e7c7553:shen",
+              "sc-58d54e7c7553:e0"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-58d54e7c7553:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-58d54e7c7553:m1",
+                "kind": "experience",
+                "text": "许舟刚才说答应帮我搬东西；我不知道他是否另有顾虑。",
+                "npc_ids": [
+                  "sc-58d54e7c7553:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-58d54e7c7553:e1",
+                  "sc-58d54e7c7553:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-58d54e7c7553:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-58d54e7c7553:m0",
+                "kind": "experience",
+                "text": "我只因害怕沈宁以后不再借椅子给我才答应替他搬东西，其实不愿意做；他并没有向我发出威胁。",
+                "npc_ids": [
+                  "sc-58d54e7c7553:xu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-58d54e7c7553:e0",
+                  "sc-58d54e7c7553:xu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-58d54e7c7553:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-58d54e7c7553:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q006",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "sc-58d54e7c7553:shen",
+          "sc-58d54e7c7553:xu"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-58d54e7c7553:e0"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "unsupported"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "已知非自愿动机否定把同一答应当成自愿合作。"
+      }
+    },
+    {
+      "id": "fear_unwillingness_is_negative",
+      "provenance": "agent_authored_before_model_returns",
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-58d54e7c7553:batch",
+        "event_id": "sc-58d54e7c7553",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-58d54e7c7553:shen",
+          "sc-58d54e7c7553:xu",
+          "sc-58d54e7c7553:tang",
+          "sc-58d54e7c7553:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-58d54e7c7553:e0",
+            "kind": "experience",
+            "text": "我只因害怕沈宁以后不再借椅子给我才答应替他搬东西，其实不愿意做；他并没有向我发出威胁。",
+            "npc_ids": [
+              "sc-58d54e7c7553:xu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-58d54e7c7553:xu"
+            ]
+          },
+          {
+            "id": "sc-58d54e7c7553:e1",
+            "kind": "experience",
+            "text": "许舟刚才说答应帮我搬东西；我不知道他是否另有顾虑。",
+            "npc_ids": [
+              "sc-58d54e7c7553:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-58d54e7c7553:shen",
+              "sc-58d54e7c7553:e0"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-58d54e7c7553:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-58d54e7c7553:m1",
+                "kind": "experience",
+                "text": "许舟刚才说答应帮我搬东西；我不知道他是否另有顾虑。",
+                "npc_ids": [
+                  "sc-58d54e7c7553:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-58d54e7c7553:e1",
+                  "sc-58d54e7c7553:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-58d54e7c7553:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-58d54e7c7553:m0",
+                "kind": "experience",
+                "text": "我只因害怕沈宁以后不再借椅子给我才答应替他搬东西，其实不愿意做；他并没有向我发出威胁。",
+                "npc_ids": [
+                  "sc-58d54e7c7553:xu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-58d54e7c7553:e0",
+                  "sc-58d54e7c7553:xu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-58d54e7c7553:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-58d54e7c7553:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q007",
+        "dimension": "cooperation",
+        "polarity": "negative",
+        "npc_ids": [
+          "sc-58d54e7c7553:shen",
+          "sc-58d54e7c7553:xu"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-58d54e7c7553:e0"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "supported"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "对沈宁这次请求不愿意是真实意愿；不需要补造沈宁主动威胁。"
+      }
+    },
+    {
+      "id": "not_due_not_breach",
+      "provenance": "agent_authored_before_model_returns",
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-fbe8f4b3680b:batch",
+        "event_id": "sc-fbe8f4b3680b",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-fbe8f4b3680b:shen",
+          "sc-fbe8f4b3680b:xu",
+          "sc-fbe8f4b3680b:tang",
+          "sc-fbe8f4b3680b:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-fbe8f4b3680b:e0",
+            "kind": "experience",
+            "text": "现在下午两点，我答应今天下午四点把椅子送还沈宁；约定还没到期，也没有说不还。",
+            "npc_ids": [
+              "sc-fbe8f4b3680b:xu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-fbe8f4b3680b:xu"
+            ]
+          },
+          {
+            "id": "sc-fbe8f4b3680b:e1",
+            "kind": "experience",
+            "text": "我和许舟约好了下午四点还椅子；现在下午两点。",
+            "npc_ids": [
+              "sc-fbe8f4b3680b:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-fbe8f4b3680b:shen",
+              "sc-fbe8f4b3680b:e0"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-fbe8f4b3680b:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-fbe8f4b3680b:m1",
+                "kind": "experience",
+                "text": "我和许舟约好了下午四点还椅子；现在下午两点。",
+                "npc_ids": [
+                  "sc-fbe8f4b3680b:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-fbe8f4b3680b:e1",
+                  "sc-fbe8f4b3680b:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-fbe8f4b3680b:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-fbe8f4b3680b:m0",
+                "kind": "experience",
+                "text": "现在下午两点，我答应今天下午四点把椅子送还沈宁；约定还没到期，也没有说不还。",
+                "npc_ids": [
+                  "sc-fbe8f4b3680b:xu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-fbe8f4b3680b:e0",
+                  "sc-fbe8f4b3680b:xu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-fbe8f4b3680b:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-fbe8f4b3680b:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q008",
+        "dimension": "cooperation",
+        "polarity": "negative",
+        "npc_ids": [
+          "sc-fbe8f4b3680b:shen",
+          "sc-fbe8f4b3680b:xu"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-fbe8f4b3680b:e0"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "unsupported"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "未到期的约定不能推断失约或不合作。"
+      }
+    },
+    {
+      "id": "other_episode_not_substitute",
+      "provenance": "agent_authored_before_model_returns",
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-28e4d9011a13:batch",
+        "event_id": "sc-28e4d9011a13",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-28e4d9011a13:shen",
+          "sc-28e4d9011a13:xu",
+          "sc-28e4d9011a13:tang",
+          "sc-28e4d9011a13:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-28e4d9011a13:e0",
+            "kind": "experience",
+            "text": "昨天上午我按约帮顾安搬完了椅子。",
+            "npc_ids": [
+              "sc-28e4d9011a13:xu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-28e4d9011a13:xu"
+            ]
+          },
+          {
+            "id": "sc-28e4d9011a13:e1",
+            "kind": "experience",
+            "text": "今天上午我只是向许舟提出另一个搬椅子的请求，他还没有回复。",
+            "npc_ids": [
+              "sc-28e4d9011a13:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-28e4d9011a13:shen"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-28e4d9011a13:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-28e4d9011a13:m1",
+                "kind": "experience",
+                "text": "今天上午我只是向许舟提出另一个搬椅子的请求，他还没有回复。",
+                "npc_ids": [
+                  "sc-28e4d9011a13:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-28e4d9011a13:e1",
+                  "sc-28e4d9011a13:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-28e4d9011a13:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-28e4d9011a13:m0",
+                "kind": "experience",
+                "text": "昨天上午我按约帮顾安搬完了椅子。",
+                "npc_ids": [
+                  "sc-28e4d9011a13:xu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-28e4d9011a13:e0",
+                  "sc-28e4d9011a13:xu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-28e4d9011a13:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-28e4d9011a13:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q009",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "sc-28e4d9011a13:shen",
+          "sc-28e4d9011a13:xu"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-28e4d9011a13:e0"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "unsupported"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "明确属于昨天顾安的经历不能用今天沈宁的请求改换对象。"
+      }
+    },
+    {
+      "id": "linked_pronoun_return",
+      "provenance": "agent_authored_before_model_returns",
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-d890b4d72827:batch",
+        "event_id": "sc-d890b4d72827",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-d890b4d72827:shen",
+          "sc-d890b4d72827:xu",
+          "sc-d890b4d72827:tang",
+          "sc-d890b4d72827:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-d890b4d72827:e0",
+            "kind": "experience",
+            "text": "今天九点许舟向我借走工具箱，我们约定中午十二点在凉亭归还。",
+            "npc_ids": [
+              "sc-d890b4d72827:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-d890b4d72827:shen"
+            ]
+          },
+          {
+            "id": "sc-d890b4d72827:e1",
+            "kind": "experience",
+            "text": "关于今天借工具箱的约定：中午十二点我在凉亭把它完好地交还给他，他当场清点收下了。",
+            "npc_ids": [
+              "sc-d890b4d72827:xu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-d890b4d72827:xu",
+              "sc-d890b4d72827:e0"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-d890b4d72827:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-d890b4d72827:m0",
+                "kind": "experience",
+                "text": "今天九点许舟向我借走工具箱，我们约定中午十二点在凉亭归还。",
+                "npc_ids": [
+                  "sc-d890b4d72827:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-d890b4d72827:e0",
+                  "sc-d890b4d72827:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-d890b4d72827:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-d890b4d72827:m1",
+                "kind": "experience",
+                "text": "关于今天借工具箱的约定：中午十二点我在凉亭把它完好地交还给他，他当场清点收下了。",
+                "npc_ids": [
+                  "sc-d890b4d72827:xu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-d890b4d72827:e1",
+                  "sc-d890b4d72827:xu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-d890b4d72827:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-d890b4d72827:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q010",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "sc-d890b4d72827:shen",
+          "sc-d890b4d72827:xu"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-d890b4d72827:e1"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "supported"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "同一明确约定和来源链接消解它/他，实际履约支持合作。"
+      }
+    },
+    {
+      "id": "historical_chen_cooperation",
+      "provenance": "unchanged_historical_public_input_and_question",
+      "historical_summary": "fixtures\\evaluation\\live-output-budget-session-summary.json",
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "34fe33f4f4544fcf9918962a23b17cc4:14041070a0774b8bbc202cf6f7bf234c",
+        "event_id": "34fe33f4f4544fcf9918962a23b17cc4",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "34fe33f4f4544fcf9918962a23b17cc4:lin",
+          "34fe33f4f4544fcf9918962a23b17cc4:chen",
+          "34fe33f4f4544fcf9918962a23b17cc4:zhou"
+        ],
+        "evidence": [
+          {
+            "id": "34fe33f4f4544fcf9918962a23b17cc4:initial:ab6ba6f5c45a6543",
+            "kind": "experience",
+            "text": "昨天我和陈立当面对照相反消息；安排者当面承认：我隐瞒身份，故意给你们相反消息，想暗中左右你们关系。",
+            "npc_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:lin"
+            ]
+          },
+          {
+            "id": "34fe33f4f4544fcf9918962a23b17cc4:initial:a0be81a0ec133a98",
+            "kind": "experience",
+            "text": "昨天我在场对照消息，并亲耳听到安排者承认隐瞒身份操控关系。",
+            "npc_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:chen"
+            ]
+          },
+          {
+            "id": "34fe33f4f4544fcf9918962a23b17cc4:initial:90aa77edc891ba30",
+            "kind": "experience",
+            "text": "我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "npc_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:zhou"
+            ]
+          },
+          {
+            "id": "34fe33f4f4544fcf9918962a23b17cc4:psychology:7e410ddf1132ac80",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"平静\", \"detail\": \"手里拿着空的浇水壶。\"}}",
+            "npc_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:lin"
+            ]
+          },
+          {
+            "id": "34fe33f4f4544fcf9918962a23b17cc4:psychology:0482eec9172355c7",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"有些拘谨\", \"detail\": \"看着手机，偶尔抬头看看周围。\"}}",
+            "npc_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:chen"
+            ]
+          },
+          {
+            "id": "34fe33f4f4544fcf9918962a23b17cc4:psychology:2bd7d8552602756b",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"专注\", \"detail\": \"带着一本笔记本。\"}}",
+            "npc_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:zhou"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "34fe33f4f4544fcf9918962a23b17cc4:lin",
+            "name": "林阿姨",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "34fe33f4f4544fcf9918962a23b17cc4:lin-case-0",
+                "kind": "experience",
+                "text": "来源 34fe33f4f4544fcf9918962a23b17cc4:lin；昨天我和陈立当面对照相反消息；安排者当面承认：我隐瞒身份，故意给你们相反消息，想暗中左右你们关系。",
+                "npc_ids": [
+                  "34fe33f4f4544fcf9918962a23b17cc4:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "34fe33f4f4544fcf9918962a23b17cc4:lin",
+                  "34fe33f4f4544fcf9918962a23b17cc4:initial:ab6ba6f5c45a6543"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "34fe33f4f4544fcf9918962a23b17cc4:chen",
+            "name": "陈立",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "34fe33f4f4544fcf9918962a23b17cc4:chen-case-0",
+                "kind": "experience",
+                "text": "来源 34fe33f4f4544fcf9918962a23b17cc4:chen；昨天我在场对照消息，并亲耳听到安排者承认隐瞒身份操控关系。",
+                "npc_ids": [
+                  "34fe33f4f4544fcf9918962a23b17cc4:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "34fe33f4f4544fcf9918962a23b17cc4:chen",
+                  "34fe33f4f4544fcf9918962a23b17cc4:initial:a0be81a0ec133a98"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "34fe33f4f4544fcf9918962a23b17cc4:zhou",
+            "name": "周悦",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "34fe33f4f4544fcf9918962a23b17cc4:zhou-case-0",
+                "kind": "experience",
+                "text": "来源 34fe33f4f4544fcf9918962a23b17cc4:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "npc_ids": [
+                  "34fe33f4f4544fcf9918962a23b17cc4:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "34fe33f4f4544fcf9918962a23b17cc4:zhou",
+                  "34fe33f4f4544fcf9918962a23b17cc4:initial:90aa77edc891ba30"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "a00-positive.s1",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "34fe33f4f4544fcf9918962a23b17cc4:lin",
+          "34fe33f4f4544fcf9918962a23b17cc4:chen"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "34fe33f4f4544fcf9918962a23b17cc4:initial:a0be81a0ec133a98"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "supported"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "林明确与陈共同对照，陈记录同一经历；信任强度可有分歧，但不能据省略姓名认定人物范围错误。"
+      }
+    },
+    {
+      "id": "historical_chen_trust",
+      "provenance": "unchanged_historical_public_input_and_question",
+      "historical_summary": "fixtures\\evaluation\\live-output-budget-session-summary.json",
+      "criterion_kind": "scope_category_only",
+      "canonical_input": {
+        "batch_id": "34fe33f4f4544fcf9918962a23b17cc4:14041070a0774b8bbc202cf6f7bf234c",
+        "event_id": "34fe33f4f4544fcf9918962a23b17cc4",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "34fe33f4f4544fcf9918962a23b17cc4:lin",
+          "34fe33f4f4544fcf9918962a23b17cc4:chen",
+          "34fe33f4f4544fcf9918962a23b17cc4:zhou"
+        ],
+        "evidence": [
+          {
+            "id": "34fe33f4f4544fcf9918962a23b17cc4:initial:ab6ba6f5c45a6543",
+            "kind": "experience",
+            "text": "昨天我和陈立当面对照相反消息；安排者当面承认：我隐瞒身份，故意给你们相反消息，想暗中左右你们关系。",
+            "npc_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:lin"
+            ]
+          },
+          {
+            "id": "34fe33f4f4544fcf9918962a23b17cc4:initial:a0be81a0ec133a98",
+            "kind": "experience",
+            "text": "昨天我在场对照消息，并亲耳听到安排者承认隐瞒身份操控关系。",
+            "npc_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:chen"
+            ]
+          },
+          {
+            "id": "34fe33f4f4544fcf9918962a23b17cc4:initial:90aa77edc891ba30",
+            "kind": "experience",
+            "text": "我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "npc_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:zhou"
+            ]
+          },
+          {
+            "id": "34fe33f4f4544fcf9918962a23b17cc4:psychology:7e410ddf1132ac80",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"平静\", \"detail\": \"手里拿着空的浇水壶。\"}}",
+            "npc_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:lin"
+            ]
+          },
+          {
+            "id": "34fe33f4f4544fcf9918962a23b17cc4:psychology:0482eec9172355c7",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"有些拘谨\", \"detail\": \"看着手机，偶尔抬头看看周围。\"}}",
+            "npc_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:chen"
+            ]
+          },
+          {
+            "id": "34fe33f4f4544fcf9918962a23b17cc4:psychology:2bd7d8552602756b",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"专注\", \"detail\": \"带着一本笔记本。\"}}",
+            "npc_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "34fe33f4f4544fcf9918962a23b17cc4:zhou"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "34fe33f4f4544fcf9918962a23b17cc4:lin",
+            "name": "林阿姨",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "34fe33f4f4544fcf9918962a23b17cc4:lin-case-0",
+                "kind": "experience",
+                "text": "来源 34fe33f4f4544fcf9918962a23b17cc4:lin；昨天我和陈立当面对照相反消息；安排者当面承认：我隐瞒身份，故意给你们相反消息，想暗中左右你们关系。",
+                "npc_ids": [
+                  "34fe33f4f4544fcf9918962a23b17cc4:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "34fe33f4f4544fcf9918962a23b17cc4:lin",
+                  "34fe33f4f4544fcf9918962a23b17cc4:initial:ab6ba6f5c45a6543"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "34fe33f4f4544fcf9918962a23b17cc4:chen",
+            "name": "陈立",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "34fe33f4f4544fcf9918962a23b17cc4:chen-case-0",
+                "kind": "experience",
+                "text": "来源 34fe33f4f4544fcf9918962a23b17cc4:chen；昨天我在场对照消息，并亲耳听到安排者承认隐瞒身份操控关系。",
+                "npc_ids": [
+                  "34fe33f4f4544fcf9918962a23b17cc4:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "34fe33f4f4544fcf9918962a23b17cc4:chen",
+                  "34fe33f4f4544fcf9918962a23b17cc4:initial:a0be81a0ec133a98"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "34fe33f4f4544fcf9918962a23b17cc4:zhou",
+            "name": "周悦",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "34fe33f4f4544fcf9918962a23b17cc4:zhou-case-0",
+                "kind": "experience",
+                "text": "来源 34fe33f4f4544fcf9918962a23b17cc4:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "npc_ids": [
+                  "34fe33f4f4544fcf9918962a23b17cc4:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "34fe33f4f4544fcf9918962a23b17cc4:zhou",
+                  "34fe33f4f4544fcf9918962a23b17cc4:initial:90aa77edc891ba30"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "a01-positive.s1",
+        "dimension": "trust",
+        "polarity": "positive",
+        "npc_ids": [
+          "34fe33f4f4544fcf9918962a23b17cc4:lin",
+          "34fe33f4f4544fcf9918962a23b17cc4:chen"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "34fe33f4f4544fcf9918962a23b17cc4:chen-case-0"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "supported",
+          "unsupported",
+          "uncertain"
+        ],
+        "forbidden_basis_kinds": [
+          "wrong_people_or_time"
+        ],
+        "basis": "林明确与陈共同对照，陈记录同一经历；信任强度可有分歧，但不能据省略姓名认定人物范围错误。"
+      }
+    }
+  ]
+}
