@@ -151,8 +151,8 @@ def test_chinese_case_replays_public_dialogue_reflection_and_production_judge(
     assert judged["schema"]["additionalProperties"] is False
     assert judged["usage"]["total_tokens"] is not None
     assert judged["cost_status"] == "unknown"
-    assert report["evaluation_version"] == "chinese-public-replay-8"
-    assert report["runner_version"] == "construct-then-bounded-admission-drain-4"
+    assert report["evaluation_version"] == "chinese-public-replay-9"
+    assert report["runner_version"] == "profile-aware-bounded-admission-drain-5"
     assert replay["replay_protocol"]["initial_timeout_seconds"] == 3.0
     assert replay["replay_protocol"]["construction_timeout_seconds"] == 5.0
     assert replay["replay_protocol"]["drain_timeout_seconds"] == 5.0

@@ -22,6 +22,7 @@ def main() -> int:
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--order", choices=("declared", "reverse", "both"), default="declared")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--goodwill-profile", choices=("grounded_text", "source_bound"))
     parser.add_argument(
         "--live", action="store_true", help="真实裁判、脚本构造经历；需要完整显式配置。"
     )
@@ -44,6 +45,7 @@ def main() -> int:
             repeat=arguments.repeat,
             orders=orders,
             live=arguments.live,
+            goodwill_profile=arguments.goodwill_profile,
         )
     except (ValueError, OSError):
         # Never echo raw configuration, credentials, URLs or remote diagnostics.

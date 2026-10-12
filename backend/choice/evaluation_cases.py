@@ -20,20 +20,23 @@ from jsonschema import SchemaError
 from pydantic import Field, model_validator
 
 from choice.ai import AIConfig, AIProviders, JevDecisionProvider, LLMProvider, ProviderConfig
+from choice.ai.config import GoodwillProfile
 from choice.ai.types import ModelCallCancelled, ModelResult, State
 from choice.app import create_app
 from choice.grounding_wire import uses_grounding_wire
 from choice.judge_wire import encode_goodwill, uses_goodwill_wire, wire_prompt
+from choice.score_explanation import SCORE_ROLE, FrozenScoreInput
 from choice.templates import load_templates
 from choice.values import ValueModel
 
-EVALUATION_VERSION = "chinese-public-replay-8"
-RUNNER_VERSION = "construct-then-bounded-admission-drain-4"
+EVALUATION_VERSION = "chinese-public-replay-9"
+RUNNER_VERSION = "profile-aware-bounded-admission-drain-5"
 SCRIPT_VERSION = "authored-experience-transport-2"
 TOKEN = "evaluation-local-fixture-credential"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
 SEEDS = ("lin", "chen", "zhou")
-JUDGE_ROLES = {"goodwill_judge", "goodwill_grounding", "detection_verifier"}
+SCORE_ROLES = {"goodwill_judge", "goodwill_grounding", SCORE_ROLE}
+JUDGE_ROLES = SCORE_ROLES | {"detection_verifier"}
 
 
 def result_record(result: ModelResult[Any]) -> dict[str, Any]:
@@ -360,7 +363,9 @@ class ReplayBoundary:
         role = json.loads(body["messages"][0]["content"])["role"]
         state = json.loads(body["messages"][1]["content"])
         output: dict[str, Any]
-        if role == "goodwill_judge":
+        if role in {"goodwill_judge", SCORE_ROLE}:
+            if role == SCORE_ROLE:
+                state = state["canonical_input"]
             if self.case.scenario == "late" and self.started and self.late_epoch is None:
                 self.late_epoch = state["epoch"]
                 self.late_started.set()
@@ -390,6 +395,20 @@ class ReplayBoundary:
             }
             if self.case.scenario == "late" and state["epoch"] == self.late_epoch:
                 output["value"] = 95.0
+            if role == SCORE_ROLE:
+                output = {
+                    "value": output["value"],
+                    "assessments": [
+                        {
+                            "dimension": dimension,
+                            "evaluation": "unknown",
+                            "npc_ids": state["scoring_npc_ids"],
+                            "evidence_ids": [memories[0]["id"]],
+                        }
+                        for dimension in ("friendliness", "trust", "cooperation")
+                    ],
+                    "covered_npc_ids": state["scoring_npc_ids"],
+                }
         elif role == "goodwill_grounding":
             canonical = state["canonical_input"]
             output = {
@@ -535,8 +554,10 @@ class ReplayBoundary:
     ) -> ModelResult[dict[str, Any]]:
         record: dict[str, Any] = {
             "role": role,
-            "input": state,
-            "input_representation": "canonical_provider_argument",
+            "input": state.audit_input() if isinstance(state, FrozenScoreInput) else state,
+            "input_representation": "canonical_from_frozen_score_input"
+            if isinstance(state, FrozenScoreInput)
+            else "canonical_provider_argument",
             "instructions": instructions,
             "instructions_representation": "canonical_provider_argument",
             "prompt_hash": fingerprint(instructions),
@@ -550,6 +571,14 @@ class ReplayBoundary:
         with self.lock:
             self.calls.append(record)
         provider = self.live if self.live is not None and role in JUDGE_ROLES else self.scripted
+        if isinstance(state, FrozenScoreInput):
+            record["score_wire"] = {
+                "alias_to_id": dict(state.reference_legend),
+                "canonical_sha256": fingerprint(state.audit_input()),
+                "wire_sha256": fingerprint(dict(state)),
+                "input_reconstruction": "canonical_input: encode_goodwill(input).wire_json",
+                "status": "prepared_representation_not_transport_confirmation",
+            }
         if (
             isinstance(provider, LLMProvider)
             and uses_goodwill_wire(role, state)
@@ -589,7 +618,7 @@ class ReplayBoundary:
             record["transport_status"] = (
                 "transport_attempted" if error.result.usage.requests else "not_sent"
             )
-            for profile in ("wire", "grounding_wire"):
+            for profile in ("wire", "grounding_wire", "score_wire"):
                 if profile in record:
                     record[profile].update(
                         status="transport_attempted" if error.result.usage.requests else "not_sent",
@@ -602,7 +631,7 @@ class ReplayBoundary:
             )
             raise
         record["transport_status"] = "transport_attempted" if result.usage.requests else "not_sent"
-        for profile in ("wire", "grounding_wire"):
+        for profile in ("wire", "grounding_wire", "score_wire"):
             if profile in record:
                 record[profile].update(
                     status="transport_attempted" if result.usage.requests else "not_sent",
@@ -676,7 +705,7 @@ def evidence_chain(snap: dict[str, Any], calls: list[dict[str, Any]]) -> dict[st
                 for other in snap["npcs"]
             ):
                 errors.append("NPC received another person's private memory ID.")
-        if call["role"] == "goodwill_judge":
+        if call["role"] in {"goodwill_judge", SCORE_ROLE}:
             if set(state["scoring_npc_ids"]) != {npc["id"] for npc in snap["npcs"]}:
                 errors.append("A fixed scoring member was omitted.")
         if call["role"] == "goodwill_grounding":
@@ -728,7 +757,15 @@ def replay_case(
     live_config: ProviderConfig | None = None,
     live_transport: httpx.AsyncBaseTransport | None = None,
     phase_timeout_seconds: float | None = None,
+    goodwill_profile: GoodwillProfile = "grounded_text",
 ) -> dict[str, Any]:
+    if goodwill_profile not in ("grounded_text", "source_bound"):
+        raise ValueError("Unsupported goodwill profile.")
+    scoring_stages = (
+        [SCORE_ROLE]
+        if goodwill_profile == "source_bound"
+        else ["goodwill_judge", "goodwill_grounding"]
+    )
     phase_limit = 90.0 if live_config else 5.0
     if phase_timeout_seconds is not None and (
         not math.isfinite(phase_timeout_seconds) or not 0 < phase_timeout_seconds <= phase_limit
@@ -759,6 +796,7 @@ def replay_case(
         "adaptation": case.adaptation,
         "status": "failed",
         "order": "reverse" if reverse else "declared",
+        "goodwill_profile": goodwill_profile,
         "construction": (
             "真实裁判、脚本构造经历" if boundary.live_is_real else "裁判接口HTTP替身、脚本构造经历"
         )
@@ -774,7 +812,7 @@ def replay_case(
             "initial_timeout_seconds": initial_timeout,
             "construction_timeout_seconds": phase_timeout,
             "drain_timeout_seconds": drain_timeout,
-            "scoring_stages": ["goodwill_judge", "goodwill_grounding"],
+            "scoring_stages": scoring_stages,
             "clock_during_drain": "bounded_scoring_admission_then_fixed_external_replay_clock",
             "drain_started": False,
             "admission_limit_simulation_ms": 5000,
@@ -801,7 +839,10 @@ def replay_case(
             template_path=template,
             session_token=TOKEN,
             providers=AIProviders(
-                ReplayDecision(boundary), boundary, "live" if live_config else "fixture"
+                ReplayDecision(boundary),
+                boundary,
+                "live" if live_config else "fixture",
+                goodwill_profile,
             ),
             clock=clock,
             tick_interval_seconds=0.005,
@@ -934,7 +975,7 @@ def replay_case(
             current_grade_jobs = {
                 call.get("job_id")
                 for call in usage_calls
-                if call["role"] in {"goodwill_judge", "goodwill_grounding"}
+                if call["role"] in SCORE_ROLES
                 and call.get("fact_version") == current["fact_version"]
                 and (
                     call.get("evaluation_epoch") == current["epoch"]
@@ -945,7 +986,7 @@ def replay_case(
                 (
                     call
                     for call in boundary.calls
-                    if call["role"] in {"goodwill_judge", "goodwill_grounding"}
+                    if call["role"] in SCORE_ROLES
                     and call["input"].get("canonical_input", call["input"])["fact_version"]
                     == current["fact_version"]
                     and (
@@ -989,13 +1030,16 @@ def replay_case(
             )
             judged = (
                 any(
-                    call["role"] == "goodwill_grounding"
+                    call["role"] == scoring_stages[-1]
                     and call.get("status") == "returned"
                     and (
-                        call["input"]["canonical_input"]["epoch"] == current["epoch"]
-                        or call["input"]["canonical_input"]["batch_id"] == archive_batch_id
+                        call["input"].get("canonical_input", call["input"])["epoch"]
+                        == current["epoch"]
+                        or call["input"].get("canonical_input", call["input"])["batch_id"]
+                        == archive_batch_id
                     )
-                    and call["input"]["canonical_input"]["fact_version"] >= current["fact_version"]
+                    and call["input"].get("canonical_input", call["input"])["fact_version"]
+                    >= current["fact_version"]
                     for call in boundary.calls
                 )
                 or workflow_failed
@@ -1290,7 +1334,10 @@ def run_evaluation(
     environ: Mapping[str, str] | None = None,
     live_transport: httpx.AsyncBaseTransport | None = None,
     phase_timeout_seconds: float | None = None,
+    goodwill_profile: GoodwillProfile | None = None,
 ) -> dict[str, Any]:
+    if goodwill_profile not in (None, "grounded_text", "source_bound"):
+        raise ValueError("Unsupported goodwill profile.")
     if not 1 <= repeat <= 20 or not orders or not set(orders) <= {"declared", "reverse"}:
         raise ValueError("Repeat must be 1..20 and order must be declared/reverse.")
     if phase_timeout_seconds is not None and (
@@ -1333,11 +1380,13 @@ def run_evaluation(
         },
     }
     config: ProviderConfig | None = None
+    selected_profile: GoodwillProfile = goodwill_profile or "grounded_text"
     if live:
         try:
             ai = AIConfig.from_env(environ)
             if ai.mode == "live" and ai.llm.configured:
                 config = ai.llm
+                selected_profile = goodwill_profile or ai.goodwill_profile
         except ValueError:
             pass
         if config is None:
@@ -1352,6 +1401,7 @@ def run_evaluation(
         report["quality_status"] = (
             "not_assessed_fixture" if live_transport is not None else "requires_human_review"
         )
+    report["goodwill_profile"] = selected_profile
     for case in selected:
         for order in orders:
             for index in range(repeat):
@@ -1366,6 +1416,7 @@ def run_evaluation(
                         live_config=config,
                         live_transport=live_transport,
                         phase_timeout_seconds=phase_timeout_seconds,
+                        goodwill_profile=selected_profile,
                     )
                 except Exception as error:
                     run = {
