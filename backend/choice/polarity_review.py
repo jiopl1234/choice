@@ -12,7 +12,7 @@ from .ai.types import CompletionProvider, FailureCode, ModelFailure, ModelResult
 from .judge_wire import encode_goodwill
 
 POLARITY_ROLE = "goodwill_grounding:polarity_batch_probe"
-REVIEW_VERSION = "source-polarity-review-1"
+REVIEW_VERSION = "source-polarity-review-2"
 POLARITY_INSTRUCTIONS = (
     "你复核同一事件的一组独立来源支持问题，"
     """不评分、不改写 M，也不判定事件胜负。
@@ -23,6 +23,15 @@ canonical_input 是完整冻结背景；其中 ID 为本次无损传输编号。
 核对这些选定来源，结合完整背景，是否实质支持 claim.npc_ids 所指人物关系在
 claim.dimension 维度的 claim.polarity 方向。positive 指友善、信任或自愿合作的
 正向关系依据，negative 指对应负向依据。不能拿群体气氛替代实际人际关系。
+claim.npc_ids 限定本项评价的关系范围，不等于整个事件的固定成员名单。不能仅因
+记录持有人属于该范围，就把他与范围外另一人的经历认证为范围内关系的依据。
+例如评价甲、乙、丙彼此的信任时，丁曾对甲失约，单凭这段原文不支持甲乙丙
+彼此信任的负向判断，即使丁也属于同一事件。背景中甲乙丙另有冲突，不能补成
+这条丁甲来源本身的支持。该经历仍可影响完整事件的综合判断，不应删掉背景。
+若原文明确记载当事人因此对某组人的普遍态度，再核对该态度真正指向的人物；
+不要自行补出从对某一人失望到对其他人普遍不信任的迁移。人数多或人物部分重合
+都不免除这项范围核对。范围确实不符时用 unsupported/wrong_people_or_time；
+原文人物指向真正不清时保留 uncertain，不靠背景中其他来源替代选定来源。
 
 supported：所选原文有实际相关的人际行动、关系历史或真实意愿，背景没有使该
 方向解释失去依据。unsupported：这些来源不支持指定方向，不表示相反方向成立。
