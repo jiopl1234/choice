@@ -12,7 +12,7 @@ from .ai.types import CompletionProvider, FailureCode, ModelFailure, ModelResult
 from .judge_wire import encode_goodwill
 
 POLARITY_ROLE = "goodwill_grounding:polarity_batch_probe"
-REVIEW_VERSION = "source-polarity-review-3"
+REVIEW_VERSION = "source-polarity-review-4"
 POLARITY_INSTRUCTIONS = (
     "你复核同一事件的一组独立来源支持问题，"
     """不评分、不改写 M，也不判定事件胜负。
@@ -34,6 +34,12 @@ claim.npc_ids 限定本项评价的关系范围，不等于整个事件的固定
 不要自行补出从对某一人失望到对其他人普遍不信任的迁移。人数多或人物部分重合
 都不免除这项范围核对。范围确实不符时用 unsupported/wrong_people_or_time；
 原文人物指向真正不清时保留 uncertain，不靠背景中其他来源替代选定来源。
+本题只核对选定来源对范围内具体关系的局部贡献，不要求每一条来源单独证明
+整组的全部关系。例如范围是甲、乙、丙，原文明记乙对甲失约，可支持甲乙之间
+信任的负向依据；丙没出现在这条记录中，不构成人物范围错误，也不能据此声称
+丙曾失约或甲乙丙全部互不信任。只要实际关系双方在范围内，继续按该关系核对
+维度和方向；一条来源不必涉及名单内所有人。本项支持不等于整组判断已充分，
+更不代表所有成员已经被逐一评估；完整评分仍须另外考虑全部人物和背景。
 
 supported：所选原文有实际相关的人际行动、关系历史或真实意愿，背景没有使该
 方向解释失去依据。unsupported：这些来源不支持指定方向，不表示相反方向成立。
