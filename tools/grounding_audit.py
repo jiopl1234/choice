@@ -22,6 +22,7 @@ from choice.ai.config import AIConfig, ProviderConfig
 from choice.ai.llm import LLMProvider
 from choice.ai.types import CompletionProvider, ModelCallCancelled, ModelResult, State
 from choice.grounding import FactGroundingReviewer, GroundingDraft, GroundingVerdict
+from choice.grounding_wire import encode_grounding
 from choice.judging import EvaluationBatch, Evidence, JudgeNPCView, RelationView, evaluation_input
 from pydantic import ValidationError
 
@@ -319,7 +320,56 @@ def _result_record(result: ModelResult[Any]) -> dict[str, Any]:
     }
 
 
-def _response_metadata(response: httpx.Response) -> dict[str, Any]:
+def _contract_metadata(payload: dict[str, Any], state: Mapping[str, Any]) -> dict[str, Any]:
+    """Observe fixed contract flags, without retaining or repairing provider prose."""
+    codec = encode_grounding(state)
+    quotes = "".join(check["quote"] for check in payload["checks"])
+    statuses = {check["status"] for check in payload["checks"]}
+    expected = (
+        "unsupported"
+        if "unsupported" in statuses
+        else "uncertain"
+        if "uncertain" in statuses
+        else "grounded"
+    )
+    result: dict[str, Any] = {
+        "status": "checked",
+        "draft_coverage_complete": quotes == state["draft"]["reason"],
+        "draft_characters": len(state["draft"]["reason"]),
+        "quote_characters": len(quotes),
+        "checks_verdict_consistent": payload["verdict"] == expected,
+        "typed_ids_eligible": (
+            set(payload["evidence_ids"]) <= codec.canonical_codec.evidence_aliases
+            and set(payload["covered_npc_ids"]) <= codec.canonical_codec.scoring_aliases
+        ),
+        "member_coverage_complete": (
+            set(payload["covered_npc_ids"]) == codec.canonical_codec.scoring_aliases
+        ),
+        "reference_lists_unique": all(
+            len(values) == len(set(values))
+            for values in (
+                payload["evidence_ids"],
+                payload["covered_npc_ids"],
+                payload["evidence_paths"],
+                *(check["evidence_paths"] for check in payload["checks"]),
+            )
+        ),
+        "top_reference_present": bool(payload["evidence_ids"] or payload["evidence_paths"]),
+        "paths_resolve": None,
+    }
+    if result["typed_ids_eligible"]:
+        try:
+            codec.restore_response(payload)
+        except (ValueError, KeyError, TypeError):
+            result["paths_resolve"] = False
+        else:
+            result["paths_resolve"] = True
+    return result
+
+
+def _response_metadata(
+    response: httpx.Response, state: Mapping[str, Any] | None = None
+) -> dict[str, Any]:
     """Keep bounded shape diagnostics, never provider text or hidden reasoning."""
     result: dict[str, Any] = {
         "http_status": response.status_code,
@@ -330,6 +380,7 @@ def _response_metadata(response: httpx.Response) -> dict[str, Any]:
         "visible_content_chars": None,
         "visible_content_json_valid": None,
         "grounding_schema_valid": None,
+        "grounding_contract": None,
         "reasoning_content_chars": None,
     }
     if len(response.content) > 2_000_000:
@@ -387,6 +438,12 @@ def _response_metadata(response: httpx.Response) -> dict[str, Any]:
         except ValidationError:
             return result
         result["grounding_schema_valid"] = True
+        if state is not None:
+            try:
+                result["grounding_contract"] = _contract_metadata(payload, state)
+            except Exception:
+                # Observation failure cannot replace the adapter result or HTTP metadata.
+                result["grounding_contract"] = {"status": "unavailable"}
     return result
 
 
@@ -431,7 +488,7 @@ class RecordedTransport(httpx.AsyncBaseTransport):
             await response.aclose()
             raise
         try:
-            record["transport_response"] = _response_metadata(response)
+            record["transport_response"] = _response_metadata(response, record.get("state"))
         except Exception:
             # Optional observation must never replace the adapter's typed
             # result, known usage or cancellation behavior.

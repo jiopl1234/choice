@@ -325,6 +325,68 @@ async def test_response_read_failure_or_cancellation_closes_stream_and_keeps_pro
     assert results[0].accounting == results[1].accounting
 
 
+@pytest.mark.parametrize(
+    "fault", ["none", "quote_gap", "unknown_id", "missing_member", "path", "verdict", "duplicate"]
+)
+async def test_contract_diagnostics_locate_invalid_response_without_repair_or_prose(
+    tmp_path: Path, fault: str
+) -> None:
+    suite = audit.load_suite(CORPUS)
+    limited = audit.GroundingSuite(
+        suite.sha256, suite.data, suite.sources, suite.batches, suite.cases[:1]
+    )
+    remote_text = "untrusted response text must not become a diagnostic label"
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        decoded = audit._fixture_response(request).json()
+        message = decoded["choices"][0]["message"]
+        payload = json.loads(message["content"])
+        payload["reason"] = remote_text
+        if fault == "quote_gap":
+            payload["checks"][0]["quote"] = payload["checks"][0]["quote"][:-1]
+        elif fault == "unknown_id":
+            payload["evidence_ids"] = [remote_text]
+        elif fault == "missing_member":
+            payload["covered_npc_ids"] = payload["covered_npc_ids"][:-1]
+        elif fault == "path":
+            payload["checks"][0]["evidence_paths"] = ["/evidence/9999/text"]
+        elif fault == "verdict":
+            payload["checks"][0]["status"] = "unsupported"
+        elif fault == "duplicate":
+            payload["checks"][0]["evidence_paths"] *= 2
+        message["content"] = json.dumps(payload)
+        return httpx.Response(200, json=decoded)
+
+    calls: list[dict[str, Any]] = []
+    transport = audit.RecordedTransport(httpx.MockTransport(respond), calls)
+    provider = LLMProvider(
+        ProviderConfig("test-key", "https://test.invalid/v1", "fixture", max_attempts=1),
+        transport=transport,
+    )
+    output = tmp_path / fault
+    output.mkdir()
+    report = await audit.evaluate_suite(
+        limited, output, provider, calls, mode="fixture", transport=transport
+    )
+    assert report["usage"]["requests"] == 1
+    assert report["usage"]["reported_token_subtotal"] == 18
+    metadata = calls[0]["transport_response"]["grounding_contract"]
+    assert metadata["status"] == "checked"
+    assert metadata["draft_coverage_complete"] is (fault != "quote_gap")
+    assert metadata["typed_ids_eligible"] is (fault != "unknown_id")
+    assert metadata["member_coverage_complete"] is (fault != "missing_member")
+    assert metadata["checks_verdict_consistent"] is (fault != "verdict")
+    assert metadata["reference_lists_unique"] is (fault != "duplicate")
+    assert metadata["paths_resolve"] is (None if fault == "unknown_id" else fault != "path")
+    assert remote_text not in json.dumps(metadata)
+    result = report["cases"][0]["result"]
+    if fault == "none":
+        assert result["failure"] is None
+    else:
+        assert result["payload"] is None
+        assert result["failure"]["code"] == "invalid_response"
+
+
 async def test_existing_output_is_preserved_before_config_access(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
