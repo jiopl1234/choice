@@ -173,7 +173,16 @@ class GroundingWire:
         return wire_schema
 
     def prompt(self, instructions: str, schema: Mapping[str, Any]) -> str:
-        return wire_prompt(instructions) + "\nJSON_SCHEMA:\n" + _json(schema)
+        transport_instructions = WIRE_INSTRUCTIONS
+        if "source_relation" in schema.get("$defs", {}).get("WitnessCheck", {}).get(
+            "properties", {}
+        ):
+            # This opt-in response reports relations; the server computes its aggregate.
+            transport_instructions = transport_instructions.replace(
+                "核对完最后一条后，再给总体结论。",
+                "核对完最后一条后只输出逐段 source_relation，不另写总体结论。",
+            )
+        return instructions + transport_instructions + "\nJSON_SCHEMA:\n" + _json(schema)
 
     def restore_response(self, payload: Mapping[str, Any]) -> dict[str, Any]:
         state = json.loads(self.wire_json)["canonical_input"]
@@ -191,6 +200,12 @@ class GroundingWire:
             {**check, "evidence_paths": [restore_path(path) for path in check["evidence_paths"]]}
             for check in payload["checks"]
         ]
+        for check in restored["checks"]:
+            if "source_excerpts" in check:
+                check["source_excerpts"] = [
+                    {**excerpt, "evidence_path": restore_path(excerpt["evidence_path"])}
+                    for excerpt in check["source_excerpts"]
+                ]
         return restored
 
     def audit_manifest(self) -> dict[str, Any]:

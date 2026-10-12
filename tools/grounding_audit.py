@@ -368,7 +368,7 @@ def _contract_metadata(payload: dict[str, Any], state: Mapping[str, Any]) -> dic
 
 
 def _response_metadata(
-    response: httpx.Response, state: Mapping[str, Any] | None = None
+    response: httpx.Response, state: Mapping[str, Any] | None = None, role: str | None = None
 ) -> dict[str, Any]:
     """Keep bounded shape diagnostics, never provider text or hidden reasoning."""
     result: dict[str, Any] = {
@@ -433,6 +433,28 @@ def _response_metadata(
         except (ValueError, UnicodeError, RecursionError):
             return result
         result["visible_content_json_valid"] = True
+        if role == "goodwill_grounding:source_witness":
+            from choice.grounding_witness import WitnessResponse, validate_witness_response
+
+            result["grounding_schema_valid"] = None
+            result["source_witness_schema_valid"] = False
+            result["source_witness_contract_valid"] = None
+            try:
+                WitnessResponse.model_validate(payload)
+            except ValidationError:
+                return result
+            result["source_witness_schema_valid"] = True
+            if state is not None:
+                try:
+                    canonical = encode_grounding(state).restore_response(payload)
+                    validate_witness_response(
+                        canonical, state["canonical_input"], state["draft"]["reason"]
+                    )
+                except (ValueError, KeyError, TypeError):
+                    result["source_witness_contract_valid"] = False
+                else:
+                    result["source_witness_contract_valid"] = True
+            return result
         try:
             GroundingVerdict.model_validate(payload)
         except ValidationError:
@@ -488,7 +510,9 @@ class RecordedTransport(httpx.AsyncBaseTransport):
             await response.aclose()
             raise
         try:
-            record["transport_response"] = _response_metadata(response, record.get("state"))
+            record["transport_response"] = _response_metadata(
+                response, record.get("state"), record.get("role")
+            )
         except Exception:
             # Optional observation must never replace the adapter's typed
             # result, known usage or cancellation behavior.
@@ -636,6 +660,7 @@ def _runtime_sources() -> dict[str, str]:
     for name in (
         __name__,
         "choice.grounding",
+        "choice.grounding_witness",
         "choice.ai.llm",
         "choice.ai.config",
         "choice.ai._calls",
@@ -658,6 +683,7 @@ async def evaluate_suite(
     mode: str,
     config_record: dict[str, Any] | None = None,
     transport: RecordedTransport | None = None,
+    reviewer_type: type[FactGroundingReviewer] = FactGroundingReviewer,
 ) -> dict[str, Any]:
     """One reviewer call per frozen case, with each actual failure left in the report."""
     report = validation_report(suite)
@@ -672,6 +698,7 @@ async def evaluate_suite(
         actual_calls=calls,
         cases=[],
         runtime_source_sha256=_runtime_sources(),
+        reviewer_type=reviewer_type.__module__ + "." + reviewer_type.__qualname__,
     )
 
     def persist() -> None:
@@ -679,7 +706,7 @@ async def evaluate_suite(
 
     if transport is not None:
         transport.on_record = persist
-    reviewer = FactGroundingReviewer(RecordedCompletion(provider, calls, persist))
+    reviewer = reviewer_type(RecordedCompletion(provider, calls, persist))
     cancellation: ModelCallCancelled | None = None
     finalization_error = False
     try:
@@ -782,7 +809,12 @@ async def evaluate_suite(
 
 
 async def _run(
-    suite: GroundingSuite, output: Path, *, live: bool, env_file: Path
+    suite: GroundingSuite,
+    output: Path,
+    *,
+    live: bool,
+    env_file: Path,
+    reviewer_type: type[FactGroundingReviewer] = FactGroundingReviewer,
 ) -> dict[str, Any]:
     # Validate input and reserve a fresh output before reading credentials or creating transport.
     await asyncio.to_thread(output.mkdir, parents=True, exist_ok=False)
@@ -840,6 +872,7 @@ async def _run(
         mode="live" if live else "fixture",
         config_record=safe,
         transport=recorded_transport,
+        reviewer_type=reviewer_type,
     )
 
 
