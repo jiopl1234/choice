@@ -12,12 +12,14 @@ from .ai.types import CompletionProvider, FailureCode, ModelFailure, ModelResult
 from .judge_wire import encode_goodwill
 
 POLARITY_ROLE = "goodwill_grounding:polarity_batch_probe"
-REVIEW_VERSION = "source-polarity-review-2"
+REVIEW_VERSION = "source-polarity-review-3"
 POLARITY_INSTRUCTIONS = (
     "你复核同一事件的一组独立来源支持问题，"
     """不评分、不改写 M，也不判定事件胜负。
 questions 中每项有各自 id、claim 和 focused_sources；逐项独立核对，不让一项
 的正确或错误替代其他项。checks 必须包含每个问题 id 对应的复核结果。
+relationship_members 原样列出本题 claim.npc_ids 对应的姓名和编号，便于核对范围；
+它仅是完整人物资料的导航，不增加人物行为或关系结论。
 canonical_input 是完整冻结背景；其中 ID 为本次无损传输编号。focused_sources
 按原文机械复制 claim.selected_source_refs 指向的记录或档案，不新增事实。
 核对这些选定来源，结合完整背景，是否实质支持 claim.npc_ids 所指人物关系在
@@ -182,6 +184,7 @@ class PolarityReviewer:
                 raise ValueError("Review requires one to twenty-four explicit questions.")
             wire = json.loads(codec.wire_json)
             id_to_alias = {original: alias for alias, original in codec.alias_to_id.items()}
+            names = {member["npc_id"]: member["name"] for member in members}
             records = {
                 "member:" + identity if kind == "member_context" else identity: occurrences
                 for (kind, identity), occurrences in _source_index(wire).items()
@@ -225,6 +228,9 @@ class PolarityReviewer:
                 questions.append(
                     {
                         "id": identity,
+                        "relationship_members": [
+                            {"npc_id": id_to_alias[npc], "name": names[npc]} for npc in npcs
+                        ],
                         "focused_sources": [
                             {"ref": ref, "occurrences": records[ref]} for ref in selected
                         ],

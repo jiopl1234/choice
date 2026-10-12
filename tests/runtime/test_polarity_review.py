@@ -192,3 +192,62 @@ async def test_source_kind_survives_a_canonical_id_that_looks_like_a_member_refe
     assert evidence["occurrences"][0]["path"] == "/evidence/0"
     assert member["kind"] == "member_context" and member["id"] == "event:lin"
     assert member["occurrences"][0]["path"] == "/members/0"
+
+
+async def test_review_navigation_names_only_the_claimed_people_in_their_order() -> None:
+    canonical, claims = material()
+    canonical["scoring_npc_ids"].append("event:jiang")
+    canonical["members"].append(
+        {
+            "npc_id": "event:jiang",
+            "name": "江宁",
+            "goals": [],
+            "needs": {},
+            "relations": {},
+            "memories": [],
+        }
+    )
+    claims[0]["npc_ids"] = ["event:chen", "event:lin"]
+    claims[1]["npc_ids"] = ["event:jiang"]
+    original = json.loads(json.dumps(canonical))
+    seen = []
+
+    def fixture(request: httpx.Request) -> httpx.Response:
+        state = json.loads(json.loads(request.content)["messages"][1]["content"])
+        seen.append(state)
+        payload = {
+            "checks": {
+                q["id"]: {
+                    "status": "uncertain",
+                    "basis_kind": "insufficient_or_ambiguous",
+                    "basis_refs": [],
+                }
+                for q in state["questions"]
+            }
+        }
+        canonical["members"][0]["name"] = "后来改过的名字"
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(payload)}}]
+            },
+        )
+
+    provider = LLMProvider(
+        ProviderConfig("fixture-key", "https://fixture.invalid/v1", "fixture"),
+        transport=httpx.MockTransport(fixture),
+    )
+    try:
+        result = await PolarityReviewer(provider).evaluate(canonical, claims)
+    finally:
+        await provider.aclose()
+    assert result.ok and result.payload is not None and len(seen) == 1
+    state = seen[0]
+    codec = encode_goodwill(original)
+    assert codec.restore_state(state["canonical_input"]) == original
+    groups = [
+        [(codec.alias_to_id[p["npc_id"]], p["name"]) for p in q["relationship_members"]]
+        for q in state["questions"]
+    ]
+    assert groups == [[("event:chen", "陈立"), ("event:lin", "林阿姨")], [("event:jiang", "江宁")]]
+    assert json.loads(result.payload.canonical_json) == original
