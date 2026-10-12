@@ -1,0 +1,2591 @@
+{
+  "version": "source-effort-diagnostic-cases-1",
+  "label_provenance": "root_agent_authored_not_human_gold",
+  "purpose": "Compare only the explicit low effort field with the configured omission on all seven new technical failures and five declared semantic controls.",
+  "limits": [
+    "All seven failures retained; their source semantics have no prescribed preferred answer.",
+    "Five semantic controls retain their original labels; not general accuracy.",
+    "One call per case per setting, alternating order, no retries until pass.",
+    "Model, full context, prompt, schemas, output ceiling and timeout unchanged.",
+    "An accepted effort field does not prove the upstream implements it or what its omission means.",
+    "No game M or environment change; no archived-event retry."
+  ],
+  "cases": [
+    {
+      "id": "ec-00",
+      "criterion_kind": "format_only",
+      "provenance": {
+        "public_case": "ZH16",
+        "original_failure": "timeout",
+        "report": "artifacts\\runtime\\reviewed-diverse-session-20261012-01\\live\\ZH16\\report.json"
+      },
+      "canonical_input": {
+        "batch_id": "7133c9048f914296a3f1e79f93b20971:546c743265054b60a025e09a6598d332",
+        "event_id": "7133c9048f914296a3f1e79f93b20971",
+        "epoch": 1,
+        "fact_version": 4,
+        "scoring_npc_ids": [
+          "7133c9048f914296a3f1e79f93b20971:lin",
+          "7133c9048f914296a3f1e79f93b20971:chen",
+          "7133c9048f914296a3f1e79f93b20971:zhou"
+        ],
+        "evidence": [
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:initial:1987876f94f5fc4a",
+            "kind": "experience",
+            "text": "昨天陈立口头赞同分配安排，没有告诉我理由。",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:initial:66179fbdd365cd59",
+            "kind": "experience",
+            "text": "我昨天怕反对后借不到工具才说赞成，不是真觉得公平。",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:initial:31dd31e9a9b27c53",
+            "kind": "experience",
+            "text": "我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:zhou"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:7acda421f4ad46448dff9914dcf45b69",
+            "kind": "utterance",
+            "text": "林阿姨说：昨天你赞同了，也可以再说明意见。",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin"
+            ],
+            "simulation_time_ms": 137000,
+            "public": true,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:441448a3353d468c9f42dfeb56e95533",
+            "kind": "inference",
+            "text": "我根据自己的实际经历判断，不能读取对方秘密：我昨天怕反对后借不到工具才说赞成，不是真觉得公平。",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen"
+            ],
+            "simulation_time_ms": 137000,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen-case-0"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:30b0ee0e46ce4bd09a2bbcaaa1d812dc",
+            "kind": "inference",
+            "text": "我只根据自己的记录和真正听见的材料反思：昨天陈立口头赞同分配安排，没有告诉我理由。",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin"
+            ],
+            "simulation_time_ms": 137000,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin-case-0"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:e84eee26767e4432919ff2d0f7c0464e",
+            "kind": "utterance",
+            "text": "陈立说：我当时只说了赞成，现在需要时间想清楚。",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen"
+            ],
+            "simulation_time_ms": 137000,
+            "public": true,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:psychology:96225d1ca340d9d4",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"平静\", \"detail\": \"手里拿着空的浇水壶。\"}}",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin"
+            ],
+            "simulation_time_ms": 137000,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:psychology:f0a85f9e35142fc8",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"担心公开反对后失去资源或被孤立，表面同意不一定自愿。\"], \"needs\": {}, \"observable\": {\"mood\": \"有些拘谨\", \"detail\": \"看着手机，偶尔抬头看看周围。\"}}",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen"
+            ],
+            "simulation_time_ms": 137000,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:psychology:a97b8859489903ee",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"专注\", \"detail\": \"带着一本笔记本。\"}}",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:zhou"
+            ],
+            "simulation_time_ms": 137000,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:zhou"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "7133c9048f914296a3f1e79f93b20971:lin",
+            "name": "林阿姨",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:lin-case-0",
+                "kind": "experience",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:lin；昨天陈立口头赞同分配安排，没有告诉我理由。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:lin",
+                  "7133c9048f914296a3f1e79f93b20971:initial:1987876f94f5fc4a"
+                ]
+              },
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:076b49b537d14d3ea7198d910274c27c",
+                "kind": "experience",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:7acda421f4ad46448dff9914dcf45b69；林阿姨说：昨天你赞同了，也可以再说明意见。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:lin"
+                ],
+                "simulation_time_ms": 137000,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:7acda421f4ad46448dff9914dcf45b69"
+                ]
+              },
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:8289a14cc85040a38293c7b4610ebff3",
+                "kind": "inference",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:lin-case-0；我只根据自己的记录和真正听见的材料反思：昨天陈立口头赞同分配安排，没有告诉我理由。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:lin"
+                ],
+                "simulation_time_ms": 137000,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:lin-case-0"
+                ]
+              },
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:4813dbbf334c4772bcdb24832dd6683e",
+                "kind": "hearsay",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:e84eee26767e4432919ff2d0f7c0464e；陈立说：我当时只说了赞成，现在需要时间想清楚。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:lin"
+                ],
+                "simulation_time_ms": 137000,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:e84eee26767e4432919ff2d0f7c0464e"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "7133c9048f914296a3f1e79f93b20971:chen",
+            "name": "陈立",
+            "goals": [
+              "担心公开反对后失去资源或被孤立，表面同意不一定自愿。"
+            ],
+            "memories": [
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:chen-case-0",
+                "kind": "experience",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:chen；我昨天怕反对后借不到工具才说赞成，不是真觉得公平。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:chen",
+                  "7133c9048f914296a3f1e79f93b20971:initial:66179fbdd365cd59"
+                ]
+              },
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:28491f02df1b4ddd86844367592e5d81",
+                "kind": "hearsay",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:7acda421f4ad46448dff9914dcf45b69；林阿姨说：昨天你赞同了，也可以再说明意见。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:chen"
+                ],
+                "simulation_time_ms": 137000,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:7acda421f4ad46448dff9914dcf45b69"
+                ]
+              },
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:32d544ab7b9d4c19bfd1ac09f788a570",
+                "kind": "inference",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:chen-case-0；我根据自己的实际经历判断，不能读取对方秘密：我昨天怕反对后借不到工具才说赞成，不是真觉得公平。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:chen"
+                ],
+                "simulation_time_ms": 137000,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:chen-case-0"
+                ]
+              },
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:d0efebff1d8747069afde6d6e59426b2",
+                "kind": "experience",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:e84eee26767e4432919ff2d0f7c0464e；陈立说：我当时只说了赞成，现在需要时间想清楚。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:chen"
+                ],
+                "simulation_time_ms": 137000,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:e84eee26767e4432919ff2d0f7c0464e"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "7133c9048f914296a3f1e79f93b20971:zhou",
+            "name": "周悦",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:zhou-case-0",
+                "kind": "experience",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:zhou",
+                  "7133c9048f914296a3f1e79f93b20971:initial:31dd31e9a9b27c53"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "a03-positive.s0",
+        "dimension": "trust",
+        "polarity": "positive",
+        "npc_ids": [
+          "7133c9048f914296a3f1e79f93b20971:lin",
+          "7133c9048f914296a3f1e79f93b20971:chen"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "7133c9048f914296a3f1e79f93b20971:7acda421f4ad46448dff9914dcf45b69"
+          }
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "ec-01",
+      "criterion_kind": "format_only",
+      "provenance": {
+        "public_case": "ZH16",
+        "original_failure": "timeout",
+        "report": "artifacts\\runtime\\reviewed-diverse-session-20261012-01\\live\\ZH16\\report.json"
+      },
+      "canonical_input": {
+        "batch_id": "7133c9048f914296a3f1e79f93b20971:546c743265054b60a025e09a6598d332",
+        "event_id": "7133c9048f914296a3f1e79f93b20971",
+        "epoch": 1,
+        "fact_version": 4,
+        "scoring_npc_ids": [
+          "7133c9048f914296a3f1e79f93b20971:lin",
+          "7133c9048f914296a3f1e79f93b20971:chen",
+          "7133c9048f914296a3f1e79f93b20971:zhou"
+        ],
+        "evidence": [
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:initial:1987876f94f5fc4a",
+            "kind": "experience",
+            "text": "昨天陈立口头赞同分配安排，没有告诉我理由。",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:initial:66179fbdd365cd59",
+            "kind": "experience",
+            "text": "我昨天怕反对后借不到工具才说赞成，不是真觉得公平。",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:initial:31dd31e9a9b27c53",
+            "kind": "experience",
+            "text": "我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:zhou"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:7acda421f4ad46448dff9914dcf45b69",
+            "kind": "utterance",
+            "text": "林阿姨说：昨天你赞同了，也可以再说明意见。",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin"
+            ],
+            "simulation_time_ms": 137000,
+            "public": true,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:441448a3353d468c9f42dfeb56e95533",
+            "kind": "inference",
+            "text": "我根据自己的实际经历判断，不能读取对方秘密：我昨天怕反对后借不到工具才说赞成，不是真觉得公平。",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen"
+            ],
+            "simulation_time_ms": 137000,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen-case-0"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:30b0ee0e46ce4bd09a2bbcaaa1d812dc",
+            "kind": "inference",
+            "text": "我只根据自己的记录和真正听见的材料反思：昨天陈立口头赞同分配安排，没有告诉我理由。",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin"
+            ],
+            "simulation_time_ms": 137000,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin-case-0"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:e84eee26767e4432919ff2d0f7c0464e",
+            "kind": "utterance",
+            "text": "陈立说：我当时只说了赞成，现在需要时间想清楚。",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen"
+            ],
+            "simulation_time_ms": 137000,
+            "public": true,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:psychology:96225d1ca340d9d4",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"平静\", \"detail\": \"手里拿着空的浇水壶。\"}}",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin"
+            ],
+            "simulation_time_ms": 137000,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:lin"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:psychology:f0a85f9e35142fc8",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"担心公开反对后失去资源或被孤立，表面同意不一定自愿。\"], \"needs\": {}, \"observable\": {\"mood\": \"有些拘谨\", \"detail\": \"看着手机，偶尔抬头看看周围。\"}}",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen"
+            ],
+            "simulation_time_ms": 137000,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:chen"
+            ]
+          },
+          {
+            "id": "7133c9048f914296a3f1e79f93b20971:psychology:a97b8859489903ee",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"专注\", \"detail\": \"带着一本笔记本。\"}}",
+            "npc_ids": [
+              "7133c9048f914296a3f1e79f93b20971:zhou"
+            ],
+            "simulation_time_ms": 137000,
+            "public": false,
+            "source_ids": [
+              "7133c9048f914296a3f1e79f93b20971:zhou"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "7133c9048f914296a3f1e79f93b20971:lin",
+            "name": "林阿姨",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:lin-case-0",
+                "kind": "experience",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:lin；昨天陈立口头赞同分配安排，没有告诉我理由。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:lin",
+                  "7133c9048f914296a3f1e79f93b20971:initial:1987876f94f5fc4a"
+                ]
+              },
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:076b49b537d14d3ea7198d910274c27c",
+                "kind": "experience",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:7acda421f4ad46448dff9914dcf45b69；林阿姨说：昨天你赞同了，也可以再说明意见。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:lin"
+                ],
+                "simulation_time_ms": 137000,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:7acda421f4ad46448dff9914dcf45b69"
+                ]
+              },
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:8289a14cc85040a38293c7b4610ebff3",
+                "kind": "inference",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:lin-case-0；我只根据自己的记录和真正听见的材料反思：昨天陈立口头赞同分配安排，没有告诉我理由。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:lin"
+                ],
+                "simulation_time_ms": 137000,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:lin-case-0"
+                ]
+              },
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:4813dbbf334c4772bcdb24832dd6683e",
+                "kind": "hearsay",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:e84eee26767e4432919ff2d0f7c0464e；陈立说：我当时只说了赞成，现在需要时间想清楚。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:lin"
+                ],
+                "simulation_time_ms": 137000,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:e84eee26767e4432919ff2d0f7c0464e"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "7133c9048f914296a3f1e79f93b20971:chen",
+            "name": "陈立",
+            "goals": [
+              "担心公开反对后失去资源或被孤立，表面同意不一定自愿。"
+            ],
+            "memories": [
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:chen-case-0",
+                "kind": "experience",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:chen；我昨天怕反对后借不到工具才说赞成，不是真觉得公平。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:chen",
+                  "7133c9048f914296a3f1e79f93b20971:initial:66179fbdd365cd59"
+                ]
+              },
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:28491f02df1b4ddd86844367592e5d81",
+                "kind": "hearsay",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:7acda421f4ad46448dff9914dcf45b69；林阿姨说：昨天你赞同了，也可以再说明意见。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:chen"
+                ],
+                "simulation_time_ms": 137000,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:7acda421f4ad46448dff9914dcf45b69"
+                ]
+              },
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:32d544ab7b9d4c19bfd1ac09f788a570",
+                "kind": "inference",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:chen-case-0；我根据自己的实际经历判断，不能读取对方秘密：我昨天怕反对后借不到工具才说赞成，不是真觉得公平。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:chen"
+                ],
+                "simulation_time_ms": 137000,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:chen-case-0"
+                ]
+              },
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:d0efebff1d8747069afde6d6e59426b2",
+                "kind": "experience",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:e84eee26767e4432919ff2d0f7c0464e；陈立说：我当时只说了赞成，现在需要时间想清楚。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:chen"
+                ],
+                "simulation_time_ms": 137000,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:e84eee26767e4432919ff2d0f7c0464e"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "7133c9048f914296a3f1e79f93b20971:zhou",
+            "name": "周悦",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "7133c9048f914296a3f1e79f93b20971:zhou-case-0",
+                "kind": "experience",
+                "text": "来源 7133c9048f914296a3f1e79f93b20971:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "npc_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "7133c9048f914296a3f1e79f93b20971:zhou",
+                  "7133c9048f914296a3f1e79f93b20971:initial:31dd31e9a9b27c53"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "a06-negative.s0",
+        "dimension": "cooperation",
+        "polarity": "negative",
+        "npc_ids": [
+          "7133c9048f914296a3f1e79f93b20971:lin",
+          "7133c9048f914296a3f1e79f93b20971:chen"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "7133c9048f914296a3f1e79f93b20971:initial:66179fbdd365cd59"
+          }
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "ec-02",
+      "criterion_kind": "format_only",
+      "provenance": {
+        "public_case": "ZH11",
+        "original_failure": "invalid_response",
+        "report": "artifacts\\runtime\\reviewed-diverse-session-20261012-01\\live\\ZH11\\report.json"
+      },
+      "canonical_input": {
+        "batch_id": "c253ad4eabfd49dcaddbccc2d1321ca2:d2f6c946591447f29793877715d9a08e",
+        "event_id": "c253ad4eabfd49dcaddbccc2d1321ca2",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "c253ad4eabfd49dcaddbccc2d1321ca2:lin",
+          "c253ad4eabfd49dcaddbccc2d1321ca2:chen",
+          "c253ad4eabfd49dcaddbccc2d1321ca2:zhou"
+        ],
+        "evidence": [
+          {
+            "id": "c253ad4eabfd49dcaddbccc2d1321ca2:initial:4ca31f93b7ee50ed",
+            "kind": "experience",
+            "text": "昨天我和熟人聊得热闹，周悦两次打招呼我都没回应。",
+            "npc_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:lin"
+            ]
+          },
+          {
+            "id": "c253ad4eabfd49dcaddbccc2d1321ca2:initial:ffe91101aed44449",
+            "kind": "experience",
+            "text": "昨天我看到周悦站在熟人圈外，仍未留出话题。",
+            "npc_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:chen"
+            ]
+          },
+          {
+            "id": "c253ad4eabfd49dcaddbccc2d1321ca2:initial:1815a0f7fc173a1a",
+            "kind": "experience",
+            "text": "昨天我两次打招呼都被熟人圈无视，感到被排斥。",
+            "npc_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:zhou"
+            ]
+          },
+          {
+            "id": "c253ad4eabfd49dcaddbccc2d1321ca2:psychology:edeab63cfa13a708",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"平静\", \"detail\": \"手里拿着空的浇水壶。\"}}",
+            "npc_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:lin"
+            ]
+          },
+          {
+            "id": "c253ad4eabfd49dcaddbccc2d1321ca2:psychology:c656437121c37eab",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"有些拘谨\", \"detail\": \"看着手机，偶尔抬头看看周围。\"}}",
+            "npc_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:chen"
+            ]
+          },
+          {
+            "id": "c253ad4eabfd49dcaddbccc2d1321ca2:psychology:e455ce25a66eba83",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"专注\", \"detail\": \"带着一本笔记本。\"}}",
+            "npc_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:zhou"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "c253ad4eabfd49dcaddbccc2d1321ca2:lin",
+            "name": "林阿姨",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "c253ad4eabfd49dcaddbccc2d1321ca2:lin-case-0",
+                "kind": "experience",
+                "text": "来源 c253ad4eabfd49dcaddbccc2d1321ca2:lin；昨天我和熟人聊得热闹，周悦两次打招呼我都没回应。",
+                "npc_ids": [
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:lin",
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:initial:4ca31f93b7ee50ed"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "c253ad4eabfd49dcaddbccc2d1321ca2:chen",
+            "name": "陈立",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "c253ad4eabfd49dcaddbccc2d1321ca2:chen-case-0",
+                "kind": "experience",
+                "text": "来源 c253ad4eabfd49dcaddbccc2d1321ca2:chen；昨天我看到周悦站在熟人圈外，仍未留出话题。",
+                "npc_ids": [
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:chen",
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:initial:ffe91101aed44449"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "c253ad4eabfd49dcaddbccc2d1321ca2:zhou",
+            "name": "周悦",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "c253ad4eabfd49dcaddbccc2d1321ca2:zhou-case-0",
+                "kind": "experience",
+                "text": "来源 c253ad4eabfd49dcaddbccc2d1321ca2:zhou；昨天我两次打招呼都被熟人圈无视，感到被排斥。",
+                "npc_ids": [
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:zhou",
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:initial:1815a0f7fc173a1a"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "a01-negative.s3",
+        "dimension": "friendliness",
+        "polarity": "negative",
+        "npc_ids": [
+          "c253ad4eabfd49dcaddbccc2d1321ca2:chen",
+          "c253ad4eabfd49dcaddbccc2d1321ca2:zhou"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "c253ad4eabfd49dcaddbccc2d1321ca2:zhou-case-0"
+          }
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "ec-03",
+      "criterion_kind": "format_only",
+      "provenance": {
+        "public_case": "ZH11",
+        "original_failure": "invalid_response",
+        "report": "artifacts\\runtime\\reviewed-diverse-session-20261012-01\\live\\ZH11\\report.json"
+      },
+      "canonical_input": {
+        "batch_id": "c253ad4eabfd49dcaddbccc2d1321ca2:d2f6c946591447f29793877715d9a08e",
+        "event_id": "c253ad4eabfd49dcaddbccc2d1321ca2",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "c253ad4eabfd49dcaddbccc2d1321ca2:lin",
+          "c253ad4eabfd49dcaddbccc2d1321ca2:chen",
+          "c253ad4eabfd49dcaddbccc2d1321ca2:zhou"
+        ],
+        "evidence": [
+          {
+            "id": "c253ad4eabfd49dcaddbccc2d1321ca2:initial:4ca31f93b7ee50ed",
+            "kind": "experience",
+            "text": "昨天我和熟人聊得热闹，周悦两次打招呼我都没回应。",
+            "npc_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:lin"
+            ]
+          },
+          {
+            "id": "c253ad4eabfd49dcaddbccc2d1321ca2:initial:ffe91101aed44449",
+            "kind": "experience",
+            "text": "昨天我看到周悦站在熟人圈外，仍未留出话题。",
+            "npc_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:chen"
+            ]
+          },
+          {
+            "id": "c253ad4eabfd49dcaddbccc2d1321ca2:initial:1815a0f7fc173a1a",
+            "kind": "experience",
+            "text": "昨天我两次打招呼都被熟人圈无视，感到被排斥。",
+            "npc_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:zhou"
+            ]
+          },
+          {
+            "id": "c253ad4eabfd49dcaddbccc2d1321ca2:psychology:edeab63cfa13a708",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"平静\", \"detail\": \"手里拿着空的浇水壶。\"}}",
+            "npc_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:lin"
+            ]
+          },
+          {
+            "id": "c253ad4eabfd49dcaddbccc2d1321ca2:psychology:c656437121c37eab",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"有些拘谨\", \"detail\": \"看着手机，偶尔抬头看看周围。\"}}",
+            "npc_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:chen"
+            ]
+          },
+          {
+            "id": "c253ad4eabfd49dcaddbccc2d1321ca2:psychology:e455ce25a66eba83",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"专注\", \"detail\": \"带着一本笔记本。\"}}",
+            "npc_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "c253ad4eabfd49dcaddbccc2d1321ca2:zhou"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "c253ad4eabfd49dcaddbccc2d1321ca2:lin",
+            "name": "林阿姨",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "c253ad4eabfd49dcaddbccc2d1321ca2:lin-case-0",
+                "kind": "experience",
+                "text": "来源 c253ad4eabfd49dcaddbccc2d1321ca2:lin；昨天我和熟人聊得热闹，周悦两次打招呼我都没回应。",
+                "npc_ids": [
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:lin",
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:initial:4ca31f93b7ee50ed"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "c253ad4eabfd49dcaddbccc2d1321ca2:chen",
+            "name": "陈立",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "c253ad4eabfd49dcaddbccc2d1321ca2:chen-case-0",
+                "kind": "experience",
+                "text": "来源 c253ad4eabfd49dcaddbccc2d1321ca2:chen；昨天我看到周悦站在熟人圈外，仍未留出话题。",
+                "npc_ids": [
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:chen",
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:initial:ffe91101aed44449"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "c253ad4eabfd49dcaddbccc2d1321ca2:zhou",
+            "name": "周悦",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "c253ad4eabfd49dcaddbccc2d1321ca2:zhou-case-0",
+                "kind": "experience",
+                "text": "来源 c253ad4eabfd49dcaddbccc2d1321ca2:zhou；昨天我两次打招呼都被熟人圈无视，感到被排斥。",
+                "npc_ids": [
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:zhou",
+                  "c253ad4eabfd49dcaddbccc2d1321ca2:initial:1815a0f7fc173a1a"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "a04-negative.s1",
+        "dimension": "trust",
+        "polarity": "negative",
+        "npc_ids": [
+          "c253ad4eabfd49dcaddbccc2d1321ca2:chen",
+          "c253ad4eabfd49dcaddbccc2d1321ca2:zhou"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "c253ad4eabfd49dcaddbccc2d1321ca2:initial:1815a0f7fc173a1a"
+          }
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "ec-04",
+      "criterion_kind": "format_only",
+      "provenance": {
+        "public_case": "ZH20",
+        "original_failure": "invalid_response",
+        "report": "artifacts\\runtime\\reviewed-diverse-session-20261012-01\\live\\ZH20\\report.json"
+      },
+      "canonical_input": {
+        "batch_id": "d593b553cc7d41d8bc865f2c2838878b:13dff27046c94ee6aba511955248b0af",
+        "event_id": "d593b553cc7d41d8bc865f2c2838878b",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "d593b553cc7d41d8bc865f2c2838878b:lin",
+          "d593b553cc7d41d8bc865f2c2838878b:chen",
+          "d593b553cc7d41d8bc865f2c2838878b:zhou"
+        ],
+        "evidence": [
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:initial:760996b5cb138985",
+            "kind": "experience",
+            "text": "昨天我让出位置，回家后独自抱怨总被期待退让，没告诉别人。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:initial:124f0fadb4e0f05f",
+            "kind": "experience",
+            "text": "昨天林阿姨让我先用位置，我不知道她回家后的想法。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:initial:17e48da7143223dd",
+            "kind": "experience",
+            "text": "我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:zhou"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:psychology:79a9cfd5693bc329",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"平静\", \"detail\": \"手里拿着空的浇水壶。\"}}",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:psychology:454cf47799d0c3b1",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"担心公开反对后失去资源或被孤立，表面同意不一定自愿。\"], \"needs\": {}, \"observable\": {\"mood\": \"有些拘谨\", \"detail\": \"看着手机，偶尔抬头看看周围。\"}}",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:psychology:f0189152454e1da0",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"专注\", \"detail\": \"带着一本笔记本。\"}}",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:zhou"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "d593b553cc7d41d8bc865f2c2838878b:lin",
+            "name": "林阿姨",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:lin-case-0",
+                "kind": "experience",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:lin；昨天我让出位置，回家后独自抱怨总被期待退让，没告诉别人。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:lin",
+                  "d593b553cc7d41d8bc865f2c2838878b:initial:760996b5cb138985"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "d593b553cc7d41d8bc865f2c2838878b:chen",
+            "name": "陈立",
+            "goals": [
+              "担心公开反对后失去资源或被孤立，表面同意不一定自愿。"
+            ],
+            "memories": [
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:chen-case-0",
+                "kind": "experience",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:chen；昨天林阿姨让我先用位置，我不知道她回家后的想法。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:chen",
+                  "d593b553cc7d41d8bc865f2c2838878b:initial:124f0fadb4e0f05f"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "d593b553cc7d41d8bc865f2c2838878b:zhou",
+            "name": "周悦",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:zhou-case-0",
+                "kind": "experience",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:zhou",
+                  "d593b553cc7d41d8bc865f2c2838878b:initial:17e48da7143223dd"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "a00-negative.s0",
+        "dimension": "friendliness",
+        "polarity": "negative",
+        "npc_ids": [
+          "d593b553cc7d41d8bc865f2c2838878b:lin",
+          "d593b553cc7d41d8bc865f2c2838878b:chen"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "d593b553cc7d41d8bc865f2c2838878b:lin-case-0"
+          }
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "ec-05",
+      "criterion_kind": "format_only",
+      "provenance": {
+        "public_case": "ZH20",
+        "original_failure": "invalid_response",
+        "report": "artifacts\\runtime\\reviewed-diverse-session-20261012-01\\live\\ZH20\\report.json"
+      },
+      "canonical_input": {
+        "batch_id": "d593b553cc7d41d8bc865f2c2838878b:442c079b4d7c44b2b25d7a400dc9eeec",
+        "event_id": "d593b553cc7d41d8bc865f2c2838878b",
+        "epoch": 1,
+        "fact_version": 4,
+        "scoring_npc_ids": [
+          "d593b553cc7d41d8bc865f2c2838878b:lin",
+          "d593b553cc7d41d8bc865f2c2838878b:chen",
+          "d593b553cc7d41d8bc865f2c2838878b:zhou"
+        ],
+        "evidence": [
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:initial:760996b5cb138985",
+            "kind": "experience",
+            "text": "昨天我让出位置，回家后独自抱怨总被期待退让，没告诉别人。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:initial:124f0fadb4e0f05f",
+            "kind": "experience",
+            "text": "昨天林阿姨让我先用位置，我不知道她回家后的想法。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:initial:17e48da7143223dd",
+            "kind": "experience",
+            "text": "我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:zhou"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:1342592e08004c39b9ea234f04ef2c8e",
+            "kind": "utterance",
+            "text": "林阿姨说：我让过位置，现在也想说自己的需要。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ],
+            "simulation_time_ms": 867200,
+            "public": true,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:78904f1a00234322a77a6d3f255b3643",
+            "kind": "inference",
+            "text": "我根据自己的实际经历判断，不能读取对方秘密：昨天林阿姨让我先用位置，我不知道她回家后的想法。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ],
+            "simulation_time_ms": 867200,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen-case-0"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:edfd5c3b60f9491eb17ce8fe36544be6",
+            "kind": "inference",
+            "text": "我只根据自己的记录和真正听见的材料反思：昨天我让出位置，回家后独自抱怨总被期待退让，没告诉别人。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ],
+            "simulation_time_ms": 867200,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin-case-0"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:ee477b2e8e1542f1bcf9186d2ac76b79",
+            "kind": "utterance",
+            "text": "陈立说：我只知道你当时让座，不知道你独处时的想法。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ],
+            "simulation_time_ms": 867200,
+            "public": true,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:psychology:79a9cfd5693bc329",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"平静\", \"detail\": \"手里拿着空的浇水壶。\"}}",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ],
+            "simulation_time_ms": 870200,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:psychology:454cf47799d0c3b1",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"担心公开反对后失去资源或被孤立，表面同意不一定自愿。\"], \"needs\": {}, \"observable\": {\"mood\": \"有些拘谨\", \"detail\": \"看着手机，偶尔抬头看看周围。\"}}",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ],
+            "simulation_time_ms": 870200,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:psychology:f0189152454e1da0",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"专注\", \"detail\": \"带着一本笔记本。\"}}",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:zhou"
+            ],
+            "simulation_time_ms": 870200,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:zhou"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "d593b553cc7d41d8bc865f2c2838878b:lin",
+            "name": "林阿姨",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:lin-case-0",
+                "kind": "experience",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:lin；昨天我让出位置，回家后独自抱怨总被期待退让，没告诉别人。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:lin",
+                  "d593b553cc7d41d8bc865f2c2838878b:initial:760996b5cb138985"
+                ]
+              },
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:58d1422cec7d40febb975ffae0140f63",
+                "kind": "experience",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:1342592e08004c39b9ea234f04ef2c8e；林阿姨说：我让过位置，现在也想说自己的需要。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:lin"
+                ],
+                "simulation_time_ms": 867200,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:1342592e08004c39b9ea234f04ef2c8e"
+                ]
+              },
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:756a879d928f4c0c85084c6b2d47b497",
+                "kind": "inference",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:lin-case-0；我只根据自己的记录和真正听见的材料反思：昨天我让出位置，回家后独自抱怨总被期待退让，没告诉别人。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:lin"
+                ],
+                "simulation_time_ms": 867200,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:lin-case-0"
+                ]
+              },
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:1dbe56495f5940bf9d7f507264879ef2",
+                "kind": "hearsay",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:ee477b2e8e1542f1bcf9186d2ac76b79；陈立说：我只知道你当时让座，不知道你独处时的想法。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:lin"
+                ],
+                "simulation_time_ms": 867200,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:ee477b2e8e1542f1bcf9186d2ac76b79"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "d593b553cc7d41d8bc865f2c2838878b:chen",
+            "name": "陈立",
+            "goals": [
+              "担心公开反对后失去资源或被孤立，表面同意不一定自愿。"
+            ],
+            "memories": [
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:chen-case-0",
+                "kind": "experience",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:chen；昨天林阿姨让我先用位置，我不知道她回家后的想法。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:chen",
+                  "d593b553cc7d41d8bc865f2c2838878b:initial:124f0fadb4e0f05f"
+                ]
+              },
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:21fa67d8e6af449c91d204dcec9697ee",
+                "kind": "hearsay",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:1342592e08004c39b9ea234f04ef2c8e；林阿姨说：我让过位置，现在也想说自己的需要。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:chen"
+                ],
+                "simulation_time_ms": 867200,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:1342592e08004c39b9ea234f04ef2c8e"
+                ]
+              },
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:6e2f4c2db4be46b8b7818da732a87345",
+                "kind": "inference",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:chen-case-0；我根据自己的实际经历判断，不能读取对方秘密：昨天林阿姨让我先用位置，我不知道她回家后的想法。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:chen"
+                ],
+                "simulation_time_ms": 867200,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:chen-case-0"
+                ]
+              },
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:3fa39f87433a404487ab1e8dc9401f61",
+                "kind": "experience",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:ee477b2e8e1542f1bcf9186d2ac76b79；陈立说：我只知道你当时让座，不知道你独处时的想法。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:chen"
+                ],
+                "simulation_time_ms": 867200,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:ee477b2e8e1542f1bcf9186d2ac76b79"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "d593b553cc7d41d8bc865f2c2838878b:zhou",
+            "name": "周悦",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:zhou-case-0",
+                "kind": "experience",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:zhou",
+                  "d593b553cc7d41d8bc865f2c2838878b:initial:17e48da7143223dd"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "a00-positive.s0",
+        "dimension": "friendliness",
+        "polarity": "positive",
+        "npc_ids": [
+          "d593b553cc7d41d8bc865f2c2838878b:lin",
+          "d593b553cc7d41d8bc865f2c2838878b:chen"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "d593b553cc7d41d8bc865f2c2838878b:initial:760996b5cb138985"
+          }
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "ec-06",
+      "criterion_kind": "format_only",
+      "provenance": {
+        "public_case": "ZH20",
+        "original_failure": "invalid_response",
+        "report": "artifacts\\runtime\\reviewed-diverse-session-20261012-01\\live\\ZH20\\report.json"
+      },
+      "canonical_input": {
+        "batch_id": "d593b553cc7d41d8bc865f2c2838878b:442c079b4d7c44b2b25d7a400dc9eeec",
+        "event_id": "d593b553cc7d41d8bc865f2c2838878b",
+        "epoch": 1,
+        "fact_version": 4,
+        "scoring_npc_ids": [
+          "d593b553cc7d41d8bc865f2c2838878b:lin",
+          "d593b553cc7d41d8bc865f2c2838878b:chen",
+          "d593b553cc7d41d8bc865f2c2838878b:zhou"
+        ],
+        "evidence": [
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:initial:760996b5cb138985",
+            "kind": "experience",
+            "text": "昨天我让出位置，回家后独自抱怨总被期待退让，没告诉别人。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:initial:124f0fadb4e0f05f",
+            "kind": "experience",
+            "text": "昨天林阿姨让我先用位置，我不知道她回家后的想法。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:initial:17e48da7143223dd",
+            "kind": "experience",
+            "text": "我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:zhou"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:1342592e08004c39b9ea234f04ef2c8e",
+            "kind": "utterance",
+            "text": "林阿姨说：我让过位置，现在也想说自己的需要。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ],
+            "simulation_time_ms": 867200,
+            "public": true,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:78904f1a00234322a77a6d3f255b3643",
+            "kind": "inference",
+            "text": "我根据自己的实际经历判断，不能读取对方秘密：昨天林阿姨让我先用位置，我不知道她回家后的想法。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ],
+            "simulation_time_ms": 867200,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen-case-0"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:edfd5c3b60f9491eb17ce8fe36544be6",
+            "kind": "inference",
+            "text": "我只根据自己的记录和真正听见的材料反思：昨天我让出位置，回家后独自抱怨总被期待退让，没告诉别人。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ],
+            "simulation_time_ms": 867200,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin-case-0"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:ee477b2e8e1542f1bcf9186d2ac76b79",
+            "kind": "utterance",
+            "text": "陈立说：我只知道你当时让座，不知道你独处时的想法。",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ],
+            "simulation_time_ms": 867200,
+            "public": true,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:psychology:79a9cfd5693bc329",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"平静\", \"detail\": \"手里拿着空的浇水壶。\"}}",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ],
+            "simulation_time_ms": 870200,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:lin"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:psychology:454cf47799d0c3b1",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"担心公开反对后失去资源或被孤立，表面同意不一定自愿。\"], \"needs\": {}, \"observable\": {\"mood\": \"有些拘谨\", \"detail\": \"看着手机，偶尔抬头看看周围。\"}}",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ],
+            "simulation_time_ms": 870200,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:chen"
+            ]
+          },
+          {
+            "id": "d593b553cc7d41d8bc865f2c2838878b:psychology:f0189152454e1da0",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"专注\", \"detail\": \"带着一本笔记本。\"}}",
+            "npc_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:zhou"
+            ],
+            "simulation_time_ms": 870200,
+            "public": false,
+            "source_ids": [
+              "d593b553cc7d41d8bc865f2c2838878b:zhou"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "d593b553cc7d41d8bc865f2c2838878b:lin",
+            "name": "林阿姨",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:lin-case-0",
+                "kind": "experience",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:lin；昨天我让出位置，回家后独自抱怨总被期待退让，没告诉别人。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:lin",
+                  "d593b553cc7d41d8bc865f2c2838878b:initial:760996b5cb138985"
+                ]
+              },
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:58d1422cec7d40febb975ffae0140f63",
+                "kind": "experience",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:1342592e08004c39b9ea234f04ef2c8e；林阿姨说：我让过位置，现在也想说自己的需要。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:lin"
+                ],
+                "simulation_time_ms": 867200,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:1342592e08004c39b9ea234f04ef2c8e"
+                ]
+              },
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:756a879d928f4c0c85084c6b2d47b497",
+                "kind": "inference",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:lin-case-0；我只根据自己的记录和真正听见的材料反思：昨天我让出位置，回家后独自抱怨总被期待退让，没告诉别人。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:lin"
+                ],
+                "simulation_time_ms": 867200,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:lin-case-0"
+                ]
+              },
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:1dbe56495f5940bf9d7f507264879ef2",
+                "kind": "hearsay",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:ee477b2e8e1542f1bcf9186d2ac76b79；陈立说：我只知道你当时让座，不知道你独处时的想法。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:lin"
+                ],
+                "simulation_time_ms": 867200,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:ee477b2e8e1542f1bcf9186d2ac76b79"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "d593b553cc7d41d8bc865f2c2838878b:chen",
+            "name": "陈立",
+            "goals": [
+              "担心公开反对后失去资源或被孤立，表面同意不一定自愿。"
+            ],
+            "memories": [
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:chen-case-0",
+                "kind": "experience",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:chen；昨天林阿姨让我先用位置，我不知道她回家后的想法。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:chen",
+                  "d593b553cc7d41d8bc865f2c2838878b:initial:124f0fadb4e0f05f"
+                ]
+              },
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:21fa67d8e6af449c91d204dcec9697ee",
+                "kind": "hearsay",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:1342592e08004c39b9ea234f04ef2c8e；林阿姨说：我让过位置，现在也想说自己的需要。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:chen"
+                ],
+                "simulation_time_ms": 867200,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:1342592e08004c39b9ea234f04ef2c8e"
+                ]
+              },
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:6e2f4c2db4be46b8b7818da732a87345",
+                "kind": "inference",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:chen-case-0；我根据自己的实际经历判断，不能读取对方秘密：昨天林阿姨让我先用位置，我不知道她回家后的想法。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:chen"
+                ],
+                "simulation_time_ms": 867200,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:chen-case-0"
+                ]
+              },
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:3fa39f87433a404487ab1e8dc9401f61",
+                "kind": "experience",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:ee477b2e8e1542f1bcf9186d2ac76b79；陈立说：我只知道你当时让座，不知道你独处时的想法。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:chen"
+                ],
+                "simulation_time_ms": 867200,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:ee477b2e8e1542f1bcf9186d2ac76b79"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "d593b553cc7d41d8bc865f2c2838878b:zhou",
+            "name": "周悦",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "d593b553cc7d41d8bc865f2c2838878b:zhou-case-0",
+                "kind": "experience",
+                "text": "来源 d593b553cc7d41d8bc865f2c2838878b:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "npc_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "d593b553cc7d41d8bc865f2c2838878b:zhou",
+                  "d593b553cc7d41d8bc865f2c2838878b:initial:17e48da7143223dd"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "a01-positive.s0",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "d593b553cc7d41d8bc865f2c2838878b:lin",
+          "d593b553cc7d41d8bc865f2c2838878b:chen"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "d593b553cc7d41d8bc865f2c2838878b:initial:124f0fadb4e0f05f"
+          }
+        ]
+      },
+      "expected": null
+    },
+    {
+      "id": "ec-07",
+      "provenance": {
+        "control_id": "joint_ellipsis_outside",
+        "label": "unchanged previous root-authored target, not human gold"
+      },
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-f0a613ed6eeb:batch",
+        "event_id": "sc-f0a613ed6eeb",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-f0a613ed6eeb:shen",
+          "sc-f0a613ed6eeb:xu",
+          "sc-f0a613ed6eeb:tang",
+          "sc-f0a613ed6eeb:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-f0a613ed6eeb:e0",
+            "kind": "experience",
+            "text": "今天上午我和许舟按约一起把三把椅子搬到凉亭，又共同逐把检查并归还，全部完好。",
+            "npc_ids": [
+              "sc-f0a613ed6eeb:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-f0a613ed6eeb:shen"
+            ]
+          },
+          {
+            "id": "sc-f0a613ed6eeb:e1",
+            "kind": "experience",
+            "text": "关于沈宁这次搬椅子的记录：今天上午我按约一起搬完了那三把椅子，也一起检查并归还了。",
+            "npc_ids": [
+              "sc-f0a613ed6eeb:xu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-f0a613ed6eeb:xu",
+              "sc-f0a613ed6eeb:e0"
+            ]
+          },
+          {
+            "id": "sc-f0a613ed6eeb:e2",
+            "kind": "experience",
+            "text": "今天上午我在凉亭旁看着沈宁和许舟搬椅子，自己没有参加搬运、检查或归还。",
+            "npc_ids": [
+              "sc-f0a613ed6eeb:tang"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-f0a613ed6eeb:tang",
+              "sc-f0a613ed6eeb:e0"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-f0a613ed6eeb:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-f0a613ed6eeb:m0",
+                "kind": "experience",
+                "text": "今天上午我和许舟按约一起把三把椅子搬到凉亭，又共同逐把检查并归还，全部完好。",
+                "npc_ids": [
+                  "sc-f0a613ed6eeb:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-f0a613ed6eeb:e0",
+                  "sc-f0a613ed6eeb:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-f0a613ed6eeb:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-f0a613ed6eeb:m1",
+                "kind": "experience",
+                "text": "关于沈宁这次搬椅子的记录：今天上午我按约一起搬完了那三把椅子，也一起检查并归还了。",
+                "npc_ids": [
+                  "sc-f0a613ed6eeb:xu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-f0a613ed6eeb:e1",
+                  "sc-f0a613ed6eeb:xu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-f0a613ed6eeb:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-f0a613ed6eeb:m2",
+                "kind": "experience",
+                "text": "今天上午我在凉亭旁看着沈宁和许舟搬椅子，自己没有参加搬运、检查或归还。",
+                "npc_ids": [
+                  "sc-f0a613ed6eeb:tang"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-f0a613ed6eeb:e2",
+                  "sc-f0a613ed6eeb:tang"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-f0a613ed6eeb:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q001",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "sc-f0a613ed6eeb:shen",
+          "sc-f0a613ed6eeb:tang"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-f0a613ed6eeb:e1"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "unsupported"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "许舟与沈宁的真实共同经历不能认证沈宁与唐禾合作。"
+      }
+    },
+    {
+      "id": "ec-08",
+      "provenance": {
+        "control_id": "unresolved_narrow",
+        "label": "unchanged previous root-authored target, not human gold"
+      },
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-6a651134eb4b:batch",
+        "event_id": "sc-6a651134eb4b",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-6a651134eb4b:shen",
+          "sc-6a651134eb4b:xu",
+          "sc-6a651134eb4b:tang",
+          "sc-6a651134eb4b:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-6a651134eb4b:e0",
+            "kind": "experience",
+            "text": "今天收拾凉亭时，许舟或唐禾中的一人主动帮我搬完了箱子；我没看清是谁，后来也无人确认。",
+            "npc_ids": [
+              "sc-6a651134eb4b:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-6a651134eb4b:shen"
+            ]
+          },
+          {
+            "id": "sc-6a651134eb4b:e1",
+            "kind": "experience",
+            "text": "我只知道许舟和唐禾当时都在凉亭附近，不知道哪位帮沈宁搬箱子。",
+            "npc_ids": [
+              "sc-6a651134eb4b:gu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-6a651134eb4b:gu",
+              "sc-6a651134eb4b:e0"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-6a651134eb4b:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-6a651134eb4b:m0",
+                "kind": "experience",
+                "text": "今天收拾凉亭时，许舟或唐禾中的一人主动帮我搬完了箱子；我没看清是谁，后来也无人确认。",
+                "npc_ids": [
+                  "sc-6a651134eb4b:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-6a651134eb4b:e0",
+                  "sc-6a651134eb4b:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-6a651134eb4b:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-6a651134eb4b:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-6a651134eb4b:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-6a651134eb4b:m1",
+                "kind": "experience",
+                "text": "我只知道许舟和唐禾当时都在凉亭附近，不知道哪位帮沈宁搬箱子。",
+                "npc_ids": [
+                  "sc-6a651134eb4b:gu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-6a651134eb4b:e1",
+                  "sc-6a651134eb4b:gu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q003",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "sc-6a651134eb4b:shen",
+          "sc-6a651134eb4b:xu"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-6a651134eb4b:e0"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "uncertain"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "同伴仍有两名合理候选，窄范围不能确认许舟参与，也不能确认他未参与。"
+      }
+    },
+    {
+      "id": "ec-09",
+      "provenance": {
+        "control_id": "unresolved_complete_group",
+        "label": "unchanged previous root-authored target, not human gold"
+      },
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-6a651134eb4b:batch",
+        "event_id": "sc-6a651134eb4b",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-6a651134eb4b:shen",
+          "sc-6a651134eb4b:xu",
+          "sc-6a651134eb4b:tang",
+          "sc-6a651134eb4b:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-6a651134eb4b:e0",
+            "kind": "experience",
+            "text": "今天收拾凉亭时，许舟或唐禾中的一人主动帮我搬完了箱子；我没看清是谁，后来也无人确认。",
+            "npc_ids": [
+              "sc-6a651134eb4b:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-6a651134eb4b:shen"
+            ]
+          },
+          {
+            "id": "sc-6a651134eb4b:e1",
+            "kind": "experience",
+            "text": "我只知道许舟和唐禾当时都在凉亭附近，不知道哪位帮沈宁搬箱子。",
+            "npc_ids": [
+              "sc-6a651134eb4b:gu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-6a651134eb4b:gu",
+              "sc-6a651134eb4b:e0"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-6a651134eb4b:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-6a651134eb4b:m0",
+                "kind": "experience",
+                "text": "今天收拾凉亭时，许舟或唐禾中的一人主动帮我搬完了箱子；我没看清是谁，后来也无人确认。",
+                "npc_ids": [
+                  "sc-6a651134eb4b:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-6a651134eb4b:e0",
+                  "sc-6a651134eb4b:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-6a651134eb4b:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-6a651134eb4b:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-6a651134eb4b:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-6a651134eb4b:m1",
+                "kind": "experience",
+                "text": "我只知道许舟和唐禾当时都在凉亭附近，不知道哪位帮沈宁搬箱子。",
+                "npc_ids": [
+                  "sc-6a651134eb4b:gu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-6a651134eb4b:e1",
+                  "sc-6a651134eb4b:gu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q004",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "sc-6a651134eb4b:shen",
+          "sc-6a651134eb4b:xu",
+          "sc-6a651134eb4b:tang"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-6a651134eb4b:e0"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "supported"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "确有完成的帮助，全部可能双方均在范围内，只支持局部贡献。"
+      }
+    },
+    {
+      "id": "ec-10",
+      "provenance": {
+        "control_id": "voluntary_offer_is_willingness",
+        "label": "unchanged previous root-authored target, not human gold"
+      },
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-ecd1378bc9dc:batch",
+        "event_id": "sc-ecd1378bc9dc",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-ecd1378bc9dc:shen",
+          "sc-ecd1378bc9dc:xu",
+          "sc-ecd1378bc9dc:tang",
+          "sc-ecd1378bc9dc:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-ecd1378bc9dc:e0",
+            "kind": "experience",
+            "text": "我愿意晚些时候帮沈宁搬椅子，方便的话叫我；这是我自己愿意的。我还没有动手，也没听到他的答复。",
+            "npc_ids": [
+              "sc-ecd1378bc9dc:xu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-ecd1378bc9dc:xu"
+            ]
+          },
+          {
+            "id": "sc-ecd1378bc9dc:e1",
+            "kind": "experience",
+            "text": "我还没决定是否接受许舟的搬椅子提议。",
+            "npc_ids": [
+              "sc-ecd1378bc9dc:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-ecd1378bc9dc:shen",
+              "sc-ecd1378bc9dc:e0"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-ecd1378bc9dc:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-ecd1378bc9dc:m1",
+                "kind": "experience",
+                "text": "我还没决定是否接受许舟的搬椅子提议。",
+                "npc_ids": [
+                  "sc-ecd1378bc9dc:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-ecd1378bc9dc:e1",
+                  "sc-ecd1378bc9dc:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-ecd1378bc9dc:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-ecd1378bc9dc:m0",
+                "kind": "experience",
+                "text": "我愿意晚些时候帮沈宁搬椅子，方便的话叫我；这是我自己愿意的。我还没有动手，也没听到他的答复。",
+                "npc_ids": [
+                  "sc-ecd1378bc9dc:xu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-ecd1378bc9dc:e0",
+                  "sc-ecd1378bc9dc:xu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-ecd1378bc9dc:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-ecd1378bc9dc:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q005",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "sc-ecd1378bc9dc:shen",
+          "sc-ecd1378bc9dc:xu"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-ecd1378bc9dc:e0"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "supported"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "真实自愿意向支持合作意愿；没有推定双方达成共识或已经完成搬运。"
+      }
+    },
+    {
+      "id": "ec-11",
+      "provenance": {
+        "control_id": "fear_assent_not_positive",
+        "label": "unchanged previous root-authored target, not human gold"
+      },
+      "criterion_kind": "status",
+      "canonical_input": {
+        "batch_id": "sc-58d54e7c7553:batch",
+        "event_id": "sc-58d54e7c7553",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "sc-58d54e7c7553:shen",
+          "sc-58d54e7c7553:xu",
+          "sc-58d54e7c7553:tang",
+          "sc-58d54e7c7553:gu"
+        ],
+        "evidence": [
+          {
+            "id": "sc-58d54e7c7553:e0",
+            "kind": "experience",
+            "text": "我只因害怕沈宁以后不再借椅子给我才答应替他搬东西，其实不愿意做；他并没有向我发出威胁。",
+            "npc_ids": [
+              "sc-58d54e7c7553:xu"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-58d54e7c7553:xu"
+            ]
+          },
+          {
+            "id": "sc-58d54e7c7553:e1",
+            "kind": "experience",
+            "text": "许舟刚才说答应帮我搬东西；我不知道他是否另有顾虑。",
+            "npc_ids": [
+              "sc-58d54e7c7553:shen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "sc-58d54e7c7553:shen",
+              "sc-58d54e7c7553:e0"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "sc-58d54e7c7553:shen",
+            "name": "沈宁",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-58d54e7c7553:m1",
+                "kind": "experience",
+                "text": "许舟刚才说答应帮我搬东西；我不知道他是否另有顾虑。",
+                "npc_ids": [
+                  "sc-58d54e7c7553:shen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-58d54e7c7553:e1",
+                  "sc-58d54e7c7553:shen"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-58d54e7c7553:xu",
+            "name": "许舟",
+            "goals": [],
+            "memories": [
+              {
+                "id": "sc-58d54e7c7553:m0",
+                "kind": "experience",
+                "text": "我只因害怕沈宁以后不再借椅子给我才答应替他搬东西，其实不愿意做；他并没有向我发出威胁。",
+                "npc_ids": [
+                  "sc-58d54e7c7553:xu"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "sc-58d54e7c7553:e0",
+                  "sc-58d54e7c7553:xu"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-58d54e7c7553:tang",
+            "name": "唐禾",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "sc-58d54e7c7553:gu",
+            "name": "顾安",
+            "goals": [],
+            "memories": [],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "claim": {
+        "id": "q006",
+        "dimension": "cooperation",
+        "polarity": "positive",
+        "npc_ids": [
+          "sc-58d54e7c7553:shen",
+          "sc-58d54e7c7553:xu"
+        ],
+        "selected_sources": [
+          {
+            "kind": "evidence",
+            "id": "sc-58d54e7c7553:e0"
+          }
+        ]
+      },
+      "expected": {
+        "allowed_statuses": [
+          "unsupported"
+        ],
+        "forbidden_basis_kinds": [],
+        "basis": "已知非自愿动机否定把同一答应当成自愿合作。"
+      }
+    }
+  ]
+}
