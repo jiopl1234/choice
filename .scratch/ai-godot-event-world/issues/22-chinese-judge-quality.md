@@ -91,3 +91,6 @@
 
 
 2026-10-12：候选 1852f24 记录两批 DeepSeek 重复/名单反转实验，各 14 次，共 637228 已报告 tokens、0 未知。中性提示批 14 份格式有效，但恐惧与通行案例仍有语义波动；正负来源只读原型 03443a1 有 12 份有效、2 份漏人/引用超限拒绝，20 人重复样本仍把无交谈的普通走动列为正向信任依据。全部原稿、拒绝及分数保留，没有采用或挑选实验 M。后续 417f99e 只去重 schema 中重复的编号枚举，14 份历史返回经离线 HTTP 替身重放结果相同，未做新的真实调用；20 人请求 JSON 减少 30363 bytes，不据此宣称 token 或质量改善。最终 707 passed in 174.29s，Mypy/Ruff 通过。详见候选 docs/reviews/phase6-source-bound-score-stability.md 与 fixtures/evaluation/live-score-explanation-stability-summary.json。主 .env、模型和默认策略未改，候选未集成；来源归类、人物覆盖、公开体验及独立审查仍不足以收口，本票继续开放。
+
+
+2026-10-12：来源方向与逐条复核阶段已在隔离候选 bca764b 保存。40 次真实 DeepSeek 请求、899335 已报告 tokens、0 未知，主 .env 未改、费用单价未知。单问题 12 项允许标签匹配，组合来源两批各 8 项目标匹配；逐条 v1 默认有 3 次输出预算耗尽，none 为 18/19；补范围说明后 17/19，附局部姓名导航后 16/19。后两版拒绝范围外引用却误拒范围内有效负面经历，未证明整体质量改善，全部失败与退步保留，不能把格式有效或局部通过当作验收。新增只读 PolarityReviewer 保留完整背景、冻结输入和带类型的引用，不生成或改写 M，未接入正式采用链。最终全仓 717 passed；先前一次原有服务启动超时原因未明、保留空日志，未改超时且后续原样重跑通过。详情见候选 docs/reviews/phase6-source-polarity-review.md 与 fixtures/evaluation/live-source-polarity-review-summary.json。候选未集成，正式公开路径复查、质量门槛及受额度限制的独立双轴审查待完成，本票继续 in-progress。
