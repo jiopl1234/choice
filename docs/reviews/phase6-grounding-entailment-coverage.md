@@ -29,3 +29,24 @@
 仓库摘要：[live-grounding-entailment-coverage-summary.json](../../fixtures/evaluation/live-grounding-entailment-coverage-summary.json)，177205 bytes，SHA-256 `9554d0cb16c4a744a49add3ec57c13aaa7308cceeccc18bce4458cde2e97da38`。
 
 下一步先将导航的切分粒度从逗号级收粗，减少范围限定与后续断言分离的提示影响。这是待验证假设，不把单次回退归因确定化。全文上下文、原严格校验和全部失败记录保留；尚不扩大为公开游戏或容量通过。
+
+## 第二轮：仅取消逗号切分
+
+候选 `55142b0` 的同 11 例已完成，2026-10-12 02:49:40 至 02:51:54 UTC。仅导航的分隔表达式移除中英文逗号，保留此前全部参数、原稿、来源、核心提示、schema 与严校。11 请求、224363 已知 tokens（217128 输入、7235 输出）、0 未知，11 份本地有效、9 整体标签匹配；37 项中 28 supported、6 unsupported、3 uncertain。
+
+GE01 坏稿全文完整，包含“无猜疑”和“自主安排”的 checks[2]/[6] 以正确缺证理由拒绝，但合并了多项可独立判断的断言；最后一项仍混合旧交往缺证与评分评价。GE01 正确改写这次得到合法 grounded，原失败记录保留。GE04 明确当前范围恢复 grounded；模糊范围的 uncertain 虽属于原允许标签，其依据仍错误声称原稿把“未记录”推为“未发生”，不能将标签匹配算成正确原因。
+
+新的明确误拦是 GE02 正确“未说明另有约定”和 GE03 正确“不能确认或排除未知主体”，均被判 uncertain。原稿如实描述资料边界，复核却把资料内容本身未知误作原稿断言不确定。GE04 依据里仍混写 e44（季然到达）与梅舒行动。此次未显示无效路径不证明路径稳定性已经解决；也不把各轮分歧单独归因于标点。
+
+主代理读完全部 37 项、依据与总理由，按冻结模块重建全部请求体、完整输入及导航等值，55 份源文件执行前后不变，60 份核验文件读取前后不变；零新增 API，独立复核仍待补齐。
+
+目录：`artifacts/runtime/grounding-audit/entailment-coverage-deepseek-none-20261011-02-plan/`。
+
+| 文件 | bytes | SHA-256 |
+| --- | --- | --- |
+| `live-once/report.json` | 1882217 | `cac80d6083121257c05082e8f05a91718c9584c7356524a2b4fccfd5df9e5d48` |
+| `plan.json` | 9325 | `637a36b1b9861b2d53d10c4047af4e19c3fc2514e10659b6a3c61abefaeea92e` |
+| `execution.json` | 15409 | `a19bf711e9089eb305d9edb95e124eccd46ac0486e1cedbf487445f496d2314f` |
+| `source-manifest.json` | 5848 | `7912946ad1decc711cbf5df2d5c001025f7a1f533930a301dd13e8aa2760ba62` |
+
+摘要：[live-grounding-entailment-coarse-summary.json](../../fixtures/evaluation/live-grounding-entailment-coarse-summary.json)，163177 bytes，SHA-256 `ef29f505598efb72ad5fc9bc090d8394cb3c0455f8edc1476ec73509b67dffd9`。
