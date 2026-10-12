@@ -152,3 +152,16 @@ v7 评价回放定向集为 18 passed（35.14 秒），包含完整 40 例 fixtu
 `judged` / `settled` 的既有终端定义保持不变：流程失败仍可能得到 `replayed` 且 final M/pending 为 true，不能据 status 宣称成功、恢复耗尽或质量通过。v7 及更早报告、失败、用量和固定时钟实验永久保留原版本；v8 结果须作为新的独立运行记录，不能回填或并入旧协议结果。
 
 修改前，两项公开回归都在模拟时间固定于 2600ms 时记录 incomplete，缺少 judged/settled；首次拒绝、同版本不重复请求和账目保留断言已通过。修改后 `test_grounding_drain.py` 为 3 passed（2.55 秒），含两项转绿回归及 5000ms 用尽边界；现有 `test_judge_quality.py` 为 18 passed（33.83 秒），保留完整 40 例 fixture、租约、固定响应等待与真正截止的取消账目检查。三个 Python 文件的 mypy、Ruff check/format 及对应 diff 检查通过；本次零真实 API，未跑全仓测试。
+
+
+## 显式来源绑定评分回放（v9）
+
+候选评估器支持 `--goodwill-profile source_bound`，例如：
+
+```powershell
+.venv\Scripts\python.exe tools/judge_quality.py --goodwill-profile source_bound --case ZH04
+```
+
+未选择时，离线仍使用 `grounded_text`；真实模式遵循传入的 `CHOICE_GOODWILL_PROFILE`，显式参数可覆盖本次评估。CLI 仍不自动读取 `.env`。报告写明实际 `goodwill_profile`，来源绑定评分原始输入、ID 映射、实际角色用量与解释均可追溯。`replayed` 只表示公开脚本检查点完成，不表示语义质量通过；新方案仍需显式选择，没有改为游戏默认。
+
+2026-10-12 的八份固定输入与两例真实公开会话共调用现有 DeepSeek 13 次，178,581 已报告 token、0 次未知；定向动机/责任误判有改善，但 20 人混合评价及群组范围重叠仍未解决。最终全仓 699 项通过，不以程序测试或两例回放关闭工单。具体输入、配置差异、失败、散列与待审意见见 [本轮复核](reviews/phase6-source-bound-score-motivation.md)。
