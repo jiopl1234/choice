@@ -183,3 +183,8 @@ v7 评价回放定向集为 18 passed（35.14 秒），包含完整 40 例 fixtu
 ## 2026-10-12：来源复核进入候选游戏会话
 
 候选 `f8fb32c` 增加显式 `source_reviewed` 策略，连接 M 采用、技术恢复、生成准备和 Godot 原文卡片；默认策略与主 `.env` 不变。最终全仓 747 passed。四例真实 DeepSeek 公开回放共 60 次请求、372,530 已报告 token、0 次未知用量，单位价格未知。问路/履约最终 M=62/65；恐惧应答两次格式失败，保留模板 M=50 且仍待评估；操控识破经独立核验后 M=0 归档。来源否定中仍有语义边界，不能把回放完成当作质量通过。见 [完整会话报告](reviews/phase6-reviewed-score-session.md) 及 `fixtures/evaluation/live-reviewed-score-session-summary.json`；22/23 保持开放。
+
+
+## 2026-10-12：输出截断复现与预算修复
+
+候选 `e3a7950` 让来源评分及单条复核使用现有配置的输出上限；默认策略和主 `.env` 未改。三份固定请求各执行两轮，确认两份 4096 截断；仅将预算提高到 8192 后三份结构有效，但同一信任来源仍出现支持/不支持分歧。随后三例公开会话的 37 次真实请求全部结构有效，恐惧附和 M=40→60、自愿履约 M=68→70，操控识破仍归零归档；这不证明 M 准确。诊断和公开回放合计 43 次请求、291,139 已报告 token、0 未知，价格未知。相关测试 258 passed；补齐 Godot 路径后四项客户端通过，最新全仓 756 passed/1 failed 为配额时序检查，28 项隔离复验及 50 次诊断未复现，根因仍未确认。全部失败保留，22/23 与独立审查继续开放。详见 [输出预算复核](reviews/phase6-output-budget-session.md) 与 `fixtures/evaluation/live-output-budget-session-summary.json`。
