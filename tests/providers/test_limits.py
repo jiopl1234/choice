@@ -145,24 +145,32 @@ async def test_bounded_queue_rejects_excess_and_reuses_cancelled_unsent_place() 
 
 @pytest.mark.asyncio
 async def test_request_window_waits_until_previous_sent_request_expires() -> None:
-    sent_at: list[float] = []
+    intervals = []
+    for trial in range(64):
+        # Exercise different alignments with the Windows system clock tick.
+        # Measure at the HTTP boundary using an independent high-resolution clock.
+        await asyncio.to_thread(time.sleep, (trial % 16) / 1000)
+        sent_at: list[float] = []
 
-    async def respond(request: httpx.Request) -> httpx.Response:
-        sent_at.append(asyncio.get_running_loop().time())
-        return response()
+        async def respond(
+            request: httpx.Request, timestamps: list[float] = sent_at
+        ) -> httpx.Response:
+            timestamps.append(time.perf_counter())
+            return response()
 
-    provider = LLMProvider(
-        config(max_requests_per_window=1, quota_window_seconds=0.04, timeout_seconds=0.5),
-        transport=httpx.MockTransport(respond),
-    )
-    try:
-        first = await provider.complete("npc:lin", {}, "Speak.", SCHEMA)
-        second = await provider.complete("npc:mei", {}, "Speak.", SCHEMA)
-        assert first.ok and second.ok
-        assert sent_at[1] - sent_at[0] >= 0.039
-        assert provider.limits_snapshot().window_requests == 1
-    finally:
-        await provider.aclose()
+        provider = LLMProvider(
+            config(max_requests_per_window=1, quota_window_seconds=0.04, timeout_seconds=0.5),
+            transport=httpx.MockTransport(respond),
+        )
+        try:
+            first = await provider.complete("npc:lin", {}, "Speak.", SCHEMA)
+            second = await provider.complete("npc:mei", {}, "Speak.", SCHEMA)
+            assert first.ok and second.ok
+            intervals.append(sent_at[1] - sent_at[0])
+            assert provider.limits_snapshot().window_requests == 1
+        finally:
+            await provider.aclose()
+    assert min(intervals) >= 0.039
 
 
 @pytest.mark.asyncio
