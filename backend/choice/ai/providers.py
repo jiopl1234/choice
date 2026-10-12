@@ -53,7 +53,7 @@ class AIProviders:
     goodwill_profile: GoodwillProfile = "grounded_text"
 
     def __post_init__(self) -> None:
-        if self.goodwill_profile not in ("grounded_text", "source_bound"):
+        if self.goodwill_profile not in ("grounded_text", "source_bound", "source_reviewed"):
             raise ValueError("Unsupported goodwill profile.")
 
     def limits_snapshot(self) -> dict[str, ProviderLimitsSnapshot]:

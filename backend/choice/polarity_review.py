@@ -1,8 +1,8 @@
-"""Read-only, source-bound opinion review; not registered as a game scoring policy."""
+"""Source-bound opinion review; never decides M or changes the game itself."""
 
 import asyncio
 import json
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import Any, Literal
 
@@ -179,6 +179,31 @@ class _PreparedReview:
     schema: dict[str, Any]
 
 
+@dataclass(frozen=True)
+class FrozenPolarityInput(Mapping[str, Any]):
+    """Send the original wire state; keep canonical questions for the local audit."""
+
+    canonical_json: str
+    claims_json: str
+    wire_json: str
+    reference_legend: tuple[tuple[str, str], ...]
+
+    def __getitem__(self, key: str) -> Any:
+        return json.loads(self.wire_json)[key]
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(("canonical_input", "questions"))
+
+    def __len__(self) -> int:
+        return 2
+
+    def audit_input(self) -> dict[str, Any]:
+        return {
+            "canonical_input": json.loads(self.canonical_json),
+            "questions": json.loads(self.claims_json),
+        }
+
+
 def _prepare_review(
     canonical_input: Mapping[str, Any],
     claims: Sequence[Mapping[str, Any]],
@@ -330,7 +355,12 @@ class PolarityReviewer:
         try:
             raw = await self.provider.complete(
                 POLARITY_ROLE,
-                state,
+                FrozenPolarityInput(
+                    codec.canonical_json,
+                    prepared.claims_json,
+                    json.dumps(state, ensure_ascii=False, allow_nan=False),
+                    tuple(codec.alias_to_id.items()),
+                ),
                 POLARITY_INSTRUCTIONS + "\nJSON_SCHEMA:\n" + json.dumps(schema, ensure_ascii=False),
                 schema,
             )

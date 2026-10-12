@@ -9,9 +9,17 @@ from time import perf_counter
 from typing import Any, Protocol
 
 from choice.ai import AIProviders
-from choice.ai.types import CompletionProvider, FailureCode, ModelFailure, ModelResult, State
+from choice.ai.types import (
+    CompletionProvider,
+    FailureCode,
+    ModelCallCancelled,
+    ModelFailure,
+    ModelResult,
+    State,
+)
 from choice.generation import EventGenerator, PreparationProgress, PreparationResult
 from choice.models import PreparationRecord, SessionState
+from choice.polarity_review import POLARITY_ROLE, FrozenPolarityInput
 from choice.runtime_tasks import RuntimeTasks
 from choice.scheduling import RuntimeScheduler
 from choice.score_explanation import FrozenScoreInput
@@ -104,23 +112,42 @@ class _ObservedCompletion:
                 failure=ModelFailure(FailureCode.INVALID_REQUEST, "准备已经取消。"),
             )
         started = perf_counter()
-        raw = await self.provider.complete(role, state, instructions, schema)
-        if isinstance(state, FrozenScoreInput):
+        cancelled = None
+        try:
+            raw = await self.provider.complete(role, state, instructions, schema)
+        except ModelCallCancelled as error:
+            cancelled = error
+            raw = error.result
+        if isinstance(state, (FrozenScoreInput, FrozenPolarityInput)):
             raw = replace(raw, output_reference_legend=state.reference_legend)
         audit = (
             {
-                "input": state.audit_input() if isinstance(state, FrozenScoreInput) else state,
+                "input": state.audit_input()
+                if isinstance(state, (FrozenScoreInput, FrozenPolarityInput))
+                else state,
                 "output": raw.payload,
                 "output_reference_legend": list(raw.output_reference_legend),
                 "score_role": role,
-                "input_encoding": "canonical",
+                "input_encoding": "canonical_source_questions"
+                if isinstance(state, FrozenPolarityInput)
+                else "canonical",
             }
-            if role in {"goodwill_judge", "goodwill_grounding", "goodwill_judge:source_bound"}
+            if role
+            in {
+                "goodwill_judge",
+                "goodwill_grounding",
+                "goodwill_judge:source_bound",
+                "goodwill_judge:source_balance",
+                POLARITY_ROLE,
+            }
             else None
         )
         await self.runtime.observe_call(
             self.record, role, raw, (perf_counter() - started) * 1000, audit
         )
+        if cancelled is not None:
+            # Each sent call was recorded here; do not charge an aggregate again upstream.
+            raise asyncio.CancelledError from cancelled
         if not self.runtime.is_current(self.record):
             # A cancellation-resistant provider can still return a billable
             # response. Retain it above, then prevent a second model call.

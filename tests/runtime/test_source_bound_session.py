@@ -287,17 +287,24 @@ def test_changed_scoring_profile_preserves_explanation_and_requires_future_polic
         assert calls == ["goodwill_judge:source_bound"]
 
 
-def test_godot_shows_original_score_sources_and_clears_them_on_view_switch(tmp_path):
+@pytest.mark.parametrize("profile", ["source_bound", "source_reviewed"])
+def test_godot_shows_original_score_sources_and_clears_them_on_view_switch(tmp_path, profile):
     godot = find_godot(None)
     assert godot is not None, "Set CHOICE_GODOT for the real-client acceptance."
     calls = []
+    if profile == "source_reviewed":
+        from test_reviewed_score_session import reviewed_provider
+
+        llm = reviewed_provider(calls, "supported", 63.25)
+    else:
+        llm = score_provider(calls)
     app = create_app(
         db_path=tmp_path / "client.sqlite3",
         session_token=TOKEN,
         template_path=catalog_with_private_memory(tmp_path),
         clock=lambda: 0.0,
         tick_interval_seconds=0.005,
-        providers=AIProviders(WaitingNPCs(), score_provider(calls), "fixture", "source_bound"),
+        providers=AIProviders(WaitingNPCs(), llm, "fixture", profile),
     )
     port = free_port()
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="error"))
@@ -308,6 +315,8 @@ def test_godot_shows_original_score_sources_and_clears_them_on_view_switch(tmp_p
         while not server.started and thread.is_alive() and monotonic() < deadline:
             sleep(0.01)
         assert server.started
+        environment = client_environment(f"http://127.0.0.1:{port}", TOKEN)
+        environment["CHOICE_TEST_REVIEWED_SCORE"] = "1" if profile == "source_reviewed" else "0"
         result = subprocess.run(
             [
                 str(godot),
@@ -317,7 +326,7 @@ def test_godot_shows_original_score_sources_and_clears_them_on_view_switch(tmp_p
                 "--script",
                 "res://tests/score_explanation_smoke.gd",
             ],
-            env=client_environment(f"http://127.0.0.1:{port}", TOKEN),
+            env=environment,
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -329,7 +338,11 @@ def test_godot_shows_original_score_sources_and_clears_them_on_view_switch(tmp_p
         assert result.returncode == 0, output
         assert "UI_SCORE_SOURCES_PASS" in output, output
         assert "SCRIPT ERROR" not in output and "ERROR:" not in output, output
-        assert calls == ["goodwill_judge:source_bound"]
+        if profile == "source_bound":
+            assert calls == ["goodwill_judge:source_bound"]
+        else:
+            assert [role for role, _ in calls].count("goodwill_judge:source_balance") == 1
+            assert [role for role, _ in calls].count("goodwill_grounding:polarity_batch_probe") == 3
     finally:
         server.should_exit = True
         thread.join(timeout=5)

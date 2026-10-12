@@ -12,8 +12,11 @@ from time import perf_counter, time_ns
 from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
+from jsonschema import ValidationError
+
 from choice.ai import ModelResult
 from choice.ai._send_guard import guarded_stage
+from choice.ai._validation import validate_output
 from choice.ai.types import CompletionProvider, FailureCode, ModelCallCancelled, ModelFailure, State
 from choice.cognition import facts_for_npc
 from choice.judging import (
@@ -57,6 +60,7 @@ class BatchCollection:
     draft_call_id: str | None = None
     draft_result: ModelResult[dict[str, Any]] | None = None
     retained_workflow: bool = False
+    source_review_reuse_ids: set[str] = field(default_factory=set)
 
 
 class _StageDeferred(BaseException):
@@ -179,12 +183,63 @@ class _ObservedJudgeProvider:
             )
         if self.runtime.retry_after_wait() is not None:
             raise _StageDeferred
+        from choice.polarity_review import POLARITY_ROLE
+
+        request_digest = None
+        if role == POLARITY_ROLE:
+            request_digest = hashlib.sha256(
+                json.dumps(
+                    {
+                        "role": role,
+                        "state": dict(state) if isinstance(state, Mapping) else state,
+                        "instructions": instructions,
+                        "schema": dict(schema),
+                    },
+                    ensure_ascii=False,
+                    sort_keys=True,
+                    allow_nan=False,
+                ).encode()
+            ).hexdigest()
+            if self.collection.retained_workflow:
+                async with self.runtime.authority.lock:
+                    saved = self.runtime.authority.store.source_review_calls(
+                        self.collection.batch.event_id,
+                        self.collection.batch.batch_id,
+                        request_digest,
+                    )
+                    for call_id, details in saved:
+                        audit = details["judge_audit"]
+                        code = details.get("failure")
+                        failure = None
+                        if code == FailureCode.INVALID_RESPONSE.value:
+                            failure = ModelFailure(
+                                FailureCode.INVALID_RESPONSE, "本批已记录的来源复核格式无效。"
+                            )
+                        elif code is not None:
+                            continue
+                        else:
+                            try:
+                                validate_output(schema, audit["output"])
+                            except (ValueError, TypeError, ValidationError):
+                                failure = ModelFailure(
+                                    FailureCode.INVALID_RESPONSE, "本批已记录的来源复核格式无效。"
+                                )
+                        self.collection.source_review_reuse_ids.add(call_id)
+                        return ModelResult(
+                            audit["output"] if failure is None else None,
+                            "retained",
+                            "",
+                            failure=failure,
+                            output_reference_legend=tuple(
+                                tuple(pair) for pair in audit["output_reference_legend"]
+                            ),
+                        )
         started = perf_counter()
         try:
             with guarded_stage(partial(self.runtime.before_send, self.collection)):
                 raw = await self.provider.complete(role, state, instructions, schema)
         except ModelCallCancelled as error:
-            await self.observe(role, state, error.result, started)
+            await self.observe(role, state, error.result, started, request_digest)
             # Already recorded: the scheduler must not manufacture a duplicate call.
             raise asyncio.CancelledError from error
         except TimeoutError:
@@ -201,7 +256,7 @@ class _ObservedJudgeProvider:
                 "",
                 failure=ModelFailure(FailureCode.PROVIDER_ERROR, "裁判暂不可用；等待评估。"),
             )
-        accepted = await self.observe(role, state, raw, started)
+        accepted = await self.observe(role, state, raw, started, request_digest)
         if not accepted or not self.runtime.collection_current(self.collection):
             return replace(
                 raw,
@@ -211,7 +266,12 @@ class _ObservedJudgeProvider:
         return raw
 
     async def observe(
-        self, role: str, state: State, raw: ModelResult[dict[str, Any]], started: float
+        self,
+        role: str,
+        state: State,
+        raw: ModelResult[dict[str, Any]],
+        started: float,
+        request_digest: str | None = None,
     ) -> bool:
         call_id = uuid4().hex
         audit = {
@@ -221,11 +281,17 @@ class _ObservedJudgeProvider:
             "output_reference_legend": list(raw.output_reference_legend),
             "score_role": role,
         }
-        if isinstance(state, FrozenScoreInput):
+        if request_digest is not None:
+            audit["request_digest"] = request_digest
+        from choice.polarity_review import FrozenPolarityInput
+
+        if isinstance(state, (FrozenScoreInput, FrozenPolarityInput)):
             legend = state.reference_legend
             audit["input"] = state.audit_input()
             audit["output_reference_legend"] = list(legend)
             raw = replace(raw, output_reference_legend=legend)
+            if isinstance(state, FrozenPolarityInput):
+                audit["input_encoding"] = "canonical_source_questions"
 
         async def record() -> bool:
             async with self.runtime.authority.lock:
@@ -761,6 +827,15 @@ class SettlementRuntime:
             collection.candidates,
         )
         adopted = self.settle(collection.batch, result)
+        for call_id in collection.source_review_reuse_ids:
+            self.authority.store.record_judge_reuse(
+                call_id,
+                collection.batch.event_id,
+                collection.batch.batch_id,
+                collection.jobs["grade"].job_id,
+                adopted,
+                source_review=True,
+            )
         self.report_collection(collection, adopted)
         job = current_job.get()
         return job.adopted if job is not None else adopted
@@ -844,6 +919,8 @@ class SettlementRuntime:
                 "pending": not valid,
                 "reason": "已根据固定人物名单的真实处境完成关系评估。"
                 if valid
+                else "关系依据未通过复核；保留最近有效值，等待新事实。"
+                if failure is not None and failure.code == FailureCode.UNGROUNDED_RESPONSE
                 else "关系评估暂不可用；保留最近有效值，等待评估。",
             }
         )

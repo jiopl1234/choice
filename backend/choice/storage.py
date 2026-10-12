@@ -229,13 +229,26 @@ class WorldStore:
 
     def judge_audit(self, call_id: str, event_id: str) -> dict[str, Any] | None:
         row = self.connection.execute(
-            "SELECT details FROM model_usage WHERE call_id=? AND event_id=? AND role IN (?, ?)",
-            (call_id, event_id, "goodwill_judge", "goodwill_judge:source_bound"),
+            "SELECT details FROM model_usage WHERE call_id=? AND event_id=? AND role IN (?, ?, ?)",
+            (
+                call_id,
+                event_id,
+                "goodwill_judge",
+                "goodwill_judge:source_bound",
+                "goodwill_judge:source_balance",
+            ),
         ).fetchone()
         return json.loads(row[0]).get("judge_audit") if row else None
 
     def record_judge_reuse(
-        self, call_id: str, event_id: str, batch_id: str, job_id: str, adopted: bool
+        self,
+        call_id: str,
+        event_id: str,
+        batch_id: str,
+        job_id: str,
+        adopted: bool,
+        *,
+        source_review: bool = False,
     ) -> None:
         row = self.connection.execute(
             "SELECT details FROM model_usage WHERE call_id=? AND event_id=?", (call_id, event_id)
@@ -244,11 +257,26 @@ class WorldStore:
             details = json.loads(row[0])
             # A single bounded recovery: preserve the original disposition and
             # identify its later use without another request or another charge.
-            details["draft_reuse"] = {"batch_id": batch_id, "job_id": job_id, "adopted": adopted}
+            details["source_review_reuse" if source_review else "draft_reuse"] = {
+                "batch_id": batch_id,
+                "job_id": job_id,
+                "adopted": adopted,
+            }
             self.connection.execute(
                 "UPDATE model_usage SET details=? WHERE call_id=?",
                 (json.dumps(details, ensure_ascii=False), call_id),
             )
+
+    def source_review_calls(
+        self, event_id: str, batch_id: str, request_digest: str
+    ) -> list[tuple[str, dict[str, Any]]]:
+        rows = self.connection.execute(
+            "SELECT call_id,details FROM model_usage WHERE event_id=? AND role=? "
+            "AND json_extract(details,'$.judge_audit.batch_id')=? "
+            "AND json_extract(details,'$.judge_audit.request_digest')=? ORDER BY rowid",
+            (event_id, "goodwill_grounding:polarity_batch_probe", batch_id, request_digest),
+        )
+        return [(call_id, json.loads(details)) for call_id, details in rows]
 
     def retain_judge_recovery(self, call_id: str, event_id: str, recovery: dict[str, Any]) -> None:
         row = self.connection.execute(

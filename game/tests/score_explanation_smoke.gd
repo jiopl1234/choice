@@ -17,13 +17,20 @@ func _run() -> void:
 	_app.set_information_mode(true)
 	await _wait("full_ready")
 	_app.set_activity_page(4)
-	await process_frame
+	var score_deadline := Time.get_ticks_msec() + 8000
+	while Time.get_ticks_msec() < score_deadline and not str(_app.get_ui_state().get("score_sources_text", "")).contains(PRIVATE):
+		await process_frame
 	var state: Dictionary = _app.get_ui_state()
 	_check(bool(state.get("score_sources_visible", false)), "Player must be able to open score sources")
 	var text := str(state.get("score_sources_text", ""))
 	_check(text.contains(PRIVATE), "Original private record must be visible in full view")
 	_check(text.contains("私有记忆") and text.contains("林阿姨"), "Source must identify privacy and memory owner")
-	_check(text.contains("AI关系评价") and text.contains("依据不明确"), "Opinions must be labelled as AI evaluations")
+	if OS.get_environment("CHOICE_TEST_REVIEWED_SCORE") == "1":
+		_check(text.contains("AI关系评价") and text.contains("正向依据"), "Reviewed opinions must identify their directional sources")
+		_check(text.contains("逐项复核") and text.contains("AI意见"), "Source review must be visible without being called a fact certificate")
+		_check(text.contains("复核引用") and text.contains("实际人际行动"), "Each review must expose its category and original references")
+	else:
+		_check(text.contains("AI关系评价") and text.contains("依据不明确"), "Opinions must be labelled as AI evaluations")
 	_check(text.contains("[1]"), "Opinions must point to inspectable original sources")
 	_check(bool(state.get("layout_fits", false)), "Sources must fit the game layout")
 	_app.set_information_mode(false)

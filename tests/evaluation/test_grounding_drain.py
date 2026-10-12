@@ -133,7 +133,7 @@ def test_public_drain_waits_for_new_fact_scoring_without_redrawing_rejected_evid
     assert run["replay_protocol"]["construction_timeout_seconds"] == 0.75
     assert run["replay_protocol"]["drain_timeout_seconds"] == 0.75
     protocol = run["replay_protocol"]
-    assert protocol["version"] == "profile-aware-bounded-admission-drain-5"
+    assert protocol["version"] == "profile-aware-bounded-admission-drain-6"
     assert protocol["admission_status"] == "current_scoring_observed"
     assert 0 < protocol["admission_advanced_simulation_ms"] <= 5000
     assert protocol["clock_frozen"] is True

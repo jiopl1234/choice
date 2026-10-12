@@ -790,6 +790,17 @@ class GameSession:
                 "goodwill_grounding": GROUNDING_PROMPT_VERSION,
                 SCORE_ROLE: SCORE_PROMPT_VERSION,
             }
+            from choice.polarity_review import POLARITY_ROLE
+            from choice.reviewed_score import (
+                BALANCE_PROMPT_VERSION,
+                POLARITY_PROMPT_VERSION,
+                REVIEWED_VERSION,
+            )
+            from choice.source_balance import BALANCE_ROLE
+
+            prompts.update(
+                {BALANCE_ROLE: BALANCE_PROMPT_VERSION, POLARITY_ROLE: POLARITY_PROMPT_VERSION}
+            )
             self.store.record_usage(
                 uuid4().hex,
                 event_id,
@@ -799,7 +810,9 @@ class GameSession:
                 judge_audit=judge_audit,
                 version_context={
                     "prompt_version": prompts.get(role),
-                    "evaluation_version": EXPLANATION_VERSION
+                    "evaluation_version": REVIEWED_VERSION
+                    if role in {BALANCE_ROLE, POLARITY_ROLE}
+                    else EXPLANATION_VERSION
                     if role == SCORE_ROLE
                     else "goodwill-evidence-v3"
                     if role in prompts

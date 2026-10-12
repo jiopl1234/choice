@@ -26,6 +26,7 @@ from choice.judging import (
     Evidence,
     JudgeNPCView,
     RelationView,
+    _workflow_result,
     create_judge,
     evaluation_input,
     score_role,
@@ -407,7 +408,12 @@ class _RecordingJudgeProvider:
         self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
     ) -> ModelResult[dict[str, Any]]:
         result = await self.provider.complete(role, state, instructions, schema)
-        self.raw[role] = result
+        previous = self.raw.get(role)
+        self.raw[role] = (
+            _workflow_result(previous, result, result.payload, previous.failure or result.failure)
+            if previous is not None
+            else result
+        )
         return result
 
     async def aclose(self) -> None:
@@ -532,11 +538,24 @@ class EventGenerator:
         grounding_prompt = (
             GROUNDING_PROMPT_VERSION if self.goodwill_profile == "grounded_text" else None
         )
+        grounding_role = GROUNDING_ROLE
         if self.goodwill_profile == "source_bound":
             from choice.score_explanation import EXPLANATION_VERSION, SCORE_PROMPT_VERSION
 
             judge_prompt = SCORE_PROMPT_VERSION
             evidence_version = EXPLANATION_VERSION
+        elif self.goodwill_profile == "source_reviewed":
+            from choice.polarity_review import POLARITY_ROLE
+            from choice.reviewed_score import (
+                BALANCE_PROMPT_VERSION,
+                POLARITY_PROMPT_VERSION,
+                REVIEWED_VERSION,
+            )
+
+            judge_prompt = BALANCE_PROMPT_VERSION
+            evidence_version = REVIEWED_VERSION
+            grounding_prompt = POLARITY_PROMPT_VERSION
+            grounding_role = POLARITY_ROLE
         result = await create_judge(recording, self.goodwill_profile).evaluate(batch)
         metadata = metadata.model_copy(
             update={
@@ -548,11 +567,11 @@ class EventGenerator:
                 if judge_role in recording.raw
                 else None,
                 "grounding_call": _call_metadata(
-                    recording.raw[GROUNDING_ROLE],
-                    role=GROUNDING_ROLE,
-                    prompt_version=GROUNDING_PROMPT_VERSION,
+                    recording.raw[grounding_role],
+                    role=grounding_role,
+                    prompt_version=grounding_prompt or GROUNDING_PROMPT_VERSION,
                 )
-                if GROUNDING_ROLE in recording.raw
+                if grounding_role in recording.raw
                 else None,
             }
         )

@@ -53,6 +53,16 @@ def current_policy(
         del prompts["goodwill_grounding"]
         prompts[SCORE_ROLE] = SCORE_INSTRUCTIONS
         evaluation_version = EXPLANATION_VERSION
+    elif providers.goodwill_profile == "source_reviewed":
+        from choice.polarity_review import POLARITY_INSTRUCTIONS, POLARITY_ROLE
+        from choice.reviewed_score import REVIEWED_VERSION
+        from choice.source_balance import BALANCE_INSTRUCTIONS, BALANCE_ROLE
+
+        del prompts["goodwill_judge"]
+        del prompts["goodwill_grounding"]
+        prompts[BALANCE_ROLE] = BALANCE_INSTRUCTIONS
+        prompts[POLARITY_ROLE] = POLARITY_INSTRUCTIONS
+        evaluation_version = REVIEWED_VERSION
     package = Path(__file__).parent
     implementation = hashlib.sha256()
     # Cover every installed runtime, prompt and adapter; a manual allowlist can
@@ -95,7 +105,7 @@ def new_provenance(event: EventState, providers: AIProviders) -> ArchiveProvenan
     record = legacy_provenance(event, [])
     policy = current_policy(providers, event)
     prepared_calls = {
-        role: call
+        call.get("role", role): call
         for role, key in (
             ("event_generator", "generator_call"),
             (score_role(providers.goodwill_profile), "judge_call"),

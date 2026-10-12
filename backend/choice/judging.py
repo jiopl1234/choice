@@ -306,10 +306,16 @@ def _workflow_result[T](
 
 
 def score_role(profile: GoodwillProfile) -> str:
+    if profile == "source_reviewed":
+        return "goodwill_judge:source_balance"
     return "goodwill_judge:source_bound" if profile == "source_bound" else GOODWILL_ROLE
 
 
 def create_judge(provider: CompletionProvider, profile: GoodwillProfile) -> "Judge":
+    if profile == "source_reviewed":
+        from choice.reviewed_score import SourceReviewedJudge
+
+        return SourceReviewedJudge(provider)
     if profile == "source_bound":
         from choice.score_explanation import SourceBoundJudge
 

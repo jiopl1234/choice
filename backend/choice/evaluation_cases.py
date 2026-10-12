@@ -25,17 +25,19 @@ from choice.ai.types import ModelCallCancelled, ModelResult, State
 from choice.app import create_app
 from choice.grounding_wire import uses_grounding_wire
 from choice.judge_wire import encode_goodwill, uses_goodwill_wire, wire_prompt
+from choice.polarity_review import POLARITY_ROLE, FrozenPolarityInput
 from choice.score_explanation import SCORE_ROLE, FrozenScoreInput
+from choice.source_balance import BALANCE_ROLE
 from choice.templates import load_templates
 from choice.values import ValueModel
 
-EVALUATION_VERSION = "chinese-public-replay-9"
-RUNNER_VERSION = "profile-aware-bounded-admission-drain-5"
+EVALUATION_VERSION = "chinese-public-replay-10"
+RUNNER_VERSION = "profile-aware-bounded-admission-drain-6"
 SCRIPT_VERSION = "authored-experience-transport-2"
 TOKEN = "evaluation-local-fixture-credential"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
 SEEDS = ("lin", "chen", "zhou")
-SCORE_ROLES = {"goodwill_judge", "goodwill_grounding", SCORE_ROLE}
+SCORE_ROLES = {"goodwill_judge", "goodwill_grounding", SCORE_ROLE, BALANCE_ROLE, POLARITY_ROLE}
 JUDGE_ROLES = SCORE_ROLES | {"detection_verifier"}
 
 
@@ -363,8 +365,8 @@ class ReplayBoundary:
         role = json.loads(body["messages"][0]["content"])["role"]
         state = json.loads(body["messages"][1]["content"])
         output: dict[str, Any]
-        if role in {"goodwill_judge", SCORE_ROLE}:
-            if role == SCORE_ROLE:
+        if role in {"goodwill_judge", SCORE_ROLE, BALANCE_ROLE}:
+            if role in {SCORE_ROLE, BALANCE_ROLE}:
                 state = state["canonical_input"]
             if self.case.scenario == "late" and self.started and self.late_epoch is None:
                 self.late_epoch = state["epoch"]
@@ -395,7 +397,7 @@ class ReplayBoundary:
             }
             if self.case.scenario == "late" and state["epoch"] == self.late_epoch:
                 output["value"] = 95.0
-            if role == SCORE_ROLE:
+            if role in {SCORE_ROLE, BALANCE_ROLE}:
                 output = {
                     "value": output["value"],
                     "assessments": [
@@ -409,6 +411,23 @@ class ReplayBoundary:
                     ],
                     "covered_npc_ids": state["scoring_npc_ids"],
                 }
+                if role == BALANCE_ROLE:
+                    for assessment in output["assessments"]:
+                        assessment["evaluation"] = "positive"
+                        assessment["positive_source_refs"] = assessment.pop("evidence_ids")
+                        assessment["negative_source_refs"] = []
+                        assessment["context_source_refs"] = []
+        elif role == POLARITY_ROLE:
+            output = {
+                "checks": {
+                    question["id"]: {
+                        "status": "supported",
+                        "basis_kind": "direct_relationship_action",
+                        "basis_refs": question["claim"]["selected_source_refs"],
+                    }
+                    for question in state["questions"]
+                }
+            }
         elif role == "goodwill_grounding":
             canonical = state["canonical_input"]
             output = {
@@ -554,8 +573,12 @@ class ReplayBoundary:
     ) -> ModelResult[dict[str, Any]]:
         record: dict[str, Any] = {
             "role": role,
-            "input": state.audit_input() if isinstance(state, FrozenScoreInput) else state,
-            "input_representation": "canonical_from_frozen_score_input"
+            "input": state.audit_input()
+            if isinstance(state, (FrozenScoreInput, FrozenPolarityInput))
+            else state,
+            "input_representation": "canonical_source_questions"
+            if isinstance(state, FrozenPolarityInput)
+            else "canonical_from_frozen_score_input"
             if isinstance(state, FrozenScoreInput)
             else "canonical_provider_argument",
             "instructions": instructions,
@@ -571,6 +594,14 @@ class ReplayBoundary:
         with self.lock:
             self.calls.append(record)
         provider = self.live if self.live is not None and role in JUDGE_ROLES else self.scripted
+        if isinstance(state, FrozenPolarityInput):
+            record["polarity_wire"] = {
+                "alias_to_id": dict(state.reference_legend),
+                "canonical_sha256": fingerprint(state.audit_input()),
+                "wire_sha256": fingerprint(dict(state)),
+                "input": dict(state),
+                "status": "prepared_representation_not_transport_confirmation",
+            }
         if isinstance(state, FrozenScoreInput):
             record["score_wire"] = {
                 "alias_to_id": dict(state.reference_legend),
@@ -618,7 +649,7 @@ class ReplayBoundary:
             record["transport_status"] = (
                 "transport_attempted" if error.result.usage.requests else "not_sent"
             )
-            for profile in ("wire", "grounding_wire", "score_wire"):
+            for profile in ("wire", "grounding_wire", "score_wire", "polarity_wire"):
                 if profile in record:
                     record[profile].update(
                         status="transport_attempted" if error.result.usage.requests else "not_sent",
@@ -631,7 +662,7 @@ class ReplayBoundary:
             )
             raise
         record["transport_status"] = "transport_attempted" if result.usage.requests else "not_sent"
-        for profile in ("wire", "grounding_wire", "score_wire"):
+        for profile in ("wire", "grounding_wire", "score_wire", "polarity_wire"):
             if profile in record:
                 record[profile].update(
                     status="transport_attempted" if result.usage.requests else "not_sent",
@@ -705,7 +736,7 @@ def evidence_chain(snap: dict[str, Any], calls: list[dict[str, Any]]) -> dict[st
                 for other in snap["npcs"]
             ):
                 errors.append("NPC received another person's private memory ID.")
-        if call["role"] in {"goodwill_judge", SCORE_ROLE}:
+        if call["role"] in {"goodwill_judge", SCORE_ROLE, BALANCE_ROLE}:
             if set(state["scoring_npc_ids"]) != {npc["id"] for npc in snap["npcs"]}:
                 errors.append("A fixed scoring member was omitted.")
         if call["role"] == "goodwill_grounding":
@@ -714,6 +745,12 @@ def evidence_chain(snap: dict[str, Any], calls: list[dict[str, Any]]) -> dict[st
                 errors.append("A factual review omitted a fixed member.")
             if "value" in state["draft"] or "m" in canonical:
                 errors.append("A factual reviewer received the score.")
+        if call["role"] == POLARITY_ROLE:
+            canonical = state["canonical_input"]
+            if set(canonical["scoring_npc_ids"]) != {npc["id"] for npc in snap["npcs"]}:
+                errors.append("A source review omitted a fixed member.")
+            if "value" in state or "m" in canonical or "draft" in state:
+                errors.append("A source reviewer received the score.")
         if call["role"] == "detection_verifier":
             if not set(state["candidate"]["evidence_ids"]) <= {
                 item["id"] for item in state["evidence"]
@@ -759,10 +796,12 @@ def replay_case(
     phase_timeout_seconds: float | None = None,
     goodwill_profile: GoodwillProfile = "grounded_text",
 ) -> dict[str, Any]:
-    if goodwill_profile not in ("grounded_text", "source_bound"):
+    if goodwill_profile not in ("grounded_text", "source_bound", "source_reviewed"):
         raise ValueError("Unsupported goodwill profile.")
     scoring_stages = (
-        [SCORE_ROLE]
+        [BALANCE_ROLE, POLARITY_ROLE]
+        if goodwill_profile == "source_reviewed"
+        else [SCORE_ROLE]
         if goodwill_profile == "source_bound"
         else ["goodwill_judge", "goodwill_grounding"]
     )
@@ -1233,6 +1272,7 @@ def replay_case(
         "independent_grounding_exercised": any(
             call["role"] == "goodwill_grounding" for call in boundary.calls
         ),
+        "source_review_exercised": any(call["role"] == POLARITY_ROLE for call in boundary.calls),
     }
     report["usage_summary"] = {
         role: {
@@ -1336,7 +1376,7 @@ def run_evaluation(
     phase_timeout_seconds: float | None = None,
     goodwill_profile: GoodwillProfile | None = None,
 ) -> dict[str, Any]:
-    if goodwill_profile not in (None, "grounded_text", "source_bound"):
+    if goodwill_profile not in (None, "grounded_text", "source_bound", "source_reviewed"):
         raise ValueError("Unsupported goodwill profile.")
     if not 1 <= repeat <= 20 or not orders or not set(orders) <= {"declared", "reverse"}:
         raise ValueError("Repeat must be 1..20 and order must be declared/reverse.")
