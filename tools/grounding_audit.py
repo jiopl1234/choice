@@ -562,10 +562,11 @@ class RecordedCompletion:
     async def complete(
         self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
     ) -> ModelResult[dict[str, Any]]:
+        recorded_state = deepcopy(dict(state) if isinstance(state, Mapping) else state)
         record: dict[str, Any] = {
             "role": role,
-            "state": deepcopy(state),
-            "state_sha256": object_hash(state),
+            "state": recorded_state,
+            "state_sha256": object_hash(recorded_state),
             "instructions": instructions,
             "instructions_sha256": hashlib.sha256(instructions.encode("utf-8")).hexdigest(),
             "schema": deepcopy(dict(schema)),

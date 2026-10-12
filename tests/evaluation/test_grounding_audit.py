@@ -17,6 +17,7 @@ from choice.ai.llm import LLMProvider
 from choice.ai.types import ModelCallCancelled, ModelResult
 from choice.grounding import FactGroundingReviewer, GroundingDraft, GroundingVerdict
 from choice.grounding_wire import encode_grounding
+from choice.score_explanation import SourceBoundScorer
 
 from tools import grounding_audit as audit
 
@@ -135,6 +136,65 @@ async def test_fixture_records_actual_prompts_without_scores_or_quality_claims(
     assert "fixture-key" not in encoded
     assert "fixture.invalid" not in encoded
     assert "Authorization" not in encoded
+
+
+async def test_recorder_preserves_source_bound_mapping_at_the_model_boundary() -> None:
+    suite = audit.load_suite(CORPUS)
+    canonical = next(iter(suite.sources.values()))["canonical_input"]
+    calls: list[dict[str, Any]] = []
+    checkpoints: list[str] = []
+    sent: list[dict[str, Any]] = []
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        state = json.loads(body["messages"][1]["content"])
+        sent.append(state)
+        wire = state["canonical_input"]
+        payload = {
+            "value": 56.25,
+            "assessments": [
+                {
+                    "dimension": dimension,
+                    "evaluation": "unknown",
+                    "npc_ids": wire["scoring_npc_ids"],
+                    "evidence_ids": [wire["evidence"][0]["id"]],
+                }
+                for dimension in ("friendliness", "trust", "cooperation")
+            ],
+            "covered_npc_ids": wire["scoring_npc_ids"],
+        }
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(payload)}}],
+                "usage": {"prompt_tokens": 13, "completion_tokens": 7, "total_tokens": 20},
+            },
+        )
+
+    provider = LLMProvider(
+        ProviderConfig(
+            api_key="fixture-key",
+            base_url="https://fixture.invalid/v1",
+            model="fixture",
+            max_context_bytes=2_000_000,
+        ),
+        transport=audit.RecordedTransport(httpx.MockTransport(respond), calls),
+    )
+    recorded = audit.RecordedCompletion(
+        provider, calls, lambda: checkpoints.append(json.dumps(calls, ensure_ascii=False))
+    )
+    try:
+        result = await SourceBoundScorer(recorded).evaluate(canonical)
+    finally:
+        await recorded.aclose()
+    assert result.ok and result.payload is not None
+    assert result.payload.value == 56.25
+    assert result.payload.view("full")["member_contexts"] == canonical["members"]
+    assert result.usage.requests == 1 and result.usage.total_tokens == 20
+    assert len(calls) == len(sent) == 1
+    assert calls[0]["state"] == sent[0]
+    assert calls[0]["state_sha256"] == audit.object_hash(sent[0])
+    assert json.loads(checkpoints[-1])[0]["state"] == sent[0]
 
 
 async def test_valid_unsupported_is_kept_as_a_verdict_and_429_is_not_retried(
