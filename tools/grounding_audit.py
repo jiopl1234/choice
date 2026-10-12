@@ -433,6 +433,28 @@ def _response_metadata(
         except (ValueError, UnicodeError, RecursionError):
             return result
         result["visible_content_json_valid"] = True
+        if role == "goodwill_grounding:bound_source":
+            from choice.grounding_bound import BoundResponse, validate_bound_response
+
+            result["grounding_schema_valid"] = None
+            result["bound_source_schema_valid"] = False
+            result["bound_source_contract_valid"] = None
+            try:
+                BoundResponse.model_validate(payload)
+            except ValidationError:
+                return result
+            result["bound_source_schema_valid"] = True
+            if state is not None:
+                try:
+                    canonical = encode_grounding(state).restore_response(payload)
+                    validate_bound_response(
+                        canonical, state["canonical_input"], state["draft"]["reason"]
+                    )
+                except (ValueError, KeyError, TypeError):
+                    result["bound_source_contract_valid"] = False
+                else:
+                    result["bound_source_contract_valid"] = True
+            return result
         if role == "goodwill_grounding:source_witness":
             from choice.grounding_witness import WitnessResponse, validate_witness_response
 
@@ -661,6 +683,7 @@ def _runtime_sources() -> dict[str, str]:
         __name__,
         "choice.grounding",
         "choice.grounding_witness",
+        "choice.grounding_bound",
         "choice.ai.llm",
         "choice.ai.config",
         "choice.ai._calls",

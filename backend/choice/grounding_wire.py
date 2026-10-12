@@ -174,8 +174,9 @@ class GroundingWire:
 
     def prompt(self, instructions: str, schema: Mapping[str, Any]) -> str:
         transport_instructions = WIRE_INSTRUCTIONS
-        if "source_relation" in schema.get("$defs", {}).get("WitnessCheck", {}).get(
-            "properties", {}
+        if any(
+            "source_relation" in schema.get("$defs", {}).get(name, {}).get("properties", {})
+            for name in ("WitnessCheck", "BoundCheck")
         ):
             # This opt-in response reports relations; the server computes its aggregate.
             transport_instructions = transport_instructions.replace(
