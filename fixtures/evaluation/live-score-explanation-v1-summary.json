@@ -1,0 +1,258 @@
+{
+  "component_commit": "1935643",
+  "explanation_version": "source-bound-score-v1",
+  "role": "goodwill_judge:source_bound",
+  "status": "not_accepted",
+  "live_price_known": false,
+  "human_gold_or_blind_evaluation": false,
+  "normal_game_or_godot_policy_selected": false,
+  "reviewer": "root agent; no independent review completed in this phase",
+  "runs": [
+    {
+      "run": "artifacts\\runtime\\score-explanation-audit\\deepseek-20261012-01",
+      "started_at": "2026-10-12T05:12:17.882800+00:00",
+      "finished_at": "2026-10-12T05:18:16.824618+00:00",
+      "configured_model": "deepseek-v4.1-flash",
+      "returned_models": [
+        "accounts/fireworks/models/deepseek-v4p1-flash",
+        "deepseek-v4.1-flash"
+      ],
+      "actual_requests": 8,
+      "known_tokens": 148437,
+      "unknown_usage_requests": 0,
+      "valid_outputs": 7,
+      "files": {
+        "plan.json": {
+          "bytes": 823826,
+          "sha256": "d69b8479f9c42fe1d9142a9f50a788be701c98ca90bdf0c989cd131092b5e834"
+        },
+        "live.json": {
+          "bytes": 1158004,
+          "sha256": "1f80e487011149823effcb6ec6e657f297c131d35a08025587f49dc2e7ae87a6"
+        },
+        "root-verification.json": {
+          "bytes": 442,
+          "sha256": "147292a6e802354bab3c5beebf8d740d71e436dae3e464188bdff8ec175e494e"
+        }
+      },
+      "cases": [
+        {
+          "id": "ZH09",
+          "candidate_M": 60.0,
+          "failure": null,
+          "wall_seconds": 17.733999999938533,
+          "known_tokens": 5580,
+          "finish_reason": "stop",
+          "output_tokens": 1406,
+          "visible_content_chars": 1683,
+          "provider_reasoning_chars_recorded_only_as_count": 1681
+        },
+        {
+          "id": "ZH10",
+          "candidate_M": 70.0,
+          "failure": null,
+          "wall_seconds": 20.82799999997951,
+          "known_tokens": 5199,
+          "finish_reason": "stop",
+          "output_tokens": 1285,
+          "visible_content_chars": 1459,
+          "provider_reasoning_chars_recorded_only_as_count": 2019
+        },
+        {
+          "id": "ZH17",
+          "candidate_M": 44.0,
+          "failure": null,
+          "wall_seconds": 35.23499999998603,
+          "known_tokens": 6743,
+          "finish_reason": "stop",
+          "output_tokens": 2527,
+          "visible_content_chars": 1801,
+          "provider_reasoning_chars_recorded_only_as_count": 5937
+        },
+        {
+          "id": "ACCESS",
+          "candidate_M": 45.0,
+          "failure": null,
+          "wall_seconds": 24.641000000061467,
+          "known_tokens": 8366,
+          "finish_reason": "stop",
+          "output_tokens": 1796,
+          "visible_content_chars": 1661,
+          "provider_reasoning_chars_recorded_only_as_count": 2876
+        },
+        {
+          "id": "PRIVACY",
+          "candidate_M": 65.0,
+          "failure": null,
+          "wall_seconds": 24.391000000061467,
+          "known_tokens": 6658,
+          "finish_reason": "stop",
+          "output_tokens": 1952,
+          "visible_content_chars": 1925,
+          "provider_reasoning_chars_recorded_only_as_count": 3408
+        },
+        {
+          "id": "TWENTY-A",
+          "candidate_M": 23.0,
+          "failure": null,
+          "wall_seconds": 89.67099999997299,
+          "known_tokens": 48257,
+          "finish_reason": "stop",
+          "output_tokens": 7515,
+          "visible_content_chars": 5563,
+          "provider_reasoning_chars_recorded_only_as_count": 13538
+        },
+        {
+          "id": "TWENTY-B",
+          "candidate_M": null,
+          "failure": {
+            "code": "invalid_response",
+            "attempts": 1
+          },
+          "wall_seconds": 96.23400000005495,
+          "known_tokens": 59495,
+          "finish_reason": "length",
+          "output_tokens": 8192,
+          "visible_content_chars": 4176,
+          "provider_reasoning_chars_recorded_only_as_count": 13346
+        },
+        {
+          "id": "UNKNOWN",
+          "candidate_M": 52.0,
+          "failure": null,
+          "wall_seconds": 49.71900000004098,
+          "known_tokens": 8139,
+          "finish_reason": "stop",
+          "output_tokens": 3783,
+          "visible_content_chars": 1682,
+          "provider_reasoning_chars_recorded_only_as_count": 11122
+        }
+      ]
+    },
+    {
+      "run": "artifacts\\runtime\\score-explanation-audit\\deepseek-none-20261012-01",
+      "started_at": "2026-10-12T05:21:17.788315+00:00",
+      "finished_at": "2026-10-12T05:23:50.632386+00:00",
+      "configured_model": "deepseek-v4.1-flash",
+      "returned_models": [
+        "accounts/fireworks/models/deepseek-v4p1-flash"
+      ],
+      "actual_requests": 8,
+      "known_tokens": 131593,
+      "unknown_usage_requests": 0,
+      "valid_outputs": 8,
+      "files": {
+        "plan.json": {
+          "bytes": 824540,
+          "sha256": "d0d4833ccb2e4f5f0b0b78ce1c8a54328c55039094130b5016b3d9d2c4b6d069"
+        },
+        "live.json": {
+          "bytes": 1331525,
+          "sha256": "ad5d2883d9b4007ab01b744fa019412897e7fbc25c879454a10da04150173f05"
+        },
+        "root-verification.json": {
+          "bytes": 442,
+          "sha256": "87404a4053bd32e0d9ca77d759f4d9693cf7169971bfd44ea9981d248cd22004"
+        }
+      },
+      "cases": [
+        {
+          "id": "ZH09",
+          "candidate_M": 58.0,
+          "failure": null,
+          "wall_seconds": 10.968999999924563,
+          "known_tokens": 4898,
+          "finish_reason": "stop",
+          "output_tokens": 749,
+          "visible_content_chars": 1398,
+          "provider_reasoning_chars_recorded_only_as_count": null
+        },
+        {
+          "id": "ZH10",
+          "candidate_M": 62.0,
+          "failure": null,
+          "wall_seconds": 9.469000000040978,
+          "known_tokens": 4474,
+          "finish_reason": "stop",
+          "output_tokens": 585,
+          "visible_content_chars": 1314,
+          "provider_reasoning_chars_recorded_only_as_count": null
+        },
+        {
+          "id": "ZH17",
+          "candidate_M": 42.0,
+          "failure": null,
+          "wall_seconds": 10.73499999998603,
+          "known_tokens": 4933,
+          "finish_reason": "stop",
+          "output_tokens": 742,
+          "visible_content_chars": 1368,
+          "provider_reasoning_chars_recorded_only_as_count": null
+        },
+        {
+          "id": "ACCESS",
+          "candidate_M": 50.0,
+          "failure": null,
+          "wall_seconds": 9.812999999965541,
+          "known_tokens": 7165,
+          "finish_reason": "stop",
+          "output_tokens": 620,
+          "visible_content_chars": 1200,
+          "provider_reasoning_chars_recorded_only_as_count": null
+        },
+        {
+          "id": "PRIVACY",
+          "candidate_M": 62.0,
+          "failure": null,
+          "wall_seconds": 12.280999999959022,
+          "known_tokens": 5760,
+          "finish_reason": "stop",
+          "output_tokens": 1079,
+          "visible_content_chars": 1985,
+          "provider_reasoning_chars_recorded_only_as_count": null
+        },
+        {
+          "id": "TWENTY-A",
+          "candidate_M": 14.0,
+          "failure": null,
+          "wall_seconds": 45.15600000007544,
+          "known_tokens": 44740,
+          "finish_reason": "stop",
+          "output_tokens": 4023,
+          "visible_content_chars": 6410,
+          "provider_reasoning_chars_recorded_only_as_count": null
+        },
+        {
+          "id": "TWENTY-B",
+          "candidate_M": 24.0,
+          "failure": null,
+          "wall_seconds": 43.06200000003446,
+          "known_tokens": 54551,
+          "finish_reason": "stop",
+          "output_tokens": 3273,
+          "visible_content_chars": 5428,
+          "provider_reasoning_chars_recorded_only_as_count": null
+        },
+        {
+          "id": "UNKNOWN",
+          "candidate_M": 35.0,
+          "failure": null,
+          "wall_seconds": 10.875,
+          "known_tokens": 5072,
+          "finish_reason": "stop",
+          "output_tokens": 741,
+          "visible_content_chars": 1313,
+          "provider_reasoning_chars_recorded_only_as_count": null
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "Both variants keep ZH10 above ZH09 and ZH17; this supports only these single-sample qualitative comparisons.",
+    "Default: TWENTY-B truncates at 8192 output tokens; no candidate score.",
+    "Default: PRIVACY labels Chen/Zhou friendliness mixed using observation, distance and private context without an identified adverse interpersonal act.",
+    "Default: UNKNOWN adds an overall mixed trust assessment; none instead labels Lin/Chen trust and friendliness negative and returns M35 vs M52. Cited material describes a third-party arranger admitting manipulation while Lin/Chen compare messages; source ownership is not the actor of manipulation.",
+    "The same dimension can appear with broad and narrow scopes, making the summary hard to interpret. Source binding alone does not establish semantically correct M.",
+    "None removes this observed truncation but is not selected as production default; 20-person capacity, 40-scenario quality, persistence and actual UI still require validation."
+  ]
+}
