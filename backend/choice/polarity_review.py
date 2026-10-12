@@ -1,0 +1,299 @@
+"""Read-only, source-bound opinion review; not registered as a game scoring policy."""
+
+import json
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from typing import Any
+
+from jsonschema import ValidationError
+
+from .ai._validation import validate_output
+from .ai.types import CompletionProvider, FailureCode, ModelFailure, ModelResult
+from .judge_wire import encode_goodwill
+
+POLARITY_ROLE = "goodwill_grounding:polarity_batch_probe"
+REVIEW_VERSION = "source-polarity-review-1"
+POLARITY_INSTRUCTIONS = (
+    "你复核同一事件的一组独立来源支持问题，"
+    """不评分、不改写 M，也不判定事件胜负。
+questions 中每项有各自 id、claim 和 focused_sources；逐项独立核对，不让一项
+的正确或错误替代其他项。checks 必须包含每个问题 id 对应的复核结果。
+canonical_input 是完整冻结背景；其中 ID 为本次无损传输编号。focused_sources
+按原文机械复制 claim.selected_source_refs 指向的记录或档案，不新增事实。
+核对这些选定来源，结合完整背景，是否实质支持 claim.npc_ids 所指人物关系在
+claim.dimension 维度的 claim.polarity 方向。positive 指友善、信任或自愿合作的
+正向关系依据，negative 指对应负向依据。不能拿群体气氛替代实际人际关系。
+
+supported：所选原文有实际相关的人际行动、关系历史或真实意愿，背景没有使该
+方向解释失去依据。unsupported：这些来源不支持指定方向，不表示相反方向成立。
+uncertain：行为归属、动机或解释有真实歧义；明显无关的记录不必用 uncertain 兜底。
+只在背景别处找到依据，不能让一条本来不相关的选定来源变成 supported。
+一条完整记录可以同时包含真实的正负经历；不要因为同时存在反向行动就抹去其
+确有的正向部分，也不要将同一外在表态和真实恐惧动机当作两份独立的正负依据。
+区分记录持有人、行动者和承受者；听见、看见、不知事情是否解决，不自动意味着
+承担解决义务。恐惧属于真实意愿背景，但不证明另一具体人实施过威胁。
+过去与现在、意向与完成、旁观与参与须分清；背景可以否定不成立的来源解释。
+
+示例：按约替邻居照看猫，确已完成，可支持正向合作；只是看见邻居乘电梯，
+未有相关互动，不单独支持彼此信任改善；明确拒绝被对方接受，不单独支持敌意。
+
+basis_kind 只给依据类别，仍是 AI 复核意见：direct_relationship_action 实际人际行动；
+actual_motive_or_history 真实动机或历史；background_only 中性或背景；
+wrong_people_or_time 人物或时间范围不符；insufficient_or_ambiguous 依据不足或有歧义。
+basis_refs 可引用背景中的决定性原始记录 id，或 member: 加人物 npc_id 指向完整档案。
+只输出 checks 对象，每个问题 id 下分别给 status、basis_kind、basis_refs；不输出
+总体结论、事实摘要、自由理由或内部思维过程。
+"""
+)
+
+
+def _source_index(state: Mapping[str, Any]) -> dict[tuple[str, str], list[dict[str, Any]]]:
+    records: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for i, record in enumerate(state["evidence"]):
+        records.setdefault(("evidence", record["id"]), []).append(
+            {"path": f"/evidence/{i}", "record": record}
+        )
+    for i, member in enumerate(state["members"]):
+        records[("member_context", member["npc_id"])] = [
+            {"path": f"/members/{i}", "record": member}
+        ]
+        for j, record in enumerate(member["memories"]):
+            records.setdefault(("evidence", record["id"]), []).append(
+                {"path": f"/members/{i}/memories/{j}", "record": record}
+            )
+    return records
+
+
+def _schema(references: Sequence[str], identifiers: Sequence[str]) -> dict[str, Any]:
+    unit = {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["status", "basis_kind", "basis_refs"],
+        "properties": {
+            "status": {"type": "string", "enum": ["supported", "unsupported", "uncertain"]},
+            "basis_kind": {
+                "type": "string",
+                "enum": [
+                    "direct_relationship_action",
+                    "actual_motive_or_history",
+                    "background_only",
+                    "wrong_people_or_time",
+                    "insufficient_or_ambiguous",
+                ],
+            },
+            "basis_refs": {
+                "type": "array",
+                "maxItems": 4,
+                "uniqueItems": True,
+                "items": {"type": "string", "enum": sorted(references)},
+            },
+        },
+    }
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "required": ["checks"],
+        "$defs": {"UnitReview": unit},
+        "properties": {
+            "checks": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": list(identifiers),
+                "properties": {
+                    identity: {"$ref": "#/$defs/UnitReview"} for identity in identifiers
+                },
+            }
+        },
+    }
+
+
+@dataclass(frozen=True)
+class PolarityReview:
+    """AI support opinions with frozen provenance; not a fact certificate or M."""
+
+    canonical_json: str
+    claims_json: str
+    checks_json: str
+
+    def view(self) -> dict[str, Any]:
+        canonical = json.loads(self.canonical_json)
+        claims = json.loads(self.claims_json)
+        checks = json.loads(self.checks_json)
+        records = _source_index(canonical)
+        rendered = {}
+        for claim in claims:
+            answer = checks[claim["id"]]
+            basis = []
+            for ref in answer["basis_refs"]:
+                basis.append({**ref, "occurrences": records[(ref["kind"], ref["id"])]})
+            rendered[claim["id"]] = {
+                "claim": claim,
+                "status": answer["status"],
+                "basis_kind": answer["basis_kind"],
+                "basis_sources": basis,
+            }
+        return {
+            "version": REVIEW_VERSION,
+            **{key: canonical[key] for key in ("batch_id", "event_id", "epoch", "fact_version")},
+            "checks": rendered,
+            "all_supported": all(check["status"] == "supported" for check in checks.values()),
+            "opinions_are_not_fact_certificates": True,
+        }
+
+
+class PolarityReviewer:
+    """One provider call; preserve all material, uncertainty, failures and accounting."""
+
+    def __init__(self, provider: CompletionProvider) -> None:
+        self.provider = provider
+
+    async def evaluate(
+        self, canonical_input: Mapping[str, Any], claims: Sequence[Mapping[str, Any]]
+    ) -> ModelResult[PolarityReview]:
+        try:
+            codec = encode_goodwill(canonical_input)
+            canonical = json.loads(codec.canonical_json)
+            roster = canonical["scoring_npc_ids"]
+            members = canonical["members"]
+            if (
+                not roster
+                or len(set(roster)) != len(roster)
+                or len(members) != len(roster)
+                or {member["npc_id"] for member in members} != set(roster)
+                or any(
+                    not isinstance(member.get("name"), str) or not member["name"].strip()
+                    for member in members
+                )
+            ):
+                raise ValueError("Review needs every fixed member's original context.")
+            frozen_claims = json.loads(
+                json.dumps(list(claims), ensure_ascii=False, allow_nan=False)
+            )
+            if not 1 <= len(frozen_claims) <= 24:
+                raise ValueError("Review requires one to twenty-four explicit questions.")
+            wire = json.loads(codec.wire_json)
+            id_to_alias = {original: alias for alias, original in codec.alias_to_id.items()}
+            records = {
+                "member:" + identity if kind == "member_context" else identity: occurrences
+                for (kind, identity), occurrences in _source_index(wire).items()
+            }
+            identifiers: list[str] = []
+            questions = []
+            for claim in frozen_claims:
+                if set(claim) != {"id", "dimension", "polarity", "npc_ids", "selected_sources"}:
+                    raise ValueError("Unexpected source-review question fields.")
+                identity = claim["id"]
+                npcs = claim["npc_ids"]
+                if (
+                    not isinstance(identity, str)
+                    or not identity.strip()
+                    or len(identity) > 64
+                    or identity in identifiers
+                    or claim["dimension"] not in {"friendliness", "trust", "cooperation"}
+                    or claim["polarity"] not in {"positive", "negative"}
+                    or not isinstance(npcs, list)
+                    or not npcs
+                    or len(set(npcs)) != len(npcs)
+                    or not set(npcs) <= set(roster)
+                ):
+                    raise ValueError("Invalid question identity or relationship scope.")
+                identifiers.append(identity)
+                selected = []
+                for source in claim["selected_sources"]:
+                    if set(source) != {"kind", "id"} or source["kind"] not in {
+                        "evidence",
+                        "member_context",
+                    }:
+                        raise ValueError("Invalid source reference.")
+                    ref = id_to_alias[source["id"]]
+                    if source["kind"] == "member_context":
+                        ref = "member:" + ref
+                    if ref not in records:
+                        raise ValueError("Source is outside this snapshot.")
+                    selected.append(ref)
+                if not 1 <= len(selected) <= 6 or len(set(selected)) != len(selected):
+                    raise ValueError("Invalid source selection.")
+                questions.append(
+                    {
+                        "id": identity,
+                        "focused_sources": [
+                            {"ref": ref, "occurrences": records[ref]} for ref in selected
+                        ],
+                        "claim": {
+                            "dimension": claim["dimension"],
+                            "polarity": claim["polarity"],
+                            "npc_ids": [id_to_alias[npc] for npc in npcs],
+                            "selected_source_refs": selected,
+                        },
+                    }
+                )
+            state = {"canonical_input": wire, "questions": questions}
+            schema = _schema(list(records), identifiers)
+        except (KeyError, TypeError, ValueError, OverflowError):
+            return ModelResult(
+                None,
+                "llm",
+                "",
+                failure=ModelFailure(FailureCode.INVALID_REQUEST, "来源复核材料或问题无效。"),
+            )
+        try:
+            raw = await self.provider.complete(
+                POLARITY_ROLE,
+                state,
+                POLARITY_INSTRUCTIONS + "\nJSON_SCHEMA:\n" + json.dumps(schema, ensure_ascii=False),
+                schema,
+            )
+        except TimeoutError:
+            return ModelResult(
+                None, "llm", "", failure=ModelFailure(FailureCode.TIMEOUT, "来源复核超时。", True)
+            )
+        except Exception:
+            return ModelResult(
+                None,
+                "llm",
+                "",
+                failure=ModelFailure(FailureCode.PROVIDER_ERROR, "来源复核请求不可用。"),
+            )
+        output = None
+        failure = raw.failure
+        if raw.ok:
+            try:
+                validate_output(schema, raw.payload)
+                assert raw.payload is not None
+                checks = json.loads(
+                    json.dumps(raw.payload["checks"], ensure_ascii=False, allow_nan=False)
+                )
+                for answer in checks.values():
+                    answer["basis_refs"] = [
+                        {
+                            "kind": "member_context" if ref.startswith("member:") else "evidence",
+                            "id": codec.alias_to_id[ref.removeprefix("member:")],
+                        }
+                        for ref in answer["basis_refs"]
+                    ]
+                output = PolarityReview(
+                    codec.canonical_json,
+                    json.dumps(frozen_claims, ensure_ascii=False, allow_nan=False),
+                    json.dumps(checks, ensure_ascii=False, allow_nan=False),
+                )
+            except (KeyError, TypeError, ValueError, ValidationError):
+                failure = ModelFailure(
+                    FailureCode.INVALID_RESPONSE,
+                    "来源复核回答或引用无效。",
+                    attempts=raw.usage.requests,
+                )
+        elif failure is None:
+            failure = ModelFailure(
+                FailureCode.INVALID_RESPONSE,
+                "来源复核没有返回有效回答。",
+                attempts=raw.usage.requests,
+            )
+        return ModelResult(
+            output,
+            raw.provider,
+            raw.model,
+            raw.usage,
+            failure,
+            raw.accounting,
+            tuple(codec.alias_to_id.items()),
+        )
