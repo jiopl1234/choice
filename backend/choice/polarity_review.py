@@ -2,17 +2,25 @@
 
 import json
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
-from typing import Any
+from dataclasses import dataclass, replace
+from typing import Any, Literal
 
 from jsonschema import ValidationError
 
 from .ai._validation import validate_output
-from .ai.types import CompletionProvider, FailureCode, ModelFailure, ModelResult
-from .judge_wire import encode_goodwill
+from .ai.types import (
+    CompletionProvider,
+    FailureCode,
+    ModelAccounting,
+    ModelCallCancelled,
+    ModelFailure,
+    ModelResult,
+    ModelUsage,
+)
+from .judge_wire import JudgeWire, encode_goodwill
 
 POLARITY_ROLE = "goodwill_grounding:polarity_batch_probe"
-REVIEW_VERSION = "source-polarity-review-4"
+REVIEW_VERSION = "source-polarity-review-5"
 POLARITY_INSTRUCTIONS = (
     "你复核同一事件的一组独立来源支持问题，"
     """不评分、不改写 M，也不判定事件胜负。
@@ -131,6 +139,7 @@ class PolarityReview:
     canonical_json: str
     claims_json: str
     checks_json: str
+    request_mode: Literal["batch", "individual"] = "batch"
 
     def view(self) -> dict[str, Any]:
         canonical = json.loads(self.canonical_json)
@@ -151,6 +160,7 @@ class PolarityReview:
             }
         return {
             "version": REVIEW_VERSION,
+            "request_mode": self.request_mode,
             **{key: canonical[key] for key in ("batch_id", "event_id", "epoch", "fact_version")},
             "checks": rendered,
             "all_supported": all(check["status"] == "supported" for check in checks.values()),
@@ -158,8 +168,143 @@ class PolarityReview:
         }
 
 
+@dataclass(frozen=True)
+class _PreparedReview:
+    codec: JudgeWire
+    claims_json: str
+    state: dict[str, Any]
+    schema: dict[str, Any]
+
+
+def _prepare_review(
+    canonical_input: Mapping[str, Any],
+    claims: Sequence[Mapping[str, Any]],
+    *,
+    question_limit: int,
+    single_source: bool = False,
+) -> _PreparedReview:
+    codec = encode_goodwill(canonical_input)
+    canonical = json.loads(codec.canonical_json)
+    roster = canonical["scoring_npc_ids"]
+    members = canonical["members"]
+    if (
+        not roster
+        or len(set(roster)) != len(roster)
+        or len(members) != len(roster)
+        or {member["npc_id"] for member in members} != set(roster)
+        or any(
+            not isinstance(member.get("name"), str) or not member["name"].strip()
+            for member in members
+        )
+    ):
+        raise ValueError("Review needs every fixed member's original context.")
+    frozen_claims = json.loads(json.dumps(list(claims), ensure_ascii=False, allow_nan=False))
+    if not 1 <= len(frozen_claims) <= question_limit:
+        raise ValueError("Review question count is outside the supported limit.")
+    wire = json.loads(codec.wire_json)
+    id_to_alias = {original: alias for alias, original in codec.alias_to_id.items()}
+    names = {member["npc_id"]: member["name"] for member in members}
+    records = {
+        "member:" + identity if kind == "member_context" else identity: occurrences
+        for (kind, identity), occurrences in _source_index(wire).items()
+    }
+    identifiers: list[str] = []
+    questions = []
+    for claim in frozen_claims:
+        if set(claim) != {"id", "dimension", "polarity", "npc_ids", "selected_sources"}:
+            raise ValueError("Unexpected source-review question fields.")
+        identity = claim["id"]
+        npcs = claim["npc_ids"]
+        if (
+            not isinstance(identity, str)
+            or not identity.strip()
+            or len(identity) > 64
+            or identity in identifiers
+            or claim["dimension"] not in {"friendliness", "trust", "cooperation"}
+            or claim["polarity"] not in {"positive", "negative"}
+            or not isinstance(npcs, list)
+            or not npcs
+            or len(set(npcs)) != len(npcs)
+            or not set(npcs) <= set(roster)
+        ):
+            raise ValueError("Invalid question identity or relationship scope.")
+        identifiers.append(identity)
+        selected = []
+        for source in claim["selected_sources"]:
+            if set(source) != {"kind", "id"} or source["kind"] not in {
+                "evidence",
+                "member_context",
+            }:
+                raise ValueError("Invalid source reference.")
+            ref = id_to_alias[source["id"]]
+            if source["kind"] == "member_context":
+                ref = "member:" + ref
+            if ref not in records:
+                raise ValueError("Source is outside this snapshot.")
+            selected.append(ref)
+        if not 1 <= len(selected) <= 6 or len(set(selected)) != len(selected):
+            raise ValueError("Invalid source selection.")
+        if single_source and len(selected) != 1:
+            raise ValueError("Individual review needs one explicit source per question.")
+        questions.append(
+            {
+                "id": identity,
+                "relationship_members": [
+                    {"npc_id": id_to_alias[npc], "name": names[npc]} for npc in npcs
+                ],
+                "focused_sources": [{"ref": ref, "occurrences": records[ref]} for ref in selected],
+                "claim": {
+                    "dimension": claim["dimension"],
+                    "polarity": claim["polarity"],
+                    "npc_ids": [id_to_alias[npc] for npc in npcs],
+                    "selected_source_refs": selected,
+                },
+            }
+        )
+    state = {"canonical_input": wire, "questions": questions}
+    schema = _schema(list(records), identifiers)
+    return _PreparedReview(
+        codec, json.dumps(frozen_claims, ensure_ascii=False, allow_nan=False), state, schema
+    )
+
+
+def _aggregate_reviews(
+    calls: Sequence[ModelResult[Any]],
+    payload: PolarityReview | None,
+    failure: ModelFailure | None,
+    legend: tuple[tuple[str, str], ...],
+) -> ModelResult[PolarityReview]:
+    def total(field: str) -> int | None:
+        values = [getattr(call.usage, field) if call.usage.requests else 0 for call in calls]
+        return None if any(value is None for value in values) else sum(values)
+
+    reported = [
+        call.accounting.reported_tokens
+        for call in calls
+        if call.accounting.reported_tokens is not None
+    ]
+    return ModelResult(
+        payload,
+        calls[-1].provider,
+        calls[-1].model,
+        ModelUsage(
+            total("input_tokens"),
+            total("output_tokens"),
+            total("total_tokens"),
+            sum(call.usage.requests for call in calls),
+        ),
+        failure,
+        ModelAccounting(
+            sum(call.accounting.estimated_tokens for call in calls),
+            sum(reported) if reported else None,
+            sum(call.accounting.unknown_usage_requests for call in calls),
+        ),
+        legend,
+    )
+
+
 class PolarityReviewer:
-    """One provider call; preserve all material, uncertainty, failures and accounting."""
+    """Frozen source review in one batch or in isolated, accounted requests."""
 
     def __init__(self, provider: CompletionProvider) -> None:
         self.provider = provider
@@ -168,88 +313,10 @@ class PolarityReviewer:
         self, canonical_input: Mapping[str, Any], claims: Sequence[Mapping[str, Any]]
     ) -> ModelResult[PolarityReview]:
         try:
-            codec = encode_goodwill(canonical_input)
-            canonical = json.loads(codec.canonical_json)
-            roster = canonical["scoring_npc_ids"]
-            members = canonical["members"]
-            if (
-                not roster
-                or len(set(roster)) != len(roster)
-                or len(members) != len(roster)
-                or {member["npc_id"] for member in members} != set(roster)
-                or any(
-                    not isinstance(member.get("name"), str) or not member["name"].strip()
-                    for member in members
-                )
-            ):
-                raise ValueError("Review needs every fixed member's original context.")
-            frozen_claims = json.loads(
-                json.dumps(list(claims), ensure_ascii=False, allow_nan=False)
-            )
-            if not 1 <= len(frozen_claims) <= 24:
-                raise ValueError("Review requires one to twenty-four explicit questions.")
-            wire = json.loads(codec.wire_json)
-            id_to_alias = {original: alias for alias, original in codec.alias_to_id.items()}
-            names = {member["npc_id"]: member["name"] for member in members}
-            records = {
-                "member:" + identity if kind == "member_context" else identity: occurrences
-                for (kind, identity), occurrences in _source_index(wire).items()
-            }
-            identifiers: list[str] = []
-            questions = []
-            for claim in frozen_claims:
-                if set(claim) != {"id", "dimension", "polarity", "npc_ids", "selected_sources"}:
-                    raise ValueError("Unexpected source-review question fields.")
-                identity = claim["id"]
-                npcs = claim["npc_ids"]
-                if (
-                    not isinstance(identity, str)
-                    or not identity.strip()
-                    or len(identity) > 64
-                    or identity in identifiers
-                    or claim["dimension"] not in {"friendliness", "trust", "cooperation"}
-                    or claim["polarity"] not in {"positive", "negative"}
-                    or not isinstance(npcs, list)
-                    or not npcs
-                    or len(set(npcs)) != len(npcs)
-                    or not set(npcs) <= set(roster)
-                ):
-                    raise ValueError("Invalid question identity or relationship scope.")
-                identifiers.append(identity)
-                selected = []
-                for source in claim["selected_sources"]:
-                    if set(source) != {"kind", "id"} or source["kind"] not in {
-                        "evidence",
-                        "member_context",
-                    }:
-                        raise ValueError("Invalid source reference.")
-                    ref = id_to_alias[source["id"]]
-                    if source["kind"] == "member_context":
-                        ref = "member:" + ref
-                    if ref not in records:
-                        raise ValueError("Source is outside this snapshot.")
-                    selected.append(ref)
-                if not 1 <= len(selected) <= 6 or len(set(selected)) != len(selected):
-                    raise ValueError("Invalid source selection.")
-                questions.append(
-                    {
-                        "id": identity,
-                        "relationship_members": [
-                            {"npc_id": id_to_alias[npc], "name": names[npc]} for npc in npcs
-                        ],
-                        "focused_sources": [
-                            {"ref": ref, "occurrences": records[ref]} for ref in selected
-                        ],
-                        "claim": {
-                            "dimension": claim["dimension"],
-                            "polarity": claim["polarity"],
-                            "npc_ids": [id_to_alias[npc] for npc in npcs],
-                            "selected_source_refs": selected,
-                        },
-                    }
-                )
-            state = {"canonical_input": wire, "questions": questions}
-            schema = _schema(list(records), identifiers)
+            prepared = _prepare_review(canonical_input, claims, question_limit=24)
+            codec = prepared.codec
+            frozen_claims = json.loads(prepared.claims_json)
+            state, schema = prepared.state, prepared.schema
         except (KeyError, TypeError, ValueError, OverflowError):
             return ModelResult(
                 None,
@@ -318,3 +385,54 @@ class PolarityReviewer:
             raw.accounting,
             tuple(codec.alias_to_id.items()),
         )
+
+    async def evaluate_individually(
+        self, canonical_input: Mapping[str, Any], claims: Sequence[Mapping[str, Any]]
+    ) -> ModelResult[PolarityReview]:
+        """Review one source per request; return no partial payload on failure.
+
+        Validate and freeze the entire request before any network call. Up to 144
+        questions cover both polarities of 12 assessments with six unique sources.
+        Calls remain sequential and use the provider's existing reasoning and limits.
+        """
+        try:
+            prepared = _prepare_review(
+                canonical_input, claims, question_limit=144, single_source=True
+            )
+        except (KeyError, TypeError, ValueError, OverflowError):
+            return ModelResult(
+                None,
+                "llm",
+                "",
+                failure=ModelFailure(FailureCode.INVALID_REQUEST, "逐项来源复核材料或问题无效。"),
+            )
+        canonical = json.loads(prepared.codec.canonical_json)
+        frozen_claims = json.loads(prepared.claims_json)
+        legend = tuple(prepared.codec.alias_to_id.items())
+        calls: list[ModelResult[Any]] = []
+        checks: dict[str, Any] = {}
+        for claim in frozen_claims:
+            try:
+                result = await self.evaluate(canonical, [claim])
+            except ModelCallCancelled as cancelled:
+                calls.append(replace(cancelled.result, payload=None, output_reference_legend=()))
+                failure = ModelFailure(
+                    FailureCode.CANCELLED,
+                    "逐项来源复核已取消。",
+                    attempts=sum(call.usage.requests for call in calls),
+                )
+                raise ModelCallCancelled(
+                    _aggregate_reviews(calls, None, failure, legend), role=POLARITY_ROLE
+                ) from cancelled
+            calls.append(replace(result, payload=None, output_reference_legend=()))
+            if not result.ok:
+                return _aggregate_reviews(calls, None, result.failure, legend)
+            assert result.payload is not None
+            checks.update(json.loads(result.payload.checks_json))
+        review = PolarityReview(
+            prepared.codec.canonical_json,
+            prepared.claims_json,
+            json.dumps(checks, ensure_ascii=False, allow_nan=False),
+            "individual",
+        )
+        return _aggregate_reviews(calls, review, None, legend)
