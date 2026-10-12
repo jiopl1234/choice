@@ -81,3 +81,6 @@
 
 
 2026-10-12：继续保持 DeepSeek。候选提交 `f8fb32c` / `71b697a` 将逐项来源复核接入公开游戏会话和 Godot，复用已完成意见、不重抽 M，修复取消记账及私有来源归属；最终全仓 747 passed。四例真实回放共 60 请求、372,530 已报告 token、0 未知用量；问路/履约 M=62/65，恐惧应答仍待评估，独立识破核验使操控案例 M=0 归档。3 次格式失败均达到本轮 4096 输出预算，原因尚需响应形状诊断；来源语义边界、整体 M 质量及新策略完整容量仍未验收。记录见 docs/reviews/phase6-reviewed-score-session.md 与 fixtures/evaluation/live-reviewed-score-session-summary.json。主程序和默认策略未切换，独立双轴审查仍待既有账户额度恢复，本票继续 in-progress。
+
+
+2026-10-12：候选输出预算修复完成三例公开回放及实际 HTTP 请求核对，共 37 次真实 DeepSeek 请求、230,649 token、0 未知；这是脚本构造的 NPC 场景，不能替代 20 人自主生活或一小时负载验收。相关程序测试 258 passed，四项真实 Godot 客户端补验通过；最新全仓 756 passed/1 failed，配额 40ms 时序检查隔离 28 项通过且 50 次测量未复现，尚未找到根因。主配置未修改，独立审查与真实质量/容量继续开放，见 docs/reviews/phase6-output-budget-session.md。
