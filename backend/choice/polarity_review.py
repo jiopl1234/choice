@@ -21,7 +21,7 @@ from .ai.types import (
 from .judge_wire import JudgeWire, encode_goodwill
 
 POLARITY_ROLE = "goodwill_grounding:polarity_batch_probe"
-REVIEW_VERSION = "source-polarity-review-6"
+REVIEW_VERSION = "source-polarity-review-7"
 POLARITY_INSTRUCTIONS = (
     "你复核同一事件的一组独立来源支持问题，"
     """不评分、不改写 M，也不判定事件胜负。
@@ -69,6 +69,17 @@ wrong_people_or_time 人物或时间范围不符；insufficient_or_ambiguous 依
 basis_refs 可引用背景中的决定性原始记录 id，或 member: 加人物 npc_id 指向完整档案。
 只输出 checks 对象，每个问题 id 下分别给 status、basis_kind、basis_refs；不输出
 总体结论、事实摘要、自由理由或内部思维过程。
+
+补充：用完整背景消解选定原文的指代，不等于用其他经历替换选定来源。第一人称、
+代词和省略的同伴，须结合记录归属、source_ids，以及明确描述同一次经历的原始
+记录确定。若这些联系已经明确参与者，不能仅因选定摘录没重复姓名就判人物范围
+错误；同一经历的记忆副本也不因重复转述而变成另一人的行动。原文明说只是旁观，或背景实际讲的是另一次经历时，不要强行补出参与关系。
+尚有多个合理指代时，逐一检查这些可能解释是否会改变本题答案：若实际人际
+行动确定发生，所有可能的关系双方都在 claim.npc_ids 范围内，而且每种解释
+都支持指定维度和方向，身份未唯一确定不否定这条局部贡献；不能据此声称每位
+候选都参与，也不表示整个范围的全部关系已充分证明。若某种合理解释的关系
+双方落在范围外，或不支持指定方向，才因这种未解决的歧义保留 uncertain。
+消解人物后仍须核对维度和方向；参与同一场景不自动证明信任、友善或自愿合作。
 """
 )
 
