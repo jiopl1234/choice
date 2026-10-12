@@ -15,3 +15,35 @@
 用当前代码重建旧方向协议与原引文协议各 11 份实际请求体，22 份完全一致，零 API、读取报告前后不变；证据在 `artifacts/runtime/grounding-audit/bound-legacy-request-equivalence-20261012-01.json`。主代理审查了快照、完整来源绑定、不可由模型伪造的字段、无重试/无 M 权限和默认调用不变。独立审查仍受审查代理账号限制待补。
 
 下一步在新的固定计划中分别运行原 16 例和诊断 11 例，现有 DeepSeek、none/8192/T120、每例一次；保留所有无效结果、误放、误拦及歧义分歧，不凭标签计数宣布质量通过。尚未运行公开游戏、Godot 实机或新增两阶段容量验收。
+
+## 首轮真实结果：来源可靠不等于判断可靠
+
+候选 `ac7aecc` 的两份独立计划均完成，每份冻结 57 个文件，运行前后不变，11 例与 16 例分别统计。配置是现有 DeepSeek、none/8192/T120、单并发、每例一次；所有请求均有已知用量，没有更改主 `.env`。返回模型别名为 `accounts/fireworks/models/deepseek-v4p1-flash`，不据别名确认独立上游身份或单价。
+
+| 组别 | UTC 时间 | 请求 | 已知 tokens | 本地有效 | 有效且整体标签匹配 |
+| --- | --- | --- | --- | --- | --- |
+| 诊断 11 例 | 2026-10-12 04:14:36–04:17:18 | 11 | 211756（206645 输入、5111 输出） | 11 | 10 |
+| 原 16 例 | 2026-10-12 04:17:30–04:19:52 | 16 | 373176（362763 输入、10413 输出） | 15 | 10 |
+
+诊断组 37 段、30 supported/7 unsupported；58 条派生完整来源均与规范输入逐字等值。原始组有效结果 81 段、67 supported/14 unsupported，138 条派生来源等值。计数只表示已返回段落，复合段没有被假装当成独立子断言。GA09 的原始解析输出保留，但因原稿“较远”抄成“比较远”，本地全文覆盖拒绝；没有修补后计入有效结果。
+
+诊断组的三份明确坏稿获得有效拒绝：无猜疑/独处自主原因、未記载变从未约定、未知主体却排除陈周；相应正常原稿与明确本人动机、角色归属、旧帮助正例获得支持。GE04 模糊时段仍被直接 unsupported，超出原 grounded/uncertain 允许范围。GE01 坏稿的最终综合评价也被判无依据，可能过严；其若干段仍含多个断言，不能只凭该段拒绝声称每个子断言都核对正确。
+
+原 16 例未改善到可用：GA06 整稿仍误放，包括把含 `public=false` 的私有经历全部称为公开事件；所选 `/evidence/90`、`/evidence/92` 自身也保留这个私有属性。姓名/短号不一致亦未可靠核验；原稿用了裸短号，真实历史映射有命名空间，主代理未新造裸号绑定或改写原稿。仅公共属性错误已足以拒绝该稿。GA01-bad 仍把只有陈的未来表态判为双方，GA02-bad 仍放过不知道其他约定→没有其他约定，虽然整稿因别处错误被拒绝。
+
+正常稿 GA03-good、GA04-good、GA05-good 被过度拒绝，集中在温和欢迎/保留认可未知、删除栏目支持尊重边界、旧经历体现受损信任等有据评价。GA04-good 的边界评价拒绝与同源 GA08 的相似评价支持不一致。GA10 还保留现场范围分歧。完整逐段主代理观察在两份摘要中；没有自由 basis 时不能臆测模型拒绝哪个复合子句或其内部原因。
+
+| 证据目录 | 文件 | bytes | SHA-256 |
+| --- | --- | --- | --- |
+| `entailment-bound-deepseek-none-20261012-01-plan` | `live-once/report.json` | 1818306 | `3d0cd1d3c599c4def8478e13b7b71b65f5f92302a60b260026fb289b20293101` |
+| 同上 | `plan.json` | 2732 | `6ce3adc7ded189c073c7fa501ffe9481d4c53eb794ec5789ea05b261fe14beb4` |
+| 同上 | `execution.json` | 15969 | `a65fc97ddcf320abde54ee87756e84886d936876843bc63eb35d21ca1f064cd1` |
+| 同上 | `source-manifest.json` | 6058 | `955e25604207827760631941357ec21ecb6d51928d92f9fe6e8b77e85ee86856` |
+| `original-bound-deepseek-none-20261012-01-plan` | `live-once/report.json` | 3182271 | `dd09074699a8d1b4f1d1c1b2434ca2949b226896ee149693cd46523baba678de` |
+| 同上 | `plan.json` | 2666 | `c4d61b10830354dd7075b8b4fafc4de29da5b8ac8b7b77809673f37bf16994d2` |
+| 同上 | `execution.json` | 15905 | `94b67acf69b3dc398dfea0682a31bfb15ac6c2c70324600b529dc8bda9861b1c` |
+| 同上 | `source-manifest.json` | 6053 | `2b48de9dee290716b2d745506dd8b352d1e2f325d0f175f70b631f3ce954fdf9` |
+
+目录均位于 `artifacts/runtime/grounding-audit/`。两份冻结摘要为 [诊断组](../../fixtures/evaluation/live-grounding-bound-entailment-summary.json)（193870 bytes，`897e39aabfdd3be457d732669b0750adb60b83509b2d1c79d965a9edf3ef040a`）与 [原始组](../../fixtures/evaluation/live-grounding-bound-original-summary.json)（323491 bytes，`8a77d3f1c15d1ea271252518664e4b380027ed51b411f13caab5b5d2a22fb134`）。每份使用冻结模块离线重建全部实际请求、schema、无损输入与派生结果，独立比较所有绑定记录；63 个源/控制/报告/笔记文件读取前后不变，零新增 API。
+
+本次只解决模型来源抄写/转述的部分问题，不证明事实门可靠。下一对照保留同一实现、提示、模型、输入、顺序与一次/例限制，仅将实验进程的推理开销设为 low；已离线确认两组 27 份请求体唯一差异为 `reasoning_effort: none → low`，零 API 记录在 `bound-low-preflight-20261012-01.json`。单次随机对照也不能证明因果或泛化。默认游戏仍未采用此原型，完整独立审查与公开验收继续待补。
