@@ -180,6 +180,145 @@ def test_reviewed_roles_use_the_configured_ceiling_without_overriding_it(tmp_pat
             assert snapshot["m"]["value"] != 86.25 and len(limits) == 1
 
 
+def test_identical_evidence_is_reviewed_once_before_the_original_m_is_adopted(tmp_path):
+    calls, seen = [], set()
+
+    def duplicate_assessment(payload):
+        payload["assessments"].append(dict(payload["assessments"][0]))
+
+    def differing_repeat(question, state):
+        key = json.dumps(question["claim"], sort_keys=True)
+        repeated = key in seen
+        seen.add(key)
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "checks": {
+                                        question["id"]: {
+                                            "status": "unsupported" if repeated else "supported",
+                                            "basis_kind": "direct_relationship_action",
+                                            "basis_refs": question["claim"]["selected_source_refs"],
+                                        }
+                                    }
+                                }
+                            )
+                        },
+                    }
+                ],
+                "usage": {"prompt_tokens": 80, "completion_tokens": 20, "total_tokens": 100},
+            },
+        )
+
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            providers=AIProviders(
+                WaitingNPCs(),
+                reviewed_provider(
+                    calls,
+                    review_reply=differing_repeat,
+                    balance_transform=duplicate_assessment,
+                ),
+                "fixture",
+                "source_reviewed",
+            ),
+            clock=lambda: 0.0,
+            tick_interval_seconds=0.005,
+        )
+    ) as client:
+        created = client.post(
+            "/v1/events",
+            headers=AUTH,
+            json={"template_id": "ordinary-afternoon", "request_id": "identical-evidence"},
+        )
+        snapshot, usage = wait_for(
+            client,
+            created.json()["event_id"],
+            lambda s, u: not s["m"]["pending"] or "未通过" in s["m"]["reason"],
+        )
+        assert snapshot["outcome"] == "success" and snapshot["m"]["value"] == 86.25
+        assert len(calls) == sum(c["requests"] for c in usage) == 4
+        assert sum(c["reported_tokens"] for c in usage) == 400
+        explanation = snapshot["m"]["explanation"]
+        assert len(explanation["assessments"]) == 4
+        assert len(explanation["source_review"]["checks"]) == 3
+
+
+@pytest.mark.parametrize("difference", ["scope", "direction"])
+def test_shared_source_does_not_merge_different_relationship_questions(tmp_path, difference):
+    calls = []
+
+    def add_distinct_question(payload):
+        assessment = dict(payload["assessments"][0])
+        if difference == "scope":
+            assessment["npc_ids"] = assessment["npc_ids"][:2]
+        else:
+            assessment["evaluation"] = "negative"
+            assessment["negative_source_refs"] = assessment["positive_source_refs"]
+            assessment["positive_source_refs"] = []
+        payload["assessments"].append(assessment)
+
+    def reject_distinct_question(question, state):
+        claim = question["claim"]
+        if claim["polarity"] != "negative" and len(claim["npc_ids"]) != 2:
+            return None
+        output = {
+            "checks": {
+                question["id"]: {
+                    "status": "unsupported",
+                    "basis_kind": "wrong_people_or_time",
+                    "basis_refs": claim["selected_source_refs"],
+                }
+            }
+        }
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(output)}}],
+                "usage": {"prompt_tokens": 80, "completion_tokens": 20, "total_tokens": 100},
+            },
+        )
+
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            providers=AIProviders(
+                WaitingNPCs(),
+                reviewed_provider(
+                    calls,
+                    "supported",
+                    review_reply=reject_distinct_question,
+                    balance_transform=add_distinct_question,
+                ),
+                "fixture",
+                "source_reviewed",
+            ),
+            clock=lambda: 0.0,
+            tick_interval_seconds=0.005,
+        )
+    ) as client:
+        created = client.post(
+            "/v1/events",
+            headers=AUTH,
+            json={"template_id": "ordinary-afternoon", "request_id": "different-question"},
+        )
+        snapshot, usage = wait_for(
+            client, created.json()["event_id"], lambda s, u: "未通过" in s["m"]["reason"]
+        )
+        assert snapshot["outcome"] == "challenge" and snapshot["m"]["pending"]
+        assert snapshot["m"]["value"] != 86.25
+        assert len(calls) == sum(c["requests"] for c in usage) == 5
+        assert sum(c["reported_tokens"] for c in usage) == 500
+
+
 def test_rejected_sources_cannot_turn_a_proposed_winning_m_into_success(tmp_path):
     calls = []
     app = create_app(

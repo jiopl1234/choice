@@ -82,6 +82,7 @@ class SourceReviewedJudge(Judge):
         candidate = draft.payload
         canonical = json.loads(candidate.score.canonical_json)
         questions = []
+        question_keys: set[tuple[str, str, tuple[str, ...], str, str]] = set()
         for index, (assessment, balance) in enumerate(
             zip(candidate.score.assessments, candidate.balances, strict=True)
         ):
@@ -90,6 +91,18 @@ class SourceReviewedJudge(Judge):
                 ("negative", balance.negative),
             ):
                 for source_index, source in enumerate(sources):
+                    claim_key = (
+                        assessment.dimension,
+                        polarity,
+                        assessment.npc_ids,
+                        source.kind,
+                        source.id,
+                    )
+                    # This batch shares one frozen background. Repeated identical
+                    # claims need one opinion, not another independent sample.
+                    if claim_key in question_keys:
+                        continue
+                    question_keys.add(claim_key)
                     questions.append(
                         {
                             "id": f"a{index:02}-{polarity}.s{source_index}",
