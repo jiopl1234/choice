@@ -65,8 +65,9 @@ def grounding_checks(state: Mapping[str, Any], verdict: str = "grounded") -> lis
     return [
         {
             "quote": state["draft"]["reason"],
-            "status": "supported" if verdict == "grounded" else verdict,
             "evidence_paths": ["/evidence"],
+            "basis": "固定评分替身：仅验证核对采用和恢复，不代表真实事实判断。",
+            "status": "supported" if verdict == "grounded" else verdict,
         }
     ]
 

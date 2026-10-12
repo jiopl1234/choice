@@ -65,8 +65,18 @@ def reply() -> dict[str, Any]:
         "covered_npc_ids": canonical_input()["scoring_npc_ids"],
         "evidence_paths": ["/evidence/0"],
         "checks": [
-            {"quote": FIRST, "status": "supported", "evidence_paths": ["/evidence/0"]},
-            {"quote": SECOND, "status": "supported", "evidence_paths": ["/evidence/0"]},
+            {
+                "quote": FIRST,
+                "evidence_paths": ["/evidence/0"],
+                "basis": "陈立还书；林阿姨接书并向陈立道谢。",
+                "status": "supported",
+            },
+            {
+                "quote": SECOND,
+                "evidence_paths": ["/evidence/0"],
+                "basis": "礼貌评价依据还书和接书道谢，没有确定长期信任。",
+                "status": "supported",
+            },
         ],
     }
 
@@ -164,6 +174,10 @@ async def test_complete_fact_and_supported_relationship_evaluation_keep_full_htt
     assert actual_schema == response_schema
     assert list(response_schema["properties"])[0] == "checks"
     assert list(response_schema["properties"])[-1] == "verdict"
+    check_schema = response_schema["$defs"]["GroundingCheck"]
+    assert list(check_schema["properties"]) == ["quote", "evidence_paths", "basis", "status"]
+    assert "basis" in check_schema["required"]
+    assert result.payload.checks[0].basis == reply()["checks"][0]["basis"]
 
 
 @pytest.mark.asyncio
@@ -290,6 +304,10 @@ async def test_source_navigation_covers_all_records_and_all_duplicate_id_locatio
     "fault",
     [
         "missing_checks",
+        "missing_basis",
+        "blank_basis",
+        "oversized_basis",
+        "nontext_basis",
         "omitted_end",
         "rewritten_span",
         "reversed_spans",
@@ -316,6 +334,14 @@ async def test_invalid_or_inconsistent_completed_review_is_not_adoptable(fault: 
     checks = payload["checks"]
     if fault == "missing_checks":
         del payload["checks"]
+    elif fault == "missing_basis":
+        del checks[0]["basis"]
+    elif fault == "blank_basis":
+        checks[0]["basis"] = " \n\t"
+    elif fault == "oversized_basis":
+        checks[0]["basis"] = "依据" * 201
+    elif fault == "nontext_basis":
+        checks[0]["basis"] = ["材料未写明"]
     elif fault == "omitted_end":
         checks.pop()
     elif fault == "rewritten_span":
@@ -370,7 +396,14 @@ async def test_valid_non_grounded_review_keeps_status_and_unknown_usage(verdict:
     payload = reply()
     reason = "陈立和林阿姨互相道谢。" if verdict == "unsupported" else "不清楚周悦是否参与。"
     payload["verdict"] = verdict
-    payload["checks"] = [{"quote": reason, "status": verdict, "evidence_paths": ["/evidence/0"]}]
+    payload["checks"] = [
+        {
+            "quote": reason,
+            "evidence_paths": ["/evidence/0"],
+            "basis": "来源仅记林向陈道谢；没有周参与的明确资料。",
+            "status": verdict,
+        }
+    ]
     result, sent = await review_over_http(payload, reason=reason, known_usage=False)
     assert result.ok and result.payload is not None and result.payload.verdict == verdict
     assert result.payload.checks[0].quote == reason
@@ -388,10 +421,21 @@ async def test_unsupported_span_is_not_hidden_by_other_supported_or_uncertain_sp
     third = "不清楚周悦是否参与。"
     payload["verdict"] = "unsupported"
     payload["checks"] = [
-        {"quote": first, "status": "supported", "evidence_paths": ["/evidence/0"]},
-        {"quote": second, "status": "unsupported", "evidence_paths": ["/evidence/0"]},
+        {
+            "quote": first,
+            "evidence_paths": ["/evidence/0"],
+            "basis": "来源明确陈立还书。",
+            "status": "supported",
+        },
+        {
+            "quote": second,
+            "evidence_paths": ["/evidence/0"],
+            "basis": "来源只有林向陈道谢，没有陈回谢。",
+            "status": "unsupported",
+        },
         {
             "quote": third,
+            "basis": "固定不确定性回复；用于验证非grounded管线。",
             "status": "uncertain",
             "evidence_paths": ["/members/2/memories/0"],
         },
@@ -407,7 +451,12 @@ async def test_unsupported_span_is_not_hidden_by_other_supported_or_uncertain_sp
 async def test_check_count_boundary_keeps_all_text_or_fails_without_truncation(count: int) -> None:
     payload = reply()
     payload["checks"] = [
-        {"quote": "陈", "status": "supported", "evidence_paths": ["/evidence/0"]}
+        {
+            "quote": "陈",
+            "evidence_paths": ["/evidence/0"],
+            "basis": "固定回复，仅测试段数边界。",
+            "status": "supported",
+        }
         for _ in range(count)
     ]
     result, sent = await review_over_http(payload, reason="陈" * count)

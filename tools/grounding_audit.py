@@ -503,8 +503,9 @@ def _fixture_response(request: httpx.Request) -> httpx.Response:
         "checks": [
             {
                 "quote": state["draft"]["reason"],
-                "status": "supported",
                 "evidence_paths": ["/evidence/0/text"],
+                "basis": "机制 fixture：固定依据占位，未进行事实语义判断。",
+                "status": "supported",
             }
         ],
     }

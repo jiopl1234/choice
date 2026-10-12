@@ -22,8 +22,9 @@ def grounded_payload(state: State) -> dict[str, Any]:
         "checks": [
             {
                 "quote": state["draft"]["reason"],
-                "status": "supported",
                 "evidence_paths": ["/evidence/0"],
+                "basis": "固定机制替身：仅验证契约和采用链，不代表真实事实判断。",
+                "status": "supported",
             }
         ],
     }

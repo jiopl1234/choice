@@ -401,8 +401,9 @@ class ReplayBoundary:
                 "checks": [
                     {
                         "quote": state["draft"]["reason"],
-                        "status": "supported",
                         "evidence_paths": ["/evidence/0"],
+                        "basis": "固定核对回复：只验证回放管线，不代表真实语义依据。",
+                        "status": "supported",
                     }
                 ],
             }

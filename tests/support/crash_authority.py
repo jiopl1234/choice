@@ -48,8 +48,9 @@ class GatedModels:
                         "checks": [
                             {
                                 "quote": state["draft"]["reason"],
-                                "status": "supported",
                                 "evidence_paths": ["/evidence/0"],
+                                "basis": "固定事务替身：仅验证中断和恢复机制，不代表真实事实判断。",
+                                "status": "supported",
                             }
                         ],
                     }

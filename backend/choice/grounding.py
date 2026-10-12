@@ -47,11 +47,17 @@ reason 用不超过200个汉字说明1至3个决定性依据或不确定性，�
 选择少量引用不意味着忽略其他成员。evidence_ids 使用 canonical_input 的真实ID，
 evidence_paths 使用 JSON Pointer 指向其 evidence 或 members 中实际存在的材料。
 covered_npc_ids 仍完整列出固定名单。不要输出新理由或分数。
-checks 按原文顺序，把 draft.reason 分为有意义的小段，每项 quote 必须原样复制
+checks 按原文顺序，把 draft.reason 分为单一事实断言或单一关系评价的小段。
+同一句若含可分别成立或不成立的断言，要拆开核对，不把行动及其心理、动机解释合判。
+每项 quote 必须原样复制
 该段，保留全部文字、标点和空白；所有 quote 顺序拼接必须严格等于完整原稿，
 不得漏段、重排、重复、改写或先修正原句。最多128段，每段最多4000字符。
-每段 status 为 supported、unsupported 或 uncertain，evidence_paths 选1至6条
-真实材料路径。判定前，按全文逐一核对具体断言的主体与对象、时间、
+每项先列 evidence_paths，选1至6条真实材料路径；再写 basis，用不超过80个汉字的
+一句话说明这些来源实际记载了什么，以及它们对该断言的支持或缺口。
+basis 是可公开复查的简短依据，不是内部推理过程，也不是重写原稿；不能以原稿自身
+作为来源，不能只写“符合证据”或重复结论。若资料只记行动，未记其心理或原因，
+basis 必须如实保留这个区别，不能把待核对的解释写成来源已记载的事实。
+然后给出 status：supported、unsupported 或 uncertain。按全文逐一核对具体断言的主体与对象、时间、
 肯否与确定性、因果或动机，并与完整材料中的适用来源比对。
 路径存在、主题相关或支持同段其他断言，不等于支持该断言。
 一般目标或观察状态不能单独证明具体原因；未记录不证明未发生，
@@ -77,14 +83,22 @@ class GroundingDraft:
 class GroundingCheck(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", frozen=True)
     quote: Annotated[str, Field(min_length=1, max_length=4000)]
-    status: Literal["supported", "unsupported", "uncertain"]
     evidence_paths: Annotated[list[str], Field(min_length=1, max_length=6)]
+    basis: Annotated[str, Field(min_length=1, max_length=400)]
+    status: Literal["supported", "unsupported", "uncertain"]
 
     @field_validator("quote")
     @classmethod
     def meaningful_quote(cls, value: str) -> str:
         if not value.strip():
             raise ValueError("A factual check requires a meaningful draft span.")
+        return value
+
+    @field_validator("basis")
+    @classmethod
+    def meaningful_basis(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("A factual check requires a meaningful source assessment.")
         return value
 
 

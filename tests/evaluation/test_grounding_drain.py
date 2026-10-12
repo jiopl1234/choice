@@ -61,8 +61,9 @@ def test_public_drain_waits_for_new_fact_scoring_without_redrawing_rejected_evid
                 "checks": [
                     {
                         "quote": state["draft"]["reason"],
-                        "status": "supported" if grounded else first_verdict,
                         "evidence_paths": ["/evidence/0"],
+                        "basis": "固定 HTTP 替身：仅验证拒绝后续评机制，不代表真实事实判断。",
+                        "status": "supported" if grounded else first_verdict,
                     }
                 ],
             }

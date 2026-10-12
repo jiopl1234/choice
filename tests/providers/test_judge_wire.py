@@ -121,8 +121,9 @@ def grounding_reply(state: dict[str, Any]) -> dict[str, Any]:
         "checks": [
             {
                 "quote": state["draft"]["reason"],
-                "status": "supported",
                 "evidence_paths": ["/evidence/0"],
+                "basis": "固定 HTTP 替身：仅验证完整输入的采用链，不代表真实模型判断。",
+                "status": "supported",
             }
         ],
     }

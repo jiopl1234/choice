@@ -102,8 +102,9 @@ class BoundaryFixture:
                 "checks": [
                     {
                         "quote": state["draft"]["reason"],
-                        "status": "supported",
                         "evidence_paths": ["/evidence/0"],
+                        "basis": "固定生成替身：仅验证生成与评分管线，不代表真实事实判断。",
+                        "status": "supported",
                     }
                 ],
             }
@@ -389,8 +390,9 @@ async def test_actual_http_adapter_sends_a_strict_generation_schema_and_judges_s
                 "checks": [
                     {
                         "quote": state["draft"]["reason"],
-                        "status": "supported",
                         "evidence_paths": ["/evidence/0"],
+                        "basis": "固定 HTTP 替身：仅验证严格生成管线，不代表真实模型判断。",
+                        "status": "supported",
                     }
                 ],
             }

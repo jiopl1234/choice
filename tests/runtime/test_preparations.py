@@ -132,12 +132,13 @@ class PreparationBoundary:
                 "checks": [
                     {
                         "quote": state["draft"]["reason"],
+                        "evidence_paths": ["/members/0/memories/0"],
+                        "basis": "固定准备替身：仅验证准备和核对状态，不代表真实事实判断。",
                         "status": (
                             "supported"
                             if self.grounding_verdict == "grounded"
                             else self.grounding_verdict
                         ),
-                        "evidence_paths": ["/members/0/memories/0"],
                     }
                 ],
             }

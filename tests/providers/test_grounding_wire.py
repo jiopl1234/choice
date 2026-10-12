@@ -113,7 +113,12 @@ def transport_reply(canonical: dict[str, Any], draft: GroundingDraft) -> dict[st
     wire = json.loads(encode_goodwill(canonical).wire_json)
     return {
         "checks": [
-            {"quote": draft.reason, "status": "supported", "evidence_paths": ["/evidence/0"]}
+            {
+                "quote": draft.reason,
+                "evidence_paths": ["/evidence/0"],
+                "basis": "固定 HTTP 替身：仅验证引用恢复和契约，不代表真实模型判断。",
+                "status": "supported",
+            }
         ],
         "reason": "归还、接收及道谢的方向与来源一致，没有补充双方互谢。",
         "evidence_ids": [wire["evidence"][0]["id"]],
@@ -499,7 +504,12 @@ async def test_empty_record_batch_does_not_create_an_evidence_alias() -> None:
         "covered_npc_ids": wire["scoring_npc_ids"],
         "evidence_paths": ["/members/0/name"],
         "checks": [
-            {"quote": draft.reason, "status": "uncertain", "evidence_paths": ["/members/0/name"]}
+            {
+                "quote": draft.reason,
+                "evidence_paths": ["/members/0/name"],
+                "basis": "固定 HTTP 替身：仅验证无材料时的契约，不代表真实模型判断。",
+                "status": "uncertain",
+            }
         ],
     }
     result, bodies = await review_reply(canonical, draft, payload)

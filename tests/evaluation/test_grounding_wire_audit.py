@@ -105,8 +105,9 @@ async def test_grounding_wire_audit_keeps_original_and_actual_request_without_fa
             "checks": [
                 {
                     "quote": state["draft"]["reason"],
-                    "status": "supported",
                     "evidence_paths": ["/evidence/0"],
+                    "basis": "固定 HTTP 替身：仅验证传输审计，不代表真实模型判断。",
+                    "status": "supported",
                 }
             ],
         }

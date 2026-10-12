@@ -55,8 +55,9 @@ def authored_grounding_response(state: dict[str, object], model: str) -> httpx.R
                                 "checks": [
                                     {
                                         "quote": draft["reason"],
-                                        "status": "supported",
                                         "evidence_paths": ["/evidence/0"],
+                                        "basis": "固定回放替身：仅验证管线，不代表模型判断。",
+                                        "status": "supported",
                                     }
                                 ],
                             }

@@ -323,8 +323,9 @@ class VersionedModels:
                 "checks": [
                     {
                         "quote": state["draft"]["reason"],
-                        "status": "supported",
                         "evidence_paths": ["/evidence/0"],
+                        "basis": "固定归档替身：仅验证版本与归档机制，不代表真实事实判断。",
+                        "status": "supported",
                     }
                 ],
             }

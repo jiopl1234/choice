@@ -283,8 +283,9 @@ class ScenarioModels:
                 checks=[
                     GroundingCheck(
                         quote=state["draft"]["reason"],
-                        status="supported",
                         evidence_paths=["/evidence/0"],
+                        basis="固定场景替身：只验证评分采用与结局，不代表真实语义判断。",
+                        status="supported",
                     )
                 ],
                 reason="固定场景事实审校只验证运行机制，不代表真实语义质量。",
