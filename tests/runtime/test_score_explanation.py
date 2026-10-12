@@ -117,7 +117,11 @@ async def test_player_can_inspect_original_sources_beside_the_unchanged_ai_score
     assert result.accounting.reported_tokens == 130
     full = result.payload.view("full")
     assert full["value"] == 63.25
-    assert full["reason"] == "AI关系评价：友善程度偏正向；信任程度依据不明确；合作意愿正负并存。"
+    assert full["reason"] == (
+        "AI关系评价：全部成员：友善程度偏正向；全部成员：信任程度依据不明确；"
+        "全部成员：合作意愿正负并存。"
+    )
+    assert full["version"] == "source-bound-score-v2"
     assert full["assessments"][0]["npc_names"] == ["林阿姨", "陈立", "周悦"]
     assert full["sources"][0]["record"] == {
         "id": "event:return",

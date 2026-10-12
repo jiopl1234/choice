@@ -12,7 +12,7 @@ from .judge_wire import JudgeWire, encode_goodwill
 from .judging import GOODWILL_INSTRUCTIONS
 
 SCORE_ROLE = "goodwill_judge:source_bound"
-EXPLANATION_VERSION = "source-bound-score-v1"
+EXPLANATION_VERSION = "source-bound-score-v2"
 
 
 class ScoreAssessment(BaseModel):
@@ -41,6 +41,16 @@ assessments 按对 M 判断的重要性排列，至多12项，必须覆盖友善
 信任 trust、合作意愿 cooperation 三个维度；它们是解释维度，不是额外计分公式。
 每项 evaluation 是你对列明人物相关关系的评价：positive 偏正向，negative
 偏负向，mixed 正负并存，unknown 依据不明确。不是事实认证或某个人的心理自述。
+评价对象是固定成员彼此的关系，不是整件事的情绪气氛。npc_ids 表示被评价关系
+涉及的人物，不能因为谁持有记录、谁在场、谁受害，就把记录中别人的恶意归给他。
+尤其须区分名单外的人与固定成员：若第三方欺骗、操控或制造冲突，不能直接把
+第三方的行为当成固定成员彼此敌意或不信任的证据。外部风险可影响综合 M，但
+判断名单内关系恶化须有相应的人际材料；共同查明第三方行为本身不是互相敌视。
+unknown 是对该人物范围、该维度缺少足够关系依据，不等于 negative。
+mixed 必须有同一评价范围内实质性的正向与负向关系依据；正向加未知、已知加
+未记录、历史与今天不同、表情拘谨或疲惫，都不自动成为正负并存。
+合理拒绝、尚未到期的承诺、距离、沉默和一般个人偏好不能单独充当负向关系依据。
+只有部分成员的关系未知时应保留相应范围，不用泛化的未知抹去其他已有依据的关系。
 每项列出适用的固定 npc_ids，程序按原映射显示姓名，不表示这些人互相做过什么。
 各项合起来须涉及所有固定成员，不遗漏沉默或受排斥者；covered_npc_ids 也须完整。
 每项 evidence_ids 选至多6条决定性原始资料，可为空（例如只有人物背景或关系未知）。
@@ -95,6 +105,8 @@ class BoundScore:
                 description = (
                     "涉及" + "、".join(names[npc] for npc in item.npc_ids) + "：" + description
                 )
+            else:
+                description = "全部成员：" + description
             descriptions.append(description)
             assessments.append(
                 {
