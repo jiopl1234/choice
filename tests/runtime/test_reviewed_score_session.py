@@ -713,7 +713,8 @@ def test_review_only_private_sources_keep_their_owner_in_the_player_explanation(
         assert len(explanation["sources"]) == 2
 
 
-def test_no_directional_sources_are_explicitly_unreviewed_and_do_not_invent_a_new_m(tmp_path):
+@pytest.mark.parametrize("value", [0.0, 56.75, 95.0])
+def test_background_only_score_keeps_m_pending_without_triggering_a_result(tmp_path, value):
     calls = []
 
     def unknown(payload):
@@ -728,7 +729,7 @@ def test_no_directional_sources_are_explicitly_unreviewed_and_do_not_invent_a_ne
             session_token=TOKEN,
             providers=AIProviders(
                 WaitingNPCs(),
-                reviewed_provider(calls, value=56.75, balance_transform=unknown),
+                reviewed_provider(calls, value=value, balance_transform=unknown),
                 "fixture",
                 "source_reviewed",
             ),
@@ -745,9 +746,13 @@ def test_no_directional_sources_are_explicitly_unreviewed_and_do_not_invent_a_ne
             },
         )
         snapshot, usage = wait_for(
-            client, created.json()["event_id"], lambda s, u: not s["m"]["pending"]
+            client,
+            created.json()["event_id"],
+            lambda s, u: u and (not s["m"]["pending"] or "未通过" in s["m"]["reason"]),
         )
-        review = snapshot["m"]["explanation"]["source_review"]
-        assert snapshot["m"]["value"] == 56.75 and snapshot["outcome"] == "challenge"
-        assert review["status"] == "not_applicable" and not review["checks"]
+        assert snapshot["m"]["value"] == 50.0 and snapshot["m"]["pending"]
+        assert snapshot["outcome"] == "challenge" and snapshot["archive"] is None
+        assert not snapshot["m"].get("explanation")
+        assert all(not c["adopted"] for c in usage)
         assert len(calls) == 1 and sum(c["requests"] for c in usage) == 1
+        assert sum(c["reported_tokens"] for c in usage) == 100

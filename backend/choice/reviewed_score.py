@@ -112,6 +112,19 @@ class SourceReviewedJudge(Judge):
                             "selected_sources": [{"kind": source.kind, "id": source.id}],
                         }
                     )
+        if not questions:
+            return ModelResult(
+                None,
+                draft.provider,
+                draft.model,
+                draft.usage,
+                ModelFailure(
+                    FailureCode.UNGROUNDED_RESPONSE,
+                    "评分只列出未知或背景，缺少可复核的关系依据，等待新事实。",
+                ),
+                draft.accounting,
+                draft.output_reference_legend,
+            )
         observer = _ReviewObserver(self.provider)
         review = None
         if questions:
