@@ -1,7 +1,8 @@
-"""Isolated scoring experiment; no game role or persistence policy selects it."""
+"""Opt-in candidate scoring with opinions bound to the frozen original records."""
 
+import hashlib
 import json
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from typing import Annotated, Any, Literal
 
@@ -9,7 +10,13 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .ai.types import CompletionProvider, FailureCode, ModelFailure, ModelResult
 from .judge_wire import JudgeWire, encode_goodwill
-from .judging import GOODWILL_INSTRUCTIONS
+from .judging import (
+    GOODWILL_INSTRUCTIONS,
+    EvaluationBatch,
+    GoodwillJudgment,
+    Judge,
+    evaluation_input,
+)
 
 SCORE_ROLE = "goodwill_judge:source_bound"
 EXPLANATION_VERSION = "source-bound-score-v2"
@@ -65,6 +72,9 @@ M 由你结合全部资料决定，不由评价标签加减计算，也不按例
 )
 
 _DIMENSIONS = {"friendliness": "友善程度", "trust": "信任程度", "cooperation": "合作意愿"}
+SCORE_PROMPT_VERSION = (
+    SCORE_ROLE + "-" + hashlib.sha256(SCORE_INSTRUCTIONS.encode()).hexdigest()[:16]
+)
 _EVALUATIONS = {
     "positive": "偏正向",
     "negative": "偏负向",
@@ -102,9 +112,12 @@ class BoundScore:
         for item in self.assessments:
             description = _DIMENSIONS[item.dimension] + _EVALUATIONS[item.evaluation]
             if set(item.npc_ids) != set(state["scoring_npc_ids"]):
-                description = (
-                    "涉及" + "、".join(names[npc] for npc in item.npc_ids) + "：" + description
-                )
+                roster_text = "、".join(names[npc] for npc in item.npc_ids)
+                # Keep the compact snapshot reason within Text's size limit;
+                # every original name remains intact in the detailed assessment.
+                if len(roster_text) > 120:
+                    roster_text = f"{len(item.npc_ids)}位成员（名单见评分依据）"
+                description = "涉及" + roster_text + "：" + description
             else:
                 description = "全部成员：" + description
             descriptions.append(description)
@@ -166,13 +179,45 @@ def _schema(codec: JudgeWire) -> dict[str, Any]:
     return schema
 
 
+@dataclass(frozen=True)
+class FrozenScoreInput(Mapping[str, Any]):
+    """Wire payload to the model; original input and ID legend for local auditing.
+
+    Mapping keys expose only the wire payload. Canonical IDs never add duplicate
+    context to the HTTP request. Each access returns a fresh decoded snapshot.
+    """
+
+    canonical_json: str
+    wire_json: str
+    reference_legend: tuple[tuple[str, str], ...]
+
+    def __getitem__(self, key: str) -> Any:
+        if key != "canonical_input":
+            raise KeyError(key)
+        return json.loads(self.wire_json)
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(("canonical_input",))
+
+    def __len__(self) -> int:
+        return 1
+
+    def audit_input(self) -> dict[str, Any]:
+        return dict(json.loads(self.canonical_json))
+
+
 class SourceBoundScorer:
     """Return a read-only candidate score. Never commit it or invoke a second judge."""
 
     def __init__(self, provider: CompletionProvider) -> None:
         self.provider = provider
 
-    async def evaluate(self, canonical_input: Mapping[str, Any]) -> ModelResult[BoundScore]:
+    async def evaluate(
+        self,
+        canonical_input: Mapping[str, Any],
+        *,
+        draft_result: ModelResult[dict[str, Any]] | None = None,
+    ) -> ModelResult[BoundScore]:
         try:
             codec = encode_goodwill(canonical_input)
             canonical = json.loads(codec.canonical_json)
@@ -190,7 +235,9 @@ class SourceBoundScorer:
             ):
                 raise ValueError("A score requires every fixed member's unambiguous context.")
             schema = _schema(codec)
-            state = {"canonical_input": json.loads(codec.wire_json)}
+            state = FrozenScoreInput(
+                codec.canonical_json, codec.wire_json, tuple(codec.alias_to_id.items())
+            )
         except (KeyError, ValueError, TypeError, OverflowError):
             return ModelResult(
                 None,
@@ -199,7 +246,7 @@ class SourceBoundScorer:
                 failure=ModelFailure(FailureCode.INVALID_REQUEST, "评分材料无效。"),
             )
         try:
-            raw = await self.provider.complete(
+            raw = draft_result or await self.provider.complete(
                 SCORE_ROLE,
                 state,
                 SCORE_INSTRUCTIONS + "\nJSON_SCHEMA:\n" + json.dumps(schema, ensure_ascii=False),
@@ -262,4 +309,41 @@ class SourceBoundScorer:
             failure,
             raw.accounting,
             tuple(codec.alias_to_id.items()),
+        )
+
+
+class SourceBoundJudge(Judge):
+    """Use the candidate score for M; retain the independent detection verifier."""
+
+    async def evaluate(
+        self, batch: EvaluationBatch, *, draft_result: ModelResult[dict[str, Any]] | None = None
+    ) -> ModelResult[GoodwillJudgment]:
+        result = await SourceBoundScorer(self.provider).evaluate(
+            evaluation_input(batch), draft_result=draft_result
+        )
+        judgment = None
+        if result.ok and result.payload is not None:
+            score = result.payload
+            explanation = score.view("full")
+            judgment = GoodwillJudgment(
+                batch.batch_id,
+                batch.event_id,
+                batch.epoch,
+                batch.fact_version,
+                score.value,
+                explanation["reason"],
+                tuple(
+                    dict.fromkeys(ref for item in score.assessments for ref in item.evidence_ids)
+                ),
+                batch.scoring_npc_ids,
+                json.dumps(explanation, ensure_ascii=False),
+            )
+        return ModelResult(
+            judgment,
+            result.provider,
+            result.model,
+            result.usage,
+            result.failure,
+            result.accounting,
+            result.output_reference_legend,
         )

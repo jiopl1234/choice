@@ -7,6 +7,7 @@ from typing import Annotated, Any
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
+from choice.ai.config import GoodwillProfile
 from choice.ai.types import (
     CompletionProvider,
     FailureCode,
@@ -131,6 +132,7 @@ class GoodwillJudgment:
     reason: str
     evidence_ids: tuple[str, ...]
     covered_npc_ids: tuple[str, ...]
+    explanation_json: str | None = None
 
 
 @dataclass(frozen=True)
@@ -301,6 +303,18 @@ def _workflow_result[T](
         ),
         draft.output_reference_legend,
     )
+
+
+def score_role(profile: GoodwillProfile) -> str:
+    return "goodwill_judge:source_bound" if profile == "source_bound" else GOODWILL_ROLE
+
+
+def create_judge(provider: CompletionProvider, profile: GoodwillProfile) -> "Judge":
+    if profile == "source_bound":
+        from choice.score_explanation import SourceBoundJudge
+
+        return SourceBoundJudge(provider)
+    return Judge(provider)
 
 
 class Judge:

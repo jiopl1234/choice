@@ -424,6 +424,33 @@ class RecoveringVerificationFixture(OrderedDetectionFixture):
     async def complete(
         self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
     ) -> ModelResult[dict[str, Any]]:
+        if role == "goodwill_judge:source_bound":
+            assert isinstance(state, Mapping)
+            canonical = state["canonical_input"]
+            reflected = self.has_reflection(canonical)
+            if reflected:
+                self.grade_started.set()
+                await asyncio.to_thread(self.release_grade.wait)
+            output = {
+                "value": self.score_value(canonical),
+                "covered_npc_ids": canonical["scoring_npc_ids"],
+                "assessments": [
+                    {
+                        "dimension": dimension,
+                        "evaluation": "unknown",
+                        "npc_ids": canonical["scoring_npc_ids"],
+                        "evidence_ids": ["nonexistent-source"]
+                        if reflected and self.reject_grounding
+                        else [canonical["evidence"][0]["id"]],
+                    }
+                    for dimension in ("friendliness", "trust", "cooperation")
+                ],
+            }
+            with self.lock:
+                self.requests.append({"role": role, "state": deepcopy(dict(state))})
+            if reflected:
+                self.grade_returned.set()
+            return ModelResult(output, "fixture", "source-bound-v1", ModelUsage(requests=1))
         result = await super().complete(role, state, instructions, schema)
         if role != "detection_verifier":
             return result
@@ -449,12 +476,14 @@ class RecoveringVerificationFixture(OrderedDetectionFixture):
 @pytest.mark.parametrize("first_return", ["grade", "verifier"])
 @pytest.mark.parametrize("rejected_grade", [False, True])
 @pytest.mark.parametrize("final_verification", ["true", "false", "timeout"])
+@pytest.mark.parametrize("goodwill_profile", ["grounded_text", "source_bound"])
 def test_verification_recovers_once_with_original_grade_without_redrawing_either_stage(
     tmp_path: Path,
     nearby_neighbors: Path,
     first_return: str,
     rejected_grade: bool,
     final_verification: str,
+    goodwill_profile,
 ) -> None:
     clock = ManualClock()
     decision = ConversationDecisionFixture()
@@ -467,7 +496,7 @@ def test_verification_recovers_once_with_original_grade_without_redrawing_either
             session_token=TOKEN,
             template_path=nearby_neighbors,
             clock=clock,
-            providers=AIProviders(decision, llm, "fixture"),
+            providers=AIProviders(decision, llm, "fixture", goodwill_profile),
             tick_interval_seconds=0.005,
             heartbeat_timeout_seconds=300,
         )
@@ -501,9 +530,13 @@ def test_verification_recovers_once_with_original_grade_without_redrawing_either
                     for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
                 ),
             )
+            score_roles = (
+                ("goodwill_judge:source_bound",)
+                if goodwill_profile == "source_bound"
+                else ("goodwill_judge", "goodwill_grounding")
+            )
             stage_counts = {
-                role: sum(r["role"] == role for r in llm.requests)
-                for role in ("goodwill_judge", "goodwill_grounding")
+                role: sum(r["role"] == role for r in llm.requests) for role in score_roles
             }
             first_view = next(r["state"] for r in llm.requests if r["role"] == "detection_verifier")
             clock.advance(6)
@@ -517,9 +550,15 @@ def test_verification_recovers_once_with_original_grade_without_redrawing_either
             assert views == [first_view, first_view]
             if final_verification == "true":
                 assert final["outcome"] == "failure" and final["m"]["value"] == 0
+                assert "explanation" not in final["m"]
             elif not rejected_grade and final_verification == "false":
                 assert final["outcome"] == "challenge" and final["m"]["value"] == 60
                 assert final["m"]["pending"] is False
+                if goodwill_profile == "source_bound":
+                    explanation = final["m"]["explanation"]
+                    assert explanation["value"] == 60
+                    assert explanation["batch_id"] == first_view["batch_id"]
+                    assert explanation["fact_version"] == first_view["fact_version"]
             else:
                 assert final["outcome"] == "challenge" and final["m"]["value"] == 50
                 assert final["m"]["pending"] is True

@@ -45,6 +45,14 @@ def current_policy(
         "npc_dialogue": SPEECH_INSTRUCTIONS,
         "npc_reflection": REFLECTION_INSTRUCTIONS,
     }
+    evaluation_version = "goodwill-evidence-v3"
+    if providers.goodwill_profile == "source_bound":
+        from choice.score_explanation import EXPLANATION_VERSION, SCORE_INSTRUCTIONS, SCORE_ROLE
+
+        del prompts["goodwill_judge"]
+        del prompts["goodwill_grounding"]
+        prompts[SCORE_ROLE] = SCORE_INSTRUCTIONS
+        evaluation_version = EXPLANATION_VERSION
     package = Path(__file__).parent
     implementation = hashlib.sha256()
     # Cover every installed runtime, prompt and adapter; a manual allowlist can
@@ -74,7 +82,7 @@ def current_policy(
             role: role + "-" + hashlib.sha256(prompt.encode()).hexdigest()[:16]
             for role, prompt in prompts.items()
         },
-        evaluation_version="goodwill-evidence-v3",
+        evaluation_version=evaluation_version,
         request_id=request_id,
         simulation_time_ms=event.simulation_time_ms,
         event_epoch=event.epoch + int(request_id is not None),
@@ -82,13 +90,15 @@ def current_policy(
 
 
 def new_provenance(event: EventState, providers: AIProviders) -> ArchiveProvenance:
+    from choice.judging import score_role
+
     record = legacy_provenance(event, [])
     policy = current_policy(providers, event)
     prepared_calls = {
         role: call
         for role, key in (
             ("event_generator", "generator_call"),
-            ("goodwill_judge", "judge_call"),
+            (score_role(providers.goodwill_profile), "judge_call"),
             ("goodwill_grounding", "grounding_call"),
         )
         if isinstance(call := event.preparation_metadata.get(key), dict)

@@ -8,6 +8,7 @@ from typing import Literal, cast
 from urllib.parse import urlsplit
 
 AIMode = Literal["unconfigured", "live", "fixture"]
+GoodwillProfile = Literal["grounded_text", "source_bound"]
 OutputTokenParameter = Literal["max_tokens", "max_completion_tokens"]
 GroundingReasoningEffort = Literal["none", "low", "high", "max"]
 
@@ -93,10 +94,13 @@ class AIConfig:
     mode: AIMode = "unconfigured"
     jev: ProviderConfig = field(default_factory=ProviderConfig)
     llm: ProviderConfig = field(default_factory=ProviderConfig)
+    goodwill_profile: GoodwillProfile = "grounded_text"
 
     def __post_init__(self) -> None:
         if self.mode not in ("unconfigured", "live", "fixture"):
             raise ValueError("CHOICE_AI_MODE must be unconfigured, live or fixture.")
+        if self.goodwill_profile not in ("grounded_text", "source_bound"):
+            raise ValueError("CHOICE_GOODWILL_PROFILE must be grounded_text or source_bound.")
 
     @property
     def ai_mode(self) -> AIMode:
@@ -158,4 +162,9 @@ class AIConfig:
 
         jev = provider("JEV", "https://api.typesafe.ai", "jev-1.13.0")
         llm = provider("LLM")
-        return cls(cast(AIMode, mode), jev, llm)
+        return cls(
+            cast(AIMode, mode),
+            jev,
+            llm,
+            cast(GoodwillProfile, value("CHOICE_GOODWILL_PROFILE", "grounded_text")),
+        )

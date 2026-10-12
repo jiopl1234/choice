@@ -229,8 +229,8 @@ class WorldStore:
 
     def judge_audit(self, call_id: str, event_id: str) -> dict[str, Any] | None:
         row = self.connection.execute(
-            "SELECT details FROM model_usage WHERE call_id=? AND event_id=? AND role=?",
-            (call_id, event_id, "goodwill_judge"),
+            "SELECT details FROM model_usage WHERE call_id=? AND event_id=? AND role IN (?, ?)",
+            (call_id, event_id, "goodwill_judge", "goodwill_judge:source_bound"),
         ).fetchone()
         return json.loads(row[0]).get("judge_audit") if row else None
 

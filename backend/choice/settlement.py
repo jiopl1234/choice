@@ -22,14 +22,16 @@ from choice.judging import (
     EvaluationBatch,
     Evidence,
     GoodwillJudgment,
-    Judge,
     JudgeNPCView,
     NPCDetectionView,
     RelationView,
+    create_judge,
+    score_role,
 )
 from choice.models import EvaluationGate, EventState, Goodwill, OutcomeRecord
 from choice.runtime_tasks import RuntimeTasks
 from choice.scheduling import ScheduledJob, current_job
+from choice.score_explanation import FrozenScoreInput
 from choice.world import replace_event
 
 if TYPE_CHECKING:
@@ -217,7 +219,13 @@ class _ObservedJudgeProvider:
             "input": state,
             "output": raw.payload,
             "output_reference_legend": list(raw.output_reference_legend),
+            "score_role": role,
         }
+        if isinstance(state, FrozenScoreInput):
+            legend = state.reference_legend
+            audit["input"] = state.audit_input()
+            audit["output_reference_legend"] = list(legend)
+            raw = replace(raw, output_reference_legend=legend)
 
         async def record() -> bool:
             async with self.runtime.authority.lock:
@@ -237,7 +245,7 @@ class _ObservedJudgeProvider:
         self.runtime.accounting_tasks.add(task)
         task.add_done_callback(self.runtime.accounting_tasks.discard)
         accepted = await asyncio.shield(task)
-        if role == "goodwill_judge":
+        if role == score_role(self.runtime.authority.providers.goodwill_profile):
             self.collection.draft_call_id = call_id
             if accepted and raw.ok:
                 self.collection.draft_result = ModelResult(
@@ -328,7 +336,7 @@ def evaluation_batch(event: EventState) -> EvaluationBatch:
 class SettlementRuntime:
     def __init__(self, authority: "GameSession") -> None:
         self.authority = authority
-        self.judge = Judge(authority.providers.llm)
+        self.judge = create_judge(authority.providers.llm, authority.providers.goodwill_profile)
         self.tasks = RuntimeTasks(authority.scheduler)
         self.pending: dict[str, EvaluationBatch] = {}
         self.collections: dict[str, BatchCollection] = {}
@@ -487,7 +495,12 @@ class SettlementRuntime:
             recovery_data = None
             if same_gate and gate is not None and gate.draft_call_id is not None:
                 audit = session.store.judge_audit(gate.draft_call_id, event.event_id)
-                if audit is None or len(json.dumps(audit).encode()) > _MAX_DRAFT_AUDIT_BYTES:
+                if (
+                    audit is None
+                    or len(json.dumps(audit).encode()) > _MAX_DRAFT_AUDIT_BYTES
+                    or audit.get("score_role", "goodwill_judge")
+                    != score_role(session.providers.goodwill_profile)
+                ):
                     session.commit(
                         [
                             replace_event(
@@ -648,9 +661,9 @@ class SettlementRuntime:
         self, collection: BatchCollection
     ) -> ModelResult[GoodwillJudgment] | _DeferredWork:
         try:
-            return await Judge(_ObservedJudgeProvider(self, collection)).evaluate(
-                collection.batch, draft_result=collection.draft_result
-            )
+            return await create_judge(
+                _ObservedJudgeProvider(self, collection), self.authority.providers.goodwill_profile
+            ).evaluate(collection.batch, draft_result=collection.draft_result)
         except _StageDeferred:
             return _DEFERRED
 
@@ -837,6 +850,11 @@ class SettlementRuntime:
         changes: dict[str, object] = {
             "m": m,
             "judgment_reason": grade.reason if valid and grade else event.judgment_reason,
+            "judgment_explanation": (
+                json.loads(grade.explanation_json) if grade.explanation_json is not None else None
+            )
+            if valid and grade
+            else event.judgment_explanation,
             "evaluated_fact_version": batch.fact_version if valid else event.evaluated_fact_version,
             "evaluation_gate": gate.model_copy(
                 update={
@@ -861,6 +879,7 @@ class SettlementRuntime:
                     }
                 )
                 changes["judgment_reason"] = confirmed.reason
+                changes["judgment_explanation"] = None
                 record = OutcomeRecord(
                     cause="manipulation_detected",
                     reason=confirmed.reason,

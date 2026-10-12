@@ -8,7 +8,7 @@ import httpx
 import httpx2
 
 from ._calls import failed
-from .config import AIConfig, AIMode
+from .config import AIConfig, AIMode, GoodwillProfile
 from .jev import JevDecisionProvider
 from .llm import LLMProvider
 from .scripted import ScriptedDecisionProvider, ScriptedLLMProvider
@@ -50,6 +50,11 @@ class AIProviders:
     decision: DecisionProvider
     llm: CompletionProvider
     mode: AIMode
+    goodwill_profile: GoodwillProfile = "grounded_text"
+
+    def __post_init__(self) -> None:
+        if self.goodwill_profile not in ("grounded_text", "source_bound"):
+            raise ValueError("Unsupported goodwill profile.")
 
     def limits_snapshot(self) -> dict[str, ProviderLimitsSnapshot]:
         """Actual adapter counters; custom/fixture providers make no usage claims."""
@@ -83,4 +88,4 @@ def create_providers(
             llm = LLMProvider(config.llm, transport=llm_transport)
     elif config.mode == "fixture":
         decision, llm = ScriptedDecisionProvider(), ScriptedLLMProvider()
-    return AIProviders(decision, llm, config.ai_mode)
+    return AIProviders(decision, llm, config.ai_mode, config.goodwill_profile)

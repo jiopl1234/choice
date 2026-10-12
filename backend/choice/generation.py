@@ -15,19 +15,20 @@ from uuid import uuid4
 
 from pydantic import Field, ValidationError
 
+from choice.ai.config import GoodwillProfile
 from choice.ai.types import CompletionProvider, FailureCode, ModelFailure, ModelResult, State
 from choice.content_configuration import GenerationPolicy
 from choice.grounding import GROUNDING_INSTRUCTIONS, GROUNDING_ROLE
 from choice.judge_wire import wire_prompt
 from choice.judging import (
     GOODWILL_INSTRUCTIONS,
-    GOODWILL_ROLE,
     EvaluationBatch,
     Evidence,
-    Judge,
     JudgeNPCView,
     RelationView,
+    create_judge,
     evaluation_input,
+    score_role,
 )
 from choice.models import (
     EventState,
@@ -416,10 +417,15 @@ class _RecordingJudgeProvider:
 
 class EventGenerator:
     def __init__(
-        self, generator_provider: CompletionProvider, judge_provider: CompletionProvider
+        self,
+        generator_provider: CompletionProvider,
+        judge_provider: CompletionProvider,
+        *,
+        goodwill_profile: GoodwillProfile = "grounded_text",
     ) -> None:
         self.generator_provider = generator_provider
         self.judge_provider = judge_provider
+        self.goodwill_profile = goodwill_profile
 
     async def prepare(
         self,
@@ -520,15 +526,26 @@ class EventGenerator:
         progress(PreparationProgress("evaluating", "正在独立评价初始友善与信任。"))
         batch = _initial_batch(event, generated)
         recording = _RecordingJudgeProvider(self.judge_provider)
-        result = await Judge(recording).evaluate(batch)
+        judge_role = score_role(self.goodwill_profile)
+        judge_prompt = JUDGE_PROMPT_VERSION
+        evidence_version = INITIAL_EVIDENCE_VERSION
+        grounding_prompt = (
+            GROUNDING_PROMPT_VERSION if self.goodwill_profile == "grounded_text" else None
+        )
+        if self.goodwill_profile == "source_bound":
+            from choice.score_explanation import EXPLANATION_VERSION, SCORE_PROMPT_VERSION
+
+            judge_prompt = SCORE_PROMPT_VERSION
+            evidence_version = EXPLANATION_VERSION
+        result = await create_judge(recording, self.goodwill_profile).evaluate(batch)
         metadata = metadata.model_copy(
             update={
                 "judge_call": _call_metadata(
-                    recording.raw[GOODWILL_ROLE],
-                    role=GOODWILL_ROLE,
-                    prompt_version=JUDGE_PROMPT_VERSION,
+                    recording.raw[judge_role],
+                    role=judge_role,
+                    prompt_version=judge_prompt,
                 )
-                if GOODWILL_ROLE in recording.raw
+                if judge_role in recording.raw
                 else None,
                 "grounding_call": _call_metadata(
                     recording.raw[GROUNDING_ROLE],
@@ -556,7 +573,9 @@ class EventGenerator:
             covered_npc_ids=list(judgment.covered_npc_ids),
             evidence_digest=_digest(evaluation_input(batch)),
             evidence_snapshot=evaluation_input(batch),
-            grounding_prompt_version=GROUNDING_PROMPT_VERSION,
+            prompt_version=judge_prompt,
+            evidence_version=evidence_version,
+            grounding_prompt_version=grounding_prompt,
         )
         metadata = metadata.model_copy(update={"initial_evaluation": initial_evaluation})
         if not template.loss_threshold < judgment.value < template.win_threshold:
@@ -578,6 +597,9 @@ class EventGenerator:
                 ),
                 "evaluated_fact_version": event.fact_version,
                 "judgment_reason": judgment.reason,
+                "judgment_explanation": json.loads(judgment.explanation_json)
+                if judgment.explanation_json is not None
+                else None,
             }
         )
         prepared = PreparedEvent(event, metadata)

@@ -14,6 +14,7 @@ from choice.generation import EventGenerator, PreparationProgress, PreparationRe
 from choice.models import PreparationRecord, SessionState
 from choice.runtime_tasks import RuntimeTasks
 from choice.scheduling import RuntimeScheduler
+from choice.score_explanation import FrozenScoreInput
 from choice.templates import EventTemplate
 
 
@@ -104,13 +105,17 @@ class _ObservedCompletion:
             )
         started = perf_counter()
         raw = await self.provider.complete(role, state, instructions, schema)
+        if isinstance(state, FrozenScoreInput):
+            raw = replace(raw, output_reference_legend=state.reference_legend)
         audit = (
             {
-                "input": state,
+                "input": state.audit_input() if isinstance(state, FrozenScoreInput) else state,
                 "output": raw.payload,
                 "output_reference_legend": list(raw.output_reference_legend),
+                "score_role": role,
+                "input_encoding": "canonical",
             }
-            if role in {"goodwill_judge", "goodwill_grounding"}
+            if role in {"goodwill_judge", "goodwill_grounding", "goodwill_judge:source_bound"}
             else None
         )
         await self.runtime.observe_call(
@@ -195,7 +200,9 @@ class PreparationRuntime:
             if key in self.tasks.pending:
                 continue
             observed = _ObservedCompletion(self, record, session.providers.llm)
-            generator = EventGenerator(observed, observed)
+            generator = EventGenerator(
+                observed, observed, goodwill_profile=session.providers.goodwill_profile
+            )
             self.tasks.submit(
                 key,
                 partial(

@@ -357,6 +357,8 @@ class GameSession:
             data["m"]["pending"] = True
         if view == "full" and event.judgment_reason:
             data["m"]["reason"] = event.judgment_reason
+        if view == "full" and event.judgment_explanation is not None:
+            data["m"]["explanation"] = event.judgment_explanation
         return EventSnapshot(
             **data,
             archive_versioning=public_versioning(event, set(self.templates)),
@@ -777,10 +779,16 @@ class GameSession:
     ) -> None:
         async with self.lock:
             from choice.generation import GROUNDING_PROMPT_VERSION, JUDGE_PROMPT_VERSION
+            from choice.score_explanation import (
+                EXPLANATION_VERSION,
+                SCORE_PROMPT_VERSION,
+                SCORE_ROLE,
+            )
 
             prompts = {
                 "goodwill_judge": JUDGE_PROMPT_VERSION,
                 "goodwill_grounding": GROUNDING_PROMPT_VERSION,
+                SCORE_ROLE: SCORE_PROMPT_VERSION,
             }
             self.store.record_usage(
                 uuid4().hex,
@@ -791,7 +799,11 @@ class GameSession:
                 judge_audit=judge_audit,
                 version_context={
                     "prompt_version": prompts.get(role),
-                    "evaluation_version": "goodwill-evidence-v3" if role in prompts else None,
+                    "evaluation_version": EXPLANATION_VERSION
+                    if role == SCORE_ROLE
+                    else "goodwill-evidence-v3"
+                    if role in prompts
+                    else None,
                 },
             )
 

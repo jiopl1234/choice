@@ -255,8 +255,10 @@ async def test_missing_fixed_member_context_stops_scoring_before_a_request():
 
 
 @pytest.mark.asyncio
-async def test_a_private_inference_remains_an_inference_owned_by_its_observer():
+@pytest.mark.parametrize("name", ["陈立", "陈" * 4000], ids=["ordinary-name", "max-name"])
+async def test_a_private_inference_remains_an_inference_owned_by_its_observer(name):
     state = scene()
+    state["members"][1]["name"] = name
     memory = {
         "id": "event:chen-guess",
         "kind": "inference",
@@ -315,12 +317,15 @@ async def test_a_private_inference_remains_an_inference_owned_by_its_observer():
         {
             "path": "/members/1/memories/0",
             "memory_owner_npc_id": "event:chen",
-            "memory_owner_name": "陈立",
+            "memory_owner_name": name,
             "record": memory,
         }
     ]
     assert full["assessments"][1]["npc_ids"] == ["event:chen"]
-    assert "涉及陈立：信任程度依据不明确" in full["reason"]
+    assert full["assessments"][1]["npc_names"] == [name]
+    assert len(full["reason"]) <= 4000
+    if name == "陈立":
+        assert "涉及陈立：信任程度依据不明确" in full["reason"]
     assert "涉及周悦：合作意愿依据不明确" in full["reason"]
 
 

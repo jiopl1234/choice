@@ -47,6 +47,7 @@ var win_threshold: float
 var loss_threshold: float
 var m_pending: bool
 var m_reason: String
+var m_explanation: Dictionary = {}
 var npcs: Array[NPCData] = []
 var props: Array[PropData] = []
 var dialogue: Array = []
@@ -140,6 +141,11 @@ static func parse(body: Dictionary, requested_full: bool) -> Dictionary:
 	snapshot.loss_threshold = float(raw_m["loss_threshold"])
 	snapshot.m_pending = raw_m["pending"]
 	snapshot.m_reason = raw_m["reason"]
+	if requested_full:
+		var explanation: Dictionary = preload("res://scripts/score_explanation.gd").parse(raw_m.get("explanation"), body["event_id"], snapshot.m_value, int(body.get("fact_version", 0)))
+		if not explanation["ok"]:
+			return _invalid("M 评分依据无效或与当前分数不符")
+		snapshot.m_explanation = explanation["explanation"]
 	snapshot.full_view = requested_full
 	snapshot.ai_status = body["ai_status"].duplicate(true)
 	snapshot.dialogue = body["dialogue"].duplicate(true)

@@ -223,6 +223,10 @@ class Goodwill(ValueModel):
         return self
 
 
+class GoodwillSnapshot(Goodwill):
+    explanation: dict[str, Any] | None = Field(default=None, exclude_if=lambda value: value is None)
+
+
 class AIStatus(ValueModel):
     mode: Literal["unconfigured", "live", "fixture"]
     status: Literal["waiting", "ready", "unavailable"]
@@ -285,6 +289,9 @@ class EventState(ValueModel):
     detection_claims: list[DetectionClaim] = Field(default_factory=list)
     settlement_policy: Literal["detection_first"] = "detection_first"
     judgment_reason: str | None = None
+    judgment_explanation: dict[str, Any] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     archive: OutcomeRecord | None = None
     success_record: OutcomeRecord | None = None
     last_semantic_update_ms: int = Field(default=0, ge=0)
@@ -443,7 +450,7 @@ class EventSnapshot(ValueModel):
     revision: int
     session_revision: int
     focus_event_id: Identifier | None
-    m: Goodwill
+    m: GoodwillSnapshot
     npcs: list[NPCState | LimitedNPC]
     props: list[Prop]
     dialogue: list[str]
