@@ -1,5 +1,6 @@
 """Read-only, source-bound opinion review; not registered as a game scoring policy."""
 
+import asyncio
 import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
@@ -20,7 +21,7 @@ from .ai.types import (
 from .judge_wire import JudgeWire, encode_goodwill
 
 POLARITY_ROLE = "goodwill_grounding:polarity_batch_probe"
-REVIEW_VERSION = "source-polarity-review-5"
+REVIEW_VERSION = "source-polarity-review-6"
 POLARITY_INSTRUCTIONS = (
     "你复核同一事件的一组独立来源支持问题，"
     """不评分、不改写 M，也不判定事件胜负。
@@ -140,6 +141,7 @@ class PolarityReview:
     claims_json: str
     checks_json: str
     request_mode: Literal["batch", "individual"] = "batch"
+    request_concurrency: int = 1
 
     def view(self) -> dict[str, Any]:
         canonical = json.loads(self.canonical_json)
@@ -161,6 +163,7 @@ class PolarityReview:
         return {
             "version": REVIEW_VERSION,
             "request_mode": self.request_mode,
+            "request_concurrency": self.request_concurrency,
             **{key: canonical[key] for key in ("batch_id", "event_id", "epoch", "fact_version")},
             "checks": rendered,
             "all_supported": all(check["status"] == "supported" for check in checks.values()),
@@ -387,15 +390,22 @@ class PolarityReviewer:
         )
 
     async def evaluate_individually(
-        self, canonical_input: Mapping[str, Any], claims: Sequence[Mapping[str, Any]]
+        self,
+        canonical_input: Mapping[str, Any],
+        claims: Sequence[Mapping[str, Any]],
+        *,
+        max_concurrency: int = 1,
     ) -> ModelResult[PolarityReview]:
         """Review one source per request; return no partial payload on failure.
 
         Validate and freeze the entire request before any network call. Up to 144
         questions cover both polarities of 12 assessments with six unique sources.
-        Calls remain sequential and use the provider's existing reasoning and limits.
+        Workers use the provider's existing reasoning and global admission limits.
+        A failure stops new questions; admitted questions finish and remain accounted.
         """
         try:
+            if type(max_concurrency) is not int or not 1 <= max_concurrency <= 144:
+                raise ValueError("Review concurrency must be between one and 144.")
             prepared = _prepare_review(
                 canonical_input, claims, question_limit=144, single_source=True
             )
@@ -409,30 +419,75 @@ class PolarityReviewer:
         canonical = json.loads(prepared.codec.canonical_json)
         frozen_claims = json.loads(prepared.claims_json)
         legend = tuple(prepared.codec.alias_to_id.items())
-        calls: list[ModelResult[Any]] = []
+        calls: dict[int, ModelResult[Any]] = {}
         checks: dict[str, Any] = {}
-        for claim in frozen_claims:
-            try:
-                result = await self.evaluate(canonical, [claim])
-            except ModelCallCancelled as cancelled:
-                calls.append(replace(cancelled.result, payload=None, output_reference_legend=()))
+        remaining = iter(enumerate(frozen_claims))
+        failure: ModelFailure | None = None
+        unaccounted_cancellation = False
+
+        async def worker() -> None:
+            nonlocal failure, unaccounted_cancellation
+            while failure is None:
+                try:
+                    index, claim = next(remaining)
+                except StopIteration:
+                    return
+                try:
+                    result = await self.evaluate(canonical, [claim])
+                except ModelCallCancelled as cancelled:
+                    calls[index] = replace(
+                        cancelled.result, payload=None, output_reference_legend=()
+                    )
+                    failure = cancelled.result.failure or ModelFailure(
+                        FailureCode.CANCELLED, "逐项来源复核已取消。"
+                    )
+                    raise
+                except asyncio.CancelledError:
+                    # A custom provider supplied no accounting; do not invent its usage.
+                    unaccounted_cancellation = True
+                    failure = ModelFailure(FailureCode.CANCELLED, "逐项来源复核已取消。")
+                    raise
+                calls[index] = replace(result, payload=None, output_reference_legend=())
+                if not result.ok:
+                    if failure is None:
+                        failure = result.failure
+                    return
+                assert result.payload is not None
+                checks.update(json.loads(result.payload.checks_json))
+
+        tasks = [
+            asyncio.create_task(worker()) for _ in range(min(max_concurrency, len(frozen_claims)))
+        ]
+        try:
+            await asyncio.gather(*tasks)
+        except BaseException as error:
+            for task in tasks:
+                if not task.done() and not task.cancelling():
+                    task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            if isinstance(error, asyncio.CancelledError) and not unaccounted_cancellation:
                 failure = ModelFailure(
                     FailureCode.CANCELLED,
                     "逐项来源复核已取消。",
-                    attempts=sum(call.usage.requests for call in calls),
+                    attempts=sum(call.usage.requests for call in calls.values()),
                 )
+                accounted = list(calls.values()) or [ModelResult(None, "llm", "")]
                 raise ModelCallCancelled(
-                    _aggregate_reviews(calls, None, failure, legend), role=POLARITY_ROLE
-                ) from cancelled
-            calls.append(replace(result, payload=None, output_reference_legend=()))
-            if not result.ok:
-                return _aggregate_reviews(calls, None, result.failure, legend)
-            assert result.payload is not None
-            checks.update(json.loads(result.payload.checks_json))
+                    _aggregate_reviews(accounted, None, failure, legend), role=POLARITY_ROLE
+                ) from error
+            raise
+        ordered_calls = [calls[index] for index in sorted(calls)]
+        if failure is not None:
+            return _aggregate_reviews(ordered_calls, None, failure, legend)
         review = PolarityReview(
             prepared.codec.canonical_json,
             prepared.claims_json,
-            json.dumps(checks, ensure_ascii=False, allow_nan=False),
+            json.dumps(
+                {claim["id"]: checks[claim["id"]] for claim in frozen_claims},
+                ensure_ascii=False,
+                allow_nan=False,
+            ),
             "individual",
+            max_concurrency,
         )
-        return _aggregate_reviews(calls, review, None, legend)
+        return _aggregate_reviews(ordered_calls, review, None, legend)
