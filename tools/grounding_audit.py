@@ -24,6 +24,7 @@ from choice.ai.types import CompletionProvider, ModelCallCancelled, ModelResult,
 from choice.grounding import FactGroundingReviewer, GroundingDraft, GroundingVerdict
 from choice.grounding_wire import encode_grounding
 from choice.judging import EvaluationBatch, Evidence, JudgeNPCView, RelationView, evaluation_input
+from jsonschema import Draft202012Validator
 from pydantic import ValidationError
 
 SUITE_VERSION = "grounding-audit-cases-1"
@@ -368,7 +369,10 @@ def _contract_metadata(payload: dict[str, Any], state: Mapping[str, Any]) -> dic
 
 
 def _response_metadata(
-    response: httpx.Response, state: Mapping[str, Any] | None = None, role: str | None = None
+    response: httpx.Response,
+    state: Mapping[str, Any] | None = None,
+    role: str | None = None,
+    requested_schema: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Keep bounded shape diagnostics, never provider text or hidden reasoning."""
     result: dict[str, Any] = {
@@ -379,6 +383,7 @@ def _response_metadata(
         "visible_content_type": None,
         "visible_content_chars": None,
         "visible_content_json_valid": None,
+        "requested_schema_valid": None,
         "grounding_schema_valid": None,
         "grounding_contract": None,
         "reasoning_content_chars": None,
@@ -433,6 +438,17 @@ def _response_metadata(
         except (ValueError, UnicodeError, RecursionError):
             return result
         result["visible_content_json_valid"] = True
+        if requested_schema is not None:
+            result["requested_schema_valid"] = Draft202012Validator(requested_schema).is_valid(
+                payload
+            )
+        if role in {
+            "goodwill_judge:source_bound",
+            "goodwill_judge:source_balance",
+            "goodwill_grounding:polarity_batch_probe",
+        }:
+            result["grounding_schema_valid"] = None
+            return result
         if role == "goodwill_grounding:bound_source":
             from choice.grounding_bound import BoundResponse, validate_bound_response
 
@@ -533,7 +549,10 @@ class RecordedTransport(httpx.AsyncBaseTransport):
             raise
         try:
             record["transport_response"] = _response_metadata(
-                response, record.get("state"), record.get("role")
+                response,
+                record.get("state"),
+                record.get("role"),
+                body.get("response_format", {}).get("json_schema", {}).get("schema"),
             )
         except Exception:
             # Optional observation must never replace the adapter's typed

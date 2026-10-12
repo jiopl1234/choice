@@ -322,6 +322,68 @@ async def test_wire_diagnostics_keep_effort_and_failure_shape_without_remote_tex
     assert secret not in encoded and "test-key" not in encoded and "test.invalid" not in encoded
 
 
+@pytest.mark.parametrize(
+    "role", ["goodwill_judge:source_balance", "goodwill_grounding:polarity_batch_probe"]
+)
+@pytest.mark.parametrize("fault", ["length", "invalid_json", "schema", "valid"])
+async def test_source_diagnostics_distinguish_truncation_json_and_requested_schema(role, fault):
+    hidden = "private-provider-reasoning-must-not-be-saved"
+
+    def respond(request):
+        content = {
+            "length": "",
+            "invalid_json": "{",
+            "schema": '{"ok":"wrong"}',
+            "valid": '{"ok":true}',
+        }[fault]
+        return httpx.Response(
+            200,
+            json={
+                "usage": {"prompt_tokens": 30, "completion_tokens": 20, "total_tokens": 50},
+                "choices": [
+                    {
+                        "finish_reason": "length" if fault == "length" else "stop",
+                        "message": {"content": content, "reasoning_content": hidden},
+                    }
+                ],
+            },
+        )
+
+    calls = []
+    recorder = audit.RecordedCompletion(
+        LLMProvider(
+            ProviderConfig("fixture-key", "https://fixture.invalid/v1", "fixture"),
+            transport=audit.RecordedTransport(httpx.MockTransport(respond), calls),
+        ),
+        calls,
+        lambda: None,
+    )
+    try:
+        result = await recorder.complete(
+            role,
+            {},
+            "Only JSON.",
+            {
+                "type": "object",
+                "required": ["ok"],
+                "additionalProperties": False,
+                "properties": {"ok": {"type": "boolean"}},
+            },
+        )
+    finally:
+        await recorder.aclose()
+    assert result.ok is (fault == "valid")
+    assert result.usage.requests == 1 and result.usage.total_tokens == 50
+    response = calls[0]["transport_response"]
+    assert response["finish_reason"] == ("length" if fault == "length" else "stop")
+    assert response["visible_content_json_valid"] is (fault in {"schema", "valid"})
+    assert response["requested_schema_valid"] is (
+        None if fault in {"length", "invalid_json"} else fault == "valid"
+    )
+    assert response["reasoning_content_chars"] == len(hidden)
+    assert hidden not in json.dumps(calls)
+
+
 @pytest.mark.parametrize("fault", ["read_error", "decoding_error", "cancelled"])
 async def test_response_read_failure_or_cancellation_closes_stream_and_keeps_provider_result(
     fault: str,

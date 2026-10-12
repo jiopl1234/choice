@@ -25,13 +25,23 @@ class WaitingNPCs:
 
 
 def reviewed_provider(
-    calls, status="unsupported", value=86.25, review_reply=None, balance_transform=None
+    calls,
+    status="unsupported",
+    value=86.25,
+    review_reply=None,
+    balance_transform=None,
+    config=None,
+    wire_hook=None,
 ):
     async def respond(request):
         body = json.loads(request.content)
         role = json.loads(body["messages"][0]["content"])["role"]
         state = json.loads(body["messages"][1]["content"])
         calls.append((role, state))
+        if wire_hook is not None:
+            custom = wire_hook(body, role)
+            if custom is not None:
+                return custom
         if role == "event_generator":
             payload = {"npcs": [{"slot_id": n["id"], "name": n["name"]} for n in state["slots"]]}
         elif role == "goodwill_judge:source_balance":
@@ -83,7 +93,7 @@ def reviewed_provider(
         )
 
     return LLMProvider(
-        ProviderConfig("fixture-key", "https://fixture.invalid/v1", "reviewed-fixture"),
+        config or ProviderConfig("fixture-key", "https://fixture.invalid/v1", "reviewed-fixture"),
         transport=httpx.MockTransport(respond),
     )
 
@@ -101,6 +111,73 @@ def wait_for(client, event_id, predicate):
             return snapshot, usage
         sleep(0.005)
     raise AssertionError(f"Expected reviewed score was not observed: {snapshot['m']}")
+
+
+@pytest.mark.parametrize("maximum", [4096, 8192])
+def test_reviewed_roles_use_the_configured_ceiling_without_overriding_it(tmp_path, maximum):
+    calls, limits = [], []
+
+    def response_budget(body, role):
+        limit = body["max_tokens"]
+        limits.append((role, limit))
+        if limit < 6207:
+            return httpx.Response(
+                200,
+                json={
+                    "usage": {
+                        "prompt_tokens": 80,
+                        "completion_tokens": limit,
+                        "total_tokens": 80 + limit,
+                    },
+                    "choices": [{"finish_reason": "length", "message": {"content": "{"}}],
+                },
+            )
+        return None
+
+    config = ProviderConfig(
+        "fixture-key",
+        "https://fixture.invalid/v1",
+        "reviewed-fixture",
+        default_output_tokens=4096,
+        max_output_tokens=maximum,
+    )
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            providers=AIProviders(
+                WaitingNPCs(),
+                reviewed_provider(calls, "supported", config=config, wire_hook=response_budget),
+                "fixture",
+                "source_reviewed",
+            ),
+            clock=lambda: 0.0,
+            tick_interval_seconds=0.005,
+        )
+    ) as client:
+        created = client.post(
+            "/v1/events",
+            headers=AUTH,
+            json={
+                "template_id": "ordinary-afternoon",
+                "request_id": "review-output-budget",
+            },
+        )
+        snapshot, usage = wait_for(
+            client,
+            created.json()["event_id"],
+            lambda s, u: (
+                not s["m"]["pending"] or any(c["failure"] == "invalid_response" for c in u)
+            ),
+        )
+        assert all(limit == maximum for _, limit in limits)
+        assert sum(c["requests"] for c in usage) == len(limits)
+        if maximum == 8192:
+            assert snapshot["outcome"] == "success" and snapshot["m"]["value"] == 86.25
+            assert len(limits) == 4
+        else:
+            assert snapshot["outcome"] == "challenge" and snapshot["m"]["pending"]
+            assert snapshot["m"]["value"] != 86.25 and len(limits) == 1
 
 
 def test_rejected_sources_cannot_turn_a_proposed_winning_m_into_success(tmp_path):
