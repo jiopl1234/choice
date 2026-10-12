@@ -88,3 +88,6 @@
 
 
 2026-10-11（实测 UTC 10-12）：候选5eb986d保留DeepSeek并完成动机/责任提示对照：同8份完整输入只改system instructions，每例一次，8/8格式有效，134385已报告tokens、0未知；恐惧顺从与旁观者归责有改善，但20人mixed缺少明确正向依据、群组/子组评价范围重叠仍未通过。审计Mapping兼容问题已先复现再修复，发送前失败的旧预检保留且为零真实请求。公开评估器v9显式支持source_bound，现有DeepSeek默认推理参数下ZH15/17经公开会话完成5次评分，M分别50→55→58与48→52；原始HTTP、M、18份快照解释与155条原文已重建核对，仍为脚本NPC与真实裁判，不能算完整自主质量。全量首次698通过/1个旧配送时钟竞争失败，修正测试在评分冻结后继续正常小步推进，最终699 passed in 173.08s；Mypy/Ruff通过。详见候选 docs/reviews/phase6-source-bound-score-motivation.md。主.env和默认策略未改，候选未集成；语义范围、稳定性、广语料及独立审查继续待补，本票保持开放。
+
+
+2026-10-12：候选 1852f24 记录两批 DeepSeek 重复/名单反转实验，各 14 次，共 637228 已报告 tokens、0 未知。中性提示批 14 份格式有效，但恐惧与通行案例仍有语义波动；正负来源只读原型 03443a1 有 12 份有效、2 份漏人/引用超限拒绝，20 人重复样本仍把无交谈的普通走动列为正向信任依据。全部原稿、拒绝及分数保留，没有采用或挑选实验 M。后续 417f99e 只去重 schema 中重复的编号枚举，14 份历史返回经离线 HTTP 替身重放结果相同，未做新的真实调用；20 人请求 JSON 减少 30363 bytes，不据此宣称 token 或质量改善。最终 707 passed in 174.29s，Mypy/Ruff 通过。详见候选 docs/reviews/phase6-source-bound-score-stability.md 与 fixtures/evaluation/live-score-explanation-stability-summary.json。主 .env、模型和默认策略未改，候选未集成；来源归类、人物覆盖、公开体验及独立审查仍不足以收口，本票继续开放。
