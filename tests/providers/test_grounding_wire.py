@@ -206,6 +206,8 @@ async def test_full_twenty_member_http_roundtrip_retains_all_material_and_naviga
         key: aliases[identity] for key, identity in dict(draft.output_reference_legend).items()
     }
     assert sent["member_reference_index"] == original_input["member_reference_index"]
+    assert "".join(sent["draft_coverage_index"]) == draft.reason
+    assert sent["draft_coverage_index"][-1].endswith("长期信任。")
     assert sent["source_reference_index"] == {
         aliases[identity]: paths
         for identity, paths in original_input["source_reference_index"].items()
@@ -293,6 +295,7 @@ async def test_relation_pointer_decodes_only_the_typed_key_then_passes_canonical
         "missing_quote",
         "canonical_prefix",
         "navigation_prefix",
+        "coverage_navigation",
         "missing_relation",
         "malformed_escape",
     ],
@@ -327,6 +330,7 @@ async def test_wire_response_cannot_bypass_source_roster_quote_or_pointer_bounda
         pointer = {
             "canonical_prefix": "/canonical_input/evidence/0",
             "navigation_prefix": "/source_reference_index/anything",
+            "coverage_navigation": "/draft_coverage_index/0",
             "missing_relation": "/members/0/relations/absent/note",
             "malformed_escape": "/members/0/relations/bad~2key/note",
         }[invalid]
@@ -546,3 +550,29 @@ async def test_grounding_checks_complete_canonical_input_before_rewriting_or_res
     assert result.accounting.unknown_usage_requests == 0
     assert result.accounting.estimated_tokens == 0
     assert canonical == original
+
+
+@pytest.mark.parametrize(
+    "reason",
+    [
+        " 甲说：“我愿意，明天来。”\r\n\n乙尚未回应；🙂尾句。 \t\n",
+        "很多，短句；" * 100 + "不能丢掉的最后一句。",
+        "没有标点的完整尾段🙂",
+        "一；二；三。\r\n\t ",
+    ],
+)
+def test_coverage_navigation_preserves_every_character_without_changing_the_frozen_input(
+    reason: str,
+) -> None:
+    canonical = frozen_input()
+    draft = GroundingDraft(reason, (), tuple(canonical["scoring_npc_ids"]))
+    original = grounding_input(canonical, draft)
+    untouched = deepcopy(original)
+    codec = encode_grounding(original)
+    wire = json.loads(codec.wire_json)
+    parts = wire["draft_coverage_index"]
+    assert 1 <= len(parts) <= 32
+    assert all(part.strip() for part in parts)
+    assert all(part.strip() not in {"”", "’", "」", "』"} for part in parts)
+    assert "".join(parts) == wire["draft"]["reason"] == reason
+    assert codec.restore_state(wire) == original == untouched

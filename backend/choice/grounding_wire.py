@@ -11,7 +11,7 @@ from typing import Any
 
 from .judge_wire import CANONICAL_MAX_BYTES, JudgeWire, encode_goodwill, is_evaluation_state
 
-CODEC_VERSION = "grounding-wire-v1"
+CODEC_VERSION = "grounding-wire-v2"
 WIRE_INSTRUCTIONS = f"""
 输入使用 {CODEC_VERSION} 无损传输编码；canonical_input 保留全部材料与原列表顺序。
 draft.reason 和所有叙述原文不改写。原稿短号只按 draft_reference_legend 的键解释，
@@ -23,6 +23,10 @@ evidence_ids 仅使用实际记录的传输 ID，covered_npc_ids 仅使用 scori
 evidence_paths 相对于 canonical_input 的 /evidence 或 /members；关系键使用传输 ID，
 按 JSON Pointer 的 ~0/~1 转义，不加 /canonical_input 或导航字段前缀。
 checks.quote 必须逐字覆盖原稿，不解码、改写或替换其中任何短号。
+draft_coverage_index 是按原文顺序机械切分的覆盖清单，拼接严格等于 draft.reason。
+它只帮助避免漏段，不是证据，也不代表语义上的独立断言。按全文理解引语、主语、
+时间及限定；可继续拆分或合并相邻片段。每条片段的全部文字都必须被 checks.quote
+覆盖，包括末尾的综合评价；核对完最后一条后，再给总体结论。不要引用此清单作证据。
 """
 _FIELDS = {
     "canonical_input",
@@ -31,7 +35,7 @@ _FIELDS = {
     "member_reference_index",
     "source_reference_index",
 }
-_ADDED = {"narrative_reference_bridge", "unresolved_reference_aliases"}
+_ADDED = {"narrative_reference_bridge", "unresolved_reference_aliases", "draft_coverage_index"}
 
 
 def _json(value: object) -> str:
@@ -94,6 +98,28 @@ def _strings(value: Any) -> list[str]:
     if isinstance(value, list):
         return [item for child in value for item in _strings(child)]
     return []
+
+
+def _coverage_index(reason: str) -> list[str]:
+    """Bounded, lossless navigation only; punctuation does not identify facts."""
+    parts: list[str] = []
+    start = 0
+    for boundary in re.finditer(r"[，。！？；,;!?\n]+[”’」』]*", reason):
+        part = reason[start : boundary.end()]
+        if part.strip():
+            parts.append(part)
+            start = boundary.end()
+    tail = reason[start:]
+    if tail.strip() or not parts:
+        if tail:
+            parts.append(tail)
+    else:
+        parts[-1] += tail
+    # Coalesce unusually dense punctuation rather than discard trailing text.
+    group_size = max(1, (len(parts) + 31) // 32)
+    return [
+        "".join(parts[index : index + group_size]) for index in range(0, len(parts), group_size)
+    ]
 
 
 @dataclass(frozen=True)
@@ -223,6 +249,7 @@ def encode_grounding(state: Mapping[str, Any]) -> GroundingWire:
         if any(identity in text for text in retained)
     }
     outer["unresolved_reference_aliases"] = list(auxiliary.values())
+    outer["draft_coverage_index"] = _coverage_index(outer["draft"]["reason"])
     return GroundingWire(
         canonical_json,
         _json(outer),
