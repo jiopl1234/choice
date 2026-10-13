@@ -289,14 +289,23 @@ def test_reviewed_roles_use_the_configured_ceiling_without_overriding_it(tmp_pat
             assert "最近有效值" not in snapshot["m"]["reason"]
 
 
-def test_identical_evidence_is_reviewed_once_before_the_original_m_is_adopted(tmp_path):
+@pytest.mark.parametrize("member_order", ["same", "reversed", "rotated"])
+def test_identical_evidence_is_reviewed_once_before_the_original_m_is_adopted(
+    tmp_path, member_order
+):
     calls, seen = [], set()
 
     def duplicate_assessment(payload):
-        payload["assessments"].append(dict(payload["assessments"][0]))
+        duplicate = dict(payload["assessments"][0])
+        if member_order == "reversed":
+            duplicate["npc_ids"] = list(reversed(duplicate["npc_ids"]))
+        elif member_order == "rotated":
+            duplicate["npc_ids"] = duplicate["npc_ids"][1:] + duplicate["npc_ids"][:1]
+        payload["assessments"].append(duplicate)
 
     def differing_repeat(question, state):
-        key = json.dumps(question["claim"], sort_keys=True)
+        claim = question["claim"]
+        key = json.dumps({**claim, "npc_ids": sorted(claim["npc_ids"])}, sort_keys=True)
         repeated = key in seen
         seen.add(key)
         return httpx.Response(
@@ -358,9 +367,20 @@ def test_identical_evidence_is_reviewed_once_before_the_original_m_is_adopted(tm
         explanation = snapshot["m"]["explanation"]
         assert len(explanation["assessments"]) == 4
         assert len(explanation["source_review"]["checks"]) == 3
+        original_scope = explanation["assessments"][0]["npc_ids"]
+        expected_scope = original_scope
+        if member_order == "reversed":
+            expected_scope = list(reversed(original_scope))
+        elif member_order == "rotated":
+            expected_scope = original_scope[1:] + original_scope[:1]
+        assert explanation["assessments"][-1]["npc_ids"] == expected_scope
+        assert (
+            explanation["source_review"]["checks"]["a00-positive.s0"]["claim"]["npc_ids"]
+            == original_scope
+        )
 
 
-@pytest.mark.parametrize("difference", ["scope", "direction"])
+@pytest.mark.parametrize("difference", ["scope", "direction", "source"])
 def test_shared_source_does_not_merge_different_relationship_questions(tmp_path, difference):
     calls = []
 
@@ -368,6 +388,8 @@ def test_shared_source_does_not_merge_different_relationship_questions(tmp_path,
         assessment = dict(payload["assessments"][0])
         if difference == "scope":
             assessment["npc_ids"] = assessment["npc_ids"][:2]
+        elif difference == "source":
+            assessment["positive_source_refs"] = ["member:" + assessment["npc_ids"][0]]
         else:
             assessment["evaluation"] = "negative"
             assessment["negative_source_refs"] = assessment["positive_source_refs"]
@@ -376,7 +398,11 @@ def test_shared_source_does_not_merge_different_relationship_questions(tmp_path,
 
     def reject_distinct_question(question, state):
         claim = question["claim"]
-        if claim["polarity"] != "negative" and len(claim["npc_ids"]) != 2:
+        if (
+            claim["polarity"] != "negative"
+            and len(claim["npc_ids"]) != 2
+            and not claim["selected_source_refs"][0].startswith("member:")
+        ):
             return None
         output = {
             "checks": {

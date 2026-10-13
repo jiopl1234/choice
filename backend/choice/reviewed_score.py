@@ -82,7 +82,7 @@ class SourceReviewedJudge(Judge):
         candidate = draft.payload
         canonical = json.loads(candidate.score.canonical_json)
         questions = []
-        question_keys: set[tuple[str, str, tuple[str, ...], str, str]] = set()
+        question_keys: set[tuple[str, str, frozenset[str], str, str]] = set()
         for index, (assessment, balance) in enumerate(
             zip(candidate.score.assessments, candidate.balances, strict=True)
         ):
@@ -110,12 +110,14 @@ class SourceReviewedJudge(Judge):
                     claim_key = (
                         assessment.dimension,
                         polarity,
-                        assessment.npc_ids,
+                        frozenset(assessment.npc_ids),
                         source.kind,
                         source.id,
                     )
                     # This batch shares one frozen background. Repeated identical
                     # claims need one opinion, not another independent sample.
+                    # A different listing order does not change the member scope;
+                    # keep the first claim's order in its request and explanation.
                     if claim_key in question_keys:
                         continue
                     question_keys.add(claim_key)
