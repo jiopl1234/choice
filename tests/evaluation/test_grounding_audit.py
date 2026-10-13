@@ -138,6 +138,37 @@ async def test_fixture_records_actual_prompts_without_scores_or_quality_claims(
     assert "Authorization" not in encoded
 
 
+@pytest.mark.parametrize("extra_unrecognized_field", [False, True])
+async def test_recorder_keeps_zero_temperature_without_capturing_unrecognized_fields(
+    extra_unrecognized_field: bool,
+) -> None:
+    body: dict[str, Any] = {"model": "fixture", "messages": [], "temperature": 0}
+    if extra_unrecognized_field:
+        body["private_extension"] = "unrecognized-sensitive-field"
+    calls: list[dict[str, Any]] = [{}]
+    sent = []
+
+    def respond(request: httpx.Request) -> httpx.Response:
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json={"choices": []})
+
+    transport = audit.RecordedTransport(httpx.MockTransport(respond), calls)
+    async with httpx.AsyncClient(transport=transport) as client:
+        await client.post(
+            "https://fixture.invalid/v1/chat/completions",
+            headers={"Authorization": "Bearer fixture-key"},
+            json=body,
+        )
+    assert sent == [body]
+    recorded = calls[0]["transport_request"]
+    assert recorded["captured_body"]["temperature"] == 0
+    assert recorded["all_body_fields_captured"] is (not extra_unrecognized_field)
+    assert recorded["headers_and_endpoint_recorded"] is False
+    encoded = json.dumps(calls)
+    for private in ("unrecognized-sensitive-field", "fixture-key", "fixture.invalid"):
+        assert private not in encoded
+
+
 async def test_recorder_preserves_source_bound_mapping_at_the_model_boundary() -> None:
     suite = audit.load_suite(CORPUS)
     canonical = next(iter(suite.sources.values()))["canonical_input"]

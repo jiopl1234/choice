@@ -524,6 +524,7 @@ class RecordedTransport(httpx.AsyncBaseTransport):
             "max_tokens",
             "max_completion_tokens",
             "reasoning_effort",
+            "temperature",
         }
         captured = {key: value for key, value in body.items() if key in allowed}
         record = self.calls[-1]
