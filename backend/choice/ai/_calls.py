@@ -22,6 +22,8 @@ from .types import (
 
 T = TypeVar("T")
 Sleep = Callable[[float], Awaitable[None]]
+_ACCESS_REJECTION_STATUSES = frozenset({401, 403, 451})
+_ACCESS_REJECTION_COOLDOWN_SECONDS = 60.0
 
 
 def retry_after(headers: Mapping[str, str]) -> float | None:
@@ -86,6 +88,48 @@ class Calls:
         self.config = config
         self.sleep = sleep
         self.quota = Quota(config)
+        self._access_failure: ModelFailure | None = None
+        self._access_retry_at = 0.0
+        self._access_probe_in_flight = False
+
+    def _check_access(self) -> None:
+        if self._access_failure is None:
+            return
+        remaining = self._access_retry_at - time.perf_counter()
+        if remaining > 0 or self._access_probe_in_flight:
+            raise AdmissionRejected(
+                replace(
+                    self._access_failure,
+                    retry_after_seconds=max(remaining, 0.0),
+                    attempts=0,
+                )
+            )
+
+    def _start_access_attempt(self) -> bool:
+        # Called after every await before sending, so queued callers cannot all
+        # probe a refused endpoint when its cooldown expires.
+        self._check_access()
+        probe = self._access_failure is not None
+        if probe:
+            self._access_probe_in_flight = True
+        return probe
+
+    def _finish_access_attempt(self, failure: ModelFailure | None, *, probe: bool) -> None:
+        if failure is not None and failure.status_code in _ACCESS_REJECTION_STATUSES:
+            self._access_failure = failure
+            self._access_retry_at = time.perf_counter() + max(
+                _ACCESS_REJECTION_COOLDOWN_SECONDS, failure.retry_after_seconds or 0.0
+            )
+        elif probe and (
+            failure is None
+            or failure.status_code is not None
+            or failure.code in (FailureCode.INVALID_RESPONSE, FailureCode.REFUSED)
+        ):
+            # An actual non-access-rejection response releases the gate. Normal
+            # response validation still decides the call's outcome.
+            self._access_failure = None
+        elif probe:
+            self._access_retry_at = time.perf_counter() + _ACCESS_REJECTION_COOLDOWN_SECONDS
 
     async def run(
         self,
@@ -130,14 +174,17 @@ class Calls:
         deadline = asyncio.get_running_loop().time() + self.config.timeout_seconds
         try:
             async with asyncio.timeout(self.config.timeout_seconds):
+                self._check_access()
                 await self.quota.acquire_call()
                 try:
                     for attempt in range(1, max_attempts + 1):
+                        self._check_access()
                         reservation = await self.quota.reserve(estimated_tokens)
                         try:
                             await check_send_guard()
                             if asyncio.get_running_loop().time() >= deadline:
                                 raise TimeoutError
+                            probe = self._start_access_attempt()
                         except BaseException:
                             # No attempt or token accounting exists before mark_sent.
                             self.quota.finish(reservation, ModelUsage())
@@ -149,7 +196,16 @@ class Calls:
                         try:
                             result = await call()
                             received = result.usage
+                            self._finish_access_attempt(result.failure, probe=probe)
                         finally:
+                            if probe:
+                                self._access_probe_in_flight = False
+                                if received is None:
+                                    # A cancelled or interrupted recovery probe
+                                    # gives no evidence that access was restored.
+                                    self._access_retry_at = (
+                                        time.perf_counter() + _ACCESS_REJECTION_COOLDOWN_SECONDS
+                                    )
                             usage = received or ModelUsage(requests=1)
                             usages.append(usage)
                             self.quota.finish(reservation, usage)
@@ -157,7 +213,8 @@ class Calls:
                             raise TimeoutError
                         result = accounted(result)
                         if (
-                            result.failure is None
+                            probe
+                            or result.failure is None
                             or not result.failure.retryable
                             or result.failure.code == FailureCode.TIMEOUT
                             or attempt == max_attempts
