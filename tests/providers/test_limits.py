@@ -270,7 +270,8 @@ async def test_each_retry_consumes_request_quota_and_unknown_usage_remains_expli
     sent_at: list[float] = []
 
     async def respond(request: httpx.Request) -> httpx.Response:
-        sent_at.append(asyncio.get_running_loop().time())
+        # Windows loop time can round an actual 40 ms interval down to 31 ms.
+        sent_at.append(time.perf_counter())
         if len(sent_at) == 1:
             return httpx.Response(429, headers={"retry-after": "0.001"}, json={"error": "wait"})
         return response(usage={"prompt_tokens": 10, "completion_tokens": 2, "total_tokens": 12})
