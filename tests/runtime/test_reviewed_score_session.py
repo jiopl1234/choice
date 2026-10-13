@@ -689,6 +689,50 @@ def test_known_rejection_survives_another_sources_technical_failure(tmp_path, st
         assert len(calls) == 4, "A known rejection must wait for new facts, not new opinions."
 
 
+def test_unexpected_source_exception_cannot_erase_a_sent_request_from_the_game_ledger(tmp_path):
+    calls = []
+
+    def fail_last(question, _state):
+        if question["id"] == "a02-positive.s0":
+            raise RuntimeError("private completion boundary detail")
+        return None
+
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            providers=AIProviders(
+                WaitingNPCs(),
+                reviewed_provider(calls, "supported", review_reply=fail_last),
+                "fixture",
+                "source_reviewed",
+            ),
+            clock=lambda: 0.0,
+            tick_interval_seconds=0.005,
+        )
+    ) as client:
+        created = client.post(
+            "/v1/events",
+            headers=AUTH,
+            json={"template_id": "ordinary-afternoon", "request_id": "unexpected-source-error"},
+        )
+        snapshot, usage = wait_for(
+            client,
+            created.json()["event_id"],
+            lambda s, u: any(
+                job["status"] == "discarded" and job["failure"] == "provider_error"
+                for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+            ),
+        )
+        assert snapshot["m"]["value"] == 50.0 and snapshot["m"]["pending"]
+        assert snapshot["outcome"] == "challenge" and not snapshot["m"].get("explanation")
+        assert len(calls) == sum(c["requests"] for c in usage) == 4
+        assert sum(c["reported_tokens"] or 0 for c in usage) == 300
+        assert sum(c["unknown_usage_requests"] for c in usage) == 1
+        assert "private completion boundary" not in json.dumps(snapshot)
+        assert "private completion boundary" not in json.dumps(usage)
+
+
 @pytest.mark.parametrize("generated", [False, True])
 def test_cancelling_parallel_reviews_keeps_each_sent_call_exactly_once(tmp_path, generated):
     from test_source_bound_session import catalog_with_private_memory

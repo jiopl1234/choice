@@ -194,7 +194,22 @@ class Calls:
                         self.quota.mark_sent(reservation)
                         received: ModelUsage | None = None
                         try:
-                            result = await call()
+                            try:
+                                result = await call()
+                            except TimeoutError:
+                                raise
+                            except Exception:
+                                # Once sent, an unexpected adapter/transport error
+                                # must not escape into an outer zero-request fallback.
+                                # Keep unknown usage and do not retry or expose details.
+                                result = failed(
+                                    provider,
+                                    model,
+                                    ModelFailure(
+                                        FailureCode.PROVIDER_ERROR,
+                                        "The model request could not be processed.",
+                                    ),
+                                )
                             received = result.usage
                             self._finish_access_attempt(result.failure, probe=probe)
                         finally:

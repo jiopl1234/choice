@@ -438,6 +438,9 @@ async def test_unexpected_provider_error_becomes_a_safe_technical_failure() -> N
     assert "技术故障" in result.failure.message and "可改为" in result.failure.message
     assert result.payload is None and "private diagnostic" not in repr(result)
     assert "admin-test-key" not in repr(result)
+    assert result.usage.requests == result.failure.attempts == 1
+    assert result.accounting.unknown_usage_requests == 1
+    assert result.accounting.reported_tokens is None
 
 
 @pytest.mark.asyncio
@@ -890,6 +893,15 @@ def test_public_request_survives_unexpected_external_error_and_explains_failure(
         )
         assert after["supply_sources"] == before["supply_sources"] and after["deliveries"] == []
         assert after["facts"] == before["facts"]
+
+        usage = [
+            call
+            for call in client.get("/v1/usage", headers=AUTH).json()["calls"]
+            if call["role"] == "administrator"
+        ]
+        assert len(usage) == 1 and usage[0]["requests"] == 1
+        assert usage[0]["unknown_usage_requests"] == 1
+        assert usage[0]["reported_tokens"] is None
 
 
 @pytest.mark.parametrize("interruption", ["none", "pause", "cancel"])

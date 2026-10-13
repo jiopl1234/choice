@@ -83,6 +83,34 @@ def clock(monkeypatch):
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("kind", ["jev", "llm"])
+@pytest.mark.parametrize("error_type", [RuntimeError, PermissionError])
+async def test_unexpected_attempt_exception_is_accounted_and_releases_capacity(kind, error_type):
+    requests = 0
+
+    async def respond(request):
+        nonlocal requests
+        requests += 1
+        if requests == 1:
+            raise error_type("private observer or provider detail")
+        return success(kind)
+
+    async with client(kind, respond, max_concurrency=1, max_attempts=3) as call:
+        first = await call()
+        assert not first.ok and first.payload is None
+        assert first.failure.code.value == "provider_error" and not first.failure.retryable
+        assert first.failure.attempts == first.usage.requests == requests == 1
+        assert first.accounting.unknown_usage_requests == 1
+        assert first.accounting.reported_tokens is None
+        assert first.accounting.estimated_tokens > 0
+        assert "private observer" not in repr(first)
+        recovered = await call()
+    assert recovered.ok and recovered.usage.requests == 1 and requests == 2
+    assert recovered.accounting.reported_tokens == 3
+    assert recovered.accounting.unknown_usage_requests == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("kind", ["jev", "llm"])
 @pytest.mark.parametrize("status", [401, 403, 451])
 async def test_access_rejection_suppresses_subsequent_npc_network_requests(kind, status) -> None:
     requests = 0

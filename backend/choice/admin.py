@@ -200,6 +200,7 @@ class AdminPlanner:
                 FailureCode.UNCONFIGURED: "管理员模型尚未配置，暂时无法规划配送。",
                 FailureCode.AUTHENTICATION: "管理员模型凭证未通过认证，暂时无法规划配送。",
                 FailureCode.TIMEOUT: "管理员模型调用超时，配送尚未执行。",
+                FailureCode.PROVIDER_ERROR: "管理员模型调用发生技术故障，配送尚未执行。",
             }.get(code, "管理员模型未能提供有效的配送提议。")
             return ModelResult(
                 None,
