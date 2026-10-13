@@ -86,6 +86,22 @@ class SourceReviewedJudge(Judge):
         for index, (assessment, balance) in enumerate(
             zip(candidate.score.assessments, candidate.balances, strict=True)
         ):
+            if (balance.positive or balance.negative) and len(assessment.npc_ids) < 2:
+                # A single person's background may be unknown/contextual, but
+                # cannot establish a relationship inside a one-person scope.
+                # Reject the unchanged draft before sending any source reviews.
+                return ModelResult(
+                    None,
+                    draft.provider,
+                    draft.model,
+                    draft.usage,
+                    ModelFailure(
+                        FailureCode.UNGROUNDED_RESPONSE,
+                        "关系依据只列出一名成员，未涵盖关系双方，等待新事实。",
+                    ),
+                    draft.accounting,
+                    draft.output_reference_legend,
+                )
             for polarity, sources in (
                 ("positive", balance.positive),
                 ("negative", balance.negative),

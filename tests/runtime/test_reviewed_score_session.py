@@ -113,6 +113,107 @@ def wait_for(client, event_id, predicate):
     raise AssertionError(f"Expected reviewed score was not observed: {snapshot['m']}")
 
 
+@pytest.mark.parametrize("value", [86.25, 5.75])
+@pytest.mark.parametrize("evaluation", ["positive", "negative", "mixed", "unknown"])
+def test_single_person_directional_source_cannot_settle_a_relationship_score(
+    tmp_path, value, evaluation
+):
+    calls = []
+    database = tmp_path / "world.sqlite3"
+
+    def single_person_source(payload):
+        # The invalid scope is last: no earlier, otherwise valid source may be sent.
+        item = payload["assessments"][-1]
+        item["npc_ids"] = item["npc_ids"][:1]
+        item["evaluation"] = evaluation
+        if evaluation in {"negative", "mixed"}:
+            item["negative_source_refs"] = item["positive_source_refs"][:]
+        if evaluation == "negative":
+            item["positive_source_refs"] = []
+
+    with TestClient(
+        create_app(
+            db_path=database,
+            session_token=TOKEN,
+            providers=AIProviders(
+                WaitingNPCs(),
+                reviewed_provider(
+                    calls, "supported", value=value, balance_transform=single_person_source
+                ),
+                "fixture",
+                "source_reviewed",
+            ),
+            clock=lambda: 0.0,
+            tick_interval_seconds=0.005,
+        )
+    ) as client:
+        created = client.post(
+            "/v1/events",
+            headers=AUTH,
+            json={"template_id": "ordinary-afternoon", "request_id": "singleton-relationship"},
+        )
+        assert created.status_code == 201
+        identity = created.json()["event_id"]
+        snapshot, usage = wait_for(
+            client,
+            identity,
+            lambda s, u: not s["m"]["pending"] or "未通过" in s["m"]["reason"],
+        )
+        assert snapshot["m"]["value"] == 50.0 and snapshot["m"]["pending"]
+        assert snapshot["outcome"] == "challenge" and not snapshot["m"].get("explanation")
+        assert [role for role, _ in calls] == ["goodwill_judge:source_balance"]
+        assert sum(c["requests"] for c in usage) == 1
+        assert sum(c["reported_tokens"] for c in usage) == 100
+        assert sum(c["unknown_usage_requests"] for c in usage) == 0
+    with TestClient(create_app(db_path=database, session_token=TOKEN)) as recovered:
+        restored = recovered.get(f"/v1/events/{identity}/snapshot?view=full", headers=AUTH).json()
+        assert restored["m"] == snapshot["m"] and restored["outcome"] == "challenge"
+
+
+def test_one_person_unknown_background_does_not_erase_valid_relationship_sources(tmp_path):
+    calls = []
+
+    def unknown_background(payload):
+        item = payload["assessments"][-1]
+        item["npc_ids"] = item["npc_ids"][:1]
+        item["evaluation"] = "unknown"
+        item["context_source_refs"] = item["positive_source_refs"]
+        item["positive_source_refs"] = []
+
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "world.sqlite3",
+            session_token=TOKEN,
+            providers=AIProviders(
+                WaitingNPCs(),
+                reviewed_provider(
+                    calls, "supported", value=61.375, balance_transform=unknown_background
+                ),
+                "fixture",
+                "source_reviewed",
+            ),
+            clock=lambda: 0.0,
+            tick_interval_seconds=0.005,
+        )
+    ) as client:
+        created = client.post(
+            "/v1/events",
+            headers=AUTH,
+            json={"template_id": "ordinary-afternoon", "request_id": "singleton-background"},
+        )
+        snapshot, usage = wait_for(
+            client, created.json()["event_id"], lambda s, u: not s["m"]["pending"]
+        )
+        assert snapshot["m"]["value"] == 61.375 and snapshot["outcome"] == "challenge"
+        explanation = snapshot["m"]["explanation"]
+        background = explanation["assessments"][-1]
+        assert len(background["npc_ids"]) == 1 and background["evaluation"] == "unknown"
+        assert background["context_sources"] and not background["positive_sources"]
+        assert len(explanation["source_review"]["checks"]) == 2
+        assert len(calls) == sum(c["requests"] for c in usage) == 3
+        assert sum(c["reported_tokens"] for c in usage) == 300
+
+
 @pytest.mark.parametrize("maximum", [4096, 8192])
 def test_reviewed_roles_use_the_configured_ceiling_without_overriding_it(tmp_path, maximum):
     calls, limits = [], []
