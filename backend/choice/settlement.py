@@ -912,6 +912,7 @@ class SettlementRuntime:
             session.store.record_judge_reuse(
                 collection_id, batch.event_id, batch.batch_id, result.reuse_job_id, valid
             )
+        retained_value = "保留最近有效值" if event.evaluated_fact_version >= 0 else "当前仍为初始值"
         m = Goodwill.model_validate(
             {
                 **event.m.model_dump(),
@@ -919,9 +920,9 @@ class SettlementRuntime:
                 "pending": not valid,
                 "reason": "已根据固定人物名单的真实处境完成关系评估。"
                 if valid
-                else "关系依据未通过复核；保留最近有效值，等待新事实。"
+                else f"关系依据未通过复核；{retained_value}，等待新事实。"
                 if failure is not None and failure.code == FailureCode.UNGROUNDED_RESPONSE
-                else "关系评估暂不可用；保留最近有效值，等待评估。",
+                else f"关系评估暂不可用；{retained_value}，等待评估。",
             }
         )
         changes: dict[str, object] = {

@@ -160,6 +160,8 @@ def test_single_person_directional_source_cannot_settle_a_relationship_score(
             lambda s, u: not s["m"]["pending"] or "未通过" in s["m"]["reason"],
         )
         assert snapshot["m"]["value"] == 50.0 and snapshot["m"]["pending"]
+        assert "初始值" in snapshot["m"]["reason"]
+        assert "最近有效值" not in snapshot["m"]["reason"]
         assert snapshot["outcome"] == "challenge" and not snapshot["m"].get("explanation")
         assert [role for role, _ in calls] == ["goodwill_judge:source_balance"]
         assert sum(c["requests"] for c in usage) == 1
@@ -268,7 +270,11 @@ def test_reviewed_roles_use_the_configured_ceiling_without_overriding_it(tmp_pat
             client,
             created.json()["event_id"],
             lambda s, u: (
-                not s["m"]["pending"] or any(c["failure"] == "invalid_response" for c in u)
+                not s["m"]["pending"]
+                or (
+                    "暂不可用" in s["m"]["reason"]
+                    and any(c["failure"] == "invalid_response" for c in u)
+                )
             ),
         )
         assert all(limit == maximum for _, limit in limits)
@@ -279,6 +285,8 @@ def test_reviewed_roles_use_the_configured_ceiling_without_overriding_it(tmp_pat
         else:
             assert snapshot["outcome"] == "challenge" and snapshot["m"]["pending"]
             assert snapshot["m"]["value"] != 86.25 and len(limits) == 1
+            assert "初始值" in snapshot["m"]["reason"]
+            assert "最近有效值" not in snapshot["m"]["reason"]
 
 
 def test_identical_evidence_is_reviewed_once_before_the_original_m_is_adopted(tmp_path):
