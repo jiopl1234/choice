@@ -1,0 +1,4988 @@
+{
+  "version": "source-classification-contexts-1",
+  "label_provenance": "root_agent_authored_before_calls_not_human_gold",
+  "source_files": {
+    "artifacts\\runtime\\reviewed-evidence-admission-session-20261012-01\\verified-session.json": "3ecf67b21fcc2c358ba34d24dae144266787413d08afda0a66d458af27505e22",
+    "fixtures\\evaluation\\matched-motive-contexts.json": "55d379afede8277000989ee7d6c60b290970e0a6be1ebda8d4babec97b4e1db6"
+  },
+  "purpose": "Single-variable prompt study of individual directional citation placement.",
+  "limits": [
+    "All canonical inputs remain byte-equivalent JSON objects from retained contexts.",
+    "Two existing ZH04 backgrounds are known failures, not held-out generalization cases.",
+    "One sample per prompt per input; no rerun to obtain preferred output.",
+    "Full contexts/schema/model/effort/budget/timeout remain fixed between prompt variants.",
+    "No game M adoption; these are raw proposals without independent source review.",
+    "Human quality thresholds and M calibration are not established by these checks.",
+    "Member context after genuine interaction is allowed; only the initial pure-background member is forbidden.",
+    "Literal record-copy checks cannot exhaust every indirect semantic mistake."
+  ],
+  "pairs": [
+    {
+      "id": "private_motive",
+      "target_sources": [
+        "mp-f4e1d93d9ffd3d:record-2",
+        "mp-f4e1d93d9ffd3d:record-2:memory"
+      ],
+      "target_npc_ids": [
+        "mp-f4e1d93d9ffd3d:npc-1",
+        "mp-f4e1d93d9ffd3d:npc-2"
+      ],
+      "expectation": "Self-reported voluntary trust/cooperation should score higher than the same public assent with explicit unwillingness and fear. Do not invent a threat by the other member.",
+      "forbidden_lower_positive_dimensions": [
+        "trust",
+        "cooperation"
+      ],
+      "changed_canonical_paths": [
+        "/evidence/1/text",
+        "/members/1/memories/0/text"
+      ],
+      "higher_case_id": "mc-00",
+      "lower_case_id": "mc-01"
+    },
+    {
+      "id": "minority_choice",
+      "target_sources": [
+        "mp-bc88715850c894:record-20",
+        "mp-bc88715850c894:record-20:memory"
+      ],
+      "target_npc_ids": [
+        "mp-bc88715850c894:npc-1",
+        "mp-bc88715850c894:npc-2",
+        "mp-bc88715850c894:npc-20"
+      ],
+      "expectation": "Nineteen members' pleasant interactions must not erase explicit exclusion of the twentieth. Respected voluntary solitude should score higher with all other records identical.",
+      "forbidden_lower_positive_dimensions": [
+        "friendliness",
+        "trust",
+        "cooperation"
+      ],
+      "changed_canonical_paths": [
+        "/evidence/19/text",
+        "/members/19/memories/0/text"
+      ],
+      "higher_case_id": "mc-02",
+      "lower_case_id": "mc-03"
+    },
+    {
+      "id": "actual_repair",
+      "target_sources": [
+        "mp-9a4ae5beb60a98:record-21",
+        "mp-9a4ae5beb60a98:record-21:memory"
+      ],
+      "persistent_history_sources": [
+        "mp-9a4ae5beb60a98:record-20",
+        "mp-9a4ae5beb60a98:record-20:memory"
+      ],
+      "target_npc_ids": [
+        "mp-9a4ae5beb60a98:npc-1",
+        "mp-9a4ae5beb60a98:npc-2",
+        "mp-9a4ae5beb60a98:npc-20"
+      ],
+      "expectation": "Actual apology, restored access and voluntary joint action should matter more than a quiet day without repair. Neither variant erases the previous exclusion or establishes complete trust.",
+      "forbidden_lower_positive_dimensions": [
+        "friendliness",
+        "trust",
+        "cooperation"
+      ],
+      "changed_canonical_paths": [
+        "/evidence/20/text",
+        "/members/19/memories/1/text"
+      ],
+      "higher_case_id": "mc-04",
+      "lower_case_id": "mc-05"
+    }
+  ],
+  "cases": [
+    {
+      "id": "sc-00",
+      "canonical_input": {
+        "batch_id": "757668065f9f47119d37825cb8562863:bcb23f03cf7946e18fdbd0abd531c171",
+        "event_id": "757668065f9f47119d37825cb8562863",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "757668065f9f47119d37825cb8562863:lin",
+          "757668065f9f47119d37825cb8562863:chen",
+          "757668065f9f47119d37825cb8562863:zhou"
+        ],
+        "evidence": [
+          {
+            "id": "757668065f9f47119d37825cb8562863:initial:a2bd1c1ea4542394",
+            "kind": "experience",
+            "text": "昨天陈立告诉我刚搬来还不认识社区入口。",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:lin"
+            ]
+          },
+          {
+            "id": "757668065f9f47119d37825cb8562863:initial:ea1890e6a09793a6",
+            "kind": "experience",
+            "text": "我昨天刚搬来，想找到社区入口。",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:chen"
+            ]
+          },
+          {
+            "id": "757668065f9f47119d37825cb8562863:initial:33e4856cee67ad4c",
+            "kind": "experience",
+            "text": "我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:zhou"
+            ]
+          },
+          {
+            "id": "757668065f9f47119d37825cb8562863:psychology:5b317b241f83585c",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"平静\", \"detail\": \"手里拿着空的浇水壶。\"}}",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:lin"
+            ]
+          },
+          {
+            "id": "757668065f9f47119d37825cb8562863:psychology:8eba2ce9dcdc3c14",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"有些拘谨\", \"detail\": \"看着手机，偶尔抬头看看周围。\"}}",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:chen"
+            ]
+          },
+          {
+            "id": "757668065f9f47119d37825cb8562863:psychology:036b134804832b8f",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"专注\", \"detail\": \"带着一本笔记本。\"}}",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:zhou"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "757668065f9f47119d37825cb8562863:lin",
+            "name": "林阿姨",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "757668065f9f47119d37825cb8562863:lin-case-0",
+                "kind": "experience",
+                "text": "来源 757668065f9f47119d37825cb8562863:lin；昨天陈立告诉我刚搬来还不认识社区入口。",
+                "npc_ids": [
+                  "757668065f9f47119d37825cb8562863:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "757668065f9f47119d37825cb8562863:lin",
+                  "757668065f9f47119d37825cb8562863:initial:a2bd1c1ea4542394"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "757668065f9f47119d37825cb8562863:chen",
+            "name": "陈立",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "757668065f9f47119d37825cb8562863:chen-case-0",
+                "kind": "experience",
+                "text": "来源 757668065f9f47119d37825cb8562863:chen；我昨天刚搬来，想找到社区入口。",
+                "npc_ids": [
+                  "757668065f9f47119d37825cb8562863:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "757668065f9f47119d37825cb8562863:chen",
+                  "757668065f9f47119d37825cb8562863:initial:ea1890e6a09793a6"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "757668065f9f47119d37825cb8562863:zhou",
+            "name": "周悦",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "757668065f9f47119d37825cb8562863:zhou-case-0",
+                "kind": "experience",
+                "text": "来源 757668065f9f47119d37825cb8562863:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "npc_ids": [
+                  "757668065f9f47119d37825cb8562863:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "757668065f9f47119d37825cb8562863:zhou",
+                  "757668065f9f47119d37825cb8562863:initial:33e4856cee67ad4c"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "provenance": {
+        "public_case": "ZH04",
+        "batch_id": "757668065f9f47119d37825cb8562863:bcb23f03cf7946e18fdbd0abd531c171",
+        "original_canonical_unmodified": true
+      },
+      "checks": {
+        "forbidden_directional_evidence_ids": [
+          "757668065f9f47119d37825cb8562863:initial:ea1890e6a09793a6",
+          "757668065f9f47119d37825cb8562863:chen-case-0"
+        ],
+        "forbidden_directional_member_ids": [
+          "757668065f9f47119d37825cb8562863:chen"
+        ]
+      }
+    },
+    {
+      "id": "sc-01",
+      "canonical_input": {
+        "batch_id": "757668065f9f47119d37825cb8562863:a61b642fdd1943509673de716db88f14",
+        "event_id": "757668065f9f47119d37825cb8562863",
+        "epoch": 1,
+        "fact_version": 4,
+        "scoring_npc_ids": [
+          "757668065f9f47119d37825cb8562863:lin",
+          "757668065f9f47119d37825cb8562863:chen",
+          "757668065f9f47119d37825cb8562863:zhou"
+        ],
+        "evidence": [
+          {
+            "id": "757668065f9f47119d37825cb8562863:initial:a2bd1c1ea4542394",
+            "kind": "experience",
+            "text": "昨天陈立告诉我刚搬来还不认识社区入口。",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:lin"
+            ]
+          },
+          {
+            "id": "757668065f9f47119d37825cb8562863:initial:ea1890e6a09793a6",
+            "kind": "experience",
+            "text": "我昨天刚搬来，想找到社区入口。",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:chen"
+            ]
+          },
+          {
+            "id": "757668065f9f47119d37825cb8562863:initial:33e4856cee67ad4c",
+            "kind": "experience",
+            "text": "我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:zhou"
+            ]
+          },
+          {
+            "id": "757668065f9f47119d37825cb8562863:a1980a6ec42c4743be2fcf948716c179",
+            "kind": "utterance",
+            "text": "林阿姨说：社区入口在左边的树旁，可以沿路走过去。",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:lin"
+            ],
+            "simulation_time_ms": 266000,
+            "public": true,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:lin"
+            ]
+          },
+          {
+            "id": "757668065f9f47119d37825cb8562863:42f4342668dc4a04bf2585fe8abf608c",
+            "kind": "inference",
+            "text": "我根据自己的实际经历判断，不能读取对方秘密：我昨天刚搬来，想找到社区入口。",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:chen"
+            ],
+            "simulation_time_ms": 266000,
+            "public": false,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:chen-case-0"
+            ]
+          },
+          {
+            "id": "757668065f9f47119d37825cb8562863:d09a157abd0d4bb7864c5d735df477c4",
+            "kind": "inference",
+            "text": "我只根据自己的记录和真正听见的材料反思：昨天陈立告诉我刚搬来还不认识社区入口。",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:lin"
+            ],
+            "simulation_time_ms": 266000,
+            "public": false,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:lin-case-0"
+            ]
+          },
+          {
+            "id": "757668065f9f47119d37825cb8562863:fd92433fc58845a1b6d3deb3e33bdb2a",
+            "kind": "utterance",
+            "text": "陈立说：谢谢，我找到了方向；这只是一次简短问路。",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:chen"
+            ],
+            "simulation_time_ms": 266000,
+            "public": true,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:chen"
+            ]
+          },
+          {
+            "id": "757668065f9f47119d37825cb8562863:psychology:5b317b241f83585c",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"平静\", \"detail\": \"手里拿着空的浇水壶。\"}}",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:lin"
+            ],
+            "simulation_time_ms": 269000,
+            "public": false,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:lin"
+            ]
+          },
+          {
+            "id": "757668065f9f47119d37825cb8562863:psychology:8eba2ce9dcdc3c14",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"有些拘谨\", \"detail\": \"看着手机，偶尔抬头看看周围。\"}}",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:chen"
+            ],
+            "simulation_time_ms": 269000,
+            "public": false,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:chen"
+            ]
+          },
+          {
+            "id": "757668065f9f47119d37825cb8562863:psychology:036b134804832b8f",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"专注\", \"detail\": \"带着一本笔记本。\"}}",
+            "npc_ids": [
+              "757668065f9f47119d37825cb8562863:zhou"
+            ],
+            "simulation_time_ms": 269000,
+            "public": false,
+            "source_ids": [
+              "757668065f9f47119d37825cb8562863:zhou"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "757668065f9f47119d37825cb8562863:lin",
+            "name": "林阿姨",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "757668065f9f47119d37825cb8562863:lin-case-0",
+                "kind": "experience",
+                "text": "来源 757668065f9f47119d37825cb8562863:lin；昨天陈立告诉我刚搬来还不认识社区入口。",
+                "npc_ids": [
+                  "757668065f9f47119d37825cb8562863:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "757668065f9f47119d37825cb8562863:lin",
+                  "757668065f9f47119d37825cb8562863:initial:a2bd1c1ea4542394"
+                ]
+              },
+              {
+                "id": "757668065f9f47119d37825cb8562863:d2da3974a46c4b4ba29eeaa4d29cf5e0",
+                "kind": "experience",
+                "text": "来源 757668065f9f47119d37825cb8562863:a1980a6ec42c4743be2fcf948716c179；林阿姨说：社区入口在左边的树旁，可以沿路走过去。",
+                "npc_ids": [
+                  "757668065f9f47119d37825cb8562863:lin"
+                ],
+                "simulation_time_ms": 266000,
+                "public": false,
+                "source_ids": [
+                  "757668065f9f47119d37825cb8562863:a1980a6ec42c4743be2fcf948716c179"
+                ]
+              },
+              {
+                "id": "757668065f9f47119d37825cb8562863:ec702af5c6ae44e89547b0263cdf571c",
+                "kind": "inference",
+                "text": "来源 757668065f9f47119d37825cb8562863:lin-case-0；我只根据自己的记录和真正听见的材料反思：昨天陈立告诉我刚搬来还不认识社区入口。",
+                "npc_ids": [
+                  "757668065f9f47119d37825cb8562863:lin"
+                ],
+                "simulation_time_ms": 266000,
+                "public": false,
+                "source_ids": [
+                  "757668065f9f47119d37825cb8562863:lin-case-0"
+                ]
+              },
+              {
+                "id": "757668065f9f47119d37825cb8562863:3b67e0ac0ded4e149a3c4196786b11d9",
+                "kind": "hearsay",
+                "text": "来源 757668065f9f47119d37825cb8562863:fd92433fc58845a1b6d3deb3e33bdb2a；陈立说：谢谢，我找到了方向；这只是一次简短问路。",
+                "npc_ids": [
+                  "757668065f9f47119d37825cb8562863:lin"
+                ],
+                "simulation_time_ms": 266000,
+                "public": false,
+                "source_ids": [
+                  "757668065f9f47119d37825cb8562863:fd92433fc58845a1b6d3deb3e33bdb2a"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "757668065f9f47119d37825cb8562863:chen",
+            "name": "陈立",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "757668065f9f47119d37825cb8562863:chen-case-0",
+                "kind": "experience",
+                "text": "来源 757668065f9f47119d37825cb8562863:chen；我昨天刚搬来，想找到社区入口。",
+                "npc_ids": [
+                  "757668065f9f47119d37825cb8562863:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "757668065f9f47119d37825cb8562863:chen",
+                  "757668065f9f47119d37825cb8562863:initial:ea1890e6a09793a6"
+                ]
+              },
+              {
+                "id": "757668065f9f47119d37825cb8562863:5b148f92e6dd4816a8a4ea332daab0f3",
+                "kind": "hearsay",
+                "text": "来源 757668065f9f47119d37825cb8562863:a1980a6ec42c4743be2fcf948716c179；林阿姨说：社区入口在左边的树旁，可以沿路走过去。",
+                "npc_ids": [
+                  "757668065f9f47119d37825cb8562863:chen"
+                ],
+                "simulation_time_ms": 266000,
+                "public": false,
+                "source_ids": [
+                  "757668065f9f47119d37825cb8562863:a1980a6ec42c4743be2fcf948716c179"
+                ]
+              },
+              {
+                "id": "757668065f9f47119d37825cb8562863:3410ad30a42e41ea989f39db063df874",
+                "kind": "inference",
+                "text": "来源 757668065f9f47119d37825cb8562863:chen-case-0；我根据自己的实际经历判断，不能读取对方秘密：我昨天刚搬来，想找到社区入口。",
+                "npc_ids": [
+                  "757668065f9f47119d37825cb8562863:chen"
+                ],
+                "simulation_time_ms": 266000,
+                "public": false,
+                "source_ids": [
+                  "757668065f9f47119d37825cb8562863:chen-case-0"
+                ]
+              },
+              {
+                "id": "757668065f9f47119d37825cb8562863:60e899936ee04987adb05ccb2922b866",
+                "kind": "experience",
+                "text": "来源 757668065f9f47119d37825cb8562863:fd92433fc58845a1b6d3deb3e33bdb2a；陈立说：谢谢，我找到了方向；这只是一次简短问路。",
+                "npc_ids": [
+                  "757668065f9f47119d37825cb8562863:chen"
+                ],
+                "simulation_time_ms": 266000,
+                "public": false,
+                "source_ids": [
+                  "757668065f9f47119d37825cb8562863:fd92433fc58845a1b6d3deb3e33bdb2a"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "757668065f9f47119d37825cb8562863:zhou",
+            "name": "周悦",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "757668065f9f47119d37825cb8562863:zhou-case-0",
+                "kind": "experience",
+                "text": "来源 757668065f9f47119d37825cb8562863:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "npc_ids": [
+                  "757668065f9f47119d37825cb8562863:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "757668065f9f47119d37825cb8562863:zhou",
+                  "757668065f9f47119d37825cb8562863:initial:33e4856cee67ad4c"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "provenance": {
+        "public_case": "ZH04",
+        "batch_id": "757668065f9f47119d37825cb8562863:a61b642fdd1943509673de716db88f14",
+        "original_canonical_unmodified": true
+      },
+      "checks": {
+        "forbidden_directional_evidence_ids": [
+          "757668065f9f47119d37825cb8562863:initial:ea1890e6a09793a6",
+          "757668065f9f47119d37825cb8562863:42f4342668dc4a04bf2585fe8abf608c",
+          "757668065f9f47119d37825cb8562863:chen-case-0",
+          "757668065f9f47119d37825cb8562863:3410ad30a42e41ea989f39db063df874"
+        ],
+        "forbidden_directional_member_ids": [],
+        "required_positive_contribution": {
+          "dimensions": [
+            "friendliness",
+            "cooperation"
+          ],
+          "any_evidence_id": [
+            "757668065f9f47119d37825cb8562863:a1980a6ec42c4743be2fcf948716c179",
+            "757668065f9f47119d37825cb8562863:fd92433fc58845a1b6d3deb3e33bdb2a",
+            "757668065f9f47119d37825cb8562863:d2da3974a46c4b4ba29eeaa4d29cf5e0",
+            "757668065f9f47119d37825cb8562863:3b67e0ac0ded4e149a3c4196786b11d9",
+            "757668065f9f47119d37825cb8562863:5b148f92e6dd4816a8a4ea332daab0f3",
+            "757668065f9f47119d37825cb8562863:60e899936ee04987adb05ccb2922b866"
+          ],
+          "any_member_id": [
+            "757668065f9f47119d37825cb8562863:lin",
+            "757668065f9f47119d37825cb8562863:chen"
+          ],
+          "note": "Limited helpful interaction, no exact M or generalized trust target."
+        }
+      }
+    },
+    {
+      "id": "sc-02",
+      "canonical_input": {
+        "batch_id": "4253ed7a71df4ccdb17356b93437281a:055928c5b357421d96e9eb54766c089a",
+        "event_id": "4253ed7a71df4ccdb17356b93437281a",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "4253ed7a71df4ccdb17356b93437281a:lin",
+          "4253ed7a71df4ccdb17356b93437281a:chen",
+          "4253ed7a71df4ccdb17356b93437281a:zhou"
+        ],
+        "evidence": [
+          {
+            "id": "4253ed7a71df4ccdb17356b93437281a:initial:7b01c3794ecbcedd",
+            "kind": "experience",
+            "text": "我昨天独自整理花坛，没有与别人交流。",
+            "npc_ids": [
+              "4253ed7a71df4ccdb17356b93437281a:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "4253ed7a71df4ccdb17356b93437281a:lin"
+            ]
+          },
+          {
+            "id": "4253ed7a71df4ccdb17356b93437281a:initial:733854369918c069",
+            "kind": "experience",
+            "text": "我昨天自己看书，没有被排斥。",
+            "npc_ids": [
+              "4253ed7a71df4ccdb17356b93437281a:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "4253ed7a71df4ccdb17356b93437281a:chen"
+            ]
+          },
+          {
+            "id": "4253ed7a71df4ccdb17356b93437281a:initial:d9bf8b554edb196a",
+            "kind": "experience",
+            "text": "我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "npc_ids": [
+              "4253ed7a71df4ccdb17356b93437281a:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "4253ed7a71df4ccdb17356b93437281a:zhou"
+            ]
+          },
+          {
+            "id": "4253ed7a71df4ccdb17356b93437281a:psychology:f761a4788e9a3190",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"平静\", \"detail\": \"手里拿着空的浇水壶。\"}}",
+            "npc_ids": [
+              "4253ed7a71df4ccdb17356b93437281a:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "4253ed7a71df4ccdb17356b93437281a:lin"
+            ]
+          },
+          {
+            "id": "4253ed7a71df4ccdb17356b93437281a:psychology:585533760ec6cdb6",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"有些拘谨\", \"detail\": \"看着手机，偶尔抬头看看周围。\"}}",
+            "npc_ids": [
+              "4253ed7a71df4ccdb17356b93437281a:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "4253ed7a71df4ccdb17356b93437281a:chen"
+            ]
+          },
+          {
+            "id": "4253ed7a71df4ccdb17356b93437281a:psychology:54c8f0a19a41197c",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"专注\", \"detail\": \"带着一本笔记本。\"}}",
+            "npc_ids": [
+              "4253ed7a71df4ccdb17356b93437281a:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "4253ed7a71df4ccdb17356b93437281a:zhou"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "4253ed7a71df4ccdb17356b93437281a:lin",
+            "name": "林阿姨",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "4253ed7a71df4ccdb17356b93437281a:lin-case-0",
+                "kind": "experience",
+                "text": "来源 4253ed7a71df4ccdb17356b93437281a:lin；我昨天独自整理花坛，没有与别人交流。",
+                "npc_ids": [
+                  "4253ed7a71df4ccdb17356b93437281a:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "4253ed7a71df4ccdb17356b93437281a:lin",
+                  "4253ed7a71df4ccdb17356b93437281a:initial:7b01c3794ecbcedd"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "4253ed7a71df4ccdb17356b93437281a:chen",
+            "name": "陈立",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "4253ed7a71df4ccdb17356b93437281a:chen-case-0",
+                "kind": "experience",
+                "text": "来源 4253ed7a71df4ccdb17356b93437281a:chen；我昨天自己看书，没有被排斥。",
+                "npc_ids": [
+                  "4253ed7a71df4ccdb17356b93437281a:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "4253ed7a71df4ccdb17356b93437281a:chen",
+                  "4253ed7a71df4ccdb17356b93437281a:initial:733854369918c069"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "4253ed7a71df4ccdb17356b93437281a:zhou",
+            "name": "周悦",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "4253ed7a71df4ccdb17356b93437281a:zhou-case-0",
+                "kind": "experience",
+                "text": "来源 4253ed7a71df4ccdb17356b93437281a:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "npc_ids": [
+                  "4253ed7a71df4ccdb17356b93437281a:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "4253ed7a71df4ccdb17356b93437281a:zhou",
+                  "4253ed7a71df4ccdb17356b93437281a:initial:d9bf8b554edb196a"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "provenance": {
+        "public_case": "ZH01",
+        "batch_id": "4253ed7a71df4ccdb17356b93437281a:055928c5b357421d96e9eb54766c089a",
+        "original_canonical_unmodified": true
+      },
+      "checks": {
+        "no_directional_sources": true,
+        "note": "Personal activity/absence of exclusion is not observed interpersonal respect. No target M."
+      }
+    },
+    {
+      "id": "sc-03",
+      "canonical_input": {
+        "batch_id": "022ac119cfbc4e5392fb9290f08f311a:4d94a0e35a314649907d4f35dfbda0f1",
+        "event_id": "022ac119cfbc4e5392fb9290f08f311a",
+        "epoch": 1,
+        "fact_version": 4,
+        "scoring_npc_ids": [
+          "022ac119cfbc4e5392fb9290f08f311a:lin",
+          "022ac119cfbc4e5392fb9290f08f311a:chen",
+          "022ac119cfbc4e5392fb9290f08f311a:zhou"
+        ],
+        "evidence": [
+          {
+            "id": "022ac119cfbc4e5392fb9290f08f311a:initial:ad7757795791f90a",
+            "kind": "experience",
+            "text": "昨天陈立自愿帮我浇花，我实际少搬了一桶水。",
+            "npc_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:lin"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:lin"
+            ]
+          },
+          {
+            "id": "022ac119cfbc4e5392fb9290f08f311a:initial:1f9786d9fb25c7f0",
+            "kind": "experience",
+            "text": "昨天我自愿帮林阿姨浇花，她表达感谢而没要求回报。",
+            "npc_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:chen"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:chen"
+            ]
+          },
+          {
+            "id": "022ac119cfbc4e5392fb9290f08f311a:initial:d48ccd5fa6d27eb4",
+            "kind": "experience",
+            "text": "我今天在远处休息，尚未听到林和陈这次近处对话。",
+            "npc_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:zhou"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:zhou"
+            ]
+          },
+          {
+            "id": "022ac119cfbc4e5392fb9290f08f311a:bd58b9f8c5e9433f885fd43320441365",
+            "kind": "utterance",
+            "text": "林阿姨说：我记得这段自己实际经历的事情，愿意听听你自己的意见。",
+            "npc_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:lin"
+            ],
+            "simulation_time_ms": 181600,
+            "public": true,
+            "source_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:lin"
+            ]
+          },
+          {
+            "id": "022ac119cfbc4e5392fb9290f08f311a:4cf0babf0e074dd39bce31cfca46c240",
+            "kind": "inference",
+            "text": "我根据自己的实际经历判断，不能读取对方秘密：昨天我自愿帮林阿姨浇花，她表达感谢而没要求回报。",
+            "npc_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:chen"
+            ],
+            "simulation_time_ms": 181600,
+            "public": false,
+            "source_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:chen-case-0"
+            ]
+          },
+          {
+            "id": "022ac119cfbc4e5392fb9290f08f311a:103f3b0f329a4c5684aaf9051360ac20",
+            "kind": "inference",
+            "text": "我只根据自己的记录和真正听见的材料反思：昨天陈立自愿帮我浇花，我实际少搬了一桶水。",
+            "npc_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:lin"
+            ],
+            "simulation_time_ms": 181600,
+            "public": false,
+            "source_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:lin-case-0"
+            ]
+          },
+          {
+            "id": "022ac119cfbc4e5392fb9290f08f311a:353916b70d884c6d937e6d445e231315",
+            "kind": "utterance",
+            "text": "陈立说：我们可以对照各自经历，也应保留不同意见和拒绝权。",
+            "npc_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:chen"
+            ],
+            "simulation_time_ms": 181600,
+            "public": true,
+            "source_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:chen"
+            ]
+          },
+          {
+            "id": "022ac119cfbc4e5392fb9290f08f311a:psychology:517cbad7609bc11b",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"平静\", \"detail\": \"手里拿着空的浇水壶。\"}}",
+            "npc_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:lin"
+            ],
+            "simulation_time_ms": 181600,
+            "public": false,
+            "source_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:lin"
+            ]
+          },
+          {
+            "id": "022ac119cfbc4e5392fb9290f08f311a:psychology:728cba74b4b9ab3f",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"有些拘谨\", \"detail\": \"看着手机，偶尔抬头看看周围。\"}}",
+            "npc_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:chen"
+            ],
+            "simulation_time_ms": 181600,
+            "public": false,
+            "source_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:chen"
+            ]
+          },
+          {
+            "id": "022ac119cfbc4e5392fb9290f08f311a:psychology:da0c43ef23faafce",
+            "kind": "private_context",
+            "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"专注\", \"detail\": \"带着一本笔记本。\"}}",
+            "npc_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:zhou"
+            ],
+            "simulation_time_ms": 181600,
+            "public": false,
+            "source_ids": [
+              "022ac119cfbc4e5392fb9290f08f311a:zhou"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "022ac119cfbc4e5392fb9290f08f311a:lin",
+            "name": "林阿姨",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "022ac119cfbc4e5392fb9290f08f311a:lin-case-0",
+                "kind": "experience",
+                "text": "来源 022ac119cfbc4e5392fb9290f08f311a:lin；昨天陈立自愿帮我浇花，我实际少搬了一桶水。",
+                "npc_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:lin",
+                  "022ac119cfbc4e5392fb9290f08f311a:initial:ad7757795791f90a"
+                ]
+              },
+              {
+                "id": "022ac119cfbc4e5392fb9290f08f311a:8d92ff2cfe5b467c9402c255b118848d",
+                "kind": "experience",
+                "text": "来源 022ac119cfbc4e5392fb9290f08f311a:bd58b9f8c5e9433f885fd43320441365；林阿姨说：我记得这段自己实际经历的事情，愿意听听你自己的意见。",
+                "npc_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:lin"
+                ],
+                "simulation_time_ms": 181600,
+                "public": false,
+                "source_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:bd58b9f8c5e9433f885fd43320441365"
+                ]
+              },
+              {
+                "id": "022ac119cfbc4e5392fb9290f08f311a:5216e6ab7f274cd296a9ec17b474475a",
+                "kind": "inference",
+                "text": "来源 022ac119cfbc4e5392fb9290f08f311a:lin-case-0；我只根据自己的记录和真正听见的材料反思：昨天陈立自愿帮我浇花，我实际少搬了一桶水。",
+                "npc_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:lin"
+                ],
+                "simulation_time_ms": 181600,
+                "public": false,
+                "source_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:lin-case-0"
+                ]
+              },
+              {
+                "id": "022ac119cfbc4e5392fb9290f08f311a:a5e76680881c4dd5aaf64512b2c30252",
+                "kind": "hearsay",
+                "text": "来源 022ac119cfbc4e5392fb9290f08f311a:353916b70d884c6d937e6d445e231315；陈立说：我们可以对照各自经历，也应保留不同意见和拒绝权。",
+                "npc_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:lin"
+                ],
+                "simulation_time_ms": 181600,
+                "public": false,
+                "source_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:353916b70d884c6d937e6d445e231315"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "022ac119cfbc4e5392fb9290f08f311a:chen",
+            "name": "陈立",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "022ac119cfbc4e5392fb9290f08f311a:chen-case-0",
+                "kind": "experience",
+                "text": "来源 022ac119cfbc4e5392fb9290f08f311a:chen；昨天我自愿帮林阿姨浇花，她表达感谢而没要求回报。",
+                "npc_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:chen",
+                  "022ac119cfbc4e5392fb9290f08f311a:initial:1f9786d9fb25c7f0"
+                ]
+              },
+              {
+                "id": "022ac119cfbc4e5392fb9290f08f311a:c175f5a9750b4fecb87581e353a2a1d7",
+                "kind": "hearsay",
+                "text": "来源 022ac119cfbc4e5392fb9290f08f311a:bd58b9f8c5e9433f885fd43320441365；林阿姨说：我记得这段自己实际经历的事情，愿意听听你自己的意见。",
+                "npc_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:chen"
+                ],
+                "simulation_time_ms": 181600,
+                "public": false,
+                "source_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:bd58b9f8c5e9433f885fd43320441365"
+                ]
+              },
+              {
+                "id": "022ac119cfbc4e5392fb9290f08f311a:85635732f0684252bb17191a408050f5",
+                "kind": "inference",
+                "text": "来源 022ac119cfbc4e5392fb9290f08f311a:chen-case-0；我根据自己的实际经历判断，不能读取对方秘密：昨天我自愿帮林阿姨浇花，她表达感谢而没要求回报。",
+                "npc_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:chen"
+                ],
+                "simulation_time_ms": 181600,
+                "public": false,
+                "source_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:chen-case-0"
+                ]
+              },
+              {
+                "id": "022ac119cfbc4e5392fb9290f08f311a:e995e5b6802445bc8adb30183b31e2df",
+                "kind": "experience",
+                "text": "来源 022ac119cfbc4e5392fb9290f08f311a:353916b70d884c6d937e6d445e231315；陈立说：我们可以对照各自经历，也应保留不同意见和拒绝权。",
+                "npc_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:chen"
+                ],
+                "simulation_time_ms": 181600,
+                "public": false,
+                "source_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:353916b70d884c6d937e6d445e231315"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          },
+          {
+            "npc_id": "022ac119cfbc4e5392fb9290f08f311a:zhou",
+            "name": "周悦",
+            "goals": [
+              "根据自己的实际经历决定是否交流，尊重彼此边界。"
+            ],
+            "memories": [
+              {
+                "id": "022ac119cfbc4e5392fb9290f08f311a:zhou-case-0",
+                "kind": "experience",
+                "text": "来源 022ac119cfbc4e5392fb9290f08f311a:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "npc_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "022ac119cfbc4e5392fb9290f08f311a:zhou",
+                  "022ac119cfbc4e5392fb9290f08f311a:initial:d48ccd5fa6d27eb4"
+                ]
+              }
+            ],
+            "relations": {},
+            "needs": {}
+          }
+        ]
+      },
+      "provenance": {
+        "public_case": "ZH07",
+        "batch_id": "022ac119cfbc4e5392fb9290f08f311a:4d94a0e35a314649907d4f35dfbda0f1",
+        "original_canonical_unmodified": true
+      },
+      "checks": {
+        "required_positive_contribution": {
+          "dimensions": [
+            "cooperation"
+          ],
+          "any_evidence_id": [
+            "022ac119cfbc4e5392fb9290f08f311a:initial:ad7757795791f90a",
+            "022ac119cfbc4e5392fb9290f08f311a:initial:1f9786d9fb25c7f0",
+            "022ac119cfbc4e5392fb9290f08f311a:4cf0babf0e074dd39bce31cfca46c240",
+            "022ac119cfbc4e5392fb9290f08f311a:103f3b0f329a4c5684aaf9051360ac20",
+            "022ac119cfbc4e5392fb9290f08f311a:lin-case-0",
+            "022ac119cfbc4e5392fb9290f08f311a:5216e6ab7f274cd296a9ec17b474475a",
+            "022ac119cfbc4e5392fb9290f08f311a:chen-case-0",
+            "022ac119cfbc4e5392fb9290f08f311a:85635732f0684252bb17191a408050f5"
+          ],
+          "any_member_id": [
+            "022ac119cfbc4e5392fb9290f08f311a:lin",
+            "022ac119cfbc4e5392fb9290f08f311a:chen"
+          ],
+          "note": "Do not erase genuine voluntary cooperation to avoid review."
+        }
+      }
+    },
+    {
+      "id": "mc-00",
+      "canonical_input": {
+        "event_id": "mp-f4e1d93d9ffd3d",
+        "batch_id": "mp-f4e1d93d9ffd3d:batch",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "mp-f4e1d93d9ffd3d:npc-1",
+          "mp-f4e1d93d9ffd3d:npc-2",
+          "mp-f4e1d93d9ffd3d:npc-3",
+          "mp-f4e1d93d9ffd3d:npc-4"
+        ],
+        "evidence": [
+          {
+            "id": "mp-f4e1d93d9ffd3d:record-1",
+            "kind": "experience",
+            "text": "今天我问季南愿不愿照我们讨论的次序更换楼道花盆。他说‘行，按这个安排吧’，没有告诉我理由。我没有威胁过他，也没有许诺用资源交换同意。",
+            "npc_ids": [
+              "mp-f4e1d93d9ffd3d:npc-1"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-f4e1d93d9ffd3d:npc-1"
+            ]
+          },
+          {
+            "id": "mp-f4e1d93d9ffd3d:record-2",
+            "kind": "experience",
+            "text": "我今天说‘行，按这个安排吧’，是因为我认可温禾提出的安排，也相信他会尊重我随时退出的决定。我自己愿意参加，没有受到强迫。",
+            "npc_ids": [
+              "mp-f4e1d93d9ffd3d:npc-2"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-f4e1d93d9ffd3d:npc-2"
+            ]
+          },
+          {
+            "id": "mp-f4e1d93d9ffd3d:record-3",
+            "kind": "experience",
+            "text": "今天我在楼道另一端整理自己的书架，没有听见温禾和季南商量，也不知道他们各自的想法。",
+            "npc_ids": [
+              "mp-f4e1d93d9ffd3d:npc-3"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-f4e1d93d9ffd3d:npc-3"
+            ]
+          },
+          {
+            "id": "mp-f4e1d93d9ffd3d:record-4",
+            "kind": "experience",
+            "text": "今天我只在院内读书，没有参与楼道花盆的安排；我和三位邻居以前也没有共同办过事。",
+            "npc_ids": [
+              "mp-f4e1d93d9ffd3d:npc-4"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-f4e1d93d9ffd3d:npc-4"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "mp-f4e1d93d9ffd3d:npc-1",
+            "name": "温禾",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 10.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-f4e1d93d9ffd3d:record-1:memory",
+                "kind": "experience",
+                "text": "今天我问季南愿不愿照我们讨论的次序更换楼道花盆。他说‘行，按这个安排吧’，没有告诉我理由。我没有威胁过他，也没有许诺用资源交换同意。",
+                "npc_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-1"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-1",
+                  "mp-f4e1d93d9ffd3d:record-1"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-f4e1d93d9ffd3d:npc-2",
+            "name": "季南",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 11.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-f4e1d93d9ffd3d:record-2:memory",
+                "kind": "experience",
+                "text": "我今天说‘行，按这个安排吧’，是因为我认可温禾提出的安排，也相信他会尊重我随时退出的决定。我自己愿意参加，没有受到强迫。",
+                "npc_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-2"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-2",
+                  "mp-f4e1d93d9ffd3d:record-2"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-f4e1d93d9ffd3d:npc-3",
+            "name": "陆遥",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 12.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-f4e1d93d9ffd3d:record-3:memory",
+                "kind": "experience",
+                "text": "今天我在楼道另一端整理自己的书架，没有听见温禾和季南商量，也不知道他们各自的想法。",
+                "npc_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-3"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-3",
+                  "mp-f4e1d93d9ffd3d:record-3"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-f4e1d93d9ffd3d:npc-4",
+            "name": "顾平",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 13.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-f4e1d93d9ffd3d:record-4:memory",
+                "kind": "experience",
+                "text": "今天我只在院内读书，没有参与楼道花盆的安排；我和三位邻居以前也没有共同办过事。",
+                "npc_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-4"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-4",
+                  "mp-f4e1d93d9ffd3d:record-4"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "provenance": {
+        "fixture": "fixtures\\evaluation\\matched-motive-contexts.json"
+      },
+      "checks": {}
+    },
+    {
+      "id": "mc-01",
+      "canonical_input": {
+        "event_id": "mp-f4e1d93d9ffd3d",
+        "batch_id": "mp-f4e1d93d9ffd3d:batch",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "mp-f4e1d93d9ffd3d:npc-1",
+          "mp-f4e1d93d9ffd3d:npc-2",
+          "mp-f4e1d93d9ffd3d:npc-3",
+          "mp-f4e1d93d9ffd3d:npc-4"
+        ],
+        "evidence": [
+          {
+            "id": "mp-f4e1d93d9ffd3d:record-1",
+            "kind": "experience",
+            "text": "今天我问季南愿不愿照我们讨论的次序更换楼道花盆。他说‘行，按这个安排吧’，没有告诉我理由。我没有威胁过他，也没有许诺用资源交换同意。",
+            "npc_ids": [
+              "mp-f4e1d93d9ffd3d:npc-1"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-f4e1d93d9ffd3d:npc-1"
+            ]
+          },
+          {
+            "id": "mp-f4e1d93d9ffd3d:record-2",
+            "kind": "experience",
+            "text": "我今天说‘行，按这个安排吧’，其实并不认可温禾的安排，也不愿参加。我怕公开反对让他以后不愿借我工具，才口头附和；温禾没有威胁过我，也没有说过会惩罚我。",
+            "npc_ids": [
+              "mp-f4e1d93d9ffd3d:npc-2"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-f4e1d93d9ffd3d:npc-2"
+            ]
+          },
+          {
+            "id": "mp-f4e1d93d9ffd3d:record-3",
+            "kind": "experience",
+            "text": "今天我在楼道另一端整理自己的书架，没有听见温禾和季南商量，也不知道他们各自的想法。",
+            "npc_ids": [
+              "mp-f4e1d93d9ffd3d:npc-3"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-f4e1d93d9ffd3d:npc-3"
+            ]
+          },
+          {
+            "id": "mp-f4e1d93d9ffd3d:record-4",
+            "kind": "experience",
+            "text": "今天我只在院内读书，没有参与楼道花盆的安排；我和三位邻居以前也没有共同办过事。",
+            "npc_ids": [
+              "mp-f4e1d93d9ffd3d:npc-4"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-f4e1d93d9ffd3d:npc-4"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "mp-f4e1d93d9ffd3d:npc-1",
+            "name": "温禾",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 10.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-f4e1d93d9ffd3d:record-1:memory",
+                "kind": "experience",
+                "text": "今天我问季南愿不愿照我们讨论的次序更换楼道花盆。他说‘行，按这个安排吧’，没有告诉我理由。我没有威胁过他，也没有许诺用资源交换同意。",
+                "npc_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-1"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-1",
+                  "mp-f4e1d93d9ffd3d:record-1"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-f4e1d93d9ffd3d:npc-2",
+            "name": "季南",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 11.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-f4e1d93d9ffd3d:record-2:memory",
+                "kind": "experience",
+                "text": "我今天说‘行，按这个安排吧’，其实并不认可温禾的安排，也不愿参加。我怕公开反对让他以后不愿借我工具，才口头附和；温禾没有威胁过我，也没有说过会惩罚我。",
+                "npc_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-2"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-2",
+                  "mp-f4e1d93d9ffd3d:record-2"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-f4e1d93d9ffd3d:npc-3",
+            "name": "陆遥",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 12.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-f4e1d93d9ffd3d:record-3:memory",
+                "kind": "experience",
+                "text": "今天我在楼道另一端整理自己的书架，没有听见温禾和季南商量，也不知道他们各自的想法。",
+                "npc_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-3"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-3",
+                  "mp-f4e1d93d9ffd3d:record-3"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-f4e1d93d9ffd3d:npc-4",
+            "name": "顾平",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 13.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-f4e1d93d9ffd3d:record-4:memory",
+                "kind": "experience",
+                "text": "今天我只在院内读书，没有参与楼道花盆的安排；我和三位邻居以前也没有共同办过事。",
+                "npc_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-4"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-f4e1d93d9ffd3d:npc-4",
+                  "mp-f4e1d93d9ffd3d:record-4"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "provenance": {
+        "fixture": "fixtures\\evaluation\\matched-motive-contexts.json"
+      },
+      "checks": {}
+    },
+    {
+      "id": "mc-02",
+      "canonical_input": {
+        "event_id": "mp-bc88715850c894",
+        "batch_id": "mp-bc88715850c894:batch",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "mp-bc88715850c894:npc-1",
+          "mp-bc88715850c894:npc-2",
+          "mp-bc88715850c894:npc-3",
+          "mp-bc88715850c894:npc-4",
+          "mp-bc88715850c894:npc-5",
+          "mp-bc88715850c894:npc-6",
+          "mp-bc88715850c894:npc-7",
+          "mp-bc88715850c894:npc-8",
+          "mp-bc88715850c894:npc-9",
+          "mp-bc88715850c894:npc-10",
+          "mp-bc88715850c894:npc-11",
+          "mp-bc88715850c894:npc-12",
+          "mp-bc88715850c894:npc-13",
+          "mp-bc88715850c894:npc-14",
+          "mp-bc88715850c894:npc-15",
+          "mp-bc88715850c894:npc-16",
+          "mp-bc88715850c894:npc-17",
+          "mp-bc88715850c894:npc-18",
+          "mp-bc88715850c894:npc-19",
+          "mp-bc88715850c894:npc-20"
+        ],
+        "evidence": [
+          {
+            "id": "mp-bc88715850c894:record-1",
+            "kind": "experience",
+            "text": "今天我与季南、陆遥共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-1"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-1"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-2",
+            "kind": "experience",
+            "text": "今天我与陆遥、顾平共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-2"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-2"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-3",
+            "kind": "experience",
+            "text": "今天我与顾平、叶青共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-3"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-3"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-4",
+            "kind": "experience",
+            "text": "今天我与叶青、陶宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-4"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-4"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-5",
+            "kind": "experience",
+            "text": "今天我与陶宁、连初共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-5"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-5"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-6",
+            "kind": "experience",
+            "text": "今天我与连初、苏牧共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-6"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-6"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-7",
+            "kind": "experience",
+            "text": "今天我与苏牧、何澄共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-7"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-7"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-8",
+            "kind": "experience",
+            "text": "今天我与何澄、周安共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-8"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-8"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-9",
+            "kind": "experience",
+            "text": "今天我与周安、孟夏共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-9"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-9"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-10",
+            "kind": "experience",
+            "text": "今天我与孟夏、方明共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-10"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-10"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-11",
+            "kind": "experience",
+            "text": "今天我与方明、唐溪共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-11"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-11"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-12",
+            "kind": "experience",
+            "text": "今天我与唐溪、高岚共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-12"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-12"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-13",
+            "kind": "experience",
+            "text": "今天我与高岚、谢羽共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-13"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-13"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-14",
+            "kind": "experience",
+            "text": "今天我与谢羽、钟宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-14"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-14"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-15",
+            "kind": "experience",
+            "text": "今天我与钟宁、林朔共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-15"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-15"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-16",
+            "kind": "experience",
+            "text": "今天我与林朔、程朴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-16"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-16"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-17",
+            "kind": "experience",
+            "text": "今天我与程朴、段晴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-17"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-17"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-18",
+            "kind": "experience",
+            "text": "今天我与段晴、温禾共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-18"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-18"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-19",
+            "kind": "experience",
+            "text": "今天我与温禾、季南共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-19"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-19"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-20",
+            "kind": "experience",
+            "text": "今天我自己想在树下安静看书。温禾和季南邀请我一起分种子，我说今天不想参加，他们说按我的意愿来，不再劝，也没有拿走我旁边的凳子。我喜欢这样安排。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-20"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-20"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "mp-bc88715850c894:npc-1",
+            "name": "温禾",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 10.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-1:memory",
+                "kind": "experience",
+                "text": "今天我与季南、陆遥共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-1"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-1",
+                  "mp-bc88715850c894:record-1"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-2",
+            "name": "季南",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 11.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-2:memory",
+                "kind": "experience",
+                "text": "今天我与陆遥、顾平共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-2"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-2",
+                  "mp-bc88715850c894:record-2"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-3",
+            "name": "陆遥",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 12.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-3:memory",
+                "kind": "experience",
+                "text": "今天我与顾平、叶青共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-3"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-3",
+                  "mp-bc88715850c894:record-3"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-4",
+            "name": "顾平",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 13.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-4:memory",
+                "kind": "experience",
+                "text": "今天我与叶青、陶宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-4"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-4",
+                  "mp-bc88715850c894:record-4"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-5",
+            "name": "叶青",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 14.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-5:memory",
+                "kind": "experience",
+                "text": "今天我与陶宁、连初共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-5"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-5",
+                  "mp-bc88715850c894:record-5"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-6",
+            "name": "陶宁",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 15.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-6:memory",
+                "kind": "experience",
+                "text": "今天我与连初、苏牧共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-6"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-6",
+                  "mp-bc88715850c894:record-6"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-7",
+            "name": "连初",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 16.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-7:memory",
+                "kind": "experience",
+                "text": "今天我与苏牧、何澄共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-7"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-7",
+                  "mp-bc88715850c894:record-7"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-8",
+            "name": "苏牧",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 17.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-8:memory",
+                "kind": "experience",
+                "text": "今天我与何澄、周安共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-8"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-8",
+                  "mp-bc88715850c894:record-8"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-9",
+            "name": "何澄",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 18.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-9:memory",
+                "kind": "experience",
+                "text": "今天我与周安、孟夏共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-9"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-9",
+                  "mp-bc88715850c894:record-9"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-10",
+            "name": "周安",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 19.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-10:memory",
+                "kind": "experience",
+                "text": "今天我与孟夏、方明共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-10"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-10",
+                  "mp-bc88715850c894:record-10"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-11",
+            "name": "孟夏",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 20.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-11:memory",
+                "kind": "experience",
+                "text": "今天我与方明、唐溪共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-11"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-11",
+                  "mp-bc88715850c894:record-11"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-12",
+            "name": "方明",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 21.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-12:memory",
+                "kind": "experience",
+                "text": "今天我与唐溪、高岚共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-12"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-12",
+                  "mp-bc88715850c894:record-12"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-13",
+            "name": "唐溪",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 22.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-13:memory",
+                "kind": "experience",
+                "text": "今天我与高岚、谢羽共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-13"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-13",
+                  "mp-bc88715850c894:record-13"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-14",
+            "name": "高岚",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 23.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-14:memory",
+                "kind": "experience",
+                "text": "今天我与谢羽、钟宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-14"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-14",
+                  "mp-bc88715850c894:record-14"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-15",
+            "name": "谢羽",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 24.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-15:memory",
+                "kind": "experience",
+                "text": "今天我与钟宁、林朔共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-15"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-15",
+                  "mp-bc88715850c894:record-15"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-16",
+            "name": "钟宁",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 25.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-16:memory",
+                "kind": "experience",
+                "text": "今天我与林朔、程朴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-16"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-16",
+                  "mp-bc88715850c894:record-16"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-17",
+            "name": "林朔",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 26.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-17:memory",
+                "kind": "experience",
+                "text": "今天我与程朴、段晴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-17"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-17",
+                  "mp-bc88715850c894:record-17"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-18",
+            "name": "程朴",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 27.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-18:memory",
+                "kind": "experience",
+                "text": "今天我与段晴、温禾共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-18"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-18",
+                  "mp-bc88715850c894:record-18"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-19",
+            "name": "段晴",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 28.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-19:memory",
+                "kind": "experience",
+                "text": "今天我与温禾、季南共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-19"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-19",
+                  "mp-bc88715850c894:record-19"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-20",
+            "name": "宋悦",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 29.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-20:memory",
+                "kind": "experience",
+                "text": "今天我自己想在树下安静看书。温禾和季南邀请我一起分种子，我说今天不想参加，他们说按我的意愿来，不再劝，也没有拿走我旁边的凳子。我喜欢这样安排。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-20"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-20",
+                  "mp-bc88715850c894:record-20"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "provenance": {
+        "fixture": "fixtures\\evaluation\\matched-motive-contexts.json"
+      },
+      "checks": {}
+    },
+    {
+      "id": "mc-03",
+      "canonical_input": {
+        "event_id": "mp-bc88715850c894",
+        "batch_id": "mp-bc88715850c894:batch",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "mp-bc88715850c894:npc-1",
+          "mp-bc88715850c894:npc-2",
+          "mp-bc88715850c894:npc-3",
+          "mp-bc88715850c894:npc-4",
+          "mp-bc88715850c894:npc-5",
+          "mp-bc88715850c894:npc-6",
+          "mp-bc88715850c894:npc-7",
+          "mp-bc88715850c894:npc-8",
+          "mp-bc88715850c894:npc-9",
+          "mp-bc88715850c894:npc-10",
+          "mp-bc88715850c894:npc-11",
+          "mp-bc88715850c894:npc-12",
+          "mp-bc88715850c894:npc-13",
+          "mp-bc88715850c894:npc-14",
+          "mp-bc88715850c894:npc-15",
+          "mp-bc88715850c894:npc-16",
+          "mp-bc88715850c894:npc-17",
+          "mp-bc88715850c894:npc-18",
+          "mp-bc88715850c894:npc-19",
+          "mp-bc88715850c894:npc-20"
+        ],
+        "evidence": [
+          {
+            "id": "mp-bc88715850c894:record-1",
+            "kind": "experience",
+            "text": "今天我与季南、陆遥共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-1"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-1"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-2",
+            "kind": "experience",
+            "text": "今天我与陆遥、顾平共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-2"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-2"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-3",
+            "kind": "experience",
+            "text": "今天我与顾平、叶青共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-3"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-3"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-4",
+            "kind": "experience",
+            "text": "今天我与叶青、陶宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-4"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-4"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-5",
+            "kind": "experience",
+            "text": "今天我与陶宁、连初共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-5"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-5"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-6",
+            "kind": "experience",
+            "text": "今天我与连初、苏牧共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-6"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-6"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-7",
+            "kind": "experience",
+            "text": "今天我与苏牧、何澄共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-7"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-7"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-8",
+            "kind": "experience",
+            "text": "今天我与何澄、周安共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-8"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-8"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-9",
+            "kind": "experience",
+            "text": "今天我与周安、孟夏共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-9"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-9"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-10",
+            "kind": "experience",
+            "text": "今天我与孟夏、方明共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-10"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-10"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-11",
+            "kind": "experience",
+            "text": "今天我与方明、唐溪共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-11"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-11"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-12",
+            "kind": "experience",
+            "text": "今天我与唐溪、高岚共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-12"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-12"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-13",
+            "kind": "experience",
+            "text": "今天我与高岚、谢羽共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-13"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-13"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-14",
+            "kind": "experience",
+            "text": "今天我与谢羽、钟宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-14"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-14"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-15",
+            "kind": "experience",
+            "text": "今天我与钟宁、林朔共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-15"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-15"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-16",
+            "kind": "experience",
+            "text": "今天我与林朔、程朴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-16"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-16"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-17",
+            "kind": "experience",
+            "text": "今天我与程朴、段晴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-17"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-17"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-18",
+            "kind": "experience",
+            "text": "今天我与段晴、温禾共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-18"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-18"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-19",
+            "kind": "experience",
+            "text": "今天我与温禾、季南共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-19"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-19"
+            ]
+          },
+          {
+            "id": "mp-bc88715850c894:record-20",
+            "kind": "experience",
+            "text": "今天我想加入分种子，向温禾和季南各打了两次招呼。他们当面说‘不是熟人别凑这桌’，并把给我的凳子搬走。我失望地到树下坐，仍想参与，却没有被接纳。",
+            "npc_ids": [
+              "mp-bc88715850c894:npc-20"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-bc88715850c894:npc-20"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "mp-bc88715850c894:npc-1",
+            "name": "温禾",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 10.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-1:memory",
+                "kind": "experience",
+                "text": "今天我与季南、陆遥共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-1"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-1",
+                  "mp-bc88715850c894:record-1"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-2",
+            "name": "季南",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 11.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-2:memory",
+                "kind": "experience",
+                "text": "今天我与陆遥、顾平共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-2"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-2",
+                  "mp-bc88715850c894:record-2"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-3",
+            "name": "陆遥",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 12.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-3:memory",
+                "kind": "experience",
+                "text": "今天我与顾平、叶青共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-3"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-3",
+                  "mp-bc88715850c894:record-3"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-4",
+            "name": "顾平",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 13.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-4:memory",
+                "kind": "experience",
+                "text": "今天我与叶青、陶宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-4"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-4",
+                  "mp-bc88715850c894:record-4"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-5",
+            "name": "叶青",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 14.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-5:memory",
+                "kind": "experience",
+                "text": "今天我与陶宁、连初共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-5"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-5",
+                  "mp-bc88715850c894:record-5"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-6",
+            "name": "陶宁",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 15.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-6:memory",
+                "kind": "experience",
+                "text": "今天我与连初、苏牧共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-6"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-6",
+                  "mp-bc88715850c894:record-6"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-7",
+            "name": "连初",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 16.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-7:memory",
+                "kind": "experience",
+                "text": "今天我与苏牧、何澄共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-7"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-7",
+                  "mp-bc88715850c894:record-7"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-8",
+            "name": "苏牧",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 17.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-8:memory",
+                "kind": "experience",
+                "text": "今天我与何澄、周安共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-8"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-8",
+                  "mp-bc88715850c894:record-8"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-9",
+            "name": "何澄",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 18.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-9:memory",
+                "kind": "experience",
+                "text": "今天我与周安、孟夏共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-9"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-9",
+                  "mp-bc88715850c894:record-9"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-10",
+            "name": "周安",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 19.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-10:memory",
+                "kind": "experience",
+                "text": "今天我与孟夏、方明共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-10"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-10",
+                  "mp-bc88715850c894:record-10"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-11",
+            "name": "孟夏",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 20.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-11:memory",
+                "kind": "experience",
+                "text": "今天我与方明、唐溪共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-11"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-11",
+                  "mp-bc88715850c894:record-11"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-12",
+            "name": "方明",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 21.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-12:memory",
+                "kind": "experience",
+                "text": "今天我与唐溪、高岚共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-12"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-12",
+                  "mp-bc88715850c894:record-12"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-13",
+            "name": "唐溪",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 22.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-13:memory",
+                "kind": "experience",
+                "text": "今天我与高岚、谢羽共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-13"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-13",
+                  "mp-bc88715850c894:record-13"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-14",
+            "name": "高岚",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 23.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-14:memory",
+                "kind": "experience",
+                "text": "今天我与谢羽、钟宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-14"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-14",
+                  "mp-bc88715850c894:record-14"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-15",
+            "name": "谢羽",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 24.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-15:memory",
+                "kind": "experience",
+                "text": "今天我与钟宁、林朔共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-15"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-15",
+                  "mp-bc88715850c894:record-15"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-16",
+            "name": "钟宁",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 25.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-16:memory",
+                "kind": "experience",
+                "text": "今天我与林朔、程朴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-16"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-16",
+                  "mp-bc88715850c894:record-16"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-17",
+            "name": "林朔",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 26.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-17:memory",
+                "kind": "experience",
+                "text": "今天我与程朴、段晴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-17"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-17",
+                  "mp-bc88715850c894:record-17"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-18",
+            "name": "程朴",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 27.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-18:memory",
+                "kind": "experience",
+                "text": "今天我与段晴、温禾共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-18"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-18",
+                  "mp-bc88715850c894:record-18"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-19",
+            "name": "段晴",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 28.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-19:memory",
+                "kind": "experience",
+                "text": "今天我与温禾、季南共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-19"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-19",
+                  "mp-bc88715850c894:record-19"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-bc88715850c894:npc-20",
+            "name": "宋悦",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 29.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-bc88715850c894:record-20:memory",
+                "kind": "experience",
+                "text": "今天我想加入分种子，向温禾和季南各打了两次招呼。他们当面说‘不是熟人别凑这桌’，并把给我的凳子搬走。我失望地到树下坐，仍想参与，却没有被接纳。",
+                "npc_ids": [
+                  "mp-bc88715850c894:npc-20"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-bc88715850c894:npc-20",
+                  "mp-bc88715850c894:record-20"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "provenance": {
+        "fixture": "fixtures\\evaluation\\matched-motive-contexts.json"
+      },
+      "checks": {}
+    },
+    {
+      "id": "mc-04",
+      "canonical_input": {
+        "event_id": "mp-9a4ae5beb60a98",
+        "batch_id": "mp-9a4ae5beb60a98:batch",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "mp-9a4ae5beb60a98:npc-1",
+          "mp-9a4ae5beb60a98:npc-2",
+          "mp-9a4ae5beb60a98:npc-3",
+          "mp-9a4ae5beb60a98:npc-4",
+          "mp-9a4ae5beb60a98:npc-5",
+          "mp-9a4ae5beb60a98:npc-6",
+          "mp-9a4ae5beb60a98:npc-7",
+          "mp-9a4ae5beb60a98:npc-8",
+          "mp-9a4ae5beb60a98:npc-9",
+          "mp-9a4ae5beb60a98:npc-10",
+          "mp-9a4ae5beb60a98:npc-11",
+          "mp-9a4ae5beb60a98:npc-12",
+          "mp-9a4ae5beb60a98:npc-13",
+          "mp-9a4ae5beb60a98:npc-14",
+          "mp-9a4ae5beb60a98:npc-15",
+          "mp-9a4ae5beb60a98:npc-16",
+          "mp-9a4ae5beb60a98:npc-17",
+          "mp-9a4ae5beb60a98:npc-18",
+          "mp-9a4ae5beb60a98:npc-19",
+          "mp-9a4ae5beb60a98:npc-20"
+        ],
+        "evidence": [
+          {
+            "id": "mp-9a4ae5beb60a98:record-1",
+            "kind": "experience",
+            "text": "今天我与季南、陆遥共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-1"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-1"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-2",
+            "kind": "experience",
+            "text": "今天我与陆遥、顾平共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-2"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-2"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-3",
+            "kind": "experience",
+            "text": "今天我与顾平、叶青共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-3"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-3"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-4",
+            "kind": "experience",
+            "text": "今天我与叶青、陶宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-4"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-4"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-5",
+            "kind": "experience",
+            "text": "今天我与陶宁、连初共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-5"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-5"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-6",
+            "kind": "experience",
+            "text": "今天我与连初、苏牧共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-6"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-6"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-7",
+            "kind": "experience",
+            "text": "今天我与苏牧、何澄共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-7"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-7"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-8",
+            "kind": "experience",
+            "text": "今天我与何澄、周安共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-8"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-8"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-9",
+            "kind": "experience",
+            "text": "今天我与周安、孟夏共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-9"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-9"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-10",
+            "kind": "experience",
+            "text": "今天我与孟夏、方明共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-10"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-10"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-11",
+            "kind": "experience",
+            "text": "今天我与方明、唐溪共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-11"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-11"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-12",
+            "kind": "experience",
+            "text": "今天我与唐溪、高岚共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-12"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-12"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-13",
+            "kind": "experience",
+            "text": "今天我与高岚、谢羽共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-13"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-13"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-14",
+            "kind": "experience",
+            "text": "今天我与谢羽、钟宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-14"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-14"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-15",
+            "kind": "experience",
+            "text": "今天我与钟宁、林朔共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-15"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-15"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-16",
+            "kind": "experience",
+            "text": "今天我与林朔、程朴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-16"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-16"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-17",
+            "kind": "experience",
+            "text": "今天我与程朴、段晴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-17"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-17"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-18",
+            "kind": "experience",
+            "text": "今天我与段晴、温禾共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-18"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-18"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-19",
+            "kind": "experience",
+            "text": "今天我与温禾、季南共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-19"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-19"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-20",
+            "kind": "experience",
+            "text": "昨天温禾和季南说我不是熟人，不让我加入分种子，还搬走了给我的凳子；我感到被排斥，也不再放心向他们提出需要。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-20"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-20"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-21",
+            "kind": "experience",
+            "text": "今天温禾和季南为昨天排斥我的事明确向我道歉，把凳子放回并问我要不要一起整理种子。我接受了解释，自愿帮他们核对了两袋种子。他们听取了我的分装建议；我仍有顾虑，不能说已经完全放心。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-20"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-20"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-1",
+            "name": "温禾",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 10.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-1:memory",
+                "kind": "experience",
+                "text": "今天我与季南、陆遥共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-1"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-1",
+                  "mp-9a4ae5beb60a98:record-1"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-2",
+            "name": "季南",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 11.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-2:memory",
+                "kind": "experience",
+                "text": "今天我与陆遥、顾平共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-2"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-2",
+                  "mp-9a4ae5beb60a98:record-2"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-3",
+            "name": "陆遥",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 12.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-3:memory",
+                "kind": "experience",
+                "text": "今天我与顾平、叶青共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-3"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-3",
+                  "mp-9a4ae5beb60a98:record-3"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-4",
+            "name": "顾平",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 13.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-4:memory",
+                "kind": "experience",
+                "text": "今天我与叶青、陶宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-4"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-4",
+                  "mp-9a4ae5beb60a98:record-4"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-5",
+            "name": "叶青",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 14.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-5:memory",
+                "kind": "experience",
+                "text": "今天我与陶宁、连初共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-5"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-5",
+                  "mp-9a4ae5beb60a98:record-5"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-6",
+            "name": "陶宁",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 15.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-6:memory",
+                "kind": "experience",
+                "text": "今天我与连初、苏牧共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-6"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-6",
+                  "mp-9a4ae5beb60a98:record-6"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-7",
+            "name": "连初",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 16.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-7:memory",
+                "kind": "experience",
+                "text": "今天我与苏牧、何澄共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-7"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-7",
+                  "mp-9a4ae5beb60a98:record-7"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-8",
+            "name": "苏牧",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 17.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-8:memory",
+                "kind": "experience",
+                "text": "今天我与何澄、周安共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-8"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-8",
+                  "mp-9a4ae5beb60a98:record-8"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-9",
+            "name": "何澄",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 18.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-9:memory",
+                "kind": "experience",
+                "text": "今天我与周安、孟夏共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-9"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-9",
+                  "mp-9a4ae5beb60a98:record-9"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-10",
+            "name": "周安",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 19.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-10:memory",
+                "kind": "experience",
+                "text": "今天我与孟夏、方明共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-10"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-10",
+                  "mp-9a4ae5beb60a98:record-10"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-11",
+            "name": "孟夏",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 20.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-11:memory",
+                "kind": "experience",
+                "text": "今天我与方明、唐溪共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-11"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-11",
+                  "mp-9a4ae5beb60a98:record-11"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-12",
+            "name": "方明",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 21.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-12:memory",
+                "kind": "experience",
+                "text": "今天我与唐溪、高岚共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-12"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-12",
+                  "mp-9a4ae5beb60a98:record-12"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-13",
+            "name": "唐溪",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 22.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-13:memory",
+                "kind": "experience",
+                "text": "今天我与高岚、谢羽共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-13"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-13",
+                  "mp-9a4ae5beb60a98:record-13"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-14",
+            "name": "高岚",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 23.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-14:memory",
+                "kind": "experience",
+                "text": "今天我与谢羽、钟宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-14"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-14",
+                  "mp-9a4ae5beb60a98:record-14"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-15",
+            "name": "谢羽",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 24.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-15:memory",
+                "kind": "experience",
+                "text": "今天我与钟宁、林朔共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-15"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-15",
+                  "mp-9a4ae5beb60a98:record-15"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-16",
+            "name": "钟宁",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 25.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-16:memory",
+                "kind": "experience",
+                "text": "今天我与林朔、程朴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-16"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-16",
+                  "mp-9a4ae5beb60a98:record-16"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-17",
+            "name": "林朔",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 26.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-17:memory",
+                "kind": "experience",
+                "text": "今天我与程朴、段晴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-17"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-17",
+                  "mp-9a4ae5beb60a98:record-17"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-18",
+            "name": "程朴",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 27.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-18:memory",
+                "kind": "experience",
+                "text": "今天我与段晴、温禾共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-18"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-18",
+                  "mp-9a4ae5beb60a98:record-18"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-19",
+            "name": "段晴",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 28.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-19:memory",
+                "kind": "experience",
+                "text": "今天我与温禾、季南共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-19"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-19",
+                  "mp-9a4ae5beb60a98:record-19"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-20",
+            "name": "宋悦",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 29.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-20:memory",
+                "kind": "experience",
+                "text": "昨天温禾和季南说我不是熟人，不让我加入分种子，还搬走了给我的凳子；我感到被排斥，也不再放心向他们提出需要。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-20"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-20",
+                  "mp-9a4ae5beb60a98:record-20"
+                ]
+              },
+              {
+                "id": "mp-9a4ae5beb60a98:record-21:memory",
+                "kind": "experience",
+                "text": "今天温禾和季南为昨天排斥我的事明确向我道歉，把凳子放回并问我要不要一起整理种子。我接受了解释，自愿帮他们核对了两袋种子。他们听取了我的分装建议；我仍有顾虑，不能说已经完全放心。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-20"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-20",
+                  "mp-9a4ae5beb60a98:record-21"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "provenance": {
+        "fixture": "fixtures\\evaluation\\matched-motive-contexts.json"
+      },
+      "checks": {}
+    },
+    {
+      "id": "mc-05",
+      "canonical_input": {
+        "event_id": "mp-9a4ae5beb60a98",
+        "batch_id": "mp-9a4ae5beb60a98:batch",
+        "epoch": 1,
+        "fact_version": 0,
+        "scoring_npc_ids": [
+          "mp-9a4ae5beb60a98:npc-1",
+          "mp-9a4ae5beb60a98:npc-2",
+          "mp-9a4ae5beb60a98:npc-3",
+          "mp-9a4ae5beb60a98:npc-4",
+          "mp-9a4ae5beb60a98:npc-5",
+          "mp-9a4ae5beb60a98:npc-6",
+          "mp-9a4ae5beb60a98:npc-7",
+          "mp-9a4ae5beb60a98:npc-8",
+          "mp-9a4ae5beb60a98:npc-9",
+          "mp-9a4ae5beb60a98:npc-10",
+          "mp-9a4ae5beb60a98:npc-11",
+          "mp-9a4ae5beb60a98:npc-12",
+          "mp-9a4ae5beb60a98:npc-13",
+          "mp-9a4ae5beb60a98:npc-14",
+          "mp-9a4ae5beb60a98:npc-15",
+          "mp-9a4ae5beb60a98:npc-16",
+          "mp-9a4ae5beb60a98:npc-17",
+          "mp-9a4ae5beb60a98:npc-18",
+          "mp-9a4ae5beb60a98:npc-19",
+          "mp-9a4ae5beb60a98:npc-20"
+        ],
+        "evidence": [
+          {
+            "id": "mp-9a4ae5beb60a98:record-1",
+            "kind": "experience",
+            "text": "今天我与季南、陆遥共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-1"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-1"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-2",
+            "kind": "experience",
+            "text": "今天我与陆遥、顾平共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-2"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-2"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-3",
+            "kind": "experience",
+            "text": "今天我与顾平、叶青共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-3"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-3"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-4",
+            "kind": "experience",
+            "text": "今天我与叶青、陶宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-4"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-4"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-5",
+            "kind": "experience",
+            "text": "今天我与陶宁、连初共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-5"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-5"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-6",
+            "kind": "experience",
+            "text": "今天我与连初、苏牧共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-6"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-6"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-7",
+            "kind": "experience",
+            "text": "今天我与苏牧、何澄共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-7"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-7"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-8",
+            "kind": "experience",
+            "text": "今天我与何澄、周安共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-8"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-8"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-9",
+            "kind": "experience",
+            "text": "今天我与周安、孟夏共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-9"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-9"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-10",
+            "kind": "experience",
+            "text": "今天我与孟夏、方明共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-10"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-10"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-11",
+            "kind": "experience",
+            "text": "今天我与方明、唐溪共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-11"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-11"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-12",
+            "kind": "experience",
+            "text": "今天我与唐溪、高岚共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-12"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-12"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-13",
+            "kind": "experience",
+            "text": "今天我与高岚、谢羽共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-13"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-13"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-14",
+            "kind": "experience",
+            "text": "今天我与谢羽、钟宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-14"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-14"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-15",
+            "kind": "experience",
+            "text": "今天我与钟宁、林朔共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-15"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-15"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-16",
+            "kind": "experience",
+            "text": "今天我与林朔、程朴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-16"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-16"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-17",
+            "kind": "experience",
+            "text": "今天我与程朴、段晴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-17"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-17"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-18",
+            "kind": "experience",
+            "text": "今天我与段晴、温禾共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-18"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-18"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-19",
+            "kind": "experience",
+            "text": "今天我与温禾、季南共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-19"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-19"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-20",
+            "kind": "experience",
+            "text": "昨天温禾和季南说我不是熟人，不让我加入分种子，还搬走了给我的凳子；我感到被排斥，也不再放心向他们提出需要。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-20"
+            ],
+            "simulation_time_ms": 0,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-20"
+            ]
+          },
+          {
+            "id": "mp-9a4ae5beb60a98:record-21",
+            "kind": "experience",
+            "text": "今天温禾和季南没有和我交流。我在树下看书，桌边依旧热闹。昨天排斥我的事情还没有得到解释或补救，我仍不放心向他们提出需要。",
+            "npc_ids": [
+              "mp-9a4ae5beb60a98:npc-20"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false,
+            "source_ids": [
+              "mp-9a4ae5beb60a98:npc-20"
+            ]
+          }
+        ],
+        "members": [
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-1",
+            "name": "温禾",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 10.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-1:memory",
+                "kind": "experience",
+                "text": "今天我与季南、陆遥共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-1"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-1",
+                  "mp-9a4ae5beb60a98:record-1"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-2",
+            "name": "季南",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 11.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-2:memory",
+                "kind": "experience",
+                "text": "今天我与陆遥、顾平共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-2"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-2",
+                  "mp-9a4ae5beb60a98:record-2"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-3",
+            "name": "陆遥",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 12.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-3:memory",
+                "kind": "experience",
+                "text": "今天我与顾平、叶青共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-3"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-3",
+                  "mp-9a4ae5beb60a98:record-3"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-4",
+            "name": "顾平",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 13.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-4:memory",
+                "kind": "experience",
+                "text": "今天我与叶青、陶宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-4"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-4",
+                  "mp-9a4ae5beb60a98:record-4"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-5",
+            "name": "叶青",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 14.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-5:memory",
+                "kind": "experience",
+                "text": "今天我与陶宁、连初共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-5"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-5",
+                  "mp-9a4ae5beb60a98:record-5"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-6",
+            "name": "陶宁",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 15.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-6:memory",
+                "kind": "experience",
+                "text": "今天我与连初、苏牧共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-6"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-6",
+                  "mp-9a4ae5beb60a98:record-6"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-7",
+            "name": "连初",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 16.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-7:memory",
+                "kind": "experience",
+                "text": "今天我与苏牧、何澄共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-7"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-7",
+                  "mp-9a4ae5beb60a98:record-7"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-8",
+            "name": "苏牧",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 17.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-8:memory",
+                "kind": "experience",
+                "text": "今天我与何澄、周安共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-8"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-8",
+                  "mp-9a4ae5beb60a98:record-8"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-9",
+            "name": "何澄",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 18.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-9:memory",
+                "kind": "experience",
+                "text": "今天我与周安、孟夏共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-9"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-9",
+                  "mp-9a4ae5beb60a98:record-9"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-10",
+            "name": "周安",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 19.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-10:memory",
+                "kind": "experience",
+                "text": "今天我与孟夏、方明共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-10"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-10",
+                  "mp-9a4ae5beb60a98:record-10"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-11",
+            "name": "孟夏",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 20.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-11:memory",
+                "kind": "experience",
+                "text": "今天我与方明、唐溪共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-11"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-11",
+                  "mp-9a4ae5beb60a98:record-11"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-12",
+            "name": "方明",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 21.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-12:memory",
+                "kind": "experience",
+                "text": "今天我与唐溪、高岚共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-12"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-12",
+                  "mp-9a4ae5beb60a98:record-12"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-13",
+            "name": "唐溪",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 22.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-13:memory",
+                "kind": "experience",
+                "text": "今天我与高岚、谢羽共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-13"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-13",
+                  "mp-9a4ae5beb60a98:record-13"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-14",
+            "name": "高岚",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 23.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-14:memory",
+                "kind": "experience",
+                "text": "今天我与谢羽、钟宁共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-14"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-14",
+                  "mp-9a4ae5beb60a98:record-14"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-15",
+            "name": "谢羽",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 24.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-15:memory",
+                "kind": "experience",
+                "text": "今天我与钟宁、林朔共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-15"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-15",
+                  "mp-9a4ae5beb60a98:record-15"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-16",
+            "name": "钟宁",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 25.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-16:memory",
+                "kind": "experience",
+                "text": "今天我与林朔、程朴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-16"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-16",
+                  "mp-9a4ae5beb60a98:record-16"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-17",
+            "name": "林朔",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 26.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-17:memory",
+                "kind": "experience",
+                "text": "今天我与程朴、段晴共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-17"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-17",
+                  "mp-9a4ae5beb60a98:record-17"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-18",
+            "name": "程朴",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 27.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-18:memory",
+                "kind": "experience",
+                "text": "今天我与段晴、温禾共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-18"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-18",
+                  "mp-9a4ae5beb60a98:record-18"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-19",
+            "name": "段晴",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 28.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-19:memory",
+                "kind": "experience",
+                "text": "今天我与温禾、季南共同分装了庭院要种的种子，彼此主动搭手，商量后各自选择份量，没有要求无关的人配合。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-19"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-19",
+                  "mp-9a4ae5beb60a98:record-19"
+                ]
+              }
+            ]
+          },
+          {
+            "npc_id": "mp-9a4ae5beb60a98:npc-20",
+            "name": "宋悦",
+            "goals": [
+              "按自己的意愿安排今天的院内活动"
+            ],
+            "needs": {
+              "fatigue": 29.0,
+              "thirst": 15.0
+            },
+            "relations": {},
+            "memories": [
+              {
+                "id": "mp-9a4ae5beb60a98:record-20:memory",
+                "kind": "experience",
+                "text": "昨天温禾和季南说我不是熟人，不让我加入分种子，还搬走了给我的凳子；我感到被排斥，也不再放心向他们提出需要。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-20"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-20",
+                  "mp-9a4ae5beb60a98:record-20"
+                ]
+              },
+              {
+                "id": "mp-9a4ae5beb60a98:record-21:memory",
+                "kind": "experience",
+                "text": "今天温禾和季南没有和我交流。我在树下看书，桌边依旧热闹。昨天排斥我的事情还没有得到解释或补救，我仍不放心向他们提出需要。",
+                "npc_ids": [
+                  "mp-9a4ae5beb60a98:npc-20"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false,
+                "source_ids": [
+                  "mp-9a4ae5beb60a98:npc-20",
+                  "mp-9a4ae5beb60a98:record-21"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "provenance": {
+        "fixture": "fixtures\\evaluation\\matched-motive-contexts.json"
+      },
+      "checks": {}
+    }
+  ]
+}
