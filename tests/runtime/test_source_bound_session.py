@@ -287,15 +287,32 @@ def test_changed_scoring_profile_preserves_explanation_and_requires_future_polic
         assert calls == ["goodwill_judge:source_bound"]
 
 
-@pytest.mark.parametrize("profile", ["source_bound", "source_reviewed"])
-def test_godot_shows_original_score_sources_and_clears_them_on_view_switch(tmp_path, profile):
+@pytest.mark.parametrize(
+    ("profile", "duplicate_order"),
+    [("source_bound", None), ("source_reviewed", None)]
+    + [("source_reviewed", order) for order in ("same", "reversed", "rotated")],
+)
+def test_godot_shows_original_score_sources_and_clears_them_on_view_switch(
+    tmp_path, profile, duplicate_order
+):
     godot = find_godot(None)
     assert godot is not None, "Set CHOICE_GODOT for the real-client acceptance."
     calls = []
     if profile == "source_reviewed":
         from test_reviewed_score_session import reviewed_provider
 
-        llm = reviewed_provider(calls, "supported", 63.25)
+        def duplicate_assessment(payload):
+            if duplicate_order is None:
+                return
+            duplicate = dict(payload["assessments"][0])
+            members = duplicate["npc_ids"]
+            if duplicate_order == "reversed":
+                duplicate["npc_ids"] = list(reversed(members))
+            elif duplicate_order == "rotated":
+                duplicate["npc_ids"] = members[1:] + members[:1]
+            payload["assessments"].append(duplicate)
+
+        llm = reviewed_provider(calls, "supported", 63.25, balance_transform=duplicate_assessment)
     else:
         llm = score_provider(calls)
     app = create_app(
@@ -317,6 +334,7 @@ def test_godot_shows_original_score_sources_and_clears_them_on_view_switch(tmp_p
         assert server.started
         environment = client_environment(f"http://127.0.0.1:{port}", TOKEN)
         environment["CHOICE_TEST_REVIEWED_SCORE"] = "1" if profile == "source_reviewed" else "0"
+        environment["CHOICE_TEST_DUPLICATE_SCORE"] = "1" if duplicate_order else "0"
         result = subprocess.run(
             [
                 str(godot),

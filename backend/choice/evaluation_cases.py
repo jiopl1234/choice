@@ -1509,6 +1509,7 @@ def run_evaluation(
             [call for run in report["runs"] for call in run.get("calls", [])],
             prices,
             real_usage=live and live_transport is None,
+            missing_ledgers=sum("calls" not in run for run in report["runs"]),
         )
         report["cost_status"] = report["cost"]["status"]
     (output_dir / "report.json").write_text(

@@ -13,9 +13,9 @@ sys.path.insert(0, str(ROOT / "backend"))
 from choice.pricing import estimate_cost, load_prices  # noqa: E402
 
 
-def report_calls(report: dict[str, Any]) -> tuple[list[dict[str, Any]], bool]:
+def report_calls(report: dict[str, Any]) -> tuple[list[dict[str, Any]], bool, int]:
     if "calls" in report and "mode" in report:
-        return report["calls"], report["mode"] == "live"
+        return report["calls"], report["mode"] == "live", 0
     if "runs" in report:
         calls = [call for run in report["runs"] for call in run.get("calls", [])]
         # Legacy live-complete exports rely on each call's explicit provenance.
@@ -23,11 +23,13 @@ def report_calls(report: dict[str, Any]) -> tuple[list[dict[str, Any]], bool]:
             "mode" not in report
             and any(c.get("usage_origin") == "reported_provider" for c in calls)
         )
-        return calls, real
+        return calls, real, sum("calls" not in run for run in report["runs"])
     if isinstance(report.get("jobs"), dict) and "mode" in report:
-        return [
-            call["result"] for job in report["jobs"].values() for call in job.get("calls", [])
-        ], report["mode"] == "live"
+        return (
+            [call["result"] for job in report["jobs"].values() for call in job.get("calls", [])],
+            report["mode"] == "live",
+            sum("calls" not in job for job in report["jobs"].values()),
+        )
     raise ValueError("Unsupported report shape; select an original run, not a summary bundle.")
 
 
@@ -38,12 +40,14 @@ def main() -> None:
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     content = args.report.read_bytes()
-    calls, real = report_calls(json.loads(content))
+    calls, real, missing = report_calls(json.loads(content))
     result = {
         "source_report_sha256": hashlib.sha256(content).hexdigest(),
         "pricing_sha256": hashlib.sha256(args.prices.read_bytes()).hexdigest(),
         "network_requests": 0,
-        "cost": estimate_cost(calls, load_prices(args.prices), real_usage=real),
+        "cost": estimate_cost(
+            calls, load_prices(args.prices), real_usage=real, missing_ledgers=missing
+        ),
     }
     encoded = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     if args.output:

@@ -50,9 +50,11 @@ static func parse(raw: Variant, event_id: String, value: float, fact_version: in
 			return {"ok": false}
 		if item["npc_ids"].is_empty() or item["npc_ids"].size() != item["npc_names"].size() or item["evidence_ids"].size() > 6:
 			return {"ok": false}
+		var member_ids: Dictionary = {}
 		for index in item["npc_ids"].size():
-			if roster.get(item["npc_ids"][index]) != item["npc_names"][index]:
+			if member_ids.has(item["npc_ids"][index]) or roster.get(item["npc_ids"][index]) != item["npc_names"][index]:
 				return {"ok": false}
+			member_ids[item["npc_ids"][index]] = true
 		for identity in item["evidence_ids"]:
 			if not sources.has(identity):
 				return {"ok": false}
@@ -76,12 +78,32 @@ static func _references_valid(references: Variant, paths: Dictionary, limit: int
 				return false
 	return true
 
+static func _review_identity(checks: Dictionary, prior: Dictionary, identity: String, item: Dictionary, polarity: String, source: Dictionary) -> String:
+	var members: Array = item["npc_ids"].duplicate()
+	members.sort()
+	var key := JSON.stringify([item["dimension"], polarity, members, source["kind"], source["id"]])
+	# New snapshots reuse the first identical claim. Older snapshots may retain
+	# a separate check, which must still be validated rather than bypassed.
+	if checks.has(identity):
+		prior[key] = identity
+	return prior.get(key, "")
+
+static func _same_members(left: Variant, right: Array) -> bool:
+	if not _strings(left) or left.size() != right.size():
+		return false
+	var first: Array = left.duplicate()
+	var second: Array = right.duplicate()
+	first.sort()
+	second.sort()
+	return first == second
+
 static func _review_valid(raw: Dictionary, paths: Dictionary) -> bool:
 	var review: Variant = raw.get("source_review")
 	if not review is Dictionary or review.get("scope") != "declared_directional_sources_only" or review.get("opinions_are_not_fact_certificates") != true or not review.get("checks") is Dictionary:
 		return false
 	var checks: Dictionary = review["checks"]
-	var expected := 0
+	var used_checks: Dictionary = {}
+	var prior: Dictionary = {}
 	for index in raw["assessments"].size():
 		var item: Dictionary = raw["assessments"][index]
 		for polarity in ["positive", "negative", "context"]:
@@ -90,20 +112,20 @@ static func _review_valid(raw: Dictionary, paths: Dictionary) -> bool:
 			if polarity == "context":
 				continue
 			for source_index in item[polarity + "_sources"].size():
-				var identity := "a%02d-%s.s%d" % [index, polarity, source_index]
+				var source: Dictionary = item[polarity + "_sources"][source_index]
+				var identity := _review_identity(checks, prior, "a%02d-%s.s%d" % [index, polarity, source_index], item, polarity, source)
 				var check: Variant = checks.get(identity)
 				if not check is Dictionary or check.get("status") != "supported" or not BASIS_KINDS.has(check.get("basis_kind")) or not _references_valid(check.get("basis_sources"), paths, 4):
 					return false
 				var claim: Variant = check.get("claim")
-				var source: Dictionary = item[polarity + "_sources"][source_index]
-				if not claim is Dictionary or claim.get("id") != identity or claim.get("dimension") != item["dimension"] or claim.get("polarity") != polarity or claim.get("npc_ids") != item["npc_ids"] or claim.get("selected_sources") != [{"kind": source["kind"], "id": source["id"]}]:
+				if not claim is Dictionary or claim.get("id") != identity or claim.get("dimension") != item["dimension"] or claim.get("polarity") != polarity or not _same_members(claim.get("npc_ids"), item["npc_ids"]) or claim.get("selected_sources") != [{"kind": source["kind"], "id": source["id"]}]:
 					return false
-				expected += 1
+				used_checks[identity] = true
 		if item["evaluation"] in ["positive", "mixed"] and item["positive_sources"].is_empty():
 			return false
 		if item["evaluation"] in ["negative", "mixed"] and item["negative_sources"].is_empty():
 			return false
-	return checks.size() == expected and review.get("status") == ("supported" if expected > 0 else "not_applicable")
+	return checks.size() == used_checks.size() and review.get("status") == ("supported" if not used_checks.is_empty() else "not_applicable")
 
 static func describe(state: Dictionary) -> String:
 	if state.is_empty():
@@ -123,6 +145,7 @@ static func describe(state: Dictionary) -> String:
 	for index in state["member_contexts"].size():
 		path_labels["/members/%d" % index] = "成员背景：" + str(state["member_contexts"][index]["name"])
 	var reviewed: bool = state["version"] == "source-reviewed-score-v1"
+	var prior: Dictionary = {}
 	if reviewed:
 		lines.append("正负依据已逐项复核（AI意见）；这只核对所列来源，不证明整体 M 准确。" if state["source_review"]["status"] == "supported" else "未列正负方向来源，本次未触发逐项复核；M 仍是 AI意见。")
 	for assessment_index in state["assessments"].size():
@@ -139,7 +162,9 @@ static func describe(state: Dictionary) -> String:
 				lines.append("%s：%s" % [{"positive": "正向依据", "negative": "负向依据", "context": "背景或限制"}[polarity], _source_labels(item[polarity + "_sources"], path_labels)])
 				if polarity != "context":
 					for source_index in item[polarity + "_sources"].size():
-						var check: Dictionary = state["source_review"]["checks"]["a%02d-%s.s%d" % [assessment_index, polarity, source_index]]
+						var checks: Dictionary = state["source_review"]["checks"]
+						var identity := _review_identity(checks, prior, "a%02d-%s.s%d" % [assessment_index, polarity, source_index], item, polarity, item[polarity + "_sources"][source_index])
+						var check: Dictionary = checks[identity]
 						lines.append("第%d项来源复核：支持 · %s；复核引用：%s" % [source_index + 1, BASIS_KINDS[check["basis_kind"]], _source_labels(check["basis_sources"], path_labels)])
 	lines.append("\n原始资料")
 	for index in state["sources"].size():

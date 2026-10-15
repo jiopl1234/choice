@@ -82,3 +82,34 @@ def test_duplicate_provider_model_rate_is_rejected():
     value["prices"].append(value["prices"][0])
     with pytest.raises(ValueError):
         PriceBook.model_validate(value)
+
+
+def test_interrupted_live_replay_keeps_missing_ledger_cost_unknown(tmp_path, monkeypatch):
+    from choice import evaluation_cases
+
+    from tools.estimate_cost import report_calls
+
+    def interrupted(*args, **kwargs):
+        raise RuntimeError("Replay ended before its ledger was returned")
+
+    monkeypatch.setattr(evaluation_cases, "replay_case", interrupted)
+    prices = load_prices(PRICES)
+    report = evaluation_cases.run_evaluation(
+        PRICES.parents[1] / "fixtures/evaluation/chinese_daily_cases.json",
+        tmp_path,
+        case_ids=["ZH04"],
+        live=True,
+        environ={
+            "CHOICE_AI_MODE": "live",
+            "CHOICE_LLM_API_KEY": "never-sent-fixture-key",
+            "CHOICE_LLM_BASE_URL": "https://never-called.invalid/v1",
+            "CHOICE_LLM_MODEL": "deepseek-v4.1-flash",
+        },
+        prices=prices,
+    )
+    cost = report["cost"]
+    assert cost["status"] == "partial_estimate"
+    assert cost["amount_min"] is None and cost["amount_max"] is None
+    assert cost["missing_ledgers"] == 1
+    calls, real, missing = report_calls(report)
+    assert estimate_cost(calls, prices, real_usage=real, missing_ledgers=missing) == cost

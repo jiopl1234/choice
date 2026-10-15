@@ -50,13 +50,20 @@ def load_prices(path: Path) -> PriceBook:
 
 
 def estimate_cost(
-    calls: Sequence[Mapping[str, Any]], prices: PriceBook, *, real_usage: bool
+    calls: Sequence[Mapping[str, Any]],
+    prices: PriceBook,
+    *,
+    real_usage: bool,
+    missing_ledgers: int = 0,
 ) -> dict[str, Any]:
     """Accept durable usage rows or audit calls, counting each supplied call once.
 
     Missing cache counts produce a range, missing usage produces partial subtotals.
-    Reserved/estimated tokens are never used. Callers must supply unduplicated records.
+    Reserved/estimated tokens are never used. Callers must supply unduplicated records
+    and count runs whose call ledger could not be recovered.
     """
+    if type(missing_ledgers) is not int or missing_ledgers < 0:
+        raise ValueError("Missing ledger count must be a nonnegative integer.")
     result: dict[str, Any] = {
         "status": "not_billable_fixture" if not real_usage else "estimated",
         "currency": prices.currency,
@@ -72,6 +79,7 @@ def estimate_cost(
         "unknown_usage_requests": 0,
         "cache_unknown_calls": 0,
         "excluded_fixture_calls": 0,
+        "missing_ledgers": missing_ledgers,
     }
     if not real_usage:
         return result
@@ -123,7 +131,7 @@ def estimate_cost(
             result["incomplete_usage_calls"] += 1
     result["known_subtotal_min"] = float(minimum)
     result["known_subtotal_max"] = float(maximum)
-    if result["unpriced_calls"] or result["incomplete_usage_calls"]:
+    if result["unpriced_calls"] or result["incomplete_usage_calls"] or missing_ledgers:
         result["status"] = "partial_estimate"
     else:
         result["amount_min"], result["amount_max"] = float(minimum), float(maximum)

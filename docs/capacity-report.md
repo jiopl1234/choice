@@ -34,7 +34,7 @@
 | 延迟 p50/p95/max | 将实际 usage 的 job_id 与连续采样中已完成的 scheduler job 合并；度量工作及提交时间，不声称纯网络 RTT；未见完成时长的记录明确缺失，不能把调用开始时的 0 当完成延迟 |
 | 排队与峰值 | 实际 queue_wait；active/queue 为采样峰值，间隔内突发峰值可能漏采，不声称精确全时峰值 |
 | 后台滞后 | 各事件实际 runtime lag、采样 backlog、最终 semantic gap；低频后台语义更新间隔不等同于永久饥饿 |
-| token/费用 | provider 已报告 input/output/total 小计、已知/未知记录及 unknown_usage_requests；准入估计单列，不替代实耗。当前公开账没有验证单价/币种，因此费用与价格为未知，不能写零 |
+| token/费用 | provider 已报告 input/output/total 小计、已知/未知记录及 unknown_usage_requests；准入估计单列，不替代实耗。CLI 按 `config/pricing.json` 的公开参考价输出 USD 估算；缓存数缺失给区间，用量缺失只给已知小计，实际账单仍未知。详见 [费用说明](provider-pricing.md) |
 
 `/v1/diagnostics.jobs` 每次最多 100 条。本工具按 job_id 合并各次窗口，并保留原始连续采样；没有出现的短任务或更早窗口仍可能丢失，报告不声称拥有完整队列历史。持久 `/v1/usage` 没有这一 100 条窗口限制，可补全实际记录过的调用，但不能补造未采样任务的最终延迟。暂停/关闭前已经发生但供应商未报告 token 的请求仍记未知量。
 

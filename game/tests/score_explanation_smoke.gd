@@ -29,6 +29,8 @@ func _run() -> void:
 		_check(text.contains("AI关系评价") and text.contains("正向依据"), "Reviewed opinions must identify their directional sources")
 		_check(text.contains("逐项复核") and text.contains("AI意见"), "Source review must be visible without being called a fact certificate")
 		_check(text.contains("复核引用") and text.contains("实际人际行动"), "Each review must expose its category and original references")
+		if OS.get_environment("CHOICE_TEST_DUPLICATE_SCORE") == "1":
+			_check(text.count("第1项来源复核：支持") == 4, "Repeated assessments must each display their shared frozen review")
 	else:
 		_check(text.contains("AI关系评价") and text.contains("依据不明确"), "Opinions must be labelled as AI evaluations")
 	_check(text.contains("[1]"), "Opinions must point to inspectable original sources")
