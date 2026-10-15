@@ -73,6 +73,9 @@ class ModelFailure:
     status_code: int | None = None
     retry_after_seconds: float | None = None
     attempts: int = 0
+    # Redacted, bounded provider diagnostics (request id, error body excerpt) for
+    # technical records only. Player-facing text must keep using `message`.
+    detail: str | None = None
 
 
 @dataclass(frozen=True)

@@ -216,6 +216,7 @@ class AdminPlanner:
                     if result.failure
                     else None,
                     attempts=result.failure.attempts if result.failure else 0,
+                    detail=result.failure.detail if result.failure else None,
                 ),
                 result.accounting,
             )

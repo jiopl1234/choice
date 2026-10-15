@@ -261,7 +261,14 @@ class LLMProvider:
             )
         if not response.is_success:
             return failed(
-                "llm", self.config.model, http_failure(response.status_code, response.headers)
+                "llm",
+                self.config.model,
+                http_failure(
+                    response.status_code,
+                    response.headers,
+                    response.content,
+                    secret=self.config.api_key,
+                ),
             )
         model_usage = ModelUsage(requests=1)
         try:

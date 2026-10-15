@@ -130,7 +130,13 @@ async def test_access_rejection_suppresses_subsequent_npc_network_requests(kind,
     assert all(
         result.failure is not None and result.failure.status_code == status for result in results
     )
-    assert "private upstream detail" not in repr(results)
+    # The upstream body stays out of player-facing text but is kept, bounded, for
+    # technical records, including the calls suppressed by the cooldown.
+    assert all("private upstream detail" not in result.failure.message for result in results)
+    assert all(
+        result.failure.detail == 'body={"error":"private upstream detail"}' for result in results
+    )
+    assert "test-secret" not in repr(results)
 
 
 @pytest.mark.asyncio

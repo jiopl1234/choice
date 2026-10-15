@@ -1,6 +1,8 @@
 """A single finite retry owner and safe failure classification."""
 
 import asyncio
+import json
+import logging
 import math
 import time
 from collections.abc import Awaitable, Callable, Mapping
@@ -24,6 +26,9 @@ T = TypeVar("T")
 Sleep = Callable[[float], Awaitable[None]]
 _ACCESS_REJECTION_STATUSES = frozenset({401, 403, 451})
 _ACCESS_REJECTION_COOLDOWN_SECONDS = 60.0
+_REQUEST_ID_HEADERS = ("x-typesafe-request-id", "x-request-id", "request-id")
+_DETAIL_SOURCE_LIMIT = 4096
+_DETAIL_LIMIT = 400
 
 
 def retry_after(headers: Mapping[str, str]) -> float | None:
@@ -45,7 +50,49 @@ def retry_after(headers: Mapping[str, str]) -> float | None:
     return None
 
 
-def http_failure(status: int, headers: Mapping[str, str]) -> ModelFailure:
+def provider_detail(
+    headers: Mapping[str, str], body: object = None, *, secret: str = ""
+) -> str | None:
+    """Bounded, secret-free provider diagnostics; keyed for technical records only."""
+    parts: list[str] = []
+    for name in _REQUEST_ID_HEADERS:
+        request_id = headers.get(name)
+        if request_id:
+            parts.append(f"request_id={request_id}")
+            break
+    # Include enough lookahead to redact a credential crossing the source boundary.
+    source_limit = _DETAIL_SOURCE_LIMIT + len(secret)
+    if isinstance(body, bytes | bytearray):
+        text = bytes(body[:source_limit]).decode("utf-8", errors="replace")
+    elif isinstance(body, str):
+        text = body[:source_limit]
+    elif body is None:
+        text = ""
+    else:
+        try:
+            text = json.dumps(body, ensure_ascii=False, default=str, separators=(",", ":"))[
+                :source_limit
+            ]
+        except (TypeError, ValueError):
+            text = ""
+    if secret:
+        text = text.replace(secret, "<redacted>")
+    text = " ".join(text[:_DETAIL_SOURCE_LIMIT].split())
+    if text:
+        parts.append(f"body={text}")
+    if not parts:
+        return None
+    detail = " ".join(parts)
+    if secret:
+        detail = detail.replace(secret, "<redacted>")
+    if len(detail) > _DETAIL_LIMIT:
+        detail = detail[:_DETAIL_LIMIT] + "…"
+    return detail
+
+
+def http_failure(
+    status: int, headers: Mapping[str, str], body: object = None, *, secret: str = ""
+) -> ModelFailure:
     if status in (401, 403):
         code, retryable, message = (
             FailureCode.AUTHENTICATION,
@@ -74,7 +121,14 @@ def http_failure(status: int, headers: Mapping[str, str]) -> ModelFailure:
         code, retryable, message = FailureCode.TIMEOUT, False, "The provider request timed out."
     else:
         code, retryable, message = FailureCode.PROVIDER_ERROR, False, "The provider request failed."
-    return ModelFailure(code, message, retryable, status, retry_after(headers))
+    return ModelFailure(
+        code,
+        message,
+        retryable,
+        status,
+        retry_after(headers),
+        detail=provider_detail(headers, body, secret=secret),
+    )
 
 
 def failed(
@@ -114,11 +168,21 @@ class Calls:
             self._access_probe_in_flight = True
         return probe
 
-    def _finish_access_attempt(self, failure: ModelFailure | None, *, probe: bool) -> None:
+    def _finish_access_attempt(
+        self, failure: ModelFailure | None, *, probe: bool, provider: str = ""
+    ) -> None:
         if failure is not None and failure.status_code in _ACCESS_REJECTION_STATUSES:
             self._access_failure = failure
             self._access_retry_at = time.perf_counter() + max(
                 _ACCESS_REJECTION_COOLDOWN_SECONDS, failure.retry_after_seconds or 0.0
+            )
+            # The cooldown hides every later NPC call, so the one real response is
+            # the only place an operator can learn why the service refused access.
+            logging.getLogger(__name__).warning(
+                "%s access rejected with HTTP %s; cooling down. %s",
+                provider or "provider",
+                failure.status_code,
+                failure.detail or "no provider detail",
             )
         elif probe and (
             failure is None
@@ -211,7 +275,9 @@ class Calls:
                                     ),
                                 )
                             received = result.usage
-                            self._finish_access_attempt(result.failure, probe=probe)
+                            self._finish_access_attempt(
+                                result.failure, probe=probe, provider=provider
+                            )
                         finally:
                             if probe:
                                 self._access_probe_in_flight = False

@@ -45,6 +45,9 @@ def result_record(result: ModelResult[Any]) -> dict[str, Any]:
     """Keep in-memory and saved reports identical, including tuple alias legends."""
     parsed = json.loads(json.dumps(asdict(result), ensure_ascii=False))
     assert isinstance(parsed, dict)
+    if parsed.get("failure"):
+        # Provider diagnostics belong to operational logs, not portable quality reports.
+        parsed["failure"].pop("detail", None)
     return dict(parsed)
 
 

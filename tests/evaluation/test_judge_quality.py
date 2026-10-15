@@ -31,6 +31,37 @@ from choice.templates import load_templates
 CORPUS = Path(__file__).resolve().parents[2] / "fixtures/evaluation/chinese_daily_cases.json"
 
 
+@pytest.mark.asyncio
+async def test_quality_call_report_excludes_provider_detail_but_retains_typed_failure() -> None:
+    async def respond(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(451, text="private-provider-diagnostic")
+
+    boundary = evaluation_cases.ReplayBoundary(
+        load_cases(CORPUS).cases[0],
+        live_config=ProviderConfig(
+            "fixture-key", "https://evaluation.invalid/v1", "fixture-model", max_attempts=1
+        ),
+        live_transport=httpx.MockTransport(respond),
+    )
+    try:
+        event = load_templates()["ordinary-afternoon"].instantiate("detail-report-test")
+        result = await boundary.complete(
+            GOODWILL_ROLE,
+            evaluation_input(evaluation_batch(event)),
+            GOODWILL_INSTRUCTIONS,
+            _GoodwillPayload.model_json_schema(),
+        )
+    finally:
+        await boundary.aclose()
+    assert result.failure is not None
+    assert result.failure.detail == "body=private-provider-diagnostic"
+    record = boundary.calls[0]
+    assert record["failure"]["status_code"] == 451
+    assert record["usage"]["requests"] == 1
+    assert "detail" not in record["failure"]
+    assert "private-provider-diagnostic" not in json.dumps(record)
+
+
 def authored_grounding_response(state: dict[str, object], model: str) -> httpx.Response:
     canonical = state["canonical_input"]
     assert isinstance(canonical, dict)

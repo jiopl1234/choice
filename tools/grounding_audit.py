@@ -307,6 +307,7 @@ def _result_record(result: ModelResult[Any]) -> dict[str, Any]:
         failure = asdict(result.failure)
         # A typed code and accounting are retained; no remote body or diagnostic text is stored.
         failure.pop("message")
+        failure.pop("detail")
     payload = result.payload
     if isinstance(payload, GroundingVerdict):
         payload = payload.model_dump(mode="json")

@@ -128,7 +128,11 @@ class JevDecisionProvider:
                 ),
             )
         except TypeSafeAPIError as error:
-            return failed("jev", self.config.model, http_failure(error.status, error.headers))
+            return failed(
+                "jev",
+                self.config.model,
+                http_failure(error.status, error.headers, error.body, secret=self.config.api_key),
+            )
         except TypeSafeAPITimeoutError:
             return failed(
                 "jev",
