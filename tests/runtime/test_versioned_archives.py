@@ -120,6 +120,7 @@ print(json.dumps({"installed_package": str(Path(choice.__file__).parent.resolve(
         ),
         ("social_admin.py", "社会能力只创造机会，不代表人物选择。", "administrator"),
         ("judge_wire.py", "goodwill-wire-v1", "goodwill_judge"),
+        ("grounding_wire.py", "grounding-wire-v2", "goodwill_grounding"),
     ],
 )
 def test_changed_installed_role_prompt_requires_explicit_future_policy(
@@ -310,6 +311,24 @@ class VersionedModels:
                 "evidence_ids": [state["evidence"][0]["id"]],
                 "covered_npc_ids": state["scoring_npc_ids"],
             }
+        elif role == "goodwill_grounding":
+            canonical = state["canonical_input"]
+            model = "grounding-fixed-1"
+            payload = {
+                "verdict": "grounded",
+                "reason": "作者的独立核对响应。",
+                "evidence_ids": [canonical["evidence"][0]["id"]],
+                "covered_npc_ids": canonical["scoring_npc_ids"],
+                "evidence_paths": [],
+                "checks": [
+                    {
+                        "quote": state["draft"]["reason"],
+                        "evidence_paths": ["/evidence/0"],
+                        "basis": "固定归档替身：仅验证版本与归档机制，不代表真实事实判断。",
+                        "status": "supported",
+                    }
+                ],
+            }
         elif role == "administrator":
             payload = {
                 "status": "accepted",
@@ -345,7 +364,12 @@ class VersionedModels:
             },
         )
 
-    def providers(self, mode: Literal["fixture", "live"] = "fixture") -> AIProviders:
+    def providers(
+        self,
+        mode: Literal["fixture", "live"] = "fixture",
+        *,
+        llm_config: ProviderConfig | None = None,
+    ) -> AIProviders:
         config = ProviderConfig(
             api_key="version-fixture-key",
             base_url="https://fixture.invalid/v1",
@@ -357,7 +381,7 @@ class VersionedModels:
         )
         return AIProviders(
             JevDecisionProvider(config, transport=httpx2.MockTransport(self.choose)),
-            LLMProvider(config, transport=httpx.MockTransport(self.complete)),
+            LLMProvider(llm_config or config, transport=httpx.MockTransport(self.complete)),
             mode,
         )
 
@@ -703,6 +727,94 @@ def test_new_current_template_never_rewrites_saved_people_or_missing_dependencie
                 },
             )
             assert rebound.status_code == 201 and rebound.json()["event_id"] == event_id
+
+
+@pytest.mark.parametrize(
+    "setting,role",
+    [
+        ("SCORING", "goodwill_judge"),
+        ("GROUNDING", "goodwill_grounding"),
+    ],
+)
+def test_effort_change_preserves_history_and_requires_future_policy(
+    tmp_path: Path,
+    setting: str,
+    role: str,
+) -> None:
+    database = tmp_path / "world.sqlite3"
+    clock = ManualClock()
+    models = VersionedModels()
+    with TestClient(
+        create_app(
+            db_path=database,
+            session_token=TOKEN,
+            providers=models.providers(),
+            clock=clock,
+            tick_interval_seconds=0.005,
+        )
+    ) as client:
+        entered = client.post(
+            "/v1/events",
+            headers=AUTH,
+            json={
+                "template_id": "ordinary-afternoon",
+                "request_id": "effort-history",
+            },
+        )
+        assert entered.status_code == 201
+        event_id = entered.json()["event_id"]
+        before = version_snapshot_until(client, event_id, lambda row: not row["m"]["pending"])
+        assert client.post("/v1/session/shutdown", headers=AUTH).status_code == 200
+
+    env = {
+        "CHOICE_LLM_API_KEY": "version-fixture-key",
+        "CHOICE_LLM_BASE_URL": "https://fixture.invalid/v1",
+        "CHOICE_LLM_MODEL": "floating-config-label",
+        f"CHOICE_LLM_{setting}_REASONING_EFFORT": "low",
+    }
+    configured = AIConfig.from_env(env).llm
+    with TestClient(
+        create_app(
+            db_path=database,
+            session_token=TOKEN,
+            providers=models.providers(llm_config=configured),
+            clock=clock,
+        )
+    ) as client:
+        path = f"/v1/events/{event_id}/snapshot?view=full"
+        blocked = client.get(path, headers=AUTH).json()
+        assert blocked["archive_versioning"]["continuation_status"] == "decision_required"
+        old = blocked["history_provenance"]["policies"][0]
+        assert old == before["history_provenance"]["policies"][0]
+        assert old["policy"]["configured_reasoning_efforts"] == {
+            "goodwill_judge": None,
+            "goodwill_grounding": None,
+        }
+        assert (
+            client.post(
+                f"/v1/events/{event_id}/version-policy",
+                headers=AUTH,
+                json={
+                    "request_id": "accept-future-effort",
+                    "decision": "use_current_models",
+                },
+            ).status_code
+            == 200
+        )
+        accepted = client.get(path, headers=AUTH).json()
+        assert accepted["archive_versioning"]["continuation_status"] == "ready"
+        assert accepted["paused"] is True
+        policies = accepted["history_provenance"]["policies"]
+        assert len(policies) == 2 and policies[0] == old
+        expected = {"goodwill_judge": None, "goodwill_grounding": None}
+        expected[role] = "low"
+        assert policies[1]["policy"]["configured_reasoning_efforts"] == expected
+        for field in ("implementation_digest", "prompt_versions", "evaluation_version"):
+            assert policies[1][field] == old[field]
+        for field in ("event_id", "m", "npcs", "facts", "outcome", "archive"):
+            assert accepted[field] == before[field]
+        assert "version-fixture-key" not in json.dumps(accepted)
+        assert "https://fixture.invalid/v1" not in json.dumps(accepted)
 
 
 def test_unverified_live_alias_requires_new_explicit_decision_on_reopen(tmp_path: Path) -> None:

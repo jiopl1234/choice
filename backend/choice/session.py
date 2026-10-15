@@ -353,10 +353,12 @@ class GameSession:
             "social",
         }
         data = event.model_dump(include=fields)
-        if event.evaluated_fact_version < event.fact_version:
+        if event.outcome != "failure" and event.evaluated_fact_version < event.fact_version:
             data["m"]["pending"] = True
         if view == "full" and event.judgment_reason:
             data["m"]["reason"] = event.judgment_reason
+        if view == "full" and event.judgment_explanation is not None:
+            data["m"]["explanation"] = event.judgment_explanation
         return EventSnapshot(
             **data,
             archive_versioning=public_versioning(event, set(self.templates)),
@@ -476,7 +478,15 @@ class GameSession:
         return self.version_status(event).continuation_status == "ready"
 
     def record_model_result(
-        self, event_id: str, role: str, result: ModelResult[Any], epoch: int
+        self,
+        event_id: str,
+        role: str,
+        result: ModelResult[Any],
+        epoch: int,
+        *,
+        call_id: str | None = None,
+        latency_ms: float | None = None,
+        judge_audit: dict[str, Any] | None = None,
     ) -> bool:
         """Record consumption even when the historical model policy rejects adoption."""
         event = self.events.get(event_id)
@@ -518,7 +528,23 @@ class GameSession:
         )
         if changed:
             context["version_status"] = "model_label_changed"
-        self.store.record_usage(uuid4().hex, event_id, role, result, version_context=context)
+        if judge_audit is not None:
+            audit_input = judge_audit.get("input", {})
+            canonical = audit_input.get("canonical_input", audit_input)
+            context.update(
+                batch_id=canonical.get("batch_id"),
+                fact_version=canonical.get("fact_version"),
+                evaluation_epoch=epoch,
+            )
+        self.store.record_usage(
+            call_id or uuid4().hex,
+            event_id,
+            role,
+            result,
+            version_context=context,
+            latency_ms=latency_ms,
+            judge_audit=judge_audit,
+        )
         if not current or event is None or record is None or policy is None:
             return False
         if changed:
@@ -743,10 +769,56 @@ class GameSession:
         )
 
     async def record_model_call(
-        self, event_id: str, role: str, result: ModelResult[Any], latency_ms: float | None = None
+        self,
+        event_id: str,
+        role: str,
+        result: ModelResult[Any],
+        latency_ms: float | None = None,
+        *,
+        judge_audit: dict[str, Any] | None = None,
     ) -> None:
         async with self.lock:
-            self.store.record_usage(uuid4().hex, event_id, role, result, latency_ms=latency_ms)
+            from choice.generation import GROUNDING_PROMPT_VERSION, JUDGE_PROMPT_VERSION
+            from choice.score_explanation import (
+                EXPLANATION_VERSION,
+                SCORE_PROMPT_VERSION,
+                SCORE_ROLE,
+            )
+
+            prompts = {
+                "goodwill_judge": JUDGE_PROMPT_VERSION,
+                "goodwill_grounding": GROUNDING_PROMPT_VERSION,
+                SCORE_ROLE: SCORE_PROMPT_VERSION,
+            }
+            from choice.polarity_review import POLARITY_ROLE
+            from choice.reviewed_score import (
+                BALANCE_PROMPT_VERSION,
+                POLARITY_PROMPT_VERSION,
+                REVIEWED_VERSION,
+            )
+            from choice.source_balance import BALANCE_ROLE
+
+            prompts.update(
+                {BALANCE_ROLE: BALANCE_PROMPT_VERSION, POLARITY_ROLE: POLARITY_PROMPT_VERSION}
+            )
+            self.store.record_usage(
+                uuid4().hex,
+                event_id,
+                role,
+                result,
+                latency_ms=latency_ms,
+                judge_audit=judge_audit,
+                version_context={
+                    "prompt_version": prompts.get(role),
+                    "evaluation_version": REVIEWED_VERSION
+                    if role in {BALANCE_ROLE, POLARITY_ROLE}
+                    else EXPLANATION_VERSION
+                    if role == SCORE_ROLE
+                    else "goodwill-evidence-v3"
+                    if role in prompts
+                    else None,
+                },
+            )
 
     async def accept_preparation(
         self, record: PreparationRecord, result: PreparationResult

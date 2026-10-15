@@ -34,6 +34,28 @@ class GatedModels:
     async def complete(
         self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
     ) -> ModelResult[dict[str, Any]]:
+        if role == "goodwill_grounding":
+            assert isinstance(state, Mapping)
+            canonical = state["canonical_input"]
+            return await ScriptedLLMProvider(
+                [
+                    {
+                        "verdict": "grounded",
+                        "reason": "仅用于事务中断验证的固定事实审校。",
+                        "evidence_ids": [canonical["evidence"][0]["id"]],
+                        "covered_npc_ids": list(canonical["scoring_npc_ids"]),
+                        "evidence_paths": ["/evidence/0"],
+                        "checks": [
+                            {
+                                "quote": state["draft"]["reason"],
+                                "evidence_paths": ["/evidence/0"],
+                                "basis": "固定事务替身：仅验证中断和恢复机制，不代表真实事实判断。",
+                                "status": "supported",
+                            }
+                        ],
+                    }
+                ]
+            ).complete(role, state, instructions, schema)
         if role != "goodwill_judge":
             return await UnconfiguredLLMProvider().complete(role, state, instructions, schema)
         assert isinstance(state, Mapping)

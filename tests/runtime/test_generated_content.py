@@ -91,6 +91,23 @@ class BoundaryFixture:
                 "covered_npc_ids": state["scoring_npc_ids"],
             }
             payload.update(self.judgment_changes)
+        elif role == "goodwill_grounding":
+            canonical = state["canonical_input"]
+            payload = {
+                "verdict": "grounded",
+                "reason": "作者核对响应支持原理由。",
+                "evidence_ids": [canonical["evidence"][0]["id"]],
+                "covered_npc_ids": canonical["scoring_npc_ids"],
+                "evidence_paths": [],
+                "checks": [
+                    {
+                        "quote": state["draft"]["reason"],
+                        "evidence_paths": ["/evidence/0"],
+                        "basis": "固定生成替身：仅验证生成与评分管线，不代表真实事实判断。",
+                        "status": "supported",
+                    }
+                ],
+            }
         return ModelResult(
             payload,
             "explicit-fixture",
@@ -145,6 +162,9 @@ async def test_preparation_generates_fields_and_independently_evaluates_initial_
     assert metadata.generator_call.reported_tokens == 200
     assert metadata.judge_call is not None
     assert metadata.judge_call.model == "judge-fixture"
+    assert metadata.grounding_call is not None
+    assert judge.calls[1][0] == "goodwill_grounding"
+    assert "value" not in judge.calls[1][1]["draft"]
     assert metadata.initial_evaluation is not None
     assert metadata.initial_evaluation.value == event.m.value
     assert metadata.initial_evaluation.covered_npc_ids == event.scoring_npc_ids
@@ -351,13 +371,30 @@ async def test_actual_http_adapter_sends_a_strict_generation_schema_and_judges_s
         state = json.loads(body["messages"][1]["content"])
         if role == "event_generator":
             content = generated_details(template)
-        else:
-            assert role == "goodwill_judge"
+        elif role == "goodwill_judge":
             content = {
                 "value": 57.0,
                 "reason": "几位邻居拥有各自的日常目标，仍在有保留地了解彼此。",
                 "evidence_ids": [state["evidence"][0]["id"]],
                 "covered_npc_ids": state["scoring_npc_ids"],
+            }
+        else:
+            assert role == "goodwill_grounding"
+            canonical = state["canonical_input"]
+            content = {
+                "verdict": "grounded",
+                "reason": "作者的独立核对响应。",
+                "evidence_ids": [canonical["evidence"][0]["id"]],
+                "covered_npc_ids": canonical["scoring_npc_ids"],
+                "evidence_paths": [],
+                "checks": [
+                    {
+                        "quote": state["draft"]["reason"],
+                        "evidence_paths": ["/evidence/0"],
+                        "basis": "固定 HTTP 替身：仅验证严格生成管线，不代表真实模型判断。",
+                        "status": "supported",
+                    }
+                ],
             }
         assert body["response_format"]["json_schema"]["strict"] is True
         return httpx.Response(
@@ -383,7 +420,9 @@ async def test_actual_http_adapter_sends_a_strict_generation_schema_and_judges_s
         await provider.aclose()
     assert result.prepared is not None, result.failure
     assert result.prepared.event.m.value == 57.0
-    assert len(bodies) == 2
+    assert len(bodies) == 3
+    assert result.metadata.grounding_call is not None
+    assert result.metadata.grounding_call.total_tokens == 27
     assert result.metadata.generator_call is not None and result.metadata.judge_call is not None
     assert (
         result.metadata.generator_call.total_tokens == result.metadata.judge_call.total_tokens == 27

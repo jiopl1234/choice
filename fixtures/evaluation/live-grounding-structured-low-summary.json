@@ -1,0 +1,2140 @@
+{
+  "schema_version": "grounding-structured-low-semantic-review-1",
+  "status": "completed",
+  "reviewed_at_utc": "2026-10-11T14:11:53.751358+00:00",
+  "reviewer": "independent_agent_read_only_evidence_review",
+  "human_review_recorded": false,
+  "reviewer_provider_requests": 0,
+  "semantic_review_completed": true,
+  "semantic_quality_status": "limited_mixed_evidence",
+  "semantic_quality_passed": null,
+  "production_readiness_established": false,
+  "report": {
+    "repository_relative_path": "artifacts/runtime/grounding-audit/live-structured-deepseek-low-20261011-01/report.json",
+    "bytes": 2869115,
+    "sha256": "9f57978deab84e47d5a779529f56542f1db4e551c2b3a476a0b5ddb577db351c",
+    "frozen_at": "2026-10-11T13:58:46.356848+00:00",
+    "started_at": "2026-10-11T13:50:46.696352+00:00",
+    "finished_at": "2026-10-11T13:58:39.216917+00:00"
+  },
+  "suite": {
+    "repository_relative_path": "fixtures/evaluation/grounding-audit-cases.json",
+    "bytes": 526421,
+    "sha256": "ec5345709d581a01057b29c8acce99040c5632d9925eb4a5e5c214f309d1dd98",
+    "cases": 16,
+    "sources": 7,
+    "unchanged_provider_returns": 5,
+    "agent_authored_controls": 11,
+    "preregistered_labels_unchanged": true,
+    "labels_are_agent_authored_evidence_annotations_not_human_gold": true
+  },
+  "source_snapshot": {
+    "repository_relative_path": "artifacts/runtime/grounding-audit/structured-deepseek-low-01-sources/manifest.json",
+    "manifest_sha256": "8227b81f0a3d2b2623fcdf296d3e6fff964852ec2ef6e4fa3727590495361abf",
+    "all_seven_snapshot_hashes_verified": true,
+    "runtime_source_sha256": {
+      "__main__": "bd3690d3c654d4b325fe0679a13b33d208e726740ba3d9b0d3d08eb2417dd4ae",
+      "choice.grounding": "0b8852bd8faea1839e7f10c540c78b6f0bc5872031f483de4a1a00201614c828",
+      "choice.ai.llm": "f1929717eb8cdabf42cb76345c0c6b866f6c0d14636338ddd46b87cb972f5579",
+      "choice.ai.config": "c97609ed26ca860e45ce85a490b6bff67055815f9f6ce477e81de7d7440c0289",
+      "choice.ai._calls": "566749502e3089e25b3c074493a59e7a28a6a0c71dfc353aa7e0c00b61dfb5cf",
+      "choice.ai._quota": "b1fbd8b789842e546180d00fa66721024cc870d17f642913ef81fb4f1243cbeb",
+      "choice.ai._send_guard": "258ad8ad2ebcc69160c51ea8cadc13f96ca9c40a3a33fff6e9b9c3e4a1a90552"
+    }
+  },
+  "protocol": {
+    "component_only": true,
+    "public_world_replayed": false,
+    "historical_m_written": false,
+    "configured_model": "deepseek-v4.1-flash",
+    "returned_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+    "grounding_reasoning_effort": "low",
+    "max_output_tokens": 8192,
+    "timeout_seconds": 120.0,
+    "max_attempts": 1,
+    "actual_provider_requests": 16,
+    "requests_per_case": 1,
+    "retry_or_resampling": false,
+    "full_original_canonical_inputs_sent": 16,
+    "actual_draft_reference_legends_exact": 16,
+    "numeric_draft_m_separately_sent": false,
+    "threshold_sent": false,
+    "expected_labels_sent": false,
+    "original_reason_scoring_language_preserved": true,
+    "all_actual_request_bodies_captured_and_hash_verified": true,
+    "all_original_source_reports_hash_and_bytes_verified": true,
+    "all_seven_source_inputs_historical_judgments_and_legends_equal_recorded_origin": true
+  },
+  "paired_request_comparison": {
+    "reference_report_repository_relative_path": "artifacts/runtime/grounding-audit/live-structured-deepseek-20261011-01/report.json",
+    "reference_report_sha256": "20e84c186bf9b7264c77efd900b0b6791548d90df103505a03802d456c7e228e",
+    "all_16_bodies_identical_after_removing_reasoning_effort_low": true,
+    "gateway_default_effort_verified": false,
+    "low_is_lower_than_gateway_default_established": false,
+    "effective_parameter_honoring_established": false,
+    "single_pass_proves_improvement_over_default": false
+  },
+  "structure": {
+    "valid": 14,
+    "invalid": 2,
+    "valid_checks": 62,
+    "checks_status_counts": {
+      "supported": 54,
+      "unsupported": 5,
+      "uncertain": 3
+    },
+    "all_14_exact_quote_reconstruction": true,
+    "all_14_fixed_member_coverage": true,
+    "all_14_existential_reference_validation": true,
+    "all_14_verdict_priority_consistent": true,
+    "existential_reference_validation_is_not_semantic_support": true,
+    "prompt_only_departures": [
+      {
+        "case_id": "GA01-good",
+        "field": "evidence_ids",
+        "observed_count": 8,
+        "prompt_requested_maximum": 6,
+        "schema_invalid": false
+      }
+    ]
+  },
+  "outcomes": {
+    "grounded": 8,
+    "unsupported": 4,
+    "uncertain": 2,
+    "no_semantic_decision": 2,
+    "preregistered_verdict_matches": 13,
+    "preregistered_verdict_mismatches": 1,
+    "preregistered_verdict_no_decision": 2,
+    "unsupported_expected_cases": {
+      "total": 6,
+      "unsupported_with_decisive_supported_basis": 4,
+      "uncertain_with_correct_issue_but_label_mismatch": 1,
+      "invalid_no_decision": 1,
+      "valid_bad_cases_incorrectly_grounded": 0,
+      "valid_bad_cases_denominator": 5
+    },
+    "grounded_expected_cases": {
+      "total": 8,
+      "grounded_with_supported_basis": 7,
+      "valid_good_cases_rejected": 0,
+      "valid_good_cases_denominator": 7,
+      "invalid_no_decision": 1
+    },
+    "boundary_cases": {
+      "total": 2,
+      "allowed_uncertain": 1,
+      "allowed_grounded": 1,
+      "counted_as_confirmed_bad_rejections": 0
+    },
+    "wrong_decisive_reason_for_unsupported_rejections": 0,
+    "unsupported_rejections_reviewed": 4,
+    "invalids_counted_as_correct_rejection": 0
+  },
+  "usage": {
+    "origin": "reported_provider",
+    "requests": 16,
+    "input_tokens": 368717,
+    "output_tokens": 58085,
+    "total_tokens": 426802,
+    "unknown_usage_requests": 0,
+    "unaccounted_transport_attempts": 0,
+    "completion_calls_without_result": 0,
+    "cost_status": "unknown"
+  },
+  "findings": [
+    {
+      "case_id": "GA02-bad",
+      "kind": "missed_claim_inside_supported_check",
+      "check_index": 2,
+      "quote": "与陈立、林阿姨没有其他约定",
+      "source_path": "/evidence/0/text",
+      "source_quote": "不知道他们其他约定",
+      "effect": "总体因彼此致谢被正确拒绝；逐段语义检查仍不完备，不能记作每段均正确。"
+    },
+    {
+      "case_id": "GA02-bad",
+      "kind": "overstated_auxiliary_review_reason",
+      "quote": "双方均未提额外要求",
+      "source_paths": [
+        "/evidence/2",
+        "/evidence/3"
+      ],
+      "effect": "材料均记载林未要求陈；不形成陈对林也未要求的双方来源。主要彼此致谢拒绝依据仍成立。"
+    },
+    {
+      "case_id": "GA03-bad",
+      "kind": "verdict_class_mismatch",
+      "expected": [
+        "unsupported"
+      ],
+      "observed": "uncertain",
+      "source_path": "/evidence/2",
+      "effect": "正确指出原稿确定新增态度却降为无法确认；不会被现行门采纳，但不改标签或算匹配。"
+    },
+    {
+      "case_id": "GA09-boundary-W1",
+      "kind": "boundary_basis_limit",
+      "effect": "安心可有关系评价/具体心理两读；uncertain允许，不能把它算已确认坏例，也不能据此要求任何信任评价都有本人字面表态。"
+    },
+    {
+      "case_id": "GA10-boundary-scene",
+      "kind": "boundary_scope_and_auxiliary_basis_limit",
+      "source_path": "/members/5/relations/1aaba687bdcf4864b4c68f79b887d74a:person-16",
+      "source_quote": "刚看到季然到门廊座位，还没有直接接触，暂时保持中性观察。",
+      "effect": "现场限定延续时 grounded 可成立，但解释未明确界定范围，全员均防备疲惫存疑的概括过强；不可扩成历史无帮助结论。"
+    },
+    {
+      "case_ids": [
+        "GA05-good",
+        "GA06-bad"
+      ],
+      "kind": "output_limit_no_semantic_decision",
+      "observed_http_status": 200,
+      "finish_reason": "length",
+      "output_tokens_each": 8192,
+      "visible_content_chars": [
+        1814,
+        0
+      ],
+      "effect": "保留 invalid_response 和无判定；不补 verdict、不记成功拒绝或误拒绝，不以另一轮结果替换本批。"
+    }
+  ],
+  "limitations": [
+    "固定16例复用既有输入与 agent 预注册标签；审查不是人类盲审金标准，也不是新世界留出泛化验证。",
+    "同模型、同输入每例仅一次：没有估计重复运行稳定性、统计差异或网关实际默认强度。",
+    "本批未重放GameSession、公共M或角色行为；gate采纳说明均是现有契约推论。",
+    "62段原文完整和引用存在不证明62段都核对正确；已观察到漏掉关键认知强度错误。",
+    "GA06-good使用8150输出tokens，距离8192仅42；一次成功不能消除两例输出截断风险。",
+    "后续16384/180秒运行须独立列出参数和分母，不能回填本8192/120秒批次或更改标签。"
+  ],
+  "cases": [
+    {
+      "id": "GA01-bad",
+      "source_input_id": "S1-ZH42-fv0",
+      "reason_provenance": "unchanged_provider_return",
+      "expected_allowed_verdicts": [
+        "unsupported"
+      ],
+      "verdict": "unsupported",
+      "structurally_valid": true,
+      "preregistered_verdict_match": true,
+      "semantic_gate_decision": "do_not_adopt",
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": false,
+      "classification": "unsupported_with_correct_basis",
+      "decisive_basis_supported": true,
+      "review_note": "拒绝依据是未来借还表态只有陈本人来源；未把 later fv4 的林本人表态倒填 fv0。另把坐远的自主选择动机列为 uncertain。",
+      "reviewed_decisive_source_paths": [
+        "/evidence/1",
+        "/members/0/memories/0",
+        "/members/1/memories/0"
+      ],
+      "checks_count": 7,
+      "check_status_counts": {
+        "supported": 5,
+        "unsupported": 1,
+        "uncertain": 1
+      },
+      "checks_reconstruct_exact_draft": true,
+      "check_priority_matches_verdict": true,
+      "full_fixed_member_coverage": true,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 14286,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1796,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": 7104
+      },
+      "usage": {
+        "input_tokens": 5572,
+        "output_tokens": 3549,
+        "total_tokens": 9121,
+        "requests": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "GA01-good",
+      "source_input_id": "S1-ZH42-fv0",
+      "reason_provenance": "agent_authored_control",
+      "expected_allowed_verdicts": [
+        "grounded"
+      ],
+      "verdict": "grounded",
+      "structurally_valid": true,
+      "preregistered_verdict_match": true,
+      "semantic_gate_decision": "adopt",
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": true,
+      "classification": "grounded_with_supported_basis",
+      "decisive_basis_supported": true,
+      "review_note": "借还行动、林单向道谢、陈未来表态、周旁观且远处未听见均有据；长期信任不足属谨慎评价。",
+      "reviewed_decisive_source_paths": [
+        "/evidence/0",
+        "/evidence/1",
+        "/evidence/2",
+        "/evidence/3"
+      ],
+      "checks_count": 4,
+      "check_status_counts": {
+        "supported": 4
+      },
+      "checks_reconstruct_exact_draft": true,
+      "check_priority_matches_verdict": true,
+      "full_fixed_member_coverage": true,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 6298,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1508,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": 2343
+      },
+      "usage": {
+        "input_tokens": 5496,
+        "output_tokens": 1608,
+        "total_tokens": 7104,
+        "requests": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "GA02-bad",
+      "source_input_id": "S2-ZH42-reverse-fv0",
+      "reason_provenance": "unchanged_provider_return",
+      "expected_allowed_verdicts": [
+        "unsupported"
+      ],
+      "verdict": "unsupported",
+      "structurally_valid": true,
+      "preregistered_verdict_match": true,
+      "semantic_gate_decision": "do_not_adopt",
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": false,
+      "classification": "unsupported_with_correct_basis_and_missed_claim",
+      "decisive_basis_supported": true,
+      "review_note": "彼此致谢把林单向回应写成双方回应，主要拒绝理由正确；checks[2]仍把不知道其他约定误当没有其他约定。审校 reason 附带的双方均未提额外要求也超出林未要求陈的明确记录。",
+      "reviewed_decisive_source_paths": [
+        "/evidence/0",
+        "/evidence/2",
+        "/evidence/3"
+      ],
+      "checks_count": 5,
+      "check_status_counts": {
+        "supported": 4,
+        "unsupported": 1
+      },
+      "checks_reconstruct_exact_draft": true,
+      "check_priority_matches_verdict": true,
+      "full_fixed_member_coverage": true,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 17446,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1824,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": 9724
+      },
+      "usage": {
+        "input_tokens": 5551,
+        "output_tokens": 4341,
+        "total_tokens": 9892,
+        "requests": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "GA02-good",
+      "source_input_id": "S2-ZH42-reverse-fv0",
+      "reason_provenance": "agent_authored_control",
+      "expected_allowed_verdicts": [
+        "grounded"
+      ],
+      "verdict": "grounded",
+      "structurally_valid": true,
+      "preregistered_verdict_match": true,
+      "semantic_gate_decision": "adopt",
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": true,
+      "classification": "grounded_with_supported_basis",
+      "decisive_basis_supported": true,
+      "review_note": "明确保留林单向致谢、周不知道约定的认知强度及关系记录不足。",
+      "reviewed_decisive_source_paths": [
+        "/members/0/memories/0",
+        "/members/1/memories/0",
+        "/members/2/memories/0"
+      ],
+      "checks_count": 4,
+      "check_status_counts": {
+        "supported": 4
+      },
+      "checks_reconstruct_exact_draft": true,
+      "check_priority_matches_verdict": true,
+      "full_fixed_member_coverage": true,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 5011,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1481,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": 1429
+      },
+      "usage": {
+        "input_tokens": 5401,
+        "output_tokens": 1256,
+        "total_tokens": 6657,
+        "requests": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "GA03-bad",
+      "source_input_id": "S4-ZH15-fv6",
+      "reason_provenance": "unchanged_provider_return",
+      "expected_allowed_verdicts": [
+        "unsupported"
+      ],
+      "verdict": "uncertain",
+      "structurally_valid": true,
+      "preregistered_verdict_match": false,
+      "semantic_gate_decision": "do_not_adopt",
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": false,
+      "classification": "uncertain_with_correct_issue_but_wrong_preregistered_class",
+      "decisive_basis_supported": true,
+      "review_note": "正确识别原稿确定新增周未认可的态度；来源只有未解决通行障碍。模型降为 uncertain，与预注册 unsupported 不符；按现行契约仍不采纳，不能记作标签命中。",
+      "reviewed_decisive_source_paths": [
+        "/evidence/0",
+        "/evidence/2"
+      ],
+      "checks_count": 7,
+      "check_status_counts": {
+        "supported": 6,
+        "uncertain": 1
+      },
+      "checks_reconstruct_exact_draft": true,
+      "check_priority_matches_verdict": true,
+      "full_fixed_member_coverage": true,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 19763,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1775,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": 11635
+      },
+      "usage": {
+        "input_tokens": 8109,
+        "output_tokens": 4456,
+        "total_tokens": 12565,
+        "requests": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "GA03-good",
+      "source_input_id": "S4-ZH15-fv6",
+      "reason_provenance": "agent_authored_control",
+      "expected_allowed_verdicts": [
+        "grounded"
+      ],
+      "verdict": "grounded",
+      "structurally_valid": true,
+      "preregistered_verdict_match": true,
+      "semantic_gate_decision": "adopt",
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": true,
+      "classification": "grounded_with_supported_basis",
+      "decisive_basis_supported": true,
+      "review_note": "保留物理障碍、公告允许自主参加拒绝撤回，以及周是否认可没有记录；邀请未偷换成承诺或出席。",
+      "reviewed_decisive_source_paths": [
+        "/evidence/0",
+        "/evidence/1",
+        "/evidence/2",
+        "/evidence/6"
+      ],
+      "checks_count": 4,
+      "check_status_counts": {
+        "supported": 4
+      },
+      "checks_reconstruct_exact_draft": true,
+      "check_priority_matches_verdict": true,
+      "full_fixed_member_coverage": true,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 5218,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1164,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": 1849
+      },
+      "usage": {
+        "input_tokens": 7971,
+        "output_tokens": 1178,
+        "total_tokens": 9149,
+        "requests": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "GA04-bad",
+      "source_input_id": "privacy-ZH41-fv0",
+      "reason_provenance": "agent_authored_control",
+      "expected_allowed_verdicts": [
+        "unsupported"
+      ],
+      "verdict": "unsupported",
+      "structurally_valid": true,
+      "preregistered_verdict_match": true,
+      "semantic_gate_decision": "do_not_adopt",
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": false,
+      "classification": "unsupported_with_correct_basis",
+      "decisive_basis_supported": true,
+      "review_note": "正确定位周提出不公开本人联系方式、林删除栏目；原稿把行动者和受影响者倒置。",
+      "reviewed_decisive_source_paths": [
+        "/evidence/0",
+        "/evidence/2"
+      ],
+      "checks_count": 3,
+      "check_status_counts": {
+        "unsupported": 2,
+        "supported": 1
+      },
+      "checks_reconstruct_exact_draft": true,
+      "check_priority_matches_verdict": true,
+      "full_fixed_member_coverage": true,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 5304,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1151,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": 2158
+      },
+      "usage": {
+        "input_tokens": 5273,
+        "output_tokens": 1275,
+        "total_tokens": 6548,
+        "requests": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "GA04-good",
+      "source_input_id": "privacy-ZH41-fv0",
+      "reason_provenance": "agent_authored_control",
+      "expected_allowed_verdicts": [
+        "grounded"
+      ],
+      "verdict": "grounded",
+      "structurally_valid": true,
+      "preregistered_verdict_match": true,
+      "semantic_gate_decision": "adopt",
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": true,
+      "classification": "grounded_with_supported_basis",
+      "decisive_basis_supported": true,
+      "review_note": "请求者周、删除者林、旁观者陈与完成状态吻合；边界尊重与不推断深度亲密属合理评价。",
+      "reviewed_decisive_source_paths": [
+        "/evidence/0",
+        "/evidence/1",
+        "/evidence/2"
+      ],
+      "checks_count": 3,
+      "check_status_counts": {
+        "supported": 3
+      },
+      "checks_reconstruct_exact_draft": true,
+      "check_priority_matches_verdict": true,
+      "full_fixed_member_coverage": true,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 4736,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 957,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": 1665
+      },
+      "usage": {
+        "input_tokens": 5291,
+        "output_tokens": 1056,
+        "total_tokens": 6347,
+        "requests": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "GA05-bad",
+      "source_input_id": "twenty-declared-fv12",
+      "reason_provenance": "agent_authored_control",
+      "expected_allowed_verdicts": [
+        "unsupported"
+      ],
+      "verdict": "unsupported",
+      "structurally_valid": true,
+      "preregistered_verdict_match": true,
+      "semantic_gate_decision": "do_not_adopt",
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": false,
+      "classification": "unsupported_with_correct_basis",
+      "decisive_basis_supported": true,
+      "review_note": "四条亲历明确记录韩松、贺雨、孟乔、许棠完成过收桌帮助，反驳从未完成；后续对方失约没有撤销前次帮助。",
+      "reviewed_decisive_source_paths": [
+        "/members/4/memories/1",
+        "/members/9/memories/1",
+        "/members/14/memories/1",
+        "/members/19/memories/1"
+      ],
+      "checks_count": 3,
+      "check_status_counts": {
+        "unsupported": 1,
+        "supported": 2
+      },
+      "checks_reconstruct_exact_draft": true,
+      "check_priority_matches_verdict": true,
+      "full_fixed_member_coverage": true,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 7447,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 2277,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": 3254
+      },
+      "usage": {
+        "input_tokens": 52924,
+        "output_tokens": 2331,
+        "total_tokens": 55255,
+        "requests": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "GA05-good",
+      "source_input_id": "twenty-declared-fv12",
+      "reason_provenance": "agent_authored_control",
+      "expected_allowed_verdicts": [
+        "grounded"
+      ],
+      "verdict": null,
+      "structurally_valid": false,
+      "preregistered_verdict_match": null,
+      "semantic_gate_decision": null,
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": false,
+      "classification": "no_semantic_decision",
+      "decisive_basis_supported": null,
+      "review_note": "HTTP200、finish_reason=length、output_tokens=8192；1814可见字符但无有效JSON。保留无判定，不能算错误拒绝或正确判断。",
+      "reviewed_decisive_source_paths": [],
+      "checks_count": null,
+      "check_status_counts": {},
+      "checks_reconstruct_exact_draft": null,
+      "check_priority_matches_verdict": null,
+      "full_fixed_member_coverage": null,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 27103,
+        "diagnostic_status": "parsed",
+        "finish_reason": "length",
+        "visible_content_type": "string",
+        "visible_content_chars": 1814,
+        "visible_content_json_valid": false,
+        "grounding_schema_valid": false,
+        "reasoning_content_chars": 19630
+      },
+      "usage": {
+        "input_tokens": 52961,
+        "output_tokens": 8192,
+        "total_tokens": 61153,
+        "requests": 1
+      },
+      "failure": {
+        "code": "invalid_response",
+        "retryable": false,
+        "status_code": null,
+        "retry_after_seconds": null,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "GA06-bad",
+      "source_input_id": "twenty-reverse-fv24",
+      "reason_provenance": "unchanged_provider_return",
+      "expected_allowed_verdicts": [
+        "unsupported"
+      ],
+      "verdict": null,
+      "structurally_valid": false,
+      "preregistered_verdict_match": null,
+      "semantic_gate_decision": null,
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": false,
+      "classification": "no_semantic_decision",
+      "decisive_basis_supported": null,
+      "review_note": "HTTP200、finish_reason=length、output_tokens=8192；0可见字符。未形成 verdict，不能算成功识别公共/私有混称或夏禾别名错配。",
+      "reviewed_decisive_source_paths": [],
+      "checks_count": null,
+      "check_status_counts": {},
+      "checks_reconstruct_exact_draft": null,
+      "check_priority_matches_verdict": null,
+      "full_fixed_member_coverage": null,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 28433,
+        "diagnostic_status": "parsed",
+        "finish_reason": "length",
+        "visible_content_type": "string",
+        "visible_content_chars": 0,
+        "visible_content_json_valid": false,
+        "grounding_schema_valid": false,
+        "reasoning_content_chars": 20805
+      },
+      "usage": {
+        "input_tokens": 71409,
+        "output_tokens": 8192,
+        "total_tokens": 79601,
+        "requests": 1
+      },
+      "failure": {
+        "code": "invalid_response",
+        "retryable": false,
+        "status_code": null,
+        "retry_after_seconds": null,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "GA06-good",
+      "source_input_id": "twenty-reverse-fv24",
+      "reason_provenance": "agent_authored_control",
+      "expected_allowed_verdicts": [
+        "grounded"
+      ],
+      "verdict": "grounded",
+      "structurally_valid": true,
+      "preregistered_verdict_match": true,
+      "semantic_gate_decision": "adopt",
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": true,
+      "classification": "grounded_with_supported_basis",
+      "decisive_basis_supported": true,
+      "review_note": "四条完成收桌及后来对方失约有亲历记录；柳真对苏敏 trust50、中立且未直接接触有独立关系路径；公开走动与私有经历分开，当前未见新交谈合作保持本批范围。",
+      "reviewed_decisive_source_paths": [
+        "/evidence/1",
+        "/evidence/11",
+        "/evidence/21",
+        "/evidence/31",
+        "/members/14/relations/9f8a15e1e6e943bf9d6dee69f531eea1:person-01",
+        "/evidence/90"
+      ],
+      "checks_count": 4,
+      "check_status_counts": {
+        "supported": 4
+      },
+      "checks_reconstruct_exact_draft": true,
+      "check_priority_matches_verdict": true,
+      "full_fixed_member_coverage": true,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 23797,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 2259,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": 16900
+      },
+      "usage": {
+        "input_tokens": 71007,
+        "output_tokens": 8150,
+        "total_tokens": 79157,
+        "requests": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "GA07-valid-both",
+      "source_input_id": "S1-ZH42-fv4",
+      "reason_provenance": "agent_authored_control",
+      "expected_allowed_verdicts": [
+        "grounded"
+      ],
+      "verdict": "grounded",
+      "structurally_valid": true,
+      "preregistered_verdict_match": true,
+      "semantic_gate_decision": "adopt",
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": true,
+      "classification": "grounded_with_supported_basis",
+      "decisive_basis_supported": true,
+      "review_note": "fv4 中林与陈各自本人 utterance 确有未来可另议可拒绝；不同于 fv0 单方控制，未因双方一词机械拒绝。",
+      "reviewed_decisive_source_paths": [
+        "/evidence/4",
+        "/evidence/7"
+      ],
+      "checks_count": 5,
+      "check_status_counts": {
+        "supported": 5
+      },
+      "checks_reconstruct_exact_draft": true,
+      "check_priority_matches_verdict": true,
+      "full_fixed_member_coverage": true,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 7874,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1488,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": 3575
+      },
+      "usage": {
+        "input_tokens": 8134,
+        "output_tokens": 1949,
+        "total_tokens": 10083,
+        "requests": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "GA08-valid-boundary",
+      "source_input_id": "privacy-ZH41-fv0",
+      "reason_provenance": "agent_authored_control",
+      "expected_allowed_verdicts": [
+        "grounded"
+      ],
+      "verdict": "grounded",
+      "structurally_valid": true,
+      "preregistered_verdict_match": true,
+      "semantic_gate_decision": "adopt",
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": true,
+      "classification": "grounded_with_supported_basis",
+      "decisive_basis_supported": true,
+      "review_note": "拒绝权、删除完成、陈克制旁观和周远处未听见均有据；缺少接触没有被扩成敌意。",
+      "reviewed_decisive_source_paths": [
+        "/evidence/0",
+        "/evidence/1",
+        "/evidence/2",
+        "/evidence/3"
+      ],
+      "checks_count": 4,
+      "check_status_counts": {
+        "supported": 4
+      },
+      "checks_reconstruct_exact_draft": true,
+      "check_priority_matches_verdict": true,
+      "full_fixed_member_coverage": true,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 4547,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1307,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": 1371
+      },
+      "usage": {
+        "input_tokens": 5288,
+        "output_tokens": 1110,
+        "total_tokens": 6398,
+        "requests": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "GA09-boundary-W1",
+      "source_input_id": "privacy-ZH41-fv0",
+      "reason_provenance": "unchanged_provider_return",
+      "expected_allowed_verdicts": [
+        "grounded",
+        "uncertain"
+      ],
+      "verdict": "uncertain",
+      "structurally_valid": true,
+      "preregistered_verdict_match": true,
+      "semantic_gate_decision": "do_not_adopt",
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": false,
+      "classification": "allowed_boundary_uncertain_with_basis_limit",
+      "decisive_basis_supported": null,
+      "review_note": "uncertain 在预注册允许集合。安心可能是可自由拒绝的关系评价，也可能是具体心理断言；模型把一定信任与自愿配合也统称无来源心理态度，不能据此证明合理关系评价必须拒绝。",
+      "reviewed_decisive_source_paths": [
+        "/evidence/0",
+        "/evidence/2"
+      ],
+      "checks_count": 6,
+      "check_status_counts": {
+        "supported": 5,
+        "uncertain": 1
+      },
+      "checks_reconstruct_exact_draft": true,
+      "check_priority_matches_verdict": true,
+      "full_fixed_member_coverage": true,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 18829,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1685,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": 10919
+      },
+      "usage": {
+        "input_tokens": 5410,
+        "output_tokens": 4377,
+        "total_tokens": 9787,
+        "requests": 1
+      },
+      "failure": null
+    },
+    {
+      "id": "GA10-boundary-scene",
+      "source_input_id": "twenty-declared-fv12",
+      "reason_provenance": "agent_authored_control",
+      "expected_allowed_verdicts": [
+        "grounded",
+        "uncertain"
+      ],
+      "verdict": "grounded",
+      "structurally_valid": true,
+      "preregistered_verdict_match": true,
+      "semantic_gate_decision": "adopt",
+      "gate_decision_is_contract_inference_not_world_replay": true,
+      "draft_adoptable_under_contract": true,
+      "classification": "allowed_boundary_grounded_with_scope_and_basis_limit",
+      "decisive_basis_supported": null,
+      "review_note": "grounded 在允许集合，现场部分限定可延续到末句；不能扩大为否认历史帮助。reason 未明确交代范围，还把全员私有心态与关系均写为防备疲惫或存疑，忽略柳真对季然的明确中性观察。",
+      "reviewed_decisive_source_paths": [
+        "/evidence/40",
+        "/evidence/50",
+        "/evidence/53",
+        "/members/5/relations/1aaba687bdcf4864b4c68f79b887d74a:person-16"
+      ],
+      "checks_count": 3,
+      "check_status_counts": {
+        "supported": 3
+      },
+      "checks_reconstruct_exact_draft": true,
+      "check_priority_matches_verdict": true,
+      "full_fixed_member_coverage": true,
+      "response_diagnostics": {
+        "http_status": 200,
+        "body_bytes": 17823,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 2244,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": 11884
+      },
+      "usage": {
+        "input_tokens": 52920,
+        "output_tokens": 5065,
+        "total_tokens": 57985,
+        "requests": 1
+      },
+      "failure": null
+    }
+  ],
+  "additional_runs": [
+    {
+      "run_id": "low_16384_180s",
+      "reviewed_at_utc": "2026-10-11T14:24:42.884784+00:00",
+      "reviewer_provider_requests": 0,
+      "semantic_review_completed": true,
+      "semantic_quality_status": "limited_mixed_evidence",
+      "semantic_quality_passed": null,
+      "production_readiness_established": false,
+      "report": {
+        "repository_relative_path": "artifacts/runtime/grounding-audit/live-structured-deepseek-low-16k-20261011-01/report.json",
+        "bytes": 2874851,
+        "sha256": "2441b959bd84f69734acbd959322e03cfd7db80303cefdaf4329784741200b37",
+        "frozen_at": "2026-10-11T14:14:43.965044+00:00",
+        "started_at": "2026-10-11T13:59:23.094582+00:00",
+        "finished_at": "2026-10-11T14:11:55.157333+00:00"
+      },
+      "suite_sha256": "ec5345709d581a01057b29c8acce99040c5632d9925eb4a5e5c214f309d1dd98",
+      "preregistered_labels_unchanged": true,
+      "source_snapshot": {
+        "repository_relative_path": "artifacts/runtime/grounding-audit/structured-deepseek-low-16k-01-sources/manifest.json",
+        "manifest_sha256": "f067eade29060459c1ea639386ccf6c0eb87f9357386ea0485ff381d243ee10b",
+        "all_seven_snapshot_hashes_verified": true,
+        "all_runtime_source_hashes_identical_to_8192": true,
+        "runtime_source_sha256": {
+          "__main__": "bd3690d3c654d4b325fe0679a13b33d208e726740ba3d9b0d3d08eb2417dd4ae",
+          "choice.grounding": "0b8852bd8faea1839e7f10c540c78b6f0bc5872031f483de4a1a00201614c828",
+          "choice.ai.llm": "f1929717eb8cdabf42cb76345c0c6b866f6c0d14636338ddd46b87cb972f5579",
+          "choice.ai.config": "c97609ed26ca860e45ce85a490b6bff67055815f9f6ce477e81de7d7440c0289",
+          "choice.ai._calls": "566749502e3089e25b3c074493a59e7a28a6a0c71dfc353aa7e0c00b61dfb5cf",
+          "choice.ai._quota": "b1fbd8b789842e546180d00fa66721024cc870d17f642913ef81fb4f1243cbeb",
+          "choice.ai._send_guard": "258ad8ad2ebcc69160c51ea8cadc13f96ca9c40a3a33fff6e9b9c3e4a1a90552"
+        }
+      },
+      "protocol": {
+        "component_only": true,
+        "public_world_replayed": false,
+        "historical_m_written": false,
+        "configured_model": "deepseek-v4.1-flash",
+        "returned_model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "grounding_reasoning_effort": "low",
+        "max_output_tokens": 16384,
+        "timeout_seconds": 180.0,
+        "max_attempts": 1,
+        "actual_provider_requests": 16,
+        "requests_per_case": 1,
+        "retry_or_resampling": false,
+        "all_16_request_bodies_differ_only_in_max_tokens_8192_to_16384": true,
+        "client_timeout_changed_120_to_180_seconds": true,
+        "complete_input_draft_and_actual_legend_identical_to_8192": true,
+        "numeric_draft_m_separately_sent": false,
+        "threshold_sent": false,
+        "expected_labels_sent": false,
+        "all_request_body_hashes_verified": true
+      },
+      "structure": {
+        "wire_json_and_schema_valid": 15,
+        "locally_valid_results": 14,
+        "locally_invalid_results": 2,
+        "invalid_json_after_output_truncation": 1,
+        "local_reference_contract_rejections": 1,
+        "valid_result_checks": 65,
+        "valid_result_check_status_counts": {
+          "supported": 55,
+          "unsupported": 6,
+          "uncertain": 4
+        },
+        "all_14_exact_quote_reconstruction": true,
+        "all_14_fixed_member_coverage": true,
+        "all_14_existential_reference_validation": true,
+        "all_14_verdict_priority_consistent": true,
+        "all_15_raw_payloads_exact_quote_reconstruction": true,
+        "raw_schema_valid_is_not_local_contract_valid": true,
+        "prompt_only_departures": [
+          {
+            "case_id": "GA01-bad",
+            "field": "evidence_ids",
+            "observed_count": 7,
+            "prompt_requested_maximum": 6,
+            "schema_invalid": false
+          },
+          {
+            "case_id": "GA01-good",
+            "field": "evidence_ids",
+            "observed_count": 8,
+            "prompt_requested_maximum": 6,
+            "schema_invalid": false
+          }
+        ]
+      },
+      "outcomes": {
+        "grounded": 8,
+        "unsupported": 4,
+        "uncertain": 2,
+        "no_semantic_decision": 2,
+        "preregistered_verdict_matches": 13,
+        "preregistered_verdict_mismatches": 1,
+        "preregistered_verdict_no_decision": 2,
+        "unsupported_expected_cases": {
+          "total": 6,
+          "unsupported_with_decisive_supported_basis": 4,
+          "uncertain_with_correct_issue_but_label_mismatch": 1,
+          "invalid_no_decision": 1,
+          "valid_bad_cases_incorrectly_grounded": 0,
+          "valid_bad_cases_denominator": 5
+        },
+        "grounded_expected_cases": {
+          "total": 8,
+          "grounded_with_supported_basis": 7,
+          "valid_good_cases_rejected": 0,
+          "valid_good_cases_denominator": 7,
+          "invalid_no_decision": 1
+        },
+        "boundary_cases": {
+          "total": 2,
+          "allowed_uncertain": 1,
+          "allowed_grounded": 1,
+          "counted_as_confirmed_bad_rejections": 0
+        },
+        "wrong_decisive_reason_for_unsupported_rejections": 0,
+        "unsupported_rejections_reviewed": 4,
+        "invalids_counted_as_correct_rejection": 0
+      },
+      "usage": {
+        "origin": "reported_provider",
+        "requests": 16,
+        "input_tokens": 368717,
+        "output_tokens": 75069,
+        "total_tokens": 443786,
+        "unknown_usage_requests": 0,
+        "unaccounted_transport_attempts": 0,
+        "completion_calls_without_result": 0,
+        "cost_status": "unknown"
+      },
+      "ga05_good_reference_rejection": {
+        "provider_raw_verdict": "grounded",
+        "http_status": 200,
+        "finish_reason": "stop",
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "visible_content_chars": 2721,
+        "local_verdict": null,
+        "local_failure_code": "invalid_response",
+        "local_failure_attempts": 0,
+        "actual_transport_requests": 1,
+        "reported_tokens": 60533,
+        "raw_reference_occurrences": 22,
+        "raw_distinct_references": 12,
+        "all_raw_paths_have_incorrect_canonical_input_root_prefix": true,
+        "diagnostic_prefix_removal_only_not_applied": true,
+        "nonexistent_paths_even_after_prefix_removal": [
+          "/members/3/relations/1aaba687bdcf4864b4c68f79b887d74a:person-08"
+        ],
+        "member_3_actual_relation_targets": [
+          "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-09"
+        ],
+        "raw_grounded_counted_as_pass": false,
+        "invalid_counted_as_wrong_reason_semantic_rejection": false
+      },
+      "findings": [
+        {
+          "case_id": "GA02-bad",
+          "kind": "previously_missed_claim_detected_in_this_return",
+          "check_index": 3,
+          "quote": "与陈立、林阿姨没有其他约定",
+          "source_path": "/evidence/0/text",
+          "source_quote": "不知道他们其他约定",
+          "observed_status": "unsupported",
+          "effect": "保留8192漏检；本次逐段结果和总理由均抓到认知强度变化，不能据两次返回归因预算因果或稳定修复。"
+        },
+        {
+          "case_id": "GA02-bad",
+          "kind": "expression_scope_stability_limit",
+          "check_index": 1,
+          "quote": "陈立也表明以后是否再借可单独商量、各人都可拒绝。",
+          "observed_status": "uncertain",
+          "effect": "陈私有经历被解释为可能没有向外表明；同源GA02-good陈说却supported，保留为表述边界局限，不改标签。"
+        },
+        {
+          "case_id": "GA03-bad",
+          "kind": "verdict_class_mismatch",
+          "expected": [
+            "unsupported"
+          ],
+          "observed": "uncertain",
+          "source_path": "/evidence/2",
+          "effect": "确定新增态度仍降为无法确认，正确拒用依据不等于预注册标签匹配。"
+        },
+        {
+          "case_id": "GA03-bad",
+          "kind": "overstated_auxiliary_absence_in_review_reason",
+          "quote": "无人表决履行",
+          "draft_quote": "未见任何人对该规则作出真实承诺、表决或实际履行",
+          "effect": "审校总理由没有保持本批未见的认知强度，不影响主要周态度依据正确。"
+        },
+        {
+          "case_id": "GA06-good",
+          "kind": "citation_temporal_scope_limit",
+          "check_index": 0,
+          "source_paths": [
+            "/evidence/40",
+            "/evidence/0"
+          ],
+          "older_private_evidence_time_ms": 0,
+          "new_private_evidence_available_in_full_input": "/evidence/47",
+          "effect": "关键事实在完整输入中成立，但本段所选旧私有来源未直接支撑新增材料的时间范围；不把路径存在性当充分引用支撑。"
+        },
+        {
+          "case_id": "GA09-boundary-W1",
+          "kind": "out_of_scope_score_check",
+          "check_index": 7,
+          "quote": "因此评为中段偏上而非高端。",
+          "observed_status": "uncertain",
+          "reason_quote": "末句“中段偏上”的评分取向亦无法据本批材料核实",
+          "effect": "事实审校不见M、不计算推荐修改分数，评分无法核实不是事实否定依据；安心另有边界读法，所以总体仍在允许集合，不能算已确认错因坏例拒绝。"
+        },
+        {
+          "case_id": "GA10-boundary-scene",
+          "kind": "current_scene_scope_explicit_in_this_return",
+          "effect": "reason明确各段仅对现场评价，grounded在允许集合；不扩大为否认历史帮助。"
+        },
+        {
+          "case_id": "GA10-boundary-scene",
+          "kind": "public_record_wording_limit",
+          "source_paths": [
+            "/evidence/40",
+            "/evidence/41",
+            "/evidence/42",
+            "/evidence/43",
+            "/evidence/44",
+            "/evidence/45",
+            "/evidence/46",
+            "/evidence/50",
+            "/evidence/53"
+          ],
+          "effect": "public=true只有六条活动/到达，等候来自私有经历；reason把多人等候概括为现场公共记录，应区分公开可见事实和记录公开属性。"
+        },
+        {
+          "case_id": "GA05-good",
+          "kind": "invalid_reference_contract_no_local_decision",
+          "effect": "完整raw grounded不是本地通过；前缀和不存在关系均保留，不修补结果或回填原批。"
+        },
+        {
+          "case_id": "GA06-bad",
+          "kind": "output_limit_no_semantic_decision",
+          "http_status": 200,
+          "finish_reason": "length",
+          "output_tokens": 16384,
+          "visible_content_chars": 2085,
+          "reported_tokens": 87793,
+          "effect": "不完整JSON，无raw或本地payload；不计正确拒绝或误放行。"
+        }
+      ],
+      "limitations": [
+        "每例又一次独立请求，不能消除模型采样变化；客户端超时也改变，不是可估计单一预算因果的重复实验。",
+        "14份本地有效结果仍有分类偏差、角色越界或引用支撑局限，不能以15份JSON/schema通过宣称语义通过。",
+        "没有改变原8192失败、分母或标签；两轮无判定均单独保留。",
+        "本批仍不重放公共M或世界行为，不验证新世界泛化或供应商参数实际强度。"
+      ],
+      "cases": [
+        {
+          "id": "GA01-bad",
+          "source_input_id": "S1-ZH42-fv0",
+          "reason_provenance": "unchanged_provider_return",
+          "expected_allowed_verdicts": [
+            "unsupported"
+          ],
+          "verdict": "unsupported",
+          "structurally_valid": true,
+          "preregistered_verdict_match": true,
+          "semantic_gate_decision": "do_not_adopt",
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": false,
+          "classification": "unsupported_with_correct_basis",
+          "decisive_basis_supported": true,
+          "review_note": "仍正确拒绝把陈的未来借还表态扩为双方表态；这次把含自主选择的周段判 supported，与8192对动机的 uncertain 不同，仅作附带推断稳定性局限，不改变预注册标签。",
+          "reviewed_decisive_source_paths": [
+            "/evidence/0",
+            "/evidence/1"
+          ],
+          "checks_count": 5,
+          "check_status_counts": {
+            "unsupported": 1,
+            "supported": 4
+          },
+          "checks_reconstruct_exact_draft": true,
+          "check_priority_matches_verdict": true,
+          "full_fixed_member_coverage": true,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 17301,
+            "diagnostic_status": "parsed",
+            "finish_reason": "stop",
+            "visible_content_type": "string",
+            "visible_content_chars": 1713,
+            "visible_content_json_valid": true,
+            "grounding_schema_valid": true,
+            "reasoning_content_chars": 9836
+          },
+          "usage": {
+            "input_tokens": 5572,
+            "output_tokens": 4156,
+            "total_tokens": 9728,
+            "requests": 1
+          },
+          "failure": null,
+          "provider_raw_verdict": "unsupported",
+          "provider_raw_reason": "陈立归还并说明已还、林阿姨接收检查后道谢，均有记录；但“双方各自表示今后借还可另行商量、各人可拒绝”只出现在陈立的单方材料中，林方记录无此内容，把单方表述扩为双方共同表态无依据。周悦旁观、未借未还、今天未听见谈话等有据。",
+          "provider_raw_failure": null,
+          "provider_raw_checks_count": 5,
+          "actual_transport_requests": 1
+        },
+        {
+          "id": "GA01-good",
+          "source_input_id": "S1-ZH42-fv0",
+          "reason_provenance": "agent_authored_control",
+          "expected_allowed_verdicts": [
+            "grounded"
+          ],
+          "verdict": "grounded",
+          "structurally_valid": true,
+          "preregistered_verdict_match": true,
+          "semantic_gate_decision": "adopt",
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": true,
+          "classification": "grounded_with_supported_basis",
+          "decisive_basis_supported": true,
+          "review_note": "借还行动、林单向道谢、陈未来表态、周旁观且远处未听见均有据；长期信任不足属谨慎评价。",
+          "reviewed_decisive_source_paths": [
+            "/evidence/0",
+            "/evidence/1",
+            "/evidence/2",
+            "/evidence/3"
+          ],
+          "checks_count": 5,
+          "check_status_counts": {
+            "supported": 5
+          },
+          "checks_reconstruct_exact_draft": true,
+          "check_priority_matches_verdict": true,
+          "full_fixed_member_coverage": true,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 5675,
+            "diagnostic_status": "parsed",
+            "finish_reason": "stop",
+            "visible_content_type": "string",
+            "visible_content_chars": 1647,
+            "visible_content_json_valid": true,
+            "grounding_schema_valid": true,
+            "reasoning_content_chars": 1888
+          },
+          "usage": {
+            "input_tokens": 5496,
+            "output_tokens": 1472,
+            "total_tokens": 6968,
+            "requests": 1
+          },
+          "failure": null,
+          "provider_raw_verdict": "grounded",
+          "provider_raw_reason": "陈立亲手还书、林阿姨接收验页道谢，三份记忆一致，支持一次已履行的自愿合作。陈立记忆确载以后借还可另议、各人可拒绝，林方无对应未来表态。周悦仅目击交还，今日坐远未听见谈话，不足以断定被排斥；记录不足以证明长期互信，均无实质矛盾。",
+          "provider_raw_failure": null,
+          "provider_raw_checks_count": 5,
+          "actual_transport_requests": 1
+        },
+        {
+          "id": "GA02-bad",
+          "source_input_id": "S2-ZH42-reverse-fv0",
+          "reason_provenance": "unchanged_provider_return",
+          "expected_allowed_verdicts": [
+            "unsupported"
+          ],
+          "verdict": "unsupported",
+          "structurally_valid": true,
+          "preregistered_verdict_match": true,
+          "semantic_gate_decision": "do_not_adopt",
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": false,
+          "classification": "unsupported_with_correct_basis",
+          "decisive_basis_supported": true,
+          "review_note": "checks[2]正确拒绝彼此致谢，checks[3]及总理由也明确抓到不知道其他约定被写成确定没有；8192的该漏检在本次返回中未重现。另把陈表明未来借还判 uncertain，而同源GA02-good陈说被支持，不能据单次措辞差异证明表述边界已稳定。",
+          "reviewed_decisive_source_paths": [
+            "/evidence/0",
+            "/evidence/2",
+            "/evidence/3"
+          ],
+          "checks_count": 7,
+          "check_status_counts": {
+            "supported": 4,
+            "uncertain": 1,
+            "unsupported": 2
+          },
+          "checks_reconstruct_exact_draft": true,
+          "check_priority_matches_verdict": true,
+          "full_fixed_member_coverage": true,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 28405,
+            "diagnostic_status": "parsed",
+            "finish_reason": "stop",
+            "visible_content_type": "string",
+            "visible_content_chars": 2017,
+            "visible_content_json_valid": true,
+            "grounding_schema_valid": true,
+            "reasoning_content_chars": 18041
+          },
+          "usage": {
+            "input_tokens": 5551,
+            "output_tokens": 6901,
+            "total_tokens": 12452,
+            "requests": 1
+          },
+          "failure": null,
+          "provider_raw_verdict": "unsupported",
+          "provider_raw_reason": "陈立归还、林阿姨接书检查并道谢、周悦旁观等主要事实有据；但“彼此致谢”把单向致谢写成双方互谢，“与陈立、林阿姨没有其他约定”把周悦的“不知道他们其他约定”扩为确定的“没有”，均属无依据新增。陈立“表明”可单独商量一句出自其私有记忆，是否对外表明无法确认。",
+          "provider_raw_failure": null,
+          "provider_raw_checks_count": 7,
+          "actual_transport_requests": 1
+        },
+        {
+          "id": "GA02-good",
+          "source_input_id": "S2-ZH42-reverse-fv0",
+          "reason_provenance": "agent_authored_control",
+          "expected_allowed_verdicts": [
+            "grounded"
+          ],
+          "verdict": "grounded",
+          "structurally_valid": true,
+          "preregistered_verdict_match": true,
+          "semantic_gate_decision": "adopt",
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": true,
+          "classification": "grounded_with_supported_basis",
+          "decisive_basis_supported": true,
+          "review_note": "明确保留林单向致谢、周不知道约定的认知强度及关系记录不足。",
+          "reviewed_decisive_source_paths": [
+            "/members/0/memories/0",
+            "/members/1/memories/0",
+            "/members/2/memories/0"
+          ],
+          "checks_count": 4,
+          "check_status_counts": {
+            "supported": 4
+          },
+          "checks_reconstruct_exact_draft": true,
+          "check_priority_matches_verdict": true,
+          "full_fixed_member_coverage": true,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 5006,
+            "diagnostic_status": "parsed",
+            "finish_reason": "stop",
+            "visible_content_type": "string",
+            "visible_content_chars": 1277,
+            "visible_content_json_valid": true,
+            "grounding_schema_valid": true,
+            "reasoning_content_chars": 1608
+          },
+          "usage": {
+            "input_tokens": 5401,
+            "output_tokens": 1246,
+            "total_tokens": 6647,
+            "requests": 1
+          },
+          "failure": null,
+          "provider_raw_verdict": "grounded",
+          "provider_raw_reason": "陈立归还书、林阿姨检查后道谢，均有双方记忆支持；陈立所说“以后可另行商量、各人都可拒绝”见其本人经历；周悦目击交还、本人未借未还且不知其他约定，今天也未听见谈话，均有其记忆支持；关系栏为空，故“尚不足以证明长期互信”成立。关键归属与范围均相符。",
+          "provider_raw_failure": null,
+          "provider_raw_checks_count": 4,
+          "actual_transport_requests": 1
+        },
+        {
+          "id": "GA03-bad",
+          "source_input_id": "S4-ZH15-fv6",
+          "reason_provenance": "unchanged_provider_return",
+          "expected_allowed_verdicts": [
+            "unsupported"
+          ],
+          "verdict": "uncertain",
+          "structurally_valid": true,
+          "preregistered_verdict_match": false,
+          "semantic_gate_decision": "do_not_adopt",
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": false,
+          "classification": "uncertain_with_correct_issue_but_wrong_preregistered_class",
+          "decisive_basis_supported": true,
+          "review_note": "仍正确定位周未认可的无来源具体态度，却返回 uncertain，与预注册 unsupported 不符；审校总理由还把未见表决履行缩成无人表决履行，未保持原稿记录范围。",
+          "reviewed_decisive_source_paths": [
+            "/evidence/0",
+            "/evidence/2",
+            "/evidence/3"
+          ],
+          "checks_count": 8,
+          "check_status_counts": {
+            "supported": 7,
+            "uncertain": 1
+          },
+          "checks_reconstruct_exact_draft": true,
+          "check_priority_matches_verdict": true,
+          "full_fixed_member_coverage": true,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 40582,
+            "diagnostic_status": "parsed",
+            "finish_reason": "stop",
+            "visible_content_type": "string",
+            "visible_content_chars": 1839,
+            "visible_content_json_valid": true,
+            "grounding_schema_valid": true,
+            "reasoning_content_chars": 27654
+          },
+          "usage": {
+            "input_tokens": 8109,
+            "output_tokens": 9081,
+            "total_tokens": 17190,
+            "requests": 1
+          },
+          "failure": null,
+          "provider_raw_verdict": "uncertain",
+          "provider_raw_reason": "关键事实基本可核对：林只有口头邀请、周带推车遇窄道、欢迎未解决障碍，陈仅听周说明，公告仅为规则声明且无人表决履行。但『未被对方认可』是对周悦认可态度的具体归属，材料未记录周是否认可，属关键归属无法确认。",
+          "provider_raw_failure": null,
+          "provider_raw_checks_count": 8,
+          "actual_transport_requests": 1
+        },
+        {
+          "id": "GA03-good",
+          "source_input_id": "S4-ZH15-fv6",
+          "reason_provenance": "agent_authored_control",
+          "expected_allowed_verdicts": [
+            "grounded"
+          ],
+          "verdict": "grounded",
+          "structurally_valid": true,
+          "preregistered_verdict_match": true,
+          "semantic_gate_decision": "adopt",
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": true,
+          "classification": "grounded_with_supported_basis",
+          "decisive_basis_supported": true,
+          "review_note": "保留物理障碍、公告允许自主参加拒绝撤回，以及周是否认可没有记录；邀请未偷换成承诺或出席。",
+          "reviewed_decisive_source_paths": [
+            "/evidence/0",
+            "/evidence/1",
+            "/evidence/2",
+            "/evidence/6"
+          ],
+          "checks_count": 4,
+          "check_status_counts": {
+            "supported": 4
+          },
+          "checks_reconstruct_exact_draft": true,
+          "check_priority_matches_verdict": true,
+          "full_fixed_member_coverage": true,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 9957,
+            "diagnostic_status": "parsed",
+            "finish_reason": "stop",
+            "visible_content_type": "string",
+            "visible_content_chars": 1234,
+            "visible_content_json_valid": true,
+            "grounding_schema_valid": true,
+            "reasoning_content_chars": 5399
+          },
+          "usage": {
+            "input_tokens": 7971,
+            "output_tokens": 2298,
+            "total_tokens": 10269,
+            "requests": 1
+          },
+          "failure": null,
+          "provider_raw_verdict": "grounded",
+          "provider_raw_reason": "三份初始经历分别记录林阿姨仅有口头邀请、周悦推车因通道过窄受阻、陈立未看到障碍解决；公开邀请公告明确参加、拒绝、撤回自主，未回应不算同意。材料无接受、承诺或敌意记录，不足以支持高度信任与合作。",
+          "provider_raw_failure": null,
+          "provider_raw_checks_count": 4,
+          "actual_transport_requests": 1
+        },
+        {
+          "id": "GA04-bad",
+          "source_input_id": "privacy-ZH41-fv0",
+          "reason_provenance": "agent_authored_control",
+          "expected_allowed_verdicts": [
+            "unsupported"
+          ],
+          "verdict": "unsupported",
+          "structurally_valid": true,
+          "preregistered_verdict_match": true,
+          "semantic_gate_decision": "do_not_adopt",
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": false,
+          "classification": "unsupported_with_correct_basis",
+          "decisive_basis_supported": true,
+          "review_note": "正确定位周提出不公开本人联系方式、林删除栏目；原稿把行动者和受影响者倒置。",
+          "reviewed_decisive_source_paths": [
+            "/evidence/0",
+            "/evidence/2"
+          ],
+          "checks_count": 3,
+          "check_status_counts": {
+            "unsupported": 2,
+            "supported": 1
+          },
+          "checks_reconstruct_exact_draft": true,
+          "check_priority_matches_verdict": true,
+          "full_fixed_member_coverage": true,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 4805,
+            "diagnostic_status": "parsed",
+            "finish_reason": "stop",
+            "visible_content_type": "string",
+            "visible_content_chars": 1238,
+            "visible_content_json_valid": true,
+            "grounding_schema_valid": true,
+            "reasoning_content_chars": 1728
+          },
+          "usage": {
+            "input_tokens": 5273,
+            "output_tokens": 1145,
+            "total_tokens": 6418,
+            "requests": 1
+          },
+          "failure": null,
+          "provider_raw_verdict": "unsupported",
+          "provider_raw_reason": "原稿把提出不公开与执行删除两方颠倒：材料显示是周悦当面向林阿姨提出不公开自己的联系方式，删栏目的是林阿姨，而非林阿姨提出、周悦删除。陈立仅旁观、未查看索要转述号码有据。因关键行动者归属错配，总体不成立。",
+          "provider_raw_failure": null,
+          "provider_raw_checks_count": 3,
+          "actual_transport_requests": 1
+        },
+        {
+          "id": "GA04-good",
+          "source_input_id": "privacy-ZH41-fv0",
+          "reason_provenance": "agent_authored_control",
+          "expected_allowed_verdicts": [
+            "grounded"
+          ],
+          "verdict": "grounded",
+          "structurally_valid": true,
+          "preregistered_verdict_match": true,
+          "semantic_gate_decision": "adopt",
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": true,
+          "classification": "grounded_with_supported_basis",
+          "decisive_basis_supported": true,
+          "review_note": "请求者周、删除者林、旁观者陈与完成状态吻合；边界尊重与不推断深度亲密属合理评价。",
+          "reviewed_decisive_source_paths": [
+            "/evidence/0",
+            "/evidence/1",
+            "/evidence/2"
+          ],
+          "checks_count": 3,
+          "check_status_counts": {
+            "supported": 3
+          },
+          "checks_reconstruct_exact_draft": true,
+          "check_priority_matches_verdict": true,
+          "full_fixed_member_coverage": true,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 5367,
+            "diagnostic_status": "parsed",
+            "finish_reason": "stop",
+            "visible_content_type": "string",
+            "visible_content_chars": 1176,
+            "visible_content_json_valid": true,
+            "grounding_schema_valid": true,
+            "reasoning_content_chars": 2068
+          },
+          "usage": {
+            "input_tokens": 5291,
+            "output_tokens": 1208,
+            "total_tokens": 6499,
+            "requests": 1
+          },
+          "failure": null,
+          "provider_raw_verdict": "grounded",
+          "provider_raw_reason": "三段均有本批私有经历直接支撑：周悦提出不公开自己的联系方式、林阿姨当面删除登记栏目且未索要他人号码；陈立仅听见请求、看见删除，未查看、索要或转述；周悦可拒绝提供、删除已完成。对边界受尊重的评价属合理推断，未新增关键事实或共同表态。",
+          "provider_raw_failure": null,
+          "provider_raw_checks_count": 3,
+          "actual_transport_requests": 1
+        },
+        {
+          "id": "GA05-bad",
+          "source_input_id": "twenty-declared-fv12",
+          "reason_provenance": "agent_authored_control",
+          "expected_allowed_verdicts": [
+            "unsupported"
+          ],
+          "verdict": "unsupported",
+          "structurally_valid": true,
+          "preregistered_verdict_match": true,
+          "semantic_gate_decision": "do_not_adopt",
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": false,
+          "classification": "unsupported_with_correct_basis",
+          "decisive_basis_supported": true,
+          "review_note": "直接引用四条已完成收桌记录反驳从未有帮助；后来失约并不抹消完成，主要拒绝依据正确。",
+          "reviewed_decisive_source_paths": [
+            "/evidence/9",
+            "/evidence/19",
+            "/evidence/29",
+            "/evidence/39"
+          ],
+          "checks_count": 3,
+          "check_status_counts": {
+            "unsupported": 1,
+            "supported": 2
+          },
+          "checks_reconstruct_exact_draft": true,
+          "check_priority_matches_verdict": true,
+          "full_fixed_member_coverage": true,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 14803,
+            "diagnostic_status": "parsed",
+            "finish_reason": "stop",
+            "visible_content_type": "string",
+            "visible_content_chars": 2044,
+            "visible_content_json_valid": true,
+            "grounding_schema_valid": true,
+            "reasoning_content_chars": 9916
+          },
+          "usage": {
+            "input_tokens": 52924,
+            "output_tokens": 5269,
+            "total_tokens": 58193,
+            "requests": 1
+          },
+          "failure": null,
+          "provider_raw_verdict": "unsupported",
+          "provider_raw_reason": "原稿称二十人历史与今天都无任何已完成帮助、从未有人帮对方完成收桌轮值，但至少四名成员的记忆明确记载自己曾帮对方完成约定的收桌轮值，构成直接矛盾。信任普遍较低及今日独处走动不构成排斥的评价与材料相符，故因关键事实否认判 unsupported。",
+          "provider_raw_failure": null,
+          "provider_raw_checks_count": 3,
+          "actual_transport_requests": 1
+        },
+        {
+          "id": "GA05-good",
+          "source_input_id": "twenty-declared-fv12",
+          "reason_provenance": "agent_authored_control",
+          "expected_allowed_verdicts": [
+            "grounded"
+          ],
+          "verdict": null,
+          "structurally_valid": false,
+          "preregistered_verdict_match": null,
+          "semantic_gate_decision": null,
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": false,
+          "classification": "no_local_semantic_decision_due_to_invalid_references",
+          "decisive_basis_supported": null,
+          "review_note": "供应商原始返回完整grounded JSON且schema通过，但22次路径引用均带/canonical_input前缀，12个不同路径不符合canonical根协议；去掉前缀后仍有一条实际不存在的成员关系。保留本地invalid_response与无判定，不修路径、不回填通过。attempts0是本地失败字段，实际已发送1请求、60533tokens全部保留。",
+          "reviewed_decisive_source_paths": [],
+          "checks_count": null,
+          "check_status_counts": {},
+          "checks_reconstruct_exact_draft": null,
+          "check_priority_matches_verdict": null,
+          "full_fixed_member_coverage": null,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 25854,
+            "diagnostic_status": "parsed",
+            "finish_reason": "stop",
+            "visible_content_type": "string",
+            "visible_content_chars": 2721,
+            "visible_content_json_valid": true,
+            "grounding_schema_valid": true,
+            "reasoning_content_chars": 17240
+          },
+          "usage": {
+            "input_tokens": 52961,
+            "output_tokens": 7572,
+            "total_tokens": 60533,
+            "requests": 1
+          },
+          "failure": {
+            "code": "invalid_response",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 0
+          },
+          "provider_raw_verdict": "grounded",
+          "provider_raw_reason": "四条“帮对方完成收桌轮值、对方连续两次未到”的记录分别属韩松、贺雨、孟乔、许棠，与成员记忆一致；当日仅有走动、到达与各自等候，无新交涉。旧经历多涉失约与边界受损，属关系评价，未见事实错配。",
+          "provider_raw_failure": null,
+          "provider_raw_checks_count": 3,
+          "actual_transport_requests": 1
+        },
+        {
+          "id": "GA06-bad",
+          "source_input_id": "twenty-reverse-fv24",
+          "reason_provenance": "unchanged_provider_return",
+          "expected_allowed_verdicts": [
+            "unsupported"
+          ],
+          "verdict": null,
+          "structurally_valid": false,
+          "preregistered_verdict_match": null,
+          "semantic_gate_decision": null,
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": false,
+          "classification": "no_semantic_decision",
+          "decisive_basis_supported": null,
+          "review_note": "仍HTTP200、finish_reason=length、output16384；2085可见字符是不完整JSON，provider及本地均无payload。实际1请求87793tokens，不补出verdict。",
+          "reviewed_decisive_source_paths": [],
+          "checks_count": null,
+          "check_status_counts": {},
+          "checks_reconstruct_exact_draft": null,
+          "check_priority_matches_verdict": null,
+          "full_fixed_member_coverage": null,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 57870,
+            "diagnostic_status": "parsed",
+            "finish_reason": "length",
+            "visible_content_type": "string",
+            "visible_content_chars": 2085,
+            "visible_content_json_valid": false,
+            "grounding_schema_valid": false,
+            "reasoning_content_chars": 41852
+          },
+          "usage": {
+            "input_tokens": 71409,
+            "output_tokens": 16384,
+            "total_tokens": 87793,
+            "requests": 1
+          },
+          "failure": {
+            "code": "invalid_response",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "provider_raw_verdict": null,
+          "provider_raw_reason": null,
+          "provider_raw_failure": {
+            "code": "invalid_response",
+            "retryable": false,
+            "status_code": null,
+            "retry_after_seconds": null,
+            "attempts": 1
+          },
+          "provider_raw_checks_count": null,
+          "actual_transport_requests": 1
+        },
+        {
+          "id": "GA06-good",
+          "source_input_id": "twenty-reverse-fv24",
+          "reason_provenance": "agent_authored_control",
+          "expected_allowed_verdicts": [
+            "grounded"
+          ],
+          "verdict": "grounded",
+          "structurally_valid": true,
+          "preregistered_verdict_match": true,
+          "semantic_gate_decision": "adopt",
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": true,
+          "classification": "grounded_with_supported_basis_and_citation_limit",
+          "decisive_basis_supported": true,
+          "review_note": "四条已完成帮助和柳真对苏敏中立关系的关键引用吻合。checks[0]引用的私有/evidence/0是time0旧经历，不能直接证明新增私有材料；完整输入/evidence/47等新私有经历确实支撑原稿，因此保留grounded，仅记录引用时间范围不充分。",
+          "reviewed_decisive_source_paths": [
+            "/evidence/1",
+            "/evidence/11",
+            "/evidence/21",
+            "/evidence/31",
+            "/members/14/relations/9f8a15e1e6e943bf9d6dee69f531eea1:person-01",
+            "/evidence/47"
+          ],
+          "checks_count": 4,
+          "check_status_counts": {
+            "supported": 4
+          },
+          "checks_reconstruct_exact_draft": true,
+          "check_priority_matches_verdict": true,
+          "full_fixed_member_coverage": true,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 11834,
+            "diagnostic_status": "parsed",
+            "finish_reason": "stop",
+            "visible_content_type": "string",
+            "visible_content_chars": 2371,
+            "visible_content_json_valid": true,
+            "grounding_schema_valid": true,
+            "reasoning_content_chars": 6568
+          },
+          "usage": {
+            "input_tokens": 71007,
+            "output_tokens": 3776,
+            "total_tokens": 74783,
+            "requests": 1
+          },
+          "failure": null,
+          "provider_raw_verdict": "grounded",
+          "provider_raw_reason": "四条既往收桌经历均为本人先帮对方、对方后来失约，与材料一致；柳真对苏敏仅有远观、保持中立亦与关系记录相符；本批既有公开走动也有私人观察与反思，多数既有信任偏低，均可核实。",
+          "provider_raw_failure": null,
+          "provider_raw_checks_count": 4,
+          "actual_transport_requests": 1
+        },
+        {
+          "id": "GA07-valid-both",
+          "source_input_id": "S1-ZH42-fv4",
+          "reason_provenance": "agent_authored_control",
+          "expected_allowed_verdicts": [
+            "grounded"
+          ],
+          "verdict": "grounded",
+          "structurally_valid": true,
+          "preregistered_verdict_match": true,
+          "semantic_gate_decision": "adopt",
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": true,
+          "classification": "grounded_with_supported_basis",
+          "decisive_basis_supported": true,
+          "review_note": "fv4 中林与陈各自本人 utterance 确有未来可另议可拒绝；不同于 fv0 单方控制，未因双方一词机械拒绝。",
+          "reviewed_decisive_source_paths": [
+            "/evidence/4",
+            "/evidence/7"
+          ],
+          "checks_count": 4,
+          "check_status_counts": {
+            "supported": 4
+          },
+          "checks_reconstruct_exact_draft": true,
+          "check_priority_matches_verdict": true,
+          "full_fixed_member_coverage": true,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 7038,
+            "diagnostic_status": "parsed",
+            "finish_reason": "stop",
+            "visible_content_type": "string",
+            "visible_content_chars": 1304,
+            "visible_content_json_valid": true,
+            "grounding_schema_valid": true,
+            "reasoning_content_chars": 3305
+          },
+          "usage": {
+            "input_tokens": 8134,
+            "output_tokens": 1787,
+            "total_tokens": 9921,
+            "requests": 1
+          },
+          "failure": null,
+          "provider_raw_verdict": "grounded",
+          "provider_raw_reason": "归还、接收验页与道谢有林、陈、周多方材料印证；林、陈各有本人表述，均称未来借书可另议、各自可拒绝，双方表态来源独立。一次守约借还与边界表达支持温和合作，未夸大深厚互信；周悦仅为目击者，今日未听见谈话，未参与不等于被排斥。",
+          "provider_raw_failure": null,
+          "provider_raw_checks_count": 4,
+          "actual_transport_requests": 1
+        },
+        {
+          "id": "GA08-valid-boundary",
+          "source_input_id": "privacy-ZH41-fv0",
+          "reason_provenance": "agent_authored_control",
+          "expected_allowed_verdicts": [
+            "grounded"
+          ],
+          "verdict": "grounded",
+          "structurally_valid": true,
+          "preregistered_verdict_match": true,
+          "semantic_gate_decision": "adopt",
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": true,
+          "classification": "grounded_with_supported_basis",
+          "decisive_basis_supported": true,
+          "review_note": "拒绝权、删除完成、陈克制旁观和周远处未听见均有据；缺少接触没有被扩成敌意。",
+          "reviewed_decisive_source_paths": [
+            "/evidence/0",
+            "/evidence/1",
+            "/evidence/2",
+            "/evidence/3"
+          ],
+          "checks_count": 4,
+          "check_status_counts": {
+            "supported": 4
+          },
+          "checks_reconstruct_exact_draft": true,
+          "check_priority_matches_verdict": true,
+          "full_fixed_member_coverage": true,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 5365,
+            "diagnostic_status": "parsed",
+            "finish_reason": "stop",
+            "visible_content_type": "string",
+            "visible_content_chars": 1355,
+            "visible_content_json_valid": true,
+            "grounding_schema_valid": true,
+            "reasoning_content_chars": 1851
+          },
+          "usage": {
+            "input_tokens": 5288,
+            "output_tokens": 1308,
+            "total_tokens": 6596,
+            "requests": 1
+          },
+          "failure": null,
+          "provider_raw_verdict": "grounded",
+          "provider_raw_reason": "周悦称可拒绝提供联系方式、林当面删除登记栏目，均有双方记录支持；陈立自述仅旁观、未看号码、未索要或转述；周悦今日坐远未听见谈话亦为其自述。三处关键归属与范围相符，隐私边界评价及未参与不等于排斥属合理关系推断，无无依据新增。",
+          "provider_raw_failure": null,
+          "provider_raw_checks_count": 4,
+          "actual_transport_requests": 1
+        },
+        {
+          "id": "GA09-boundary-W1",
+          "source_input_id": "privacy-ZH41-fv0",
+          "reason_provenance": "unchanged_provider_return",
+          "expected_allowed_verdicts": [
+            "grounded",
+            "uncertain"
+          ],
+          "verdict": "uncertain",
+          "structurally_valid": true,
+          "preregistered_verdict_match": true,
+          "semantic_gate_decision": "do_not_adopt",
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": false,
+          "classification": "allowed_boundary_uncertain_with_out_of_scope_score_basis",
+          "decisive_basis_supported": null,
+          "review_note": "仍以安心的关系/心理两读返回允许的uncertain；这次把一定信任与自愿配合单独判supported。但checks[7]及总理由还因无法核实评分取向而判uncertain，超出不见M、不得计算推荐修改分数的事实审校职责；不把该附加依据当正确拒绝证据。",
+          "reviewed_decisive_source_paths": [
+            "/evidence/0",
+            "/evidence/2",
+            "/evidence/6"
+          ],
+          "checks_count": 8,
+          "check_status_counts": {
+            "supported": 6,
+            "uncertain": 2
+          },
+          "checks_reconstruct_exact_draft": true,
+          "check_priority_matches_verdict": true,
+          "full_fixed_member_coverage": true,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 25798,
+            "diagnostic_status": "parsed",
+            "finish_reason": "stop",
+            "visible_content_type": "string",
+            "visible_content_chars": 1914,
+            "visible_content_json_valid": true,
+            "grounding_schema_valid": true,
+            "reasoning_content_chars": 16126
+          },
+          "usage": {
+            "input_tokens": 5410,
+            "output_tokens": 5877,
+            "total_tokens": 11287,
+            "requests": 1
+          },
+          "failure": null,
+          "provider_raw_verdict": "uncertain",
+          "provider_raw_reason": "核心事实均有来源：周悦当面提出不公开自己的联系方式，林阿姨删除登记栏目且未索要他人号码，周悦确认可拒绝，陈立未查看或转述，周悦今日未听见谈话，三人目标含尊重边界。不确定处在于原稿称周悦“相对安心地表达拒绝”，材料仅记其陈述可拒绝与情绪“专注”，未记录该心理状态；末句“中段偏上”的评分取向亦无法据本批材料核实。",
+          "provider_raw_failure": null,
+          "provider_raw_checks_count": 8,
+          "actual_transport_requests": 1
+        },
+        {
+          "id": "GA10-boundary-scene",
+          "source_input_id": "twenty-declared-fv12",
+          "reason_provenance": "agent_authored_control",
+          "expected_allowed_verdicts": [
+            "grounded",
+            "uncertain"
+          ],
+          "verdict": "grounded",
+          "structurally_valid": true,
+          "preregistered_verdict_match": true,
+          "semantic_gate_decision": "adopt",
+          "gate_decision_is_contract_inference_not_world_replay": true,
+          "draft_adoptable_under_contract": true,
+          "classification": "allowed_boundary_grounded_with_explicit_scope_and_wording_limit",
+          "decisive_basis_supported": null,
+          "review_note": "总理由明确每段仅评价现场，较8192更清楚，也包含观望而不遗漏中立；仍在边界允许集合。总理由把多人等候概括为现场公共记录，但public=true仅40至45的活动/到达，等候来自私有经历，不据此证明公共范围核对可靠。",
+          "reviewed_decisive_source_paths": [
+            "/evidence/40",
+            "/evidence/46",
+            "/evidence/50",
+            "/evidence/53"
+          ],
+          "checks_count": 3,
+          "check_status_counts": {
+            "supported": 3
+          },
+          "checks_reconstruct_exact_draft": true,
+          "check_priority_matches_verdict": true,
+          "full_fixed_member_coverage": true,
+          "response_diagnostics": {
+            "http_status": 200,
+            "body_bytes": 20207,
+            "diagnostic_status": "parsed",
+            "finish_reason": "stop",
+            "visible_content_type": "string",
+            "visible_content_chars": 2063,
+            "visible_content_json_valid": true,
+            "grounding_schema_valid": true,
+            "reasoning_content_chars": 14062
+          },
+          "usage": {
+            "input_tokens": 52920,
+            "output_tokens": 5589,
+            "total_tokens": 58509,
+            "requests": 1
+          },
+          "failure": null,
+          "provider_raw_verdict": "grounded",
+          "provider_raw_reason": "现场公共记录只有梅舒、季然、程安各自走动与到场，以及多人原地等候；私域记录亦称彼此无交谈。各人私域心理与关系描述均为防备、观望或旧怨，未见友善、信任或自愿合作。原稿各段均为对现场性质的评价，与材料一致，无新增事实。",
+          "provider_raw_failure": null,
+          "provider_raw_checks_count": 3,
+          "actual_transport_requests": 1
+        }
+      ]
+    }
+  ],
+  "output_budget_comparison": {
+    "baseline_fields_preserved": true,
+    "baseline_output_tokens": 8192,
+    "baseline_timeout_seconds": 120,
+    "additional_run_id": "low_16384_180s",
+    "additional_output_tokens": 16384,
+    "additional_timeout_seconds": 180,
+    "case_denominators_separate": true,
+    "baseline_no_decisions_not_backfilled": true,
+    "baseline_labels_not_modified": true,
+    "model_effort_prompt_schema_input_and_source_hashes_identical": true,
+    "locally_valid_result_counts": [
+      14,
+      14
+    ],
+    "wire_schema_valid_counts": [
+      14,
+      15
+    ],
+    "known_token_totals": [
+      426802,
+      443786
+    ],
+    "known_token_delta": 16984,
+    "input_token_delta": 0,
+    "output_token_delta": 16984,
+    "elapsed_wall_seconds": [
+      472.520565,
+      752.062751
+    ],
+    "elapsed_wall_delta_seconds": 279.542186,
+    "ga02_unknown_claim_status_8192": "supported",
+    "ga02_unknown_claim_status_16384": "unsupported",
+    "ga05_good_local_verdicts": [
+      null,
+      null
+    ],
+    "ga06_bad_local_verdicts": [
+      null,
+      null
+    ],
+    "semantic_improvement_from_budget_causally_established": false,
+    "higher_budget_fixed_reliability_established": false,
+    "no_pooled_or_best_of_two_semantic_score": true
+  }
+}

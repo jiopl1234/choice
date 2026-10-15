@@ -15,6 +15,8 @@ from choice.app import create_app
 from choice.templates import load_templates
 from fastapi.testclient import TestClient
 
+from tests.support.grounding_fixture import grounded_payload
+
 TOKEN = "social-test-local-credential"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
 
@@ -102,13 +104,18 @@ def social_scene(tmp_path: Path, *, far_seed: str | None = None) -> Path:
 
 
 def snapshot_until(
-    client: TestClient, event_id: str, predicate: Callable[[dict[str, Any]], bool]
+    client: TestClient,
+    event_id: str,
+    predicate: Callable[[dict[str, Any]], bool],
+    *,
+    settled: bool = True,
 ) -> dict[str, Any]:
+    """Wait for public progress and its scoring/review barrier before clock advances."""
     deadline = monotonic() + 3
     last: dict[str, Any] = {}
     while monotonic() < deadline:
         last = client.get(f"/v1/events/{event_id}/snapshot?view=full", headers=AUTH).json()
-        if predicate(last):
+        if predicate(last) and (not settled or not last["m"]["pending"]):
             return last
         sleep(0.005)
     raise AssertionError(
@@ -132,13 +139,13 @@ def advance_until(
     event_id: str,
     predicate: Callable[[dict[str, Any]], bool],
 ) -> dict[str, Any]:
-    """Keep the public clock moving while independent calls settle and retry cadence."""
+    """Advance for retry cadence, then return public progress after its scoring barrier."""
     for _ in range(12):
         current: dict[str, Any] = client.get(
             f"/v1/events/{event_id}/snapshot?view=full", headers=AUTH
         ).json()
         if predicate(current):
-            return current
+            return snapshot_until(client, event_id, predicate)
         clock.advance(1)
         sleep(0.03)
     return snapshot_until(client, event_id, predicate)
@@ -222,6 +229,8 @@ class SocialModels:
                 "evidence_ids": [state["evidence"][0]["id"]],
                 "covered_npc_ids": state["scoring_npc_ids"],
             }
+        elif role == "goodwill_grounding":
+            payload = grounded_payload(state)
         else:
             return httpx.Response(503)
         return httpx.Response(
@@ -273,7 +282,9 @@ def enter_social(client: TestClient) -> str:
         "/v1/events", headers=AUTH, json={"template_id": "social-courtyard", "request_id": "enter"}
     )
     assert response.status_code == 201, response.text
-    return str(response.json()["event_id"])
+    event_id = str(response.json()["event_id"])
+    snapshot_until(client, event_id, lambda value: not value["m"]["pending"])
+    return event_id
 
 
 def post_opportunity(client: TestClient, event_id: str) -> dict[str, Any]:
@@ -393,6 +404,7 @@ def test_independent_responses_and_real_stay_fulfill_only_the_actual_promise(
 
 def test_actual_votes_owner_authorization_and_fifo_share_real_seats(tmp_path: Path) -> None:
     clock = ManualClock()
+    owner_may_authorize = False
 
     def decide(state: dict[str, Any], options: list[str]) -> str:
         seed = state["npc_id"].rsplit(":", 1)[1]
@@ -411,7 +423,7 @@ def test_actual_votes_owner_authorization_and_fifo_share_real_seats(tmp_path: Pa
                 (item for item in options if item.startswith("authorize_rule:")), None
             )
             if authorization:
-                return authorization
+                return authorization if owner_may_authorize else "wait"
         ballot_prefix = "oppose_rules:" if seed == "zhou" else "vote_rule:"
         for prefix in (ballot_prefix, "request_seat:", "continue_queue:", "continue_seat:"):
             chosen = next((item for item in options if item.startswith(prefix)), None)
@@ -454,6 +466,7 @@ def test_actual_votes_owner_authorization_and_fifo_share_real_seats(tmp_path: Pa
         )
         assert selected["social"]["rules"] == []
         # A newly observed result requires the owner's next independent decision.
+        owner_may_authorize = True
         clock.advance(2)
         try:
             authorized = snapshot_until(
@@ -901,6 +914,7 @@ def test_votes_never_replace_independent_owner_refusal_or_missing_authorization(
     owner_choice: str,
 ) -> None:
     clock = ManualClock()
+    owner_may_answer = False
 
     def decide(state: dict[str, Any], options: list[str]) -> str:
         seed = state["npc_id"].rsplit(":", 1)[1]
@@ -919,7 +933,7 @@ def test_votes_never_replace_independent_owner_refusal_or_missing_authorization(
                 (item for item in options if item.startswith("refuse_authorization:")), None
             )
             if refusal:
-                return refusal if owner_choice == "refuse" else "wait"
+                return refusal if owner_may_answer and owner_choice == "refuse" else "wait"
         if seed in {"lin", "chen"}:
             vote = next((item for item in options if item.startswith("vote_rule:")), None)
             if vote:
@@ -953,6 +967,7 @@ def test_votes_never_replace_independent_owner_refusal_or_missing_authorization(
             lambda value: value["social"]["discussions"][0]["status"] == "awaiting_authorization",
         )
         assert selected["social"]["rules"] == []
+        owner_may_answer = True
         clock.advance(2)
         if owner_choice == "refuse":
             terminal = snapshot_until(
@@ -1035,6 +1050,7 @@ def test_resource_capacity_does_not_turn_a_promise_into_fake_attendance(tmp_path
         promised = advance_until(
             client, clock, event_id, lambda value: len(value["social"]["commitments"]) == 2
         )
+        assert not promised["m"]["pending"]
         start = promised["social"]["invitations"][0]["starts_at_ms"]
         clock.advance(max(0.0, (start - promised["simulation_time_ms"]) / 1000) + 0.5)
         blocked = snapshot_until(
@@ -1253,6 +1269,7 @@ def test_public_invitation_is_delivered_before_npcs_can_respond(tmp_path: Path) 
             client,
             event_id,
             lambda value: value["interventions"][0]["status"] not in {"queued", "planning"},
+            settled=False,
         )
         assert planned["interventions"][0]["status"] == "executing"
         assert planned["social"]["notices"][0]["status"] == "in_transit"
@@ -1270,6 +1287,7 @@ def test_public_invitation_is_delivered_before_npcs_can_respond(tmp_path: Path) 
                 bool(value["social"]["notices"])
                 and value["social"]["notices"][0]["status"] == "posted"
             ),
+            settled=False,
         )
         assert posted["social"]["invitations"][0]["status"] == "open"
         publication = next(

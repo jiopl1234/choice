@@ -16,6 +16,7 @@ from choice.ai import AIConfig, AIProviders, FailureCode, LLMProvider, ProviderC
 from choice.ai.types import ModelFailure, ModelResult, State
 from choice.app import create_app
 from choice.evaluation_cases import ReplayBoundary, load_cases
+from choice.grounding import GROUNDING_ROLE
 from choice.judge_wire import CODEC_VERSION, encode_goodwill
 from choice.judging import (
     DETECTION_INSTRUCTIONS,
@@ -107,6 +108,27 @@ def reply(state: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def grounding_reply(state: dict[str, Any]) -> dict[str, Any]:
+    canonical = state["canonical_input"]
+    assert set(state["draft"]) == {"reason", "evidence_ids", "covered_npc_ids"}
+    assert "value" not in canonical and "m" not in canonical
+    return {
+        "verdict": "grounded",
+        "reason": "按完整冻结输入核对了原理由的主体与履行状态。",
+        "evidence_ids": [canonical["evidence"][0]["id"]],
+        "covered_npc_ids": canonical["scoring_npc_ids"],
+        "evidence_paths": ["/evidence/0"],
+        "checks": [
+            {
+                "quote": state["draft"]["reason"],
+                "evidence_paths": ["/evidence/0"],
+                "basis": "固定 HTTP 替身：仅验证完整输入的采用链，不代表真实模型判断。",
+                "status": "supported",
+            }
+        ],
+    }
+
+
 @pytest.mark.asyncio
 async def test_http_boundary_shortens_complete_twenty_member_batch_and_restores_reply() -> None:
     original = batch()
@@ -117,6 +139,20 @@ async def test_http_boundary_shortens_complete_twenty_member_batch_and_restores_
         body = json.loads(request.content)
         bodies.append(body)
         wire = json.loads(body["messages"][1]["content"])
+        if json.loads(body["messages"][0]["content"])["role"] == GROUNDING_ROLE:
+            aliases = {
+                identity: alias
+                for alias, identity in encode_goodwill(canonical).alias_to_id.items()
+            }
+            assert encode_goodwill(canonical).restore_state(wire["canonical_input"]) == canonical
+            assert wire["draft_reference_legend"] == {
+                key: aliases[value] for key, value in encode_goodwill(canonical).alias_to_id.items()
+            }
+            assert wire["draft"]["evidence_ids"] == [
+                aliases[original.evidence[0].id],
+                aliases[original.members[1].memories[0].id],
+            ]
+            return response(grounding_reply(wire))
         assert wire["evidence"][0]["id"] != original.evidence[0].id
         assert len(wire["members"]) == len(wire["scoring_npc_ids"]) == 20
         assert len(wire["evidence"]) == 40
@@ -141,7 +177,8 @@ async def test_http_boundary_shortens_complete_twenty_member_batch_and_restores_
     )
     assert result.payload.covered_npc_ids == original.scoring_npc_ids
     assert result.payload.batch_id == original.batch_id
-    assert result.usage.total_tokens == result.accounting.reported_tokens == 12379
+    assert len(bodies) == result.usage.requests == 2
+    assert result.usage.total_tokens == result.accounting.reported_tokens == 24758
     assert result.accounting.estimated_tokens != result.usage.total_tokens
     assert evaluation_input(original) == canonical
     original_body = json.loads(json.dumps(bodies[0]))
@@ -178,7 +215,7 @@ def test_codec_preserves_same_text_different_owners_all_sources_order_and_unicod
 
 
 @pytest.mark.asyncio
-async def test_encoded_body_limit_allows_full_batch_whose_canonical_exceeds_it() -> None:
+async def test_encoded_draft_fits_limit_but_canonical_review_safely_rejects_it() -> None:
     original = batch()
     canonical = evaluation_input(original)
     wire = encode_goodwill(canonical)
@@ -197,10 +234,21 @@ async def test_encoded_body_limit_allows_full_batch_whose_canonical_exceeds_it()
         config(max_context_bytes=context_limit), transport=httpx.MockTransport(respond)
     )
     try:
-        result = await Judge(provider).evaluate(original)
+        draft = await provider.complete(
+            GOODWILL_ROLE, canonical, GOODWILL_INSTRUCTIONS, _GoodwillPayload.model_json_schema()
+        )
+        result = await Judge(provider).evaluate(original, draft_result=draft)
     finally:
         await provider.aclose()
-    assert result.ok and len(observed) == 1
+    assert draft.ok and draft.payload is not None and len(observed) == 1
+    assert draft.payload["evidence_ids"] == [
+        original.evidence[0].id,
+        original.members[1].memories[0].id,
+    ]
+    assert result.failure is not None and result.failure.code == FailureCode.CONTEXT_LIMIT
+    assert result.payload is None and result.usage.requests == draft.usage.requests == 1
+    assert result.accounting.reported_tokens == 12379
+    assert evaluation_input(original) == canonical
 
 
 @pytest.mark.asyncio
@@ -242,7 +290,10 @@ async def test_two_concurrent_batches_use_their_own_response_maps() -> None:
     both_entered = asyncio.Event()
 
     async def respond(request: httpx.Request) -> httpx.Response:
-        state = json.loads(json.loads(request.content)["messages"][1]["content"])
+        body = json.loads(request.content)
+        state = json.loads(body["messages"][1]["content"])
+        if json.loads(body["messages"][0]["content"])["role"] == GROUNDING_ROLE:
+            return response(grounding_reply(state))
         seen.append(state)
         if len(seen) == 2:
             both_entered.set()
@@ -266,6 +317,8 @@ async def test_two_concurrent_batches_use_their_own_response_maps() -> None:
     assert results[0].payload is not None and results[1].payload is not None
     assert results[0].payload.evidence_ids[0] == first.evidence[0].id
     assert results[1].payload.evidence_ids[0] == changed.id
+    assert all(result.usage.requests == 2 for result in results)
+    assert len(seen) == 2
 
 
 @pytest.mark.asyncio
@@ -386,7 +439,10 @@ async def test_response_alias_from_another_frozen_batch_is_rejected() -> None:
     captured: list[dict[str, Any]] = []
 
     async def respond(request: httpx.Request) -> httpx.Response:
-        wire = json.loads(json.loads(request.content)["messages"][1]["content"])
+        body = json.loads(request.content)
+        wire = json.loads(body["messages"][1]["content"])
+        if json.loads(body["messages"][0]["content"])["role"] == GROUNDING_ROLE:
+            return response(grounding_reply(wire))
         captured.append(wire)
         output = reply(wire)
         if len(captured) == 2:
@@ -402,6 +458,7 @@ async def test_response_alias_from_another_frozen_batch_is_rejected() -> None:
     finally:
         await provider.aclose()
     assert first.ok
+    assert first.usage.requests == 2 and second.usage.requests == 1
     assert second.failure is not None and second.failure.code == FailureCode.INVALID_RESPONSE
     assert captured[0]["evidence"][0]["id"] != captured[1]["evidence"][0]["id"]
 
@@ -433,18 +490,19 @@ async def test_encoded_oversized_batch_sends_nothing_and_does_not_supply_alterna
 
 
 @pytest.mark.asyncio
-async def test_retry_reuses_frozen_wire_map_and_preserves_unknown_usage() -> None:
+async def test_retryable_judge_failure_sends_once_and_preserves_frozen_map_and_unknown_usage() -> (
+    None
+):
     bodies: list[dict[str, Any]] = []
+    waits: list[float] = []
 
     async def respond(request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
         bodies.append(body)
-        if len(bodies) == 1:
-            return httpx.Response(503)
-        return response(reply(json.loads(body["messages"][1]["content"])))
+        return httpx.Response(503)
 
     async def no_delay(seconds: float) -> None:
-        await asyncio.sleep(0)
+        waits.append(seconds)
 
     provider = LLMProvider(
         config(max_attempts=2, max_context_bytes=160_000),
@@ -456,11 +514,15 @@ async def test_retry_reuses_frozen_wire_map_and_preserves_unknown_usage() -> Non
         result = await Judge(provider).evaluate(original)
     finally:
         await provider.aclose()
-    assert result.ok and result.payload is not None
-    assert bodies[0] == bodies[1]
-    assert result.payload.covered_npc_ids == original.scoring_npc_ids
-    assert result.usage.requests == 2 and result.usage.total_tokens is None
-    assert result.accounting.reported_tokens == 12379
+    assert len(bodies) == 1 and waits == [] and result.payload is None
+    wire = encode_goodwill(evaluation_input(original))
+    assert wire.restore_state(json.loads(bodies[0]["messages"][1]["content"])) == evaluation_input(
+        original
+    )
+    assert result.output_reference_legend == tuple(wire.alias_to_id.items())
+    assert result.failure is not None and result.failure.code == FailureCode.OVERLOADED
+    assert result.failure.retryable and result.failure.attempts == result.usage.requests == 1
+    assert result.usage.total_tokens is None and result.accounting.reported_tokens is None
     assert result.accounting.unknown_usage_requests == 1
 
 
@@ -472,17 +534,25 @@ class WaitingDecision:
         pass
 
 
-@pytest.mark.parametrize("context_limit", [800, 160_000])
+@pytest.mark.parametrize(
+    ("context_limit", "expected"),
+    [(800, "draft_limit"), (40_000, "review_limit"), (160_000, "archive")],
+)
 def test_public_runtime_preserves_m_on_limit_or_archives_original_ids(
-    tmp_path: Path, context_limit: int
+    tmp_path: Path, context_limit: int, expected: str
 ) -> None:
     judged = Event()
+    reviewed = Event()
     roles: list[str] = []
     wire_inputs: list[dict[str, Any]] = []
+    grounding_inputs: list[dict[str, Any]] = []
 
     async def respond(request: httpx.Request) -> httpx.Response:
         body = json.loads(request.content)
         state = json.loads(body["messages"][1]["content"])
+        if json.loads(body["messages"][0]["content"])["role"] == GROUNDING_ROLE:
+            grounding_inputs.append(state)
+            return response(grounding_reply(state))
         wire_inputs.append(state)
         output = reply(state)
         output["value"] = 20
@@ -492,7 +562,7 @@ def test_public_runtime_preserves_m_on_limit_or_archives_original_ids(
         async def complete(
             self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
         ) -> ModelResult[dict[str, Any]]:
-            if role != GOODWILL_ROLE:
+            if role not in {GOODWILL_ROLE, GROUNDING_ROLE}:
                 return ModelResult(
                     None,
                     "fixture",
@@ -500,8 +570,13 @@ def test_public_runtime_preserves_m_on_limit_or_archives_original_ids(
                     failure=ModelFailure(FailureCode.UNCONFIGURED, "No authored reflection."),
                 )
             roles.append(role)
+            if role == GROUNDING_ROLE and expected == "review_limit":
+                assert len(json.dumps(state, ensure_ascii=False).encode()) > context_limit
             result = await super().complete(role, state, instructions, schema)
             judged.set()
+            if role == GROUNDING_ROLE:
+                assert result.failure is None or result.failure.code == FailureCode.CONTEXT_LIMIT
+                reviewed.set()
             return result
 
     provider = JudgeOnlyProvider(
@@ -532,21 +607,31 @@ def test_public_runtime_preserves_m_on_limit_or_archives_original_ids(
         event = entered.json()
         current_time = 0.1
         assert judged.wait(2.5), "The real public session never attempted its judge."
+        if expected == "review_limit":
+            assert reviewed.wait(2.5), "The full workflow never attempted canonical review."
         path = f"/v1/events/{event['event_id']}/snapshot?view=full"
         deadline = monotonic() + 2.5
         while True:
             final = client.get(path, headers=headers).json()
-            if context_limit == 800 or final["outcome"] == "failure":
+            if expected != "archive" or final["outcome"] == "failure":
                 break
             assert monotonic() < deadline, "The real wire reply was not archived."
             sleep(0.005)
         assert roles
-        if context_limit == 800:
-            assert wire_inputs == []
+        if expected != "archive":
+            if expected == "draft_limit":
+                assert wire_inputs == grounding_inputs == []
+            else:
+                assert roles == [GOODWILL_ROLE, GROUNDING_ROLE]
+                assert len(wire_inputs) == 1 and grounding_inputs == []
+                assert wire_inputs[0]["scoring_npc_ids"] != [npc["id"] for npc in final["npcs"]]
             assert final["m"]["value"] == event["m"]["value"]
             assert final["m"]["pending"] is True
             assert final["outcome"] == "challenge" and final["archive"] is None
         else:
+            assert roles == [GOODWILL_ROLE, GROUNDING_ROLE]
+            assert len(grounding_inputs) == 1
+            assert len(grounding_inputs[0]["canonical_input"]["members"]) == 20
             assert len(final["npcs"]) == len(wire_inputs[0]["members"]) == 20
             assert final["m"]["value"] == 20 and final["outcome"] == "failure"
             assert final["archive"]["batch_id"].startswith(event["event_id"] + ":")

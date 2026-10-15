@@ -14,6 +14,7 @@ class FailureCode(StrEnum):
     AUTHENTICATION = "authentication"
     INVALID_REQUEST = "invalid_request"
     INVALID_RESPONSE = "invalid_response"
+    UNGROUNDED_RESPONSE = "ungrounded_response"
     CONTEXT_LIMIT = "context_limit"
     QUEUE_FULL = "queue_full"
     RATE_LIMIT = "rate_limit"
@@ -72,6 +73,9 @@ class ModelFailure:
     status_code: int | None = None
     retry_after_seconds: float | None = None
     attempts: int = 0
+    # Redacted, bounded provider diagnostics (request id, error body excerpt) for
+    # technical records only. Player-facing text must keep using `message`.
+    detail: str | None = None
 
 
 @dataclass(frozen=True)
@@ -82,6 +86,7 @@ class ModelResult[T]:
     usage: ModelUsage = field(default_factory=ModelUsage)
     failure: ModelFailure | None = None
     accounting: ModelAccounting = field(default_factory=ModelAccounting)
+    output_reference_legend: tuple[tuple[str, str], ...] = ()
 
     @property
     def ok(self) -> bool:

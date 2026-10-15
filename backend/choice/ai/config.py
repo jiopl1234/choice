@@ -8,7 +8,9 @@ from typing import Literal, cast
 from urllib.parse import urlsplit
 
 AIMode = Literal["unconfigured", "live", "fixture"]
+GoodwillProfile = Literal["grounded_text", "source_bound", "source_reviewed"]
 OutputTokenParameter = Literal["max_tokens", "max_completion_tokens"]
+ReasoningEffort = Literal["none", "low", "high", "max"]
 
 
 @dataclass(frozen=True)
@@ -27,6 +29,8 @@ class ProviderConfig:
     max_requests_per_window: int = 120
     max_tokens_per_window: int = 120_000
     output_token_parameter: OutputTokenParameter = "max_tokens"
+    grounding_reasoning_effort: ReasoningEffort | None = None
+    scoring_reasoning_effort: ReasoningEffort | None = None
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.timeout_seconds) or not 0 < self.timeout_seconds <= 300:
@@ -59,6 +63,10 @@ class ProviderConfig:
             raise ValueError("Provider token limit must be between 1 and 100000000.")
         if self.output_token_parameter not in ("max_tokens", "max_completion_tokens"):
             raise ValueError("LLM output parameter must be max_tokens or max_completion_tokens.")
+        if self.grounding_reasoning_effort not in (None, "none", "low", "high", "max"):
+            raise ValueError("Grounding reasoning effort must be none, low, high or max.")
+        if self.scoring_reasoning_effort not in (None, "none", "low", "high", "max"):
+            raise ValueError("Scoring reasoning effort must be none, low, high or max.")
         if self.api_key and (
             not self.api_key.isascii() or not self.api_key.isprintable() or " " in self.api_key
         ):
@@ -89,10 +97,15 @@ class AIConfig:
     mode: AIMode = "unconfigured"
     jev: ProviderConfig = field(default_factory=ProviderConfig)
     llm: ProviderConfig = field(default_factory=ProviderConfig)
+    goodwill_profile: GoodwillProfile = "grounded_text"
 
     def __post_init__(self) -> None:
         if self.mode not in ("unconfigured", "live", "fixture"):
             raise ValueError("CHOICE_AI_MODE must be unconfigured, live or fixture.")
+        if self.goodwill_profile not in ("grounded_text", "source_bound", "source_reviewed"):
+            raise ValueError(
+                "CHOICE_GOODWILL_PROFILE must be grounded_text, source_bound or source_reviewed."
+            )
 
     @property
     def ai_mode(self) -> AIMode:
@@ -144,8 +157,25 @@ class AIConfig:
                 output_token_parameter=cast(
                     OutputTokenParameter, setting(prefix, "OUTPUT_TOKEN_PARAMETER", "max_tokens")
                 ),
+                grounding_reasoning_effort=cast(
+                    ReasoningEffort | None,
+                    value("CHOICE_LLM_GROUNDING_REASONING_EFFORT") or None
+                    if prefix == "LLM"
+                    else None,
+                ),
+                scoring_reasoning_effort=cast(
+                    ReasoningEffort | None,
+                    value("CHOICE_LLM_SCORING_REASONING_EFFORT") or None
+                    if prefix == "LLM"
+                    else None,
+                ),
             )
 
         jev = provider("JEV", "https://api.typesafe.ai", "jev-1.13.0")
         llm = provider("LLM")
-        return cls(cast(AIMode, mode), jev, llm)
+        return cls(
+            cast(AIMode, mode),
+            jev,
+            llm,
+            cast(GoodwillProfile, value("CHOICE_GOODWILL_PROFILE", "grounded_text")),
+        )

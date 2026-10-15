@@ -47,7 +47,7 @@ ZH09 的明日劳动承诺仅是过去声明，未假装支持跨天劳动合同
 - 实际角色输入、候选选项、提示全文/散列、严格 JSON schema/散列、模型 ID、返回与结构化失败。
 - 每次请求耗时、实际评分/核验返回顺序、重复与顺序差异、相对标注的双方原始评分。
 - 供应商报告的 token 小计或 `null`、未知用量请求数；估算预约单独列出，绝不代替真实用量。离线 token 明确标成 `scripted_fixture`。
-- 费用始终 `unknown`、金额 `null`；没有从估算预约推导账单。真实价格和账单尚未测量。
+- CLI 按 `config/pricing.json` 提供公开价参考估算；没有缓存计数时给区间，未知用量保留缺失，不从估算预约推导账单。原历史报告不回填，实际账单仍未知，详见 [费用说明](provider-pricing.md)。
 
 这是包含完整人工私有经历的本地评价报告；这些字段不进入有限游戏 UI，也不被回放器再塞入其他 NPC 的上下文。不记录供应商隐藏思维链。
 
@@ -139,6 +139,63 @@ v5 最终定向集为 34 passed（26.68 秒），覆盖完整 40 例 fixture、�
 ## 2026-10-12：候选来源复核接入游戏会话
 
 候选工作树提交 `f8fb32c` / `71b697a` 完成显式 `source_reviewed` 的 M 采用、恢复、准备元数据和 Godot 原文展示；主程序、默认策略及 `.env` 未切换。全仓 747 passed。四例真实 DeepSeek 公开回放共 60 次请求、372,530 已报告 token、0 次未知用量。问路/履约 M=62/65；恐惧应答仍因格式失败保留模板 M=50；操控识破经独立核验后 M=0 归档。三次格式失败都报告恰好 4096 输出 token，但截断原因尚未证实；部分来源否定的语义边界仍开放。详见 [候选会话报告](reviews/phase6-reviewed-score-session.md) 与 `fixtures/evaluation/live-reviewed-score-session-summary.json`。不得以 `replayed` 或程序通过关闭 22/23。
+
+## 两阶段裁判的有限回放预算（v7）
+
+`chinese-public-replay-7` / `construct-then-audit-drain-3` 将构造阶段的默认现实时间预算与一次顺序草稿、事实审校所需的观察预算对齐。设实际裁判 provider 的单请求期限为 `T` 秒：初评默认 `max(60, 2*T+5)`，构造和构造后的等待分别默认 `max(90, 2*T+5)`；离线 fixture 仍分别为 3、5、5 秒。每次回放在 `replay_protocol` 记录实际 `initial_timeout_seconds`、`construction_timeout_seconds` 和 `drain_timeout_seconds`，旧报告及其版本、失败状态和用量不回填。脚本构造版本保持不变。
+
+公开 Python 入口的显式 `phase_timeout_seconds` 继续只允许正数、有限且不超过原 90 秒真实路由 / 5 秒 fixture 上限，覆盖构造和等待两阶段；初评不受该参数影响。CLI 仍使用上述按实际 provider 期限计算的默认值。阶段预算有限，不保证所有世界行动、调度排队、供应商 Retry-After 等待或同批两轮技术恢复都能完成；它也不延长 provider 自身的单请求期限。
+
+本次只修复预算兼容性，检查点及 `judged` / `settled` 定义保持原样。当前版本把对应事实批次的首次评分流程技术失败记作已观察到的失败，因而可能得到 `replayed` 同时保留 M/pending 与实际失败；这不证明同批唯一恢复已执行或最终技术 gate 已关闭。构造完成后的等待仍冻结外部模拟时钟，不能靠延长现实预算跨过恢复所需的未来模拟时间。判断采用、拒绝、失败及恢复情况须分别核对原始调用、工作记录和最终 pending，不能仅据 `replayed` 推断成功结算或真实质量通过。
+
+公开入口与 HTTP 替身回归先重现旧构造 90 秒期限：`T=120`、已有对话后的合法审校在可控现实时间 91 秒返回前被取消，ZH30 保留 `missing_checkpoints=[judged, settled, social]`。改后该回放完成；新的 245 秒期限真正耗尽及显式 1 秒期限耗尽仍记录 `incomplete/deadline_exceeded`、构造阶段、缺失检查点和原始 pending。所有已发送请求照常记账，取消审校保留未知用量。这些固定响应只验证时间预算和记录机制，不构成真实 AI 语义或负载证据。
+
+v7 评价回放定向集为 18 passed（35.14 秒），包含完整 40 例 fixture、原公开租约回归、固定时钟等待以及上述三种预算边界。评价源码 mypy、两个 Python 文件的 Ruff check/format 与 diff 检查通过；本次未调用真实 API。
+
+## 构造后的有界评分准入观察（v8）
+
+`chinese-public-replay-8` / `construct-then-bounded-admission-drain-4` 保留 v7 的有限现实时间预算和全部检查点。构造完成仍保存完整的 `construction_completed` 快照，随后共用原 drain 预算：若公开 provider 调用记录或与用量关联的公开 diagnostics 尚未显示当前 epoch/fact_version 的评分流程已开始，继续原有每步 0.5 秒的普通模拟时间推进，整个准入观察最多额外推进 5000ms。新事实、行动或事实版本变化不重新补满额度；不读取 runtime 私有 gate，不主动重发已拒绝版本，不改变生产 5 秒节流、M、阈值、裁判或技术恢复规则。
+
+一旦观察到对应版本的草稿/审校已进入 provider 边界，或关联的评分工作已实际执行，即固定外部 `ReplayClock`，继续公开心跳和有限现实时间等待。该观察表示流程已开始，不保证 HTTP 已发送、理由通过或 M 已采用；排队在 provider 内的请求仍可能等待、失败或取消。已观察到的对应版本失败也不会触发额外模拟推进来重抽。模拟额度用尽时同样固定时钟；现实期限先耗尽则如实保存 `incomplete/deadline_exceeded`、drain 阶段及缺失检查点。供应商真实 Retry-After 不因模拟时间推进缩短，预算仍不保证同批两轮恢复完成。
+
+`replay_protocol.clock_during_drain` 现在为 `bounded_scoring_admission_then_fixed_external_replay_clock`。`drain_simulation_time_ms`、`drain_epoch`、`drain_fact_version` 继续标明构造完成、drain 开始的原始状态；实际冻结状态另存 `clock_frozen_*`。`admission_limit_simulation_ms`、`admission_advanced_simulation_ms`、`admission_status`、`admission_steps` 与 `scoring_observation` 记录一次额度、实际步进、耗时、当前版本和公开观察来源。每个准入步都保存原始完整 `scoring_admission_progress` 快照，冻结时保存 `drain_clock_frozen`；新行动、事实、调用、命令、失败和已发送账目全部保留，没有只选有利结果或删除副作用。
+
+初评语义拒绝后，合法新对话/反思可形成新事实版本，准入观察让正常节流到期后该版本开始评分。公开 HTTP 替身回归分别保留首次 `unsupported` 后的新版本采用，以及持续 `uncertain` 时的原 M/pending；两者都不再次抽取相同被拒版本。另一边界以真实 429/Retry-After 替身验证 5000ms 用尽后仍保留 incomplete、唯一已发送失败和未知用量。固定响应仅验证调度和记录机制，不证明真实语义修复或质量达标。
+
+`judged` / `settled` 的既有终端定义保持不变：流程失败仍可能得到 `replayed` 且 final M/pending 为 true，不能据 status 宣称成功、恢复耗尽或质量通过。v7 及更早报告、失败、用量和固定时钟实验永久保留原版本；v8 结果须作为新的独立运行记录，不能回填或并入旧协议结果。
+
+修改前，两项公开回归都在模拟时间固定于 2600ms 时记录 incomplete，缺少 judged/settled；首次拒绝、同版本不重复请求和账目保留断言已通过。修改后 `test_grounding_drain.py` 为 3 passed（2.55 秒），含两项转绿回归及 5000ms 用尽边界；现有 `test_judge_quality.py` 为 18 passed（33.83 秒），保留完整 40 例 fixture、租约、固定响应等待与真正截止的取消账目检查。三个 Python 文件的 mypy、Ruff check/format 及对应 diff 检查通过；本次零真实 API，未跑全仓测试。
+
+
+## 显式来源绑定评分回放（v9）
+
+候选评估器支持 `--goodwill-profile source_bound`，例如：
+
+```powershell
+.venv\Scripts\python.exe tools/judge_quality.py --goodwill-profile source_bound --case ZH04
+```
+
+未选择时，离线仍使用 `grounded_text`；真实模式遵循传入的 `CHOICE_GOODWILL_PROFILE`，显式参数可覆盖本次评估。CLI 仍不自动读取 `.env`。报告写明实际 `goodwill_profile`，来源绑定评分原始输入、ID 映射、实际角色用量与解释均可追溯。`replayed` 只表示公开脚本检查点完成，不表示语义质量通过；新方案仍需显式选择，没有改为游戏默认。
+
+2026-10-12 的八份固定输入与两例真实公开会话共调用现有 DeepSeek 13 次，178,581 已报告 token、0 次未知；定向动机/责任误判有改善，但 20 人混合评价及群组范围重叠仍未解决。最终全仓 699 项通过，不以程序测试或两例回放关闭工单。具体输入、配置差异、失败、散列与待审意见见 [本轮复核](reviews/phase6-source-bound-score-motivation.md)。
+
+随后两批各 14 次的重复/名单反转检查继续保留 DeepSeek：共 637,228 已报告 token、0 未知。中性提示批全部格式有效但判断仍波动；正负来源诊断原型有 12 份有效、2 份漏人或引用超限拒绝，且仍把普通走动列为正向信任来源。该原型仅在 `tools/score_balance.py`，不是游戏可选策略。后续枚举去重经 14 份历史返回的离线等价检查，未做新真实调用；最终 707 项程序回归通过。语义质量与工单继续开放，见 [稳定性复核](reviews/phase6-source-bound-score-stability.md)。
+
+
+## 本轮来源方向与逐条复核（40 次真实请求）
+
+继续使用现有 DeepSeek，新只读复核组件以完整冻结资料逐项绑定来源；已在预定单问题检查中识别普通走动与恐惧应答的错误积极解释。但逐条来源、通用范围说明和局部姓名导航仍未解决范围误判，最新 19 项预定目标仅匹配 16 项，不能接入正式 M 采用。40 次实测共 899,335 已报告 token、0 未知，含 3 次输出预算耗尽；费用单价未知，全部失败和退步均保留。最终 717 项程序回归通过；首次服务启动超时原因未明、日志为空，未改超时，后续原样重跑通过。未改主 .env/游戏默认，未集成候选，工单 22/23 和独立双轴审查继续开放。详见 [来源复核报告](reviews/phase6-source-polarity-review.md) 及 `fixtures/evaluation/live-source-polarity-review-summary.json`。
+
+## 单问复核的进展与串行延迟
+
+后续六轮共 98 次真实 DeepSeek 请求、2,791,956 已报告 token、0 未知，全部已知失败与退步保留。最终单问工作流的 61 次调用有效，27 个预先声明的来源/范围目标全部匹配，其余 34 项仍为探索结果；这是已知诊断材料的进展，不是独立准确率或完整 M 验收。新增编排先冻结全部问题、保留完整背景，失败不返回部分 payload，取消及已发送请求累计记账。724 项全仓程序测试通过。但 20 人背景下 34 次串行来源复核耗时 414 秒，候选仍未进入游戏评分链；主配置和默认策略不变，工单及独立审查保持开放。详见 [单问复核报告](reviews/phase6-individual-source-review.md)。
+
+随后对相同 61 份请求体做有界并发 4 的复测，全部格式有效、27 个预定目标再次匹配，60/61 status 一致；探索项的负向友善解释仍变化。20 人 34 次来源复核由 414 秒降至 118.88 秒，但调用次数和完整背景总量未减少，未证明正式 M 或真实容量通过。本轮另有 61 次真实请求、1,862,426 已报告 token、0 未知；并发乱序、失败收尾、取消及全局上限经 HTTP 回归和记录器核对，最终全仓 732 项通过。原额外乱序断言失败及独立离线补验均保留。候选继续只读，主配置和默认策略未变，工单不关闭。详见 [并发复核报告](reviews/phase6-concurrent-source-review.md)。
+
+
+## 2026-10-12：来源复核进入候选游戏会话
+
+候选 `f8fb32c` 增加显式 `source_reviewed` 策略，连接 M 采用、技术恢复、生成准备和 Godot 原文卡片；默认策略与主 `.env` 不变。最终全仓 747 passed。四例真实 DeepSeek 公开回放共 60 次请求、372,530 已报告 token、0 次未知用量，单位价格未知。问路/履约最终 M=62/65；恐惧应答两次格式失败，保留模板 M=50 且仍待评估；操控识破经独立核验后 M=0 归档。来源否定中仍有语义边界，不能把回放完成当作质量通过。见 [完整会话报告](reviews/phase6-reviewed-score-session.md) 及 `fixtures/evaluation/live-reviewed-score-session-summary.json`；22/23 保持开放。
 
 
 ## 2026-10-12：输出截断复现与预算修复

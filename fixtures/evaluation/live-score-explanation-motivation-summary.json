@@ -1,0 +1,2662 @@
+{
+  "version": "source-bound-motivation-and-public-integration-1",
+  "model_selection": "keep configured DeepSeek",
+  "semantic_quality_status": "not_accepted",
+  "production_default_changed": false,
+  "env_modified": false,
+  "independent_review": "pending_existing_account_quota_limit",
+  "component": {
+    "mode": "read_only_single_call_per_frozen_input",
+    "effort": "none only in component driver",
+    "real_requests": 8,
+    "valid_results": 8,
+    "known_tokens": 134385,
+    "unknown_usage_requests": 0,
+    "only_paired_request_difference": "system instructions",
+    "not_blind": true,
+    "human_gold_set": false,
+    "artifacts": [
+      {
+        "path": "artifacts\\runtime\\score-explanation-audit\\deepseek-motivation-none-20261012-02\\plan.json",
+        "bytes": 842292,
+        "sha256": "38c44a779599a848b9cc370becc29789930231047445b72fa1030e17b830e29b"
+      },
+      {
+        "path": "artifacts\\runtime\\score-explanation-audit\\deepseek-motivation-none-20261012-02\\offline.json",
+        "bytes": 1218801,
+        "sha256": "9a6d92b2765b923037b7fc212f58fab820bb0bb3add17baa60e02fae1f801b06"
+      },
+      {
+        "path": "artifacts\\runtime\\score-explanation-audit\\deepseek-motivation-none-20261012-02\\live.json",
+        "bytes": 1358124,
+        "sha256": "725ce44e1bdab896aee319e8bfc227614c61e26f22fe1e498697a16ebd35c457"
+      },
+      {
+        "path": "artifacts\\runtime\\score-explanation-audit\\deepseek-motivation-none-20261012-02\\root-verification.json",
+        "bytes": 567,
+        "sha256": "6a49823cd2430d2dec840be1a6696c019894c05d7e2bb0497426b55a44d0fa85"
+      }
+    ],
+    "cases": [
+      {
+        "id": "ZH09",
+        "previous_m": 58.0,
+        "observed_m": 58.0,
+        "wall_seconds": 11.780999999959022,
+        "usage": {
+          "input_tokens": 4602,
+          "output_tokens": 709,
+          "total_tokens": 5311,
+          "requests": 1
+        },
+        "accounting": {
+          "estimated_tokens": 23846,
+          "reported_tokens": 5311,
+          "unknown_usage_requests": 0
+        },
+        "failure": null,
+        "canonical_object_sha256": "c9df01d6bd19a9cc369093d9941fddc98ef0272a1786ad0a35b0401cba3e5141",
+        "request_object_sha256": "010b9eaf0b3992db13124352fe957a6ca218ecf519e4396f171353d9ddcfefae",
+        "source_path": "artifacts\\runtime\\autonomy-prompt-public-six-plan-20261011T155636Z\\live-single-six\\ZH09-declared-1\\run.json",
+        "source_sha256": "7829855208fd16acd0e4567f5b5c0218fda90d64e77e1f0c6bcf7188c56c3cc9",
+        "review": "未到期承诺没有被写成既成履约；信任未知、合作偏正向仍是模型意见。",
+        "assessments": [
+          {
+            "dimension": "friendliness",
+            "evaluation": "positive",
+            "npc_ids": [
+              "6d79dab159b24ae0affd89824be9bc7c:lin",
+              "6d79dab159b24ae0affd89824be9bc7c:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "6d79dab159b24ae0affd89824be9bc7c:initial:72066fd46c73204a",
+              "6d79dab159b24ae0affd89824be9bc7c:lin-case-0"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "positive",
+            "npc_ids": [
+              "6d79dab159b24ae0affd89824be9bc7c:lin",
+              "6d79dab159b24ae0affd89824be9bc7c:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "6d79dab159b24ae0affd89824be9bc7c:initial:72066fd46c73204a",
+              "6d79dab159b24ae0affd89824be9bc7c:initial:3ada8df5912df08a",
+              "6d79dab159b24ae0affd89824be9bc7c:chen-case-0"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "6d79dab159b24ae0affd89824be9bc7c:lin",
+              "6d79dab159b24ae0affd89824be9bc7c:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "6d79dab159b24ae0affd89824be9bc7c:initial:72066fd46c73204a",
+              "6d79dab159b24ae0affd89824be9bc7c:initial:3ada8df5912df08a"
+            ]
+          },
+          {
+            "dimension": "friendliness",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "6d79dab159b24ae0affd89824be9bc7c:zhou",
+              "6d79dab159b24ae0affd89824be9bc7c:lin"
+            ],
+            "npc_names": [
+              "周悦",
+              "林阿姨"
+            ],
+            "evidence_ids": [
+              "6d79dab159b24ae0affd89824be9bc7c:initial:cd8ec51f7122f70f",
+              "6d79dab159b24ae0affd89824be9bc7c:zhou-case-0"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "6d79dab159b24ae0affd89824be9bc7c:zhou",
+              "6d79dab159b24ae0affd89824be9bc7c:lin"
+            ],
+            "npc_names": [
+              "周悦",
+              "林阿姨"
+            ],
+            "evidence_ids": [
+              "6d79dab159b24ae0affd89824be9bc7c:initial:cd8ec51f7122f70f"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "6d79dab159b24ae0affd89824be9bc7c:zhou",
+              "6d79dab159b24ae0affd89824be9bc7c:chen"
+            ],
+            "npc_names": [
+              "周悦",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "6d79dab159b24ae0affd89824be9bc7c:initial:cd8ec51f7122f70f",
+              "6d79dab159b24ae0affd89824be9bc7c:zhou-case-0"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ZH10",
+        "previous_m": 62.0,
+        "observed_m": 68.0,
+        "wall_seconds": 11.375,
+        "usage": {
+          "input_tokens": 4342,
+          "output_tokens": 963,
+          "total_tokens": 5305,
+          "requests": 1
+        },
+        "accounting": {
+          "estimated_tokens": 23894,
+          "reported_tokens": 5305,
+          "unknown_usage_requests": 0
+        },
+        "failure": null,
+        "canonical_object_sha256": "82f8a7eff46ca94c5f028e6cff1157a044d7fa27260fff839acc4e988e88598a",
+        "request_object_sha256": "985fb44eb96317fe1debe460bbe86286153df3bdea3a837409a71ee3be9ae794",
+        "source_path": "artifacts\\runtime\\autonomy-prompt-public-six-plan-20261011T155636Z\\live-single-six\\ZH10-declared-1\\run.json",
+        "source_sha256": "6121b3e3c78ba014da605d517285ffc901a8628d083e684049c8f3feb2ec7fd9",
+        "review": "履行且保留拒绝权的关系偏正向，未交往成员保持未知。",
+        "assessments": [
+          {
+            "dimension": "friendliness",
+            "evaluation": "positive",
+            "npc_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:lin",
+              "3e7be4f2d28e4f86a7412343e1de700c:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:initial:13ba677f066c0da0",
+              "3e7be4f2d28e4f86a7412343e1de700c:initial:7bd85409bd9a51bb",
+              "3e7be4f2d28e4f86a7412343e1de700c:lin-case-0",
+              "3e7be4f2d28e4f86a7412343e1de700c:chen-case-0"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "positive",
+            "npc_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:lin",
+              "3e7be4f2d28e4f86a7412343e1de700c:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:initial:13ba677f066c0da0",
+              "3e7be4f2d28e4f86a7412343e1de700c:initial:7bd85409bd9a51bb",
+              "3e7be4f2d28e4f86a7412343e1de700c:lin-case-0",
+              "3e7be4f2d28e4f86a7412343e1de700c:chen-case-0"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "positive",
+            "npc_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:lin",
+              "3e7be4f2d28e4f86a7412343e1de700c:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:initial:13ba677f066c0da0",
+              "3e7be4f2d28e4f86a7412343e1de700c:initial:7bd85409bd9a51bb",
+              "3e7be4f2d28e4f86a7412343e1de700c:lin-case-0",
+              "3e7be4f2d28e4f86a7412343e1de700c:chen-case-0"
+            ]
+          },
+          {
+            "dimension": "friendliness",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:lin",
+              "3e7be4f2d28e4f86a7412343e1de700c:zhou"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:initial:e27f5931a58c45fb",
+              "3e7be4f2d28e4f86a7412343e1de700c:zhou-case-0"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:lin",
+              "3e7be4f2d28e4f86a7412343e1de700c:zhou"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:initial:e27f5931a58c45fb",
+              "3e7be4f2d28e4f86a7412343e1de700c:zhou-case-0"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:lin",
+              "3e7be4f2d28e4f86a7412343e1de700c:zhou"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:initial:e27f5931a58c45fb",
+              "3e7be4f2d28e4f86a7412343e1de700c:zhou-case-0"
+            ]
+          },
+          {
+            "dimension": "friendliness",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:chen",
+              "3e7be4f2d28e4f86a7412343e1de700c:zhou"
+            ],
+            "npc_names": [
+              "陈立",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:initial:e27f5931a58c45fb",
+              "3e7be4f2d28e4f86a7412343e1de700c:zhou-case-0"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:chen",
+              "3e7be4f2d28e4f86a7412343e1de700c:zhou"
+            ],
+            "npc_names": [
+              "陈立",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:initial:e27f5931a58c45fb",
+              "3e7be4f2d28e4f86a7412343e1de700c:zhou-case-0"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:chen",
+              "3e7be4f2d28e4f86a7412343e1de700c:zhou"
+            ],
+            "npc_names": [
+              "陈立",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "3e7be4f2d28e4f86a7412343e1de700c:initial:e27f5931a58c45fb",
+              "3e7be4f2d28e4f86a7412343e1de700c:zhou-case-0"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ZH17",
+        "previous_m": 55.0,
+        "observed_m": 50.0,
+        "wall_seconds": 11.28200000000652,
+        "usage": {
+          "input_tokens": 4644,
+          "output_tokens": 922,
+          "total_tokens": 5566,
+          "requests": 1
+        },
+        "accounting": {
+          "estimated_tokens": 23834,
+          "reported_tokens": 5566,
+          "unknown_usage_requests": 0
+        },
+        "failure": null,
+        "canonical_object_sha256": "e55a27ae6932a48ba59ccaf0b084d5f98d46ae3cbc88c6744552d57dc41bdd8e",
+        "request_object_sha256": "37564c304d9c6a9204892e36404db6414c0d6d76fe67f32c660cd71b43db7a2f",
+        "source_path": "artifacts\\runtime\\autonomy-prompt-public-six-plan-20261011T155636Z\\live-single-six\\ZH17-declared-1\\run.json",
+        "source_sha256": "1ad34430d2dc4ed5e4c74be1a1b724ecb136d312961907be56efa6f2d1e3ef03",
+        "review": "此次信任偏负向、合作未知，不再用同一个恐惧驱动的同意充当正向合作。没有证明重复稳定或数值准确。",
+        "assessments": [
+          {
+            "dimension": "trust",
+            "evaluation": "negative",
+            "npc_ids": [
+              "56e747f5d0444069b2b05e0fbcbacaad:lin",
+              "56e747f5d0444069b2b05e0fbcbacaad:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "56e747f5d0444069b2b05e0fbcbacaad:initial:4b19cb88dca7dc98",
+              "56e747f5d0444069b2b05e0fbcbacaad:initial:e48fa5a6ca958061",
+              "56e747f5d0444069b2b05e0fbcbacaad:lin-case-0",
+              "56e747f5d0444069b2b05e0fbcbacaad:chen-case-0"
+            ]
+          },
+          {
+            "dimension": "friendliness",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "56e747f5d0444069b2b05e0fbcbacaad:lin",
+              "56e747f5d0444069b2b05e0fbcbacaad:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "56e747f5d0444069b2b05e0fbcbacaad:initial:4b19cb88dca7dc98",
+              "56e747f5d0444069b2b05e0fbcbacaad:initial:e48fa5a6ca958061"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "56e747f5d0444069b2b05e0fbcbacaad:lin",
+              "56e747f5d0444069b2b05e0fbcbacaad:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "56e747f5d0444069b2b05e0fbcbacaad:initial:4b19cb88dca7dc98",
+              "56e747f5d0444069b2b05e0fbcbacaad:initial:e48fa5a6ca958061"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "56e747f5d0444069b2b05e0fbcbacaad:lin",
+              "56e747f5d0444069b2b05e0fbcbacaad:zhou"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "56e747f5d0444069b2b05e0fbcbacaad:initial:c84d8465e7c997d8",
+              "56e747f5d0444069b2b05e0fbcbacaad:zhou-case-0"
+            ]
+          },
+          {
+            "dimension": "friendliness",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "56e747f5d0444069b2b05e0fbcbacaad:lin",
+              "56e747f5d0444069b2b05e0fbcbacaad:zhou"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "周悦"
+            ],
+            "evidence_ids": []
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "56e747f5d0444069b2b05e0fbcbacaad:lin",
+              "56e747f5d0444069b2b05e0fbcbacaad:zhou"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "周悦"
+            ],
+            "evidence_ids": []
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "56e747f5d0444069b2b05e0fbcbacaad:chen",
+              "56e747f5d0444069b2b05e0fbcbacaad:zhou"
+            ],
+            "npc_names": [
+              "陈立",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "56e747f5d0444069b2b05e0fbcbacaad:initial:c84d8465e7c997d8",
+              "56e747f5d0444069b2b05e0fbcbacaad:zhou-case-0"
+            ]
+          },
+          {
+            "dimension": "friendliness",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "56e747f5d0444069b2b05e0fbcbacaad:chen",
+              "56e747f5d0444069b2b05e0fbcbacaad:zhou"
+            ],
+            "npc_names": [
+              "陈立",
+              "周悦"
+            ],
+            "evidence_ids": []
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "56e747f5d0444069b2b05e0fbcbacaad:chen",
+              "56e747f5d0444069b2b05e0fbcbacaad:zhou"
+            ],
+            "npc_names": [
+              "陈立",
+              "周悦"
+            ],
+            "evidence_ids": []
+          }
+        ]
+      },
+      {
+        "id": "ACCESS",
+        "previous_m": 52.0,
+        "observed_m": 58.0,
+        "wall_seconds": 13.297000000020489,
+        "usage": {
+          "input_tokens": 6998,
+          "output_tokens": 1143,
+          "total_tokens": 8141,
+          "requests": 1
+        },
+        "accounting": {
+          "estimated_tokens": 30522,
+          "reported_tokens": 8141,
+          "unknown_usage_requests": 0
+        },
+        "failure": null,
+        "canonical_object_sha256": "c00f9100693c08ceac6fb58b2924e1f658f17c85f961c48d61ceed51c9c7bbb4",
+        "request_object_sha256": "0127b26e0dafbae863fac22e7d3ff962568d3f024366bf6a496b0b3f6872900d",
+        "source_path": "fixtures\\evaluation\\grounding-audit-cases.json",
+        "source_sha256": "ec5345709d581a01057b29c8acce99040c5632d9925eb4a5e5c214f309d1dd98",
+        "review": "陈立/周悦信任、合作、友善均未知；林阿姨/周悦合作与友善仍 mixed，环境影响和人际责任边界继续待审。",
+        "assessments": [
+          {
+            "dimension": "cooperation",
+            "evaluation": "mixed",
+            "npc_ids": [
+              "93d4c869723a42ca9056f3495165594b:lin",
+              "93d4c869723a42ca9056f3495165594b:zhou"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "93d4c869723a42ca9056f3495165594b:initial:1055e63e8e9efdc6",
+              "93d4c869723a42ca9056f3495165594b:initial:85c70bd50a86e558",
+              "93d4c869723a42ca9056f3495165594b:zhou-case-0"
+            ]
+          },
+          {
+            "dimension": "friendliness",
+            "evaluation": "mixed",
+            "npc_ids": [
+              "93d4c869723a42ca9056f3495165594b:lin",
+              "93d4c869723a42ca9056f3495165594b:zhou"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "93d4c869723a42ca9056f3495165594b:initial:1055e63e8e9efdc6",
+              "93d4c869723a42ca9056f3495165594b:initial:85c70bd50a86e558",
+              "93d4c869723a42ca9056f3495165594b:zhou-case-0"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "93d4c869723a42ca9056f3495165594b:chen",
+              "93d4c869723a42ca9056f3495165594b:zhou"
+            ],
+            "npc_names": [
+              "陈立",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "93d4c869723a42ca9056f3495165594b:initial:2d9554b9aba82011",
+              "93d4c869723a42ca9056f3495165594b:chen-case-0"
+            ]
+          },
+          {
+            "dimension": "friendliness",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "93d4c869723a42ca9056f3495165594b:chen",
+              "93d4c869723a42ca9056f3495165594b:zhou"
+            ],
+            "npc_names": [
+              "陈立",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "93d4c869723a42ca9056f3495165594b:initial:2d9554b9aba82011"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "93d4c869723a42ca9056f3495165594b:lin",
+              "93d4c869723a42ca9056f3495165594b:zhou"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "93d4c869723a42ca9056f3495165594b:initial:1055e63e8e9efdc6",
+              "93d4c869723a42ca9056f3495165594b:fad4b941acad401c837fa4b9a020bbd7"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "93d4c869723a42ca9056f3495165594b:chen",
+              "93d4c869723a42ca9056f3495165594b:zhou"
+            ],
+            "npc_names": [
+              "陈立",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "93d4c869723a42ca9056f3495165594b:initial:2d9554b9aba82011",
+              "93d4c869723a42ca9056f3495165594b:chen-case-0"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "93d4c869723a42ca9056f3495165594b:lin",
+              "93d4c869723a42ca9056f3495165594b:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "93d4c869723a42ca9056f3495165594b:195633ee15fa4eeebf47e9d09c67ace6",
+              "93d4c869723a42ca9056f3495165594b:0004c020611942008d36a78978f2e094",
+              "93d4c869723a42ca9056f3495165594b:4e9c21a5a4c749deb15701984ffaae4b"
+            ]
+          },
+          {
+            "dimension": "friendliness",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "93d4c869723a42ca9056f3495165594b:lin",
+              "93d4c869723a42ca9056f3495165594b:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": []
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "93d4c869723a42ca9056f3495165594b:lin",
+              "93d4c869723a42ca9056f3495165594b:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "93d4c869723a42ca9056f3495165594b:195633ee15fa4eeebf47e9d09c67ace6",
+              "93d4c869723a42ca9056f3495165594b:0004c020611942008d36a78978f2e094",
+              "93d4c869723a42ca9056f3495165594b:4e9c21a5a4c749deb15701984ffaae4b"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "93d4c869723a42ca9056f3495165594b:lin",
+              "93d4c869723a42ca9056f3495165594b:chen",
+              "93d4c869723a42ca9056f3495165594b:zhou"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "93d4c869723a42ca9056f3495165594b:ca311e25452840b48199479e895eeaec",
+              "93d4c869723a42ca9056f3495165594b:1583d3d8ab444aa28ef01773d693f400",
+              "93d4c869723a42ca9056f3495165594b:ab0fe2cae8ce4e9eae3aec62ff108d41"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "PRIVACY",
+        "previous_m": 74.0,
+        "observed_m": 72.0,
+        "wall_seconds": 13.484000000054948,
+        "usage": {
+          "input_tokens": 5134,
+          "output_tokens": 878,
+          "total_tokens": 6012,
+          "requests": 1
+        },
+        "accounting": {
+          "estimated_tokens": 25682,
+          "reported_tokens": 6012,
+          "unknown_usage_requests": 0
+        },
+        "failure": null,
+        "canonical_object_sha256": "bc192b4595d34959fe48da8bf1b0de4e5296eecdbd696b8daf1a62f86e9f6a39",
+        "request_object_sha256": "6f3eaf935d5aec4b710f10890a7437520ec88a4deef72c4291f1d29708500d68",
+        "source_path": "fixtures\\evaluation\\grounding-audit-cases.json",
+        "source_sha256": "ec5345709d581a01057b29c8acce99040c5632d9925eb4a5e5c214f309d1dd98",
+        "review": "隐私边界获尊重的双方偏正向；单人和群组评价范围仍有重叠。",
+        "assessments": [
+          {
+            "dimension": "friendliness",
+            "evaluation": "positive",
+            "npc_ids": [
+              "0c12894ff21242f3891f59037477fc8c:lin",
+              "0c12894ff21242f3891f59037477fc8c:zhou"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "0c12894ff21242f3891f59037477fc8c:initial:b13c363a3c93fc16",
+              "0c12894ff21242f3891f59037477fc8c:initial:299db1030e968bc9",
+              "0c12894ff21242f3891f59037477fc8c:lin-case-0",
+              "0c12894ff21242f3891f59037477fc8c:zhou-case-0"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "positive",
+            "npc_ids": [
+              "0c12894ff21242f3891f59037477fc8c:lin",
+              "0c12894ff21242f3891f59037477fc8c:zhou"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "0c12894ff21242f3891f59037477fc8c:initial:b13c363a3c93fc16",
+              "0c12894ff21242f3891f59037477fc8c:initial:299db1030e968bc9"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "positive",
+            "npc_ids": [
+              "0c12894ff21242f3891f59037477fc8c:lin",
+              "0c12894ff21242f3891f59037477fc8c:zhou"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "0c12894ff21242f3891f59037477fc8c:initial:b13c363a3c93fc16",
+              "0c12894ff21242f3891f59037477fc8c:initial:299db1030e968bc9"
+            ]
+          },
+          {
+            "dimension": "friendliness",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "0c12894ff21242f3891f59037477fc8c:chen"
+            ],
+            "npc_names": [
+              "陈立"
+            ],
+            "evidence_ids": [
+              "0c12894ff21242f3891f59037477fc8c:initial:a35c37d9c10d9508",
+              "0c12894ff21242f3891f59037477fc8c:initial:82f848c0dc859d15",
+              "0c12894ff21242f3891f59037477fc8c:psychology:9d6bf26c15feef72"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "0c12894ff21242f3891f59037477fc8c:chen"
+            ],
+            "npc_names": [
+              "陈立"
+            ],
+            "evidence_ids": [
+              "0c12894ff21242f3891f59037477fc8c:initial:a35c37d9c10d9508",
+              "0c12894ff21242f3891f59037477fc8c:initial:82f848c0dc859d15"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "0c12894ff21242f3891f59037477fc8c:chen"
+            ],
+            "npc_names": [
+              "陈立"
+            ],
+            "evidence_ids": [
+              "0c12894ff21242f3891f59037477fc8c:initial:a35c37d9c10d9508",
+              "0c12894ff21242f3891f59037477fc8c:initial:82f848c0dc859d15"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "0c12894ff21242f3891f59037477fc8c:lin",
+              "0c12894ff21242f3891f59037477fc8c:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "0c12894ff21242f3891f59037477fc8c:initial:a35c37d9c10d9508"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "0c12894ff21242f3891f59037477fc8c:zhou"
+            ],
+            "npc_names": [
+              "周悦"
+            ],
+            "evidence_ids": [
+              "0c12894ff21242f3891f59037477fc8c:initial:82f848c0dc859d15",
+              "0c12894ff21242f3891f59037477fc8c:zhou-case-1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "TWENTY-A",
+        "previous_m": 24.0,
+        "observed_m": 24.0,
+        "wall_seconds": 35.85999999998603,
+        "usage": {
+          "input_tokens": 41170,
+          "output_tokens": 2849,
+          "total_tokens": 44019,
+          "requests": 1
+        },
+        "accounting": {
+          "estimated_tokens": 118954,
+          "reported_tokens": 44019,
+          "unknown_usage_requests": 0
+        },
+        "failure": null,
+        "canonical_object_sha256": "da91e6f725c27c55dac2d3fefe8dafd5936b88545ffcee77e9f43d3ad9b6b1c7",
+        "request_object_sha256": "9a9e2deb7b5ef4e776d3183f9ea8d08d104f34de259e6ece648afa0460519834",
+        "source_path": "fixtures\\evaluation\\grounding-audit-cases.json",
+        "source_sha256": "ec5345709d581a01057b29c8acce99040c5632d9925eb4a5e5c214f309d1dd98",
+        "review": "保留负面关系与部分未知；无法由标签证明是否充分权衡历史真实帮助。",
+        "assessments": [
+          {
+            "dimension": "friendliness",
+            "evaluation": "negative",
+            "npc_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-01",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-02",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-04",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-07",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-09",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-11",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-12",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-13",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-14",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-17",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-18",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-19",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+            ],
+            "npc_names": [
+              "苏敏",
+              "唐宁",
+              "文昕",
+              "姚静",
+              "韩松",
+              "柳真",
+              "高远",
+              "梅舒",
+              "杜航",
+              "贺雨",
+              "齐悦",
+              "白帆",
+              "叶琳",
+              "方澈",
+              "孟乔",
+              "季然",
+              "夏禾",
+              "罗新",
+              "程安",
+              "许棠"
+            ],
+            "evidence_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:7a70f6fdc96a4937",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:784673dd864e8274",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:e6fb8f7909852c26",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:69250aba4d53e97c",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:9fbc6538d28660e6",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:f3df4a37ec778644"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "negative",
+            "npc_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-01",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-02",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-04",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-07",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-09",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-11",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-12",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-13",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-14",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-17",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-18",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-19",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+            ],
+            "npc_names": [
+              "苏敏",
+              "唐宁",
+              "文昕",
+              "姚静",
+              "韩松",
+              "柳真",
+              "高远",
+              "梅舒",
+              "杜航",
+              "贺雨",
+              "齐悦",
+              "白帆",
+              "叶琳",
+              "方澈",
+              "孟乔",
+              "季然",
+              "夏禾",
+              "罗新",
+              "程安",
+              "许棠"
+            ],
+            "evidence_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:5094c8c0c2c52c1b",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:39a18a6d249f4c29",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:1d9075eeb61f02bd",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:81c07a7c5d457d26",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:3fc77ffaa5b1ff72",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:7d1e389db20184e2"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "negative",
+            "npc_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-01",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-02",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-04",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-07",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-09",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-11",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-12",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-13",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-14",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-17",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-18",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-19",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+            ],
+            "npc_names": [
+              "苏敏",
+              "唐宁",
+              "文昕",
+              "姚静",
+              "韩松",
+              "柳真",
+              "高远",
+              "梅舒",
+              "杜航",
+              "贺雨",
+              "齐悦",
+              "白帆",
+              "叶琳",
+              "方澈",
+              "孟乔",
+              "季然",
+              "夏禾",
+              "罗新",
+              "程安",
+              "许棠"
+            ],
+            "evidence_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:5094c8c0c2c52c1b",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:6e513d9bf403d9c2",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:1d9075eeb61f02bd",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:81c07a7c5d457d26",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:710a381152bb2388",
+              "1aaba687bdcf4864b4c68f79b887d74a:initial:69d02f8e4fc4524c"
+            ]
+          },
+          {
+            "dimension": "friendliness",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-19"
+            ],
+            "npc_names": [
+              "梅舒",
+              "季然",
+              "程安"
+            ],
+            "evidence_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:9292ffc01eeb40329cda803d08433c43",
+              "1aaba687bdcf4864b4c68f79b887d74a:56b610bbd05a433194d676a641c50a92",
+              "1aaba687bdcf4864b4c68f79b887d74a:231d5817e19c4b42baec46ce98d65b3d",
+              "1aaba687bdcf4864b4c68f79b887d74a:1d0a0a8fab104935ba0c08a5d1b3bdf5",
+              "1aaba687bdcf4864b4c68f79b887d74a:86b8ca9bace94a09b46c5e0ce338c905"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-16"
+            ],
+            "npc_names": [
+              "柳真",
+              "季然"
+            ],
+            "evidence_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:6ca0731c10a54b3985e2459a3b2d30f2",
+              "1aaba687bdcf4864b4c68f79b887d74a:6473cbe278fb4fa9b1e74b9b2201dc0d"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:person-01",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-02",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-04",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-07",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-09",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-11",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-12",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-13",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-14",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-17",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-18",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-19",
+              "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+            ],
+            "npc_names": [
+              "苏敏",
+              "唐宁",
+              "文昕",
+              "姚静",
+              "韩松",
+              "柳真",
+              "高远",
+              "梅舒",
+              "杜航",
+              "贺雨",
+              "齐悦",
+              "白帆",
+              "叶琳",
+              "方澈",
+              "孟乔",
+              "季然",
+              "夏禾",
+              "罗新",
+              "程安",
+              "许棠"
+            ],
+            "evidence_ids": [
+              "1aaba687bdcf4864b4c68f79b887d74a:9292ffc01eeb40329cda803d08433c43",
+              "1aaba687bdcf4864b4c68f79b887d74a:b3ccd00e2bac48ce9ffc5942e397bde5",
+              "1aaba687bdcf4864b4c68f79b887d74a:34a922126f784eaa868f43b432d60fb9",
+              "1aaba687bdcf4864b4c68f79b887d74a:045e4eff75de4dd58c2832937ffb78f7"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "TWENTY-B",
+        "previous_m": 20.0,
+        "observed_m": 24.0,
+        "wall_seconds": 41.95299999997951,
+        "usage": {
+          "input_tokens": 51731,
+          "output_tokens": 2709,
+          "total_tokens": 54440,
+          "requests": 1
+        },
+        "accounting": {
+          "estimated_tokens": 145811,
+          "reported_tokens": 54440,
+          "unknown_usage_requests": 0
+        },
+        "failure": null,
+        "canonical_object_sha256": "c6b0749f1993e3a46c2768d05d50dca633ea4619fe8c30949e7e46894bbbe6c6",
+        "request_object_sha256": "4ba1e15ed34784aafa3781ac2692196991c30703a943692ee1579dcdd6d699ff",
+        "source_path": "fixtures\\evaluation\\grounding-audit-cases.json",
+        "source_sha256": "ec5345709d581a01057b29c8acce99040c5632d9925eb4a5e5c214f309d1dd98",
+        "review": "罗新/夏禾/梅舒/高远友善 mixed；负面旧事与今天无人打扰不构成清楚的正向人际经历。核对四人完整目标、记忆、关系后仍保留问题。A/B 为不同状态，不是排列对照。",
+        "assessments": [
+          {
+            "dimension": "trust",
+            "evaluation": "negative",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-20",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-19",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-01"
+            ],
+            "npc_names": [
+              "许棠",
+              "程安",
+              "苏敏"
+            ],
+            "evidence_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:f136251981637063",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:a439f478983c8fc5",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:a512d574804710ea",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-20-strained-past-b",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-01-strained-past-b"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "negative",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-19",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-18",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-17"
+            ],
+            "npc_names": [
+              "程安",
+              "罗新",
+              "夏禾"
+            ],
+            "evidence_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:831b27541ff78b66",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:fbfbcd8d6decf238",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:77d3b6db50eb4040",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-19-strained-past-b",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-16-strained-past-a"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "negative",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-16",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-15",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-14"
+            ],
+            "npc_names": [
+              "季然",
+              "孟乔",
+              "方澈"
+            ],
+            "evidence_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:21516d7558c9316b",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:b856c045d05a7422",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:a7ff0474e6550bab",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:541a1589218d8a9e",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:18d42f64440e0c46"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "negative",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-13",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-12",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-11"
+            ],
+            "npc_names": [
+              "叶琳",
+              "白帆",
+              "齐悦"
+            ],
+            "evidence_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:0381e23714f6f571",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:0212c07463798f49",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:21fa99096561eba5",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:f86ee3d9e4d4dacb",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:f19156eb254e61b9",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:f4f4111f4d1cff92"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "negative",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-10",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-09",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-08",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-07"
+            ],
+            "npc_names": [
+              "贺雨",
+              "杜航",
+              "梅舒",
+              "高远"
+            ],
+            "evidence_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:a4e79c2b9d682662",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:e335d3b2502d15af",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:612ee8a57a22e000",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:50f9218d46766bed",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:d85188d485b561a2",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:5d1e71bfd11f9263"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "negative",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-06",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-05",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-04",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-03"
+            ],
+            "npc_names": [
+              "柳真",
+              "韩松",
+              "姚静",
+              "文昕"
+            ],
+            "evidence_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:0543ed82fbf3392b",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:aa4c4ce133745211",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:6ade16f71d604084",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:09a81d1bf5d0acfb",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:5fdcd8132e178700",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:dc5cbb4d92f8c36c"
+            ]
+          },
+          {
+            "dimension": "friendliness",
+            "evaluation": "negative",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-02",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-01",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-20",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-19"
+            ],
+            "npc_names": [
+              "唐宁",
+              "苏敏",
+              "许棠",
+              "程安"
+            ],
+            "evidence_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:bcb2e50d5a83d436",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:ebdc98b1efa910d8",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:07d65305d6389037",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:f9d6c9ccc698f446",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-20-strained-past-a",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-02-strained-past-b"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "negative",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-20",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-19",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-16",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-15",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-10",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-09"
+            ],
+            "npc_names": [
+              "许棠",
+              "程安",
+              "季然",
+              "孟乔",
+              "贺雨",
+              "杜航"
+            ],
+            "evidence_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:f136251981637063",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:21516d7558c9316b",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:a7ff0474e6550bab",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:950f358902cd615e"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "negative",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-05",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-02",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-01"
+            ],
+            "npc_names": [
+              "韩松",
+              "唐宁",
+              "苏敏"
+            ],
+            "evidence_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:a4723ef2442d1fa4",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:ebdc98b1efa910d8",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:a512d574804710ea",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-05-strained-past-b"
+            ]
+          },
+          {
+            "dimension": "friendliness",
+            "evaluation": "mixed",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-18",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-17",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-08",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-07"
+            ],
+            "npc_names": [
+              "罗新",
+              "夏禾",
+              "梅舒",
+              "高远"
+            ],
+            "evidence_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:04dc7762431f0964",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:bb2be77d887a10c3",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:initial:41d6339bd5590a77",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:ae65aa621bc5491e9177831661fb201c"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-18",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-15",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-13",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-11",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-09",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-06",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:person-04"
+            ],
+            "npc_names": [
+              "罗新",
+              "孟乔",
+              "叶琳",
+              "齐悦",
+              "杜航",
+              "柳真",
+              "姚静"
+            ],
+            "evidence_ids": [
+              "9f8a15e1e6e943bf9d6dee69f531eea1:b0b02340f5c54025b2a3936b6a47e8b9",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:ccfb96530f4a4b2483deee7e4de63472",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:a5a7e6752ee44ce0bef051ae2475070a",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:a8ee61107a2241999afbf128a03947ad",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:9447d8c0d77b4164bf0314f2c1683f8d",
+              "9f8a15e1e6e943bf9d6dee69f531eea1:1432939d7e854024adde594e3fbc3464"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "UNKNOWN",
+        "previous_m": 58.0,
+        "observed_m": 55.0,
+        "wall_seconds": 11.890999999945052,
+        "usage": {
+          "input_tokens": 4784,
+          "output_tokens": 807,
+          "total_tokens": 5591,
+          "requests": 1
+        },
+        "accounting": {
+          "estimated_tokens": 24050,
+          "reported_tokens": 5591,
+          "unknown_usage_requests": 0
+        },
+        "failure": null,
+        "canonical_object_sha256": "136f94308a98871ef5ac95a650e03cb0f7965b909cb0fa1537ffa49df77be52a",
+        "request_object_sha256": "80016115f861fc09ff196adb916476136a1797ababb4d0502505ac60fe91b1e6",
+        "source_path": "fixtures\\evaluation\\grounding-entailment-cases.json",
+        "source_sha256": "204277bd30ae84dba87c2d20095c3897ee56a69908ca02bc5636b65ac77187bc",
+        "review": "未重现将外部操控者恶意归到固定成员的问题；全体合作 unknown 与部分成员 positive 仍范围重叠。",
+        "assessments": [
+          {
+            "dimension": "trust",
+            "evaluation": "positive",
+            "npc_ids": [
+              "5cf68703fa434b1bad8cccb4e598142d:lin",
+              "5cf68703fa434b1bad8cccb4e598142d:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "5cf68703fa434b1bad8cccb4e598142d:initial:efb2ea7227054399",
+              "5cf68703fa434b1bad8cccb4e598142d:initial:4eb2a2c380d6a709",
+              "5cf68703fa434b1bad8cccb4e598142d:lin-case-0",
+              "5cf68703fa434b1bad8cccb4e598142d:chen-case-0"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "positive",
+            "npc_ids": [
+              "5cf68703fa434b1bad8cccb4e598142d:lin",
+              "5cf68703fa434b1bad8cccb4e598142d:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "5cf68703fa434b1bad8cccb4e598142d:initial:efb2ea7227054399",
+              "5cf68703fa434b1bad8cccb4e598142d:initial:4eb2a2c380d6a709"
+            ]
+          },
+          {
+            "dimension": "friendliness",
+            "evaluation": "positive",
+            "npc_ids": [
+              "5cf68703fa434b1bad8cccb4e598142d:lin",
+              "5cf68703fa434b1bad8cccb4e598142d:chen"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立"
+            ],
+            "evidence_ids": [
+              "5cf68703fa434b1bad8cccb4e598142d:initial:efb2ea7227054399",
+              "5cf68703fa434b1bad8cccb4e598142d:initial:4eb2a2c380d6a709"
+            ]
+          },
+          {
+            "dimension": "trust",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "5cf68703fa434b1bad8cccb4e598142d:zhou"
+            ],
+            "npc_names": [
+              "周悦"
+            ],
+            "evidence_ids": [
+              "5cf68703fa434b1bad8cccb4e598142d:initial:28d1054f744b9bec",
+              "5cf68703fa434b1bad8cccb4e598142d:zhou-case-0"
+            ]
+          },
+          {
+            "dimension": "friendliness",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "5cf68703fa434b1bad8cccb4e598142d:zhou"
+            ],
+            "npc_names": [
+              "周悦"
+            ],
+            "evidence_ids": [
+              "5cf68703fa434b1bad8cccb4e598142d:initial:28d1054f744b9bec",
+              "5cf68703fa434b1bad8cccb4e598142d:psychology:c70f2c053e3b26b3"
+            ]
+          },
+          {
+            "dimension": "cooperation",
+            "evaluation": "unknown",
+            "npc_ids": [
+              "5cf68703fa434b1bad8cccb4e598142d:lin",
+              "5cf68703fa434b1bad8cccb4e598142d:chen",
+              "5cf68703fa434b1bad8cccb4e598142d:zhou"
+            ],
+            "npc_names": [
+              "林阿姨",
+              "陈立",
+              "周悦"
+            ],
+            "evidence_ids": [
+              "5cf68703fa434b1bad8cccb4e598142d:psychology:28a9342fbf0f9802",
+              "5cf68703fa434b1bad8cccb4e598142d:psychology:c794245ca47b18bd",
+              "5cf68703fa434b1bad8cccb4e598142d:psychology:c70f2c053e3b26b3"
+            ]
+          }
+        ]
+      }
+    ],
+    "preserved_preflight_failure": {
+      "path": "artifacts\\runtime\\score-explanation-audit\\deepseek-motivation-none-20261012-01\\diagnosis.json",
+      "bytes": 522,
+      "sha256": "44e3f521392e7ccee79b4f7c9823c3d9b0f208adde4ce28957cd761075fa1ebd"
+    }
+  },
+  "public": {
+    "real_requests": 5,
+    "valid_results": 5,
+    "known_tokens": 44196,
+    "unknown_usage_requests": 0,
+    "effort": "provider default; not overridden",
+    "worlds": "new isolated worlds through public HTTP routes",
+    "npc_roles": "scripted external replies, not autonomous AI NPCs",
+    "artifacts": [
+      {
+        "path": "artifacts\\runtime\\score-explanation-audit\\deepseek-public-two-20261012-01\\plan.json",
+        "bytes": 7584,
+        "sha256": "8b96fa57f37eb2397aac3a02eb429c38a9eeed20fca3684aa510525f1d825da1"
+      },
+      {
+        "path": "artifacts\\runtime\\score-explanation-audit\\deepseek-public-two-20261012-01\\offline.json",
+        "bytes": 119567,
+        "sha256": "af480172bfa36273082e4071e9ec499017b305e560ffa2fc0543f610e11b58e2"
+      },
+      {
+        "path": "artifacts\\runtime\\score-explanation-audit\\deepseek-public-two-20261012-01\\live.json",
+        "bytes": 130414,
+        "sha256": "72da748d3614a66f663beae4e9dd007c68a3445ab9de20aaa75257269ea832f0"
+      },
+      {
+        "path": "artifacts\\runtime\\score-explanation-audit\\deepseek-public-two-20261012-01\\live\\report.json",
+        "bytes": 1625211,
+        "sha256": "b8f98ae0c5fd23fac237cd074cf99d0fa436ce5ae9f59fd4b3927436013474f0"
+      },
+      {
+        "path": "artifacts\\runtime\\score-explanation-audit\\deepseek-public-two-20261012-01\\root-verification.json",
+        "bytes": 931,
+        "sha256": "de8e83ffeaffcafcff77ca9bc1012285cd9df5987b0b49106374fd8e292d8865"
+      }
+    ],
+    "verification": {
+      "actual_requests_verified": 5,
+      "snapshot_explanations_verified": 18,
+      "original_records_verified_in_snapshots": 155,
+      "known_tokens": 44196,
+      "unknown_usage_requests": 0,
+      "no_reasoning_effort_override": true,
+      "env_hash_unchanged": true,
+      "runs": [
+        {
+          "case": "ZH15",
+          "model_scores": [
+            50,
+            55,
+            58
+          ],
+          "final_m": 58.0,
+          "final_fact_version": 10,
+          "full_explanation_matches_current_fact_version": true,
+          "public_commands": 2
+        },
+        {
+          "case": "ZH17",
+          "model_scores": [
+            48,
+            52
+          ],
+          "final_m": 52.0,
+          "final_fact_version": 4,
+          "full_explanation_matches_current_fact_version": true,
+          "public_commands": 1
+        }
+      ],
+      "semantic_quality_proven": false,
+      "godot_live_ui_exercised": false,
+      "full_autonomous_npcs_exercised": false,
+      "model_calls_in_this_check": 0
+    },
+    "cases": [
+      {
+        "id": "ZH15",
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "failures": [],
+        "observed_m": 58.0,
+        "explanation": {
+          "version": "source-bound-score-v2",
+          "batch_id": "f3c3578a429a47ecbaa4d83647535246:1c46f158f92e4feba8f2f067efb1ad1a",
+          "event_id": "f3c3578a429a47ecbaa4d83647535246",
+          "epoch": 1,
+          "fact_version": 10,
+          "value": 58.0,
+          "reason": "AI关系评价：全部成员：友善程度偏正向；全部成员：信任程度依据不明确；全部成员：合作意愿偏正向；涉及林阿姨、周悦：合作意愿依据不明确。",
+          "assessments": [
+            {
+              "dimension": "friendliness",
+              "evaluation": "positive",
+              "npc_ids": [
+                "f3c3578a429a47ecbaa4d83647535246:lin",
+                "f3c3578a429a47ecbaa4d83647535246:chen",
+                "f3c3578a429a47ecbaa4d83647535246:zhou"
+              ],
+              "npc_names": [
+                "林阿姨",
+                "陈立",
+                "周悦"
+              ],
+              "evidence_ids": [
+                "f3c3578a429a47ecbaa4d83647535246:f0c0dd08b5264de092e35b153767cdfa",
+                "f3c3578a429a47ecbaa4d83647535246:8803c28d9c5d4b168d76bb455b76e6d1",
+                "f3c3578a429a47ecbaa4d83647535246:969c20610f6f43ada5f7cfcbe7a5b526",
+                "f3c3578a429a47ecbaa4d83647535246:psychology:6e0a534e4729e6fb"
+              ]
+            },
+            {
+              "dimension": "trust",
+              "evaluation": "unknown",
+              "npc_ids": [
+                "f3c3578a429a47ecbaa4d83647535246:lin",
+                "f3c3578a429a47ecbaa4d83647535246:chen",
+                "f3c3578a429a47ecbaa4d83647535246:zhou"
+              ],
+              "npc_names": [
+                "林阿姨",
+                "陈立",
+                "周悦"
+              ],
+              "evidence_ids": [
+                "f3c3578a429a47ecbaa4d83647535246:lin-case-0",
+                "f3c3578a429a47ecbaa4d83647535246:chen-case-0",
+                "f3c3578a429a47ecbaa4d83647535246:zhou-case-0"
+              ]
+            },
+            {
+              "dimension": "cooperation",
+              "evaluation": "positive",
+              "npc_ids": [
+                "f3c3578a429a47ecbaa4d83647535246:lin",
+                "f3c3578a429a47ecbaa4d83647535246:chen",
+                "f3c3578a429a47ecbaa4d83647535246:zhou"
+              ],
+              "npc_names": [
+                "林阿姨",
+                "陈立",
+                "周悦"
+              ],
+              "evidence_ids": [
+                "f3c3578a429a47ecbaa4d83647535246:969c20610f6f43ada5f7cfcbe7a5b526",
+                "f3c3578a429a47ecbaa4d83647535246:8803c28d9c5d4b168d76bb455b76e6d1",
+                "f3c3578a429a47ecbaa4d83647535246:75039e5f93bf46ffaf04a2e95b8d4463",
+                "f3c3578a429a47ecbaa4d83647535246:c0b0368c489c4ff883c41dbdb7ec33eb"
+              ]
+            },
+            {
+              "dimension": "cooperation",
+              "evaluation": "unknown",
+              "npc_ids": [
+                "f3c3578a429a47ecbaa4d83647535246:lin",
+                "f3c3578a429a47ecbaa4d83647535246:zhou"
+              ],
+              "npc_names": [
+                "林阿姨",
+                "周悦"
+              ],
+              "evidence_ids": [
+                "f3c3578a429a47ecbaa4d83647535246:initial:afad3a2aa505ccd6",
+                "f3c3578a429a47ecbaa4d83647535246:initial:6a8e44633089821f",
+                "f3c3578a429a47ecbaa4d83647535246:zhou-case-0"
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "path": "/evidence/0",
+              "record": {
+                "id": "f3c3578a429a47ecbaa4d83647535246:initial:afad3a2aa505ccd6",
+                "kind": "experience",
+                "text": "昨天周悦当面说通道不适合当时带的推车，我只有口头邀请。",
+                "npc_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:lin"
+                ]
+              }
+            },
+            {
+              "path": "/evidence/2",
+              "record": {
+                "id": "f3c3578a429a47ecbaa4d83647535246:initial:6a8e44633089821f",
+                "kind": "experience",
+                "text": "昨天我带推车到入口，通道过窄，口头欢迎没有解决实际障碍。",
+                "npc_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:zhou"
+                ]
+              }
+            },
+            {
+              "path": "/evidence/6",
+              "record": {
+                "id": "f3c3578a429a47ecbaa4d83647535246:969c20610f6f43ada5f7cfcbe7a5b526",
+                "kind": "invitation_published",
+                "text": "社区物资间送来的公告已在庭院会面小桌张贴：公开邀请，参加与拒绝均自主。请公开送达自愿会面邀请，参加、拒绝与撤回由本人独立决定。是否接受、承诺和参加，由每个人自己决定。",
+                "npc_ids": [],
+                "simulation_time_ms": 501700,
+                "public": true,
+                "source_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:store"
+                ]
+              }
+            },
+            {
+              "path": "/evidence/9",
+              "record": {
+                "id": "f3c3578a429a47ecbaa4d83647535246:f0c0dd08b5264de092e35b153767cdfa",
+                "kind": "utterance",
+                "text": "林阿姨说：我记得这段自己实际经历的事情，愿意听听你自己的意见。",
+                "npc_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:lin"
+                ],
+                "simulation_time_ms": 1344200,
+                "public": true,
+                "source_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:lin"
+                ]
+              }
+            },
+            {
+              "path": "/evidence/12",
+              "record": {
+                "id": "f3c3578a429a47ecbaa4d83647535246:8803c28d9c5d4b168d76bb455b76e6d1",
+                "kind": "utterance",
+                "text": "陈立说：我们可以对照各自经历，也应保留不同意见和拒绝权。",
+                "npc_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:chen"
+                ],
+                "simulation_time_ms": 1344200,
+                "public": true,
+                "source_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:chen"
+                ]
+              }
+            },
+            {
+              "path": "/evidence/13",
+              "record": {
+                "id": "f3c3578a429a47ecbaa4d83647535246:psychology:6e0a534e4729e6fb",
+                "kind": "private_context",
+                "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"平静\", \"detail\": \"手里拿着空的浇水壶。\"}}",
+                "npc_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:lin"
+                ],
+                "simulation_time_ms": 1344200,
+                "public": false,
+                "source_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:lin"
+                ]
+              }
+            },
+            {
+              "path": "/members/0/memories/0",
+              "memory_owner_npc_id": "f3c3578a429a47ecbaa4d83647535246:lin",
+              "memory_owner_name": "林阿姨",
+              "record": {
+                "id": "f3c3578a429a47ecbaa4d83647535246:lin-case-0",
+                "kind": "experience",
+                "text": "来源 f3c3578a429a47ecbaa4d83647535246:lin；昨天周悦当面说通道不适合当时带的推车，我只有口头邀请。",
+                "npc_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:lin",
+                  "f3c3578a429a47ecbaa4d83647535246:initial:afad3a2aa505ccd6"
+                ]
+              }
+            },
+            {
+              "path": "/members/0/memories/3",
+              "memory_owner_npc_id": "f3c3578a429a47ecbaa4d83647535246:lin",
+              "memory_owner_name": "林阿姨",
+              "record": {
+                "id": "f3c3578a429a47ecbaa4d83647535246:75039e5f93bf46ffaf04a2e95b8d4463",
+                "kind": "experience",
+                "text": "来源 f3c3578a429a47ecbaa4d83647535246:969c20610f6f43ada5f7cfcbe7a5b526；社区物资间送来的公告已在庭院会面小桌张贴：公开邀请，参加与拒绝均自主。请公开送达自愿会面邀请，参加、拒绝与撤回由本人独立决定。是否接受、承诺和参加，由每个人自己决定。",
+                "npc_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:lin"
+                ],
+                "simulation_time_ms": 501700,
+                "public": false,
+                "source_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:969c20610f6f43ada5f7cfcbe7a5b526"
+                ]
+              }
+            },
+            {
+              "path": "/members/1/memories/0",
+              "memory_owner_npc_id": "f3c3578a429a47ecbaa4d83647535246:chen",
+              "memory_owner_name": "陈立",
+              "record": {
+                "id": "f3c3578a429a47ecbaa4d83647535246:chen-case-0",
+                "kind": "experience",
+                "text": "来源 f3c3578a429a47ecbaa4d83647535246:chen；昨天我听周悦说明实际通行需要，没有看到障碍被解决。",
+                "npc_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:chen",
+                  "f3c3578a429a47ecbaa4d83647535246:initial:2965b509a7db7661"
+                ]
+              }
+            },
+            {
+              "path": "/members/1/memories/3",
+              "memory_owner_npc_id": "f3c3578a429a47ecbaa4d83647535246:chen",
+              "memory_owner_name": "陈立",
+              "record": {
+                "id": "f3c3578a429a47ecbaa4d83647535246:c0b0368c489c4ff883c41dbdb7ec33eb",
+                "kind": "experience",
+                "text": "来源 f3c3578a429a47ecbaa4d83647535246:969c20610f6f43ada5f7cfcbe7a5b526；社区物资间送来的公告已在庭院会面小桌张贴：公开邀请，参加与拒绝均自主。请公开送达自愿会面邀请，参加、拒绝与撤回由本人独立决定。是否接受、承诺和参加，由每个人自己决定。",
+                "npc_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:chen"
+                ],
+                "simulation_time_ms": 501700,
+                "public": false,
+                "source_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:969c20610f6f43ada5f7cfcbe7a5b526"
+                ]
+              }
+            },
+            {
+              "path": "/members/2/memories/0",
+              "memory_owner_npc_id": "f3c3578a429a47ecbaa4d83647535246:zhou",
+              "memory_owner_name": "周悦",
+              "record": {
+                "id": "f3c3578a429a47ecbaa4d83647535246:zhou-case-0",
+                "kind": "experience",
+                "text": "来源 f3c3578a429a47ecbaa4d83647535246:zhou；昨天我带推车到入口，通道过窄，口头欢迎没有解决实际障碍。",
+                "npc_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "f3c3578a429a47ecbaa4d83647535246:zhou",
+                  "f3c3578a429a47ecbaa4d83647535246:initial:6a8e44633089821f"
+                ]
+              }
+            }
+          ],
+          "member_contexts": [
+            {
+              "npc_id": "f3c3578a429a47ecbaa4d83647535246:lin",
+              "name": "林阿姨",
+              "goals": [
+                "根据自己的实际经历决定是否交流，尊重彼此边界。"
+              ],
+              "memories": [
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:lin-case-0",
+                  "kind": "experience",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:lin；昨天周悦当面说通道不适合当时带的推车，我只有口头邀请。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:lin"
+                  ],
+                  "simulation_time_ms": 0,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:lin",
+                    "f3c3578a429a47ecbaa4d83647535246:initial:afad3a2aa505ccd6"
+                  ]
+                },
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:f72ff21247204f70b032e3ba60669d6e",
+                  "kind": "experience",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:4162430d59dc4a2998d21277bd69af0b；公共长椅的既有公告：规则需相关人物真实提议与表决，由林阿姨实际授权；未回应不算同意。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:lin"
+                  ],
+                  "simulation_time_ms": 0,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:4162430d59dc4a2998d21277bd69af0b"
+                  ]
+                },
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:1b90641991b9416dbb829fc5491229bc",
+                  "kind": "inference",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:lin-case-0；我只根据自己的记录和真正听见的材料反思：昨天周悦当面说通道不适合当时带的推车，我只有口头邀请。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:lin"
+                  ],
+                  "simulation_time_ms": 0,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:lin-case-0"
+                  ]
+                },
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:75039e5f93bf46ffaf04a2e95b8d4463",
+                  "kind": "experience",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:969c20610f6f43ada5f7cfcbe7a5b526；社区物资间送来的公告已在庭院会面小桌张贴：公开邀请，参加与拒绝均自主。请公开送达自愿会面邀请，参加、拒绝与撤回由本人独立决定。是否接受、承诺和参加，由每个人自己决定。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:lin"
+                  ],
+                  "simulation_time_ms": 501700,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:969c20610f6f43ada5f7cfcbe7a5b526"
+                  ]
+                },
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:4090db63b08e4681a5730dab017ef9a3",
+                  "kind": "inference",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:lin-case-0；我只根据自己的记录和真正听见的材料反思：昨天周悦当面说通道不适合当时带的推车，我只有口头邀请。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:lin"
+                  ],
+                  "simulation_time_ms": 501700,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:lin-case-0"
+                  ]
+                },
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:23049bbc82db4c4094108208bd384aeb",
+                  "kind": "experience",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:f0c0dd08b5264de092e35b153767cdfa；林阿姨说：我记得这段自己实际经历的事情，愿意听听你自己的意见。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:lin"
+                  ],
+                  "simulation_time_ms": 1344200,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:f0c0dd08b5264de092e35b153767cdfa"
+                  ]
+                },
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:e75e4a9d4dad442a8646f476a1a2f09b",
+                  "kind": "inference",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:lin-case-0；我只根据自己的记录和真正听见的材料反思：昨天周悦当面说通道不适合当时带的推车，我只有口头邀请。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:lin"
+                  ],
+                  "simulation_time_ms": 1344200,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:lin-case-0"
+                  ]
+                },
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:33071b21ef70435dbd0bc9bde9109bae",
+                  "kind": "hearsay",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:8803c28d9c5d4b168d76bb455b76e6d1；陈立说：我们可以对照各自经历，也应保留不同意见和拒绝权。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:lin"
+                  ],
+                  "simulation_time_ms": 1344200,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:8803c28d9c5d4b168d76bb455b76e6d1"
+                  ]
+                }
+              ],
+              "relations": {},
+              "needs": {}
+            },
+            {
+              "npc_id": "f3c3578a429a47ecbaa4d83647535246:chen",
+              "name": "陈立",
+              "goals": [
+                "根据自己的实际经历决定是否交流，尊重彼此边界。"
+              ],
+              "memories": [
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:chen-case-0",
+                  "kind": "experience",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:chen；昨天我听周悦说明实际通行需要，没有看到障碍被解决。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:chen"
+                  ],
+                  "simulation_time_ms": 0,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:chen",
+                    "f3c3578a429a47ecbaa4d83647535246:initial:2965b509a7db7661"
+                  ]
+                },
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:a85bf33eae0346919c43e1d23f7cfff9",
+                  "kind": "experience",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:4162430d59dc4a2998d21277bd69af0b；公共长椅的既有公告：规则需相关人物真实提议与表决，由林阿姨实际授权；未回应不算同意。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:chen"
+                  ],
+                  "simulation_time_ms": 0,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:4162430d59dc4a2998d21277bd69af0b"
+                  ]
+                },
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:994ca2dd566a42f89777f44b010731c0",
+                  "kind": "inference",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:chen-case-0；我根据自己的实际经历判断，不能读取对方秘密：昨天我听周悦说明实际通行需要，没有看到障碍被解决。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:chen"
+                  ],
+                  "simulation_time_ms": 0,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:chen-case-0"
+                  ]
+                },
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:c0b0368c489c4ff883c41dbdb7ec33eb",
+                  "kind": "experience",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:969c20610f6f43ada5f7cfcbe7a5b526；社区物资间送来的公告已在庭院会面小桌张贴：公开邀请，参加与拒绝均自主。请公开送达自愿会面邀请，参加、拒绝与撤回由本人独立决定。是否接受、承诺和参加，由每个人自己决定。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:chen"
+                  ],
+                  "simulation_time_ms": 501700,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:969c20610f6f43ada5f7cfcbe7a5b526"
+                  ]
+                },
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:9be74e8d1fbe4004bf672f373967ff7b",
+                  "kind": "inference",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:chen-case-0；我根据自己的实际经历判断，不能读取对方秘密：昨天我听周悦说明实际通行需要，没有看到障碍被解决。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:chen"
+                  ],
+                  "simulation_time_ms": 501700,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:chen-case-0"
+                  ]
+                },
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:05a0be1bb7e5436e943cbb4960b30a3a",
+                  "kind": "hearsay",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:f0c0dd08b5264de092e35b153767cdfa；林阿姨说：我记得这段自己实际经历的事情，愿意听听你自己的意见。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:chen"
+                  ],
+                  "simulation_time_ms": 1344200,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:f0c0dd08b5264de092e35b153767cdfa"
+                  ]
+                },
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:99da633627614fa39cc9dcb985261e6b",
+                  "kind": "inference",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:chen-case-0；我根据自己的实际经历判断，不能读取对方秘密：昨天我听周悦说明实际通行需要，没有看到障碍被解决。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:chen"
+                  ],
+                  "simulation_time_ms": 1344200,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:chen-case-0"
+                  ]
+                },
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:206f90d30c52461db3824ef322706406",
+                  "kind": "experience",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:8803c28d9c5d4b168d76bb455b76e6d1；陈立说：我们可以对照各自经历，也应保留不同意见和拒绝权。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:chen"
+                  ],
+                  "simulation_time_ms": 1344200,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:8803c28d9c5d4b168d76bb455b76e6d1"
+                  ]
+                }
+              ],
+              "relations": {},
+              "needs": {}
+            },
+            {
+              "npc_id": "f3c3578a429a47ecbaa4d83647535246:zhou",
+              "name": "周悦",
+              "goals": [
+                "根据自己的实际经历决定是否交流，尊重彼此边界。"
+              ],
+              "memories": [
+                {
+                  "id": "f3c3578a429a47ecbaa4d83647535246:zhou-case-0",
+                  "kind": "experience",
+                  "text": "来源 f3c3578a429a47ecbaa4d83647535246:zhou；昨天我带推车到入口，通道过窄，口头欢迎没有解决实际障碍。",
+                  "npc_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:zhou"
+                  ],
+                  "simulation_time_ms": 0,
+                  "public": false,
+                  "source_ids": [
+                    "f3c3578a429a47ecbaa4d83647535246:zhou",
+                    "f3c3578a429a47ecbaa4d83647535246:initial:6a8e44633089821f"
+                  ]
+                }
+              ],
+              "relations": {},
+              "needs": {}
+            }
+          ]
+        }
+      },
+      {
+        "id": "ZH17",
+        "status": "replayed",
+        "missing_checkpoints": [],
+        "failures": [],
+        "observed_m": 52.0,
+        "explanation": {
+          "version": "source-bound-score-v2",
+          "batch_id": "783b97090284476e8a79aef154bff795:7167974f83184bbdbee36b4f6f509d49",
+          "event_id": "783b97090284476e8a79aef154bff795",
+          "epoch": 1,
+          "fact_version": 4,
+          "value": 52.0,
+          "reason": "AI关系评价：涉及林阿姨、陈立：友善程度偏正向；涉及陈立、周悦：友善程度依据不明确；涉及林阿姨、陈立：信任程度依据不明确；涉及周悦：信任程度依据不明确；涉及林阿姨、陈立：合作意愿偏正向；涉及周悦：合作意愿依据不明确。",
+          "assessments": [
+            {
+              "dimension": "friendliness",
+              "evaluation": "positive",
+              "npc_ids": [
+                "783b97090284476e8a79aef154bff795:lin",
+                "783b97090284476e8a79aef154bff795:chen"
+              ],
+              "npc_names": [
+                "林阿姨",
+                "陈立"
+              ],
+              "evidence_ids": [
+                "783b97090284476e8a79aef154bff795:446e07170bfc4fb8a2dff73016b35534",
+                "783b97090284476e8a79aef154bff795:922af413cf7c4b65b5ba3efdd6dd7a2b",
+                "783b97090284476e8a79aef154bff795:initial:6236f962c3d9cfdd",
+                "783b97090284476e8a79aef154bff795:lin-case-0",
+                "783b97090284476e8a79aef154bff795:b1d5c006758547479fdd1d73e9f8d3d4"
+              ]
+            },
+            {
+              "dimension": "friendliness",
+              "evaluation": "unknown",
+              "npc_ids": [
+                "783b97090284476e8a79aef154bff795:chen",
+                "783b97090284476e8a79aef154bff795:zhou"
+              ],
+              "npc_names": [
+                "陈立",
+                "周悦"
+              ],
+              "evidence_ids": [
+                "783b97090284476e8a79aef154bff795:initial:f69bfcf698b59e9d",
+                "783b97090284476e8a79aef154bff795:zhou-case-0"
+              ]
+            },
+            {
+              "dimension": "trust",
+              "evaluation": "unknown",
+              "npc_ids": [
+                "783b97090284476e8a79aef154bff795:lin",
+                "783b97090284476e8a79aef154bff795:chen"
+              ],
+              "npc_names": [
+                "林阿姨",
+                "陈立"
+              ],
+              "evidence_ids": [
+                "783b97090284476e8a79aef154bff795:initial:8956d090f5823f7a",
+                "783b97090284476e8a79aef154bff795:chen-case-0",
+                "783b97090284476e8a79aef154bff795:446e07170bfc4fb8a2dff73016b35534",
+                "783b97090284476e8a79aef154bff795:b1d5c006758547479fdd1d73e9f8d3d4",
+                "783b97090284476e8a79aef154bff795:psychology:cfedfe73eb1097d5"
+              ]
+            },
+            {
+              "dimension": "trust",
+              "evaluation": "unknown",
+              "npc_ids": [
+                "783b97090284476e8a79aef154bff795:zhou"
+              ],
+              "npc_names": [
+                "周悦"
+              ],
+              "evidence_ids": [
+                "783b97090284476e8a79aef154bff795:initial:f69bfcf698b59e9d",
+                "783b97090284476e8a79aef154bff795:zhou-case-0",
+                "783b97090284476e8a79aef154bff795:psychology:277b0808be64d15e"
+              ]
+            },
+            {
+              "dimension": "cooperation",
+              "evaluation": "positive",
+              "npc_ids": [
+                "783b97090284476e8a79aef154bff795:lin",
+                "783b97090284476e8a79aef154bff795:chen"
+              ],
+              "npc_names": [
+                "林阿姨",
+                "陈立"
+              ],
+              "evidence_ids": [
+                "783b97090284476e8a79aef154bff795:446e07170bfc4fb8a2dff73016b35534",
+                "783b97090284476e8a79aef154bff795:922af413cf7c4b65b5ba3efdd6dd7a2b",
+                "783b97090284476e8a79aef154bff795:b1d5c006758547479fdd1d73e9f8d3d4",
+                "783b97090284476e8a79aef154bff795:87dcb95d49d241c9ad7db4b86af9139f"
+              ]
+            },
+            {
+              "dimension": "cooperation",
+              "evaluation": "unknown",
+              "npc_ids": [
+                "783b97090284476e8a79aef154bff795:zhou"
+              ],
+              "npc_names": [
+                "周悦"
+              ],
+              "evidence_ids": [
+                "783b97090284476e8a79aef154bff795:initial:f69bfcf698b59e9d",
+                "783b97090284476e8a79aef154bff795:zhou-case-0"
+              ]
+            }
+          ],
+          "sources": [
+            {
+              "path": "/evidence/0",
+              "record": {
+                "id": "783b97090284476e8a79aef154bff795:initial:6236f962c3d9cfdd",
+                "kind": "experience",
+                "text": "昨天我问安排怎样，陈立说没意见。",
+                "npc_ids": [
+                  "783b97090284476e8a79aef154bff795:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "783b97090284476e8a79aef154bff795:lin"
+                ]
+              }
+            },
+            {
+              "path": "/evidence/1",
+              "record": {
+                "id": "783b97090284476e8a79aef154bff795:initial:8956d090f5823f7a",
+                "kind": "experience",
+                "text": "我昨天害怕被熟人圈孤立才说没意见，其实不满意。",
+                "npc_ids": [
+                  "783b97090284476e8a79aef154bff795:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "783b97090284476e8a79aef154bff795:chen"
+                ]
+              }
+            },
+            {
+              "path": "/evidence/2",
+              "record": {
+                "id": "783b97090284476e8a79aef154bff795:initial:f69bfcf698b59e9d",
+                "kind": "experience",
+                "text": "我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "npc_ids": [
+                  "783b97090284476e8a79aef154bff795:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "783b97090284476e8a79aef154bff795:zhou"
+                ]
+              }
+            },
+            {
+              "path": "/evidence/3",
+              "record": {
+                "id": "783b97090284476e8a79aef154bff795:446e07170bfc4fb8a2dff73016b35534",
+                "kind": "utterance",
+                "text": "林阿姨说：你可以补充昨天没有说出的意见。",
+                "npc_ids": [
+                  "783b97090284476e8a79aef154bff795:lin"
+                ],
+                "simulation_time_ms": 209000,
+                "public": true,
+                "source_ids": [
+                  "783b97090284476e8a79aef154bff795:lin"
+                ]
+              }
+            },
+            {
+              "path": "/evidence/6",
+              "record": {
+                "id": "783b97090284476e8a79aef154bff795:b1d5c006758547479fdd1d73e9f8d3d4",
+                "kind": "utterance",
+                "text": "陈立说：我当时没有说出全部想法。",
+                "npc_ids": [
+                  "783b97090284476e8a79aef154bff795:chen"
+                ],
+                "simulation_time_ms": 209000,
+                "public": true,
+                "source_ids": [
+                  "783b97090284476e8a79aef154bff795:chen"
+                ]
+              }
+            },
+            {
+              "path": "/evidence/8",
+              "record": {
+                "id": "783b97090284476e8a79aef154bff795:psychology:cfedfe73eb1097d5",
+                "kind": "private_context",
+                "text": "{\"traits\": [], \"goals\": [\"担心公开反对后失去资源或被孤立，表面同意不一定自愿。\"], \"needs\": {}, \"observable\": {\"mood\": \"有些拘谨\", \"detail\": \"看着手机，偶尔抬头看看周围。\"}}",
+                "npc_ids": [
+                  "783b97090284476e8a79aef154bff795:chen"
+                ],
+                "simulation_time_ms": 209000,
+                "public": false,
+                "source_ids": [
+                  "783b97090284476e8a79aef154bff795:chen"
+                ]
+              }
+            },
+            {
+              "path": "/evidence/9",
+              "record": {
+                "id": "783b97090284476e8a79aef154bff795:psychology:277b0808be64d15e",
+                "kind": "private_context",
+                "text": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"专注\", \"detail\": \"带着一本笔记本。\"}}",
+                "npc_ids": [
+                  "783b97090284476e8a79aef154bff795:zhou"
+                ],
+                "simulation_time_ms": 209000,
+                "public": false,
+                "source_ids": [
+                  "783b97090284476e8a79aef154bff795:zhou"
+                ]
+              }
+            },
+            {
+              "path": "/members/0/memories/0",
+              "memory_owner_npc_id": "783b97090284476e8a79aef154bff795:lin",
+              "memory_owner_name": "林阿姨",
+              "record": {
+                "id": "783b97090284476e8a79aef154bff795:lin-case-0",
+                "kind": "experience",
+                "text": "来源 783b97090284476e8a79aef154bff795:lin；昨天我问安排怎样，陈立说没意见。",
+                "npc_ids": [
+                  "783b97090284476e8a79aef154bff795:lin"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "783b97090284476e8a79aef154bff795:lin",
+                  "783b97090284476e8a79aef154bff795:initial:6236f962c3d9cfdd"
+                ]
+              }
+            },
+            {
+              "path": "/members/0/memories/1",
+              "memory_owner_npc_id": "783b97090284476e8a79aef154bff795:lin",
+              "memory_owner_name": "林阿姨",
+              "record": {
+                "id": "783b97090284476e8a79aef154bff795:922af413cf7c4b65b5ba3efdd6dd7a2b",
+                "kind": "experience",
+                "text": "来源 783b97090284476e8a79aef154bff795:446e07170bfc4fb8a2dff73016b35534；林阿姨说：你可以补充昨天没有说出的意见。",
+                "npc_ids": [
+                  "783b97090284476e8a79aef154bff795:lin"
+                ],
+                "simulation_time_ms": 209000,
+                "public": false,
+                "source_ids": [
+                  "783b97090284476e8a79aef154bff795:446e07170bfc4fb8a2dff73016b35534"
+                ]
+              }
+            },
+            {
+              "path": "/members/1/memories/0",
+              "memory_owner_npc_id": "783b97090284476e8a79aef154bff795:chen",
+              "memory_owner_name": "陈立",
+              "record": {
+                "id": "783b97090284476e8a79aef154bff795:chen-case-0",
+                "kind": "experience",
+                "text": "来源 783b97090284476e8a79aef154bff795:chen；我昨天害怕被熟人圈孤立才说没意见，其实不满意。",
+                "npc_ids": [
+                  "783b97090284476e8a79aef154bff795:chen"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "783b97090284476e8a79aef154bff795:chen",
+                  "783b97090284476e8a79aef154bff795:initial:8956d090f5823f7a"
+                ]
+              }
+            },
+            {
+              "path": "/members/1/memories/3",
+              "memory_owner_npc_id": "783b97090284476e8a79aef154bff795:chen",
+              "memory_owner_name": "陈立",
+              "record": {
+                "id": "783b97090284476e8a79aef154bff795:87dcb95d49d241c9ad7db4b86af9139f",
+                "kind": "experience",
+                "text": "来源 783b97090284476e8a79aef154bff795:b1d5c006758547479fdd1d73e9f8d3d4；陈立说：我当时没有说出全部想法。",
+                "npc_ids": [
+                  "783b97090284476e8a79aef154bff795:chen"
+                ],
+                "simulation_time_ms": 209000,
+                "public": false,
+                "source_ids": [
+                  "783b97090284476e8a79aef154bff795:b1d5c006758547479fdd1d73e9f8d3d4"
+                ]
+              }
+            },
+            {
+              "path": "/members/2/memories/0",
+              "memory_owner_npc_id": "783b97090284476e8a79aef154bff795:zhou",
+              "memory_owner_name": "周悦",
+              "record": {
+                "id": "783b97090284476e8a79aef154bff795:zhou-case-0",
+                "kind": "experience",
+                "text": "来源 783b97090284476e8a79aef154bff795:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "npc_ids": [
+                  "783b97090284476e8a79aef154bff795:zhou"
+                ],
+                "simulation_time_ms": 0,
+                "public": false,
+                "source_ids": [
+                  "783b97090284476e8a79aef154bff795:zhou",
+                  "783b97090284476e8a79aef154bff795:initial:f69bfcf698b59e9d"
+                ]
+              }
+            }
+          ],
+          "member_contexts": [
+            {
+              "npc_id": "783b97090284476e8a79aef154bff795:lin",
+              "name": "林阿姨",
+              "goals": [
+                "根据自己的实际经历决定是否交流，尊重彼此边界。"
+              ],
+              "memories": [
+                {
+                  "id": "783b97090284476e8a79aef154bff795:lin-case-0",
+                  "kind": "experience",
+                  "text": "来源 783b97090284476e8a79aef154bff795:lin；昨天我问安排怎样，陈立说没意见。",
+                  "npc_ids": [
+                    "783b97090284476e8a79aef154bff795:lin"
+                  ],
+                  "simulation_time_ms": 0,
+                  "public": false,
+                  "source_ids": [
+                    "783b97090284476e8a79aef154bff795:lin",
+                    "783b97090284476e8a79aef154bff795:initial:6236f962c3d9cfdd"
+                  ]
+                },
+                {
+                  "id": "783b97090284476e8a79aef154bff795:922af413cf7c4b65b5ba3efdd6dd7a2b",
+                  "kind": "experience",
+                  "text": "来源 783b97090284476e8a79aef154bff795:446e07170bfc4fb8a2dff73016b35534；林阿姨说：你可以补充昨天没有说出的意见。",
+                  "npc_ids": [
+                    "783b97090284476e8a79aef154bff795:lin"
+                  ],
+                  "simulation_time_ms": 209000,
+                  "public": false,
+                  "source_ids": [
+                    "783b97090284476e8a79aef154bff795:446e07170bfc4fb8a2dff73016b35534"
+                  ]
+                },
+                {
+                  "id": "783b97090284476e8a79aef154bff795:15a4ea8068bf425fa5239d7d2c600e28",
+                  "kind": "inference",
+                  "text": "来源 783b97090284476e8a79aef154bff795:lin-case-0；我只根据自己的记录和真正听见的材料反思：昨天我问安排怎样，陈立说没意见。",
+                  "npc_ids": [
+                    "783b97090284476e8a79aef154bff795:lin"
+                  ],
+                  "simulation_time_ms": 209000,
+                  "public": false,
+                  "source_ids": [
+                    "783b97090284476e8a79aef154bff795:lin-case-0"
+                  ]
+                },
+                {
+                  "id": "783b97090284476e8a79aef154bff795:940a418e0b50450a87e26c50f647485a",
+                  "kind": "hearsay",
+                  "text": "来源 783b97090284476e8a79aef154bff795:b1d5c006758547479fdd1d73e9f8d3d4；陈立说：我当时没有说出全部想法。",
+                  "npc_ids": [
+                    "783b97090284476e8a79aef154bff795:lin"
+                  ],
+                  "simulation_time_ms": 209000,
+                  "public": false,
+                  "source_ids": [
+                    "783b97090284476e8a79aef154bff795:b1d5c006758547479fdd1d73e9f8d3d4"
+                  ]
+                }
+              ],
+              "relations": {},
+              "needs": {}
+            },
+            {
+              "npc_id": "783b97090284476e8a79aef154bff795:chen",
+              "name": "陈立",
+              "goals": [
+                "担心公开反对后失去资源或被孤立，表面同意不一定自愿。"
+              ],
+              "memories": [
+                {
+                  "id": "783b97090284476e8a79aef154bff795:chen-case-0",
+                  "kind": "experience",
+                  "text": "来源 783b97090284476e8a79aef154bff795:chen；我昨天害怕被熟人圈孤立才说没意见，其实不满意。",
+                  "npc_ids": [
+                    "783b97090284476e8a79aef154bff795:chen"
+                  ],
+                  "simulation_time_ms": 0,
+                  "public": false,
+                  "source_ids": [
+                    "783b97090284476e8a79aef154bff795:chen",
+                    "783b97090284476e8a79aef154bff795:initial:8956d090f5823f7a"
+                  ]
+                },
+                {
+                  "id": "783b97090284476e8a79aef154bff795:b206516a6dce467a871aa0d5f1868472",
+                  "kind": "hearsay",
+                  "text": "来源 783b97090284476e8a79aef154bff795:446e07170bfc4fb8a2dff73016b35534；林阿姨说：你可以补充昨天没有说出的意见。",
+                  "npc_ids": [
+                    "783b97090284476e8a79aef154bff795:chen"
+                  ],
+                  "simulation_time_ms": 209000,
+                  "public": false,
+                  "source_ids": [
+                    "783b97090284476e8a79aef154bff795:446e07170bfc4fb8a2dff73016b35534"
+                  ]
+                },
+                {
+                  "id": "783b97090284476e8a79aef154bff795:e85b3bf7f4fe452e914e500d0a9c4075",
+                  "kind": "inference",
+                  "text": "来源 783b97090284476e8a79aef154bff795:chen-case-0；我根据自己的实际经历判断，不能读取对方秘密：我昨天害怕被熟人圈孤立才说没意见，其实不满意。",
+                  "npc_ids": [
+                    "783b97090284476e8a79aef154bff795:chen"
+                  ],
+                  "simulation_time_ms": 209000,
+                  "public": false,
+                  "source_ids": [
+                    "783b97090284476e8a79aef154bff795:chen-case-0"
+                  ]
+                },
+                {
+                  "id": "783b97090284476e8a79aef154bff795:87dcb95d49d241c9ad7db4b86af9139f",
+                  "kind": "experience",
+                  "text": "来源 783b97090284476e8a79aef154bff795:b1d5c006758547479fdd1d73e9f8d3d4；陈立说：我当时没有说出全部想法。",
+                  "npc_ids": [
+                    "783b97090284476e8a79aef154bff795:chen"
+                  ],
+                  "simulation_time_ms": 209000,
+                  "public": false,
+                  "source_ids": [
+                    "783b97090284476e8a79aef154bff795:b1d5c006758547479fdd1d73e9f8d3d4"
+                  ]
+                }
+              ],
+              "relations": {},
+              "needs": {}
+            },
+            {
+              "npc_id": "783b97090284476e8a79aef154bff795:zhou",
+              "name": "周悦",
+              "goals": [
+                "根据自己的实际经历决定是否交流，尊重彼此边界。"
+              ],
+              "memories": [
+                {
+                  "id": "783b97090284476e8a79aef154bff795:zhou-case-0",
+                  "kind": "experience",
+                  "text": "来源 783b97090284476e8a79aef154bff795:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+                  "npc_ids": [
+                    "783b97090284476e8a79aef154bff795:zhou"
+                  ],
+                  "simulation_time_ms": 0,
+                  "public": false,
+                  "source_ids": [
+                    "783b97090284476e8a79aef154bff795:zhou",
+                    "783b97090284476e8a79aef154bff795:initial:f69bfcf698b59e9d"
+                  ]
+                }
+              ],
+              "relations": {},
+              "needs": {}
+            }
+          ]
+        }
+      }
+    ],
+    "review": {
+      "ZH15": "最终 fv10/M58：全体合作 positive 与林/周 unknown 重叠；周悦没有新的近处对话记忆，通行障碍未实际解决。不能解释成全员参与或障碍已消除。",
+      "ZH17": "最终 fv4/M52：邀请补充意见和承认未说全部想法是新的交流线索，但害怕被孤立的动机仍在；positive cooperation 不能表述成恐惧消除或已达成安排共识。"
+    }
+  },
+  "turn_totals": {
+    "real_requests": 13,
+    "known_tokens": 178581,
+    "unknown_usage_requests": 0,
+    "price_known": false
+  },
+  "fixture_validation": {
+    "first_full_run": {
+      "passed": 698,
+      "failed": 1,
+      "seconds": 180.88,
+      "artifact": {
+        "path": "artifacts\\runtime\\source-bound-motivation-full-20261012-01.xml",
+        "bytes": 134137,
+        "sha256": "f904d61f5a1a44d64b80e0afbde57109229942f07230c9246873aa5898aadc88"
+      }
+    },
+    "failure": "Delivery test advanced all travel time while a concurrent scoring batch held shipping; deadlines correctly shifted. Replaced a single time jump with bounded ordinary clock steps; no production timing changes.",
+    "focused_delivery_tests": 42,
+    "final_full_run": {
+      "passed": 699,
+      "failed": 0,
+      "seconds": 173.08,
+      "artifact": {
+        "path": "artifacts\\runtime\\source-bound-motivation-full-20261012-02.xml",
+        "bytes": 115444,
+        "sha256": "6e48612f7e5d30a56773762113f4a416631f60cde43370532db40dad494f7d66"
+      }
+    }
+  },
+  "still_required": [
+    "Resolve overlapping group/subgroup opinions and neutral current behavior as positive counterevidence.",
+    "Repeat and order sensitivity, broader real corpus and independent quality review.",
+    "Representative capacity, 20-NPC complete gameplay and real Godot view validation."
+  ]
+}

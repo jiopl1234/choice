@@ -1,15 +1,97 @@
 """The shipped social templates share one observed, voluntary governance flow."""
 
+import json
 import math
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
 
+import httpx
 import pytest
+from choice.ai import AIProviders, UnconfiguredLLMProvider
+from choice.ai.types import CompletionProvider, ModelResult, State
 from choice.app import create_app
 from fastapi.testclient import TestClient
 from test_social import AUTH, TOKEN, ManualClock, SocialModels, discussion_step, snapshot_until
+
+
+class TemplateCompletions:
+    """An absent reflection fixture is local; supported roles retain the real adapter."""
+
+    def __init__(self, provider: CompletionProvider) -> None:
+        self.provider = provider
+
+    async def complete(
+        self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
+    ) -> ModelResult[dict[str, Any]]:
+        if role == "npc_reflection":
+            return await UnconfiguredLLMProvider().complete(role, state, instructions, schema)
+        return await self.provider.complete(role, state, instructions, schema)
+
+    async def aclose(self) -> None:
+        await self.provider.aclose()
+
+
+class TemplateModels(SocialModels):
+    def __init__(
+        self,
+        decide: Callable[[dict[str, Any], list[str]], str],
+        steps: Callable[[str], list[dict[str, Any]]],
+    ) -> None:
+        super().__init__(decide, steps)
+        self.http_roles: list[str] = []
+
+    async def completion(self, request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        self.http_roles.append(json.loads(body["messages"][0]["content"])["role"])
+        return await super().completion(request)
+
+    def providers(self, *, max_requests_per_window: int = 120) -> AIProviders:
+        providers = super().providers(max_requests_per_window=max_requests_per_window)
+        providers.llm = TemplateCompletions(providers.llm)
+        return providers
+
+
+def test_template_unconfigured_reflection_has_no_http_charge_and_judge_is_reviewed(
+    tmp_path: Path,
+) -> None:
+    models = TemplateModels(lambda state, options: "wait", lambda identity: [])
+    with TestClient(
+        create_app(
+            db_path=tmp_path / "fixture-roles.sqlite3",
+            session_token=TOKEN,
+            providers=models.providers(),
+            clock=ManualClock(),
+            tick_interval_seconds=0.005,
+        )
+    ) as client:
+        response = client.post(
+            "/v1/events",
+            headers=AUTH,
+            json={"template_id": "social-courtyard", "request_id": "fixture-roles"},
+        )
+        assert response.status_code == 201
+        event_id = response.json()["event_id"]
+        reviewed = snapshot_until(client, event_id, lambda state: not state["m"]["pending"])
+        assert reviewed["m"]["value"] == 54.0
+        calls = client.get("/v1/usage", headers=AUTH).json()["calls"]
+        reflections = [call for call in calls if call["role"] == "npc_reflection"]
+        assert reflections
+        assert all(
+            call["failure"] == "unconfigured"
+            and call["requests"] == 0
+            and call["unknown_usage_requests"] == 0
+            for call in reflections
+        )
+        assert "npc_reflection" not in models.http_roles
+        for role in ("goodwill_judge", "goodwill_grounding"):
+            charged = [call for call in calls if call["role"] == role]
+            assert charged and all(call["requests"] == 1 for call in charged)
+            assert models.http_roles.count(role) == len(charged)
+        assert not any(
+            memory["kind"] == "inference" for npc in reviewed["npcs"] for memory in npc["memories"]
+        )
 
 
 @pytest.mark.parametrize(
@@ -51,7 +133,7 @@ def test_shipped_social_templates_reuse_observed_votes_and_owner_authorization(
                 return destination
         return "wait"
 
-    models = SocialModels(decide, lambda identity: [discussion_step(identity)])
+    models = TemplateModels(decide, lambda identity: [discussion_step(identity)])
     with TestClient(
         create_app(
             db_path=tmp_path / "social-template.sqlite3",
@@ -72,7 +154,7 @@ def test_shipped_social_templates_reuse_observed_votes_and_owner_authorization(
 
         def progress_until(predicate: Callable[[dict[str, Any]], bool]) -> dict[str, Any]:
             for _ in range(80):
-                state = client.get(f"/v1/events/{event_id}/snapshot?view=full", headers=AUTH).json()
+                state = snapshot_until(client, event_id, lambda value: not value["m"]["pending"])
                 if predicate(state):
                     return dict(state)
                 clock.advance(0.5)

@@ -33,6 +33,7 @@ async def test_complete_large_request_gets_quota_before_later_small_requests(
 ) -> None:
     clock = Clock()
     monkeypatch.setattr(time, "monotonic", clock)
+    monkeypatch.setattr(time, "perf_counter", clock)
     sent: list[str] = []
 
     async def respond(request: httpx.Request) -> httpx.Response:
@@ -94,6 +95,7 @@ async def test_retry_rejoins_behind_an_older_complete_quota_waiter(
 ) -> None:
     clock = Clock()
     monkeypatch.setattr(time, "monotonic", clock)
+    monkeypatch.setattr(time, "perf_counter", clock)
     fail_first_attempt = asyncio.Event()
     first_attempt_entered = asyncio.Event()
     sent: list[str] = []
@@ -171,6 +173,7 @@ async def test_releasing_quota_head_admits_the_next_complete_request(
 ) -> None:
     clock = Clock()
     monkeypatch.setattr(time, "monotonic", clock)
+    monkeypatch.setattr(time, "perf_counter", clock)
     sent: list[str] = []
 
     async def respond(request: httpx.Request) -> httpx.Response:
@@ -245,6 +248,7 @@ async def test_cancelled_quota_follower_does_not_delay_its_successor(
 ) -> None:
     clock = Clock()
     monkeypatch.setattr(time, "monotonic", clock)
+    monkeypatch.setattr(time, "perf_counter", clock)
     sent: list[str] = []
 
     async def respond(request: httpx.Request) -> httpx.Response:

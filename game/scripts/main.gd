@@ -29,6 +29,7 @@ var _dialogue_label: RichTextLabel
 var _world_log_label: RichTextLabel
 var _social_label: RichTextLabel
 var _life_label: RichTextLabel
+var _score_sources_label: RichTextLabel
 var _activity_selector: OptionButton
 var _admin_label: RichTextLabel
 var _admin_selector: OptionButton
@@ -203,6 +204,7 @@ func _build_ui() -> void:
 	_activity_selector.add_item("生活记录")
 	_activity_selector.add_item("社会往来")
 	_activity_selector.add_item("环境与生活")
+	_activity_selector.add_item("评分依据")
 	_activity_selector.item_selected.connect(set_activity_page)
 	conversations.add_child(_activity_selector)
 	_dialogue_label = RichTextLabel.new()
@@ -224,6 +226,9 @@ func _build_ui() -> void:
 	conversations.add_child(_social_label)
 	_life_label = _activity_label("尚无公开的环境变化或休息过程。")
 	conversations.add_child(_life_label)
+	_score_sources_label = _activity_label("切换到完整信息后，可查看评分时的原始依据。")
+	_score_sources_label.selection_enabled = true
+	conversations.add_child(_score_sources_label)
 	center.add_child(Style.panel(conversations))
 	var admin := VBoxContainer.new()
 	admin.add_child(Style.label("向管理员表达一个意图", 17))
@@ -352,6 +357,7 @@ func _prepare_selection() -> void:
 	_inspector.set_people([], "")
 	_reason_label.text = "正在读取事件的评价。"
 	_reason_label.tooltip_text = ""
+	_score_sources_label.text = "正在读取本次事件的评分依据。"
 	_admin_label.text = "正在读取本次事件。"
 	_admin_status = ""
 	_admin_answered = false
@@ -417,13 +423,14 @@ func set_activity_view(world_records: bool) -> void:
 	set_activity_page(1 if world_records else 0)
 
 func set_activity_page(index: int) -> void:
-	if index < 0 or index > 3:
+	if index < 0 or index > 4:
 		return
 	_activity_selector.select(index)
 	_dialogue_label.visible = index == 0
 	_world_log_label.visible = index == 1
 	_social_label.visible = index == 2
 	_life_label.visible = index == 3
+	_score_sources_label.visible = index == 4
 
 func set_information_mode(full: bool) -> void:
 	_full_mode = full
@@ -436,6 +443,7 @@ func set_information_mode(full: bool) -> void:
 	_fetch_snapshot()
 
 func _clear_private_view() -> void:
+	_score_sources_label.text = "切换到完整信息后，可查看评分时的原始依据。"
 	if _snapshot == null:
 		return
 	_inspector.show_npc(_snapshot.find_npc(_selected_npc_id), false, _npc_names())
@@ -573,6 +581,7 @@ func get_ui_state() -> Dictionary:
 		"limited_ready": not _full_mode and _view_ready,
 		"score_text": _score_label.text, "inspector_text": _inspector.display_text(),
 		"reason_text": _reason_label.text, "reason_tooltip": _reason_label.tooltip_text,
+		"score_sources_text": _score_sources_label.text, "score_sources_visible": _score_sources_label.visible,
 		"runtime_text": _runtime_label.text,
 		"version_text": _version_label.text if _version_row.visible else "",
 		"can_accept_version": _version_row.visible and _version_button.visible and not _version_button.disabled,
@@ -798,6 +807,7 @@ func _render_snapshot() -> void:
 	if ai_mode == "fixture":
 		_reason_label.text += "\n开发验证模式：固定模型替身。"
 	_reason_label.tooltip_text = _reason_label.text
+	_score_sources_label.text = preload("res://scripts/score_explanation.gd").describe(_snapshot.m_explanation) if _full_mode and _view_ready and _snapshot.full_view else "切换到完整信息后，可查看评分时的原始依据。"
 	var cadence: String = str(_snapshot.runtime.get("cadence", "success" if _snapshot.outcome == "success" else _snapshot.simulation_mode))
 	var cadence_name: String = {"foreground": "前台生活", "background": "后台低频生活", "success": "成功后低频生活", "stopped": "已停止"}.get(cadence, cadence)
 	_runtime_label.text = cadence_name

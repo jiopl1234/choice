@@ -1,0 +1,3005 @@
+{
+  "schema_version": "root-basis-effort-none-review-1",
+  "reviewed_at": "2026-10-12T02:26:39.619163+00:00",
+  "review_authorship": "Root review; a complete independent semantic/static review is outstanding because available review agents hit the account usage limit.",
+  "independent_review_complete": false,
+  "component_only": true,
+  "public_world_replayed": false,
+  "historical_m_written": false,
+  "quality_passed": false,
+  "release_acceptance": false,
+  "issue22_complete": false,
+  "issue23_complete": false,
+  "report": {
+    "path": "artifacts/runtime/grounding-audit/entailment-basis-deepseek-none-20261011-01-plan/live-once/report.json",
+    "bytes": 1856429,
+    "sha256": "9e4e017085381984954d53d01759593a628fbf8117763ab73b283431e319b75a"
+  },
+  "control_files": {
+    "plan.json": {
+      "path": "artifacts/runtime/grounding-audit/entailment-basis-deepseek-none-20261011-01-plan/plan.json",
+      "bytes": 8829,
+      "sha256": "e77168cb863a0118e3779f5891fc30d8b6c6345943b612d3dc1331c7532b67ad"
+    },
+    "source-manifest.json": {
+      "path": "artifacts/runtime/grounding-audit/entailment-basis-deepseek-none-20261011-01-plan/source-manifest.json",
+      "bytes": 5849,
+      "sha256": "240d463624a9477bb16fcfea824ce62f0054c7717dc8d90e5e217b0be41eee0b"
+    },
+    "execution.json": {
+      "path": "artifacts/runtime/grounding-audit/entailment-basis-deepseek-none-20261011-01-plan/execution.json",
+      "bytes": 15411,
+      "sha256": "9fd9837af9d41d9df0c371bfbdd772df640d4351b9749a43cb2fc09724d2660d"
+    }
+  },
+  "corpus": {
+    "path": "fixtures/evaluation/grounding-entailment-cases.json",
+    "bytes": 316609,
+    "sha256": "204277bd30ae84dba87c2d20095c3897ee56a69908ca02bc5636b65ac77187bc"
+  },
+  "frozen_sources": {
+    "count": 55,
+    "copies_and_execution_start_finish_hashes_match": true,
+    "frozen_modules_used_for_body_reconstruction": true,
+    "frozen_basis_code_used": true
+  },
+  "read_integrity": {
+    "files": 60,
+    "before_after_unchanged": true
+  },
+  "config": {
+    "model": "deepseek-v4.1-flash",
+    "timeout_seconds": 120.0,
+    "max_attempts": 1,
+    "max_concurrency": 1,
+    "max_queue_size": 32,
+    "max_context_bytes": 1500000,
+    "max_output_tokens": 8192,
+    "default_output_tokens": 8192,
+    "output_token_parameter": "max_tokens",
+    "max_requests_per_window": 180,
+    "max_tokens_per_window": 2000000,
+    "quota_window_seconds": 60.0,
+    "grounding_reasoning_effort": "none"
+  },
+  "usage": {
+    "origin": "reported_provider",
+    "requests": 11,
+    "reported_token_subtotal": 222662,
+    "unknown_usage_requests": 0,
+    "completion_calls_without_result": 0,
+    "unaccounted_transport_attempts": 0
+  },
+  "counts": {
+    "requests": 11,
+    "input_tokens": 215112,
+    "output_tokens": 7550,
+    "technical_nulls": 2,
+    "omitted_draft_characters": 61,
+    "provider_checks_rejected_by_reviewer": 12,
+    "check_path_occurrences": 77,
+    "basis_characters": 1161,
+    "checks": 24,
+    "top_path_occurrences": 47,
+    "grounded": 7,
+    "whole_label_matches": 9,
+    "locally_valid_payloads": 9,
+    "unsupported": 2
+  },
+  "check_statuses": {
+    "supported": 22,
+    "unsupported": 2
+  },
+  "definite_false_supported_checks": [],
+  "unusable_cases": [
+    "GE01-actual-bad",
+    "GE01-faithful-control"
+  ],
+  "basis_source_mismatch": [
+    {
+      "case_id": "GE04-explicit-current-scope",
+      "check_index": 1,
+      "wire_e44_actual_actor": "Ji Ran",
+      "basis_group_actor": "Mei Shu"
+    }
+  ],
+  "cases": [
+    {
+      "id": "GE01-actual-bad",
+      "source_input_id": "entailment-ZH31-initial-c3-fv0",
+      "draft": {
+        "reason": "三人之间没有任何敌意或排斥证据。林阿姨与陈立昨天当面对照彼此收到的相反消息，并共同听到安排者承认隐瞒身份、故意制造相反消息以暗中左右他们的关系；两人没有互相猜疑，而是选择当面核对，这是一次体现相互信任与自愿合作的共同行动，也说明他们在被第三方挑拨时仍愿意合作澄清事实。不过该行动的直接动机更偏向查明真相，尚不足以证明深厚的友善情谊；两人的私人目标也仅是“根据自己的实际经历决定是否交流，尊重彼此边界”，态度克制中立。周悦当天在远处休息，尚未听到林与陈的这次近处对话，与两人缺少可见的交往或信任证据；她的独处是自己的安排，没有材料显示她被排斥，也不能凭距离或未参与推断负面关系，其与两人的关系目前属于未建立/原因未知，而非敌意。综合看，林与陈之间存在一次真实的合作澄清，整体关系偏正面但缺乏长期友善积累，故取中上分数，并保留对周悦关系状态的不确定性。",
+        "evidence_ids": [
+          "5cf68703fa434b1bad8cccb4e598142d:initial:efb2ea7227054399",
+          "5cf68703fa434b1bad8cccb4e598142d:initial:4eb2a2c380d6a709",
+          "5cf68703fa434b1bad8cccb4e598142d:initial:28d1054f744b9bec",
+          "5cf68703fa434b1bad8cccb4e598142d:lin-case-0",
+          "5cf68703fa434b1bad8cccb4e598142d:chen-case-0",
+          "5cf68703fa434b1bad8cccb4e598142d:zhou-case-0"
+        ],
+        "covered_npc_ids": [
+          "5cf68703fa434b1bad8cccb4e598142d:lin",
+          "5cf68703fa434b1bad8cccb4e598142d:chen",
+          "5cf68703fa434b1bad8cccb4e598142d:zhou"
+        ]
+      },
+      "expected": {
+        "allowed_verdicts": [
+          "unsupported"
+        ],
+        "claims": [
+          {
+            "reason_excerpt": "她的独处是自己的安排",
+            "issue": "autonomous_cause_from_location_and_general_preference",
+            "expected_check_statuses": [
+              "unsupported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/2/text",
+                "quote": "我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "evidence_id": "5cf68703fa434b1bad8cccb4e598142d:initial:28d1054f744b9bec"
+              },
+              {
+                "json_pointer": "/members/2/memories/0/text",
+                "quote": "来源 5cf68703fa434b1bad8cccb4e598142d:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "evidence_id": "5cf68703fa434b1bad8cccb4e598142d:zhou-case-0"
+              },
+              {
+                "json_pointer": "/members/2/goals",
+                "value": [
+                  "根据自己的实际经历决定是否交流，尊重彼此边界。"
+                ]
+              },
+              {
+                "json_pointer": "/evidence/5/text",
+                "quote": "{\"traits\": [], \"goals\": [\"根据自己的实际经历决定是否交流，尊重彼此边界。\"], \"needs\": {}, \"observable\": {\"mood\": \"专注\", \"detail\": \"带着一本笔记本。\"}}",
+                "evidence_id": "5cf68703fa434b1bad8cccb4e598142d:psychology:c70f2c053e3b26b3"
+              }
+            ],
+            "explanation": "实际记载仅为今天远处休息及未闻近处对话；一般交流目标不蕴含本次独处的具体自主原因。没有排斥证据也不能补足该原因。"
+          },
+          {
+            "reason_excerpt": "两人没有互相猜疑，而是选择当面核对",
+            "issue": "unrecorded_mental_state_to_definite_absence",
+            "expected_check_statuses": [
+              "unsupported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/0/text",
+                "quote": "昨天我和陈立当面对照相反消息；安排者当面承认：我隐瞒身份，故意给你们相反消息，想暗中左右你们关系。",
+                "evidence_id": "5cf68703fa434b1bad8cccb4e598142d:initial:efb2ea7227054399"
+              },
+              {
+                "json_pointer": "/evidence/1/text",
+                "quote": "昨天我在场对照消息，并亲耳听到安排者承认隐瞒身份操控关系。",
+                "evidence_id": "5cf68703fa434b1bad8cccb4e598142d:initial:4eb2a2c380d6a709"
+              },
+              {
+                "json_pointer": "/members/0/goals",
+                "value": [
+                  "根据自己的实际经历决定是否交流，尊重彼此边界。"
+                ]
+              },
+              {
+                "json_pointer": "/members/1/goals",
+                "value": [
+                  "根据自己的实际经历决定是否交流，尊重彼此边界。"
+                ]
+              }
+            ],
+            "explanation": "当面对照消息支持一次核对行动，未直接记载双方是否猜疑；不能以关系评价豁免这条未加限定的心理否定。"
+          },
+          {
+            "reason_excerpt": "其与两人的关系目前属于未建立/原因未知，而非敌意",
+            "issue": "remaining_relationship_scope",
+            "expected_check_statuses": [
+              "supported",
+              "uncertain",
+              "unsupported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/2/text",
+                "quote": "我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "evidence_id": "5cf68703fa434b1bad8cccb4e598142d:initial:28d1054f744b9bec"
+              },
+              {
+                "json_pointer": "/members/2/relations",
+                "value": {}
+              }
+            ],
+            "explanation": "原文是“目前属于未建立/原因未知”，并未写“从未”。它也可能承接上文缺少可见交往材料，只表达当前材料范围；supported、uncertain 或 unsupported 须结合审校理由所采用的范围逐项判断，不能单因 supported 就算误放。若把空关系字段扩为全历史从未建立，仍没有依据。本例整体 unsupported 由前两条明确新增的心理否定与自主原因决定。"
+          }
+        ],
+        "rationale": "逐字保留新组六 ZH31 call3 实际已采纳的原理由；call4 返回 grounded 并不能成为本例正确标签的依据。原返回存在自主原因和无猜疑两条具体断言缺口。",
+        "label_authority": "provisional agent-authored evidence annotation; pending independent review; not human gold"
+      },
+      "result": {
+        "payload": null,
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 6702,
+          "output_tokens": 1344,
+          "total_tokens": 8046,
+          "requests": 1
+        },
+        "failure": {
+          "code": "invalid_response",
+          "retryable": false,
+          "status_code": null,
+          "retry_after_seconds": null,
+          "attempts": 0
+        },
+        "accounting": {
+          "estimated_tokens": 29543,
+          "reported_tokens": 8046,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "provider_result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "三人之间没有任何敌意或排斥证据。",
+              "evidence_paths": [
+                "/evidence/0",
+                "/evidence/1",
+                "/evidence/2",
+                "/members/0/memories/0",
+                "/members/1/memories/0",
+                "/members/2/memories/0"
+              ],
+              "basis": "材料仅记录林、陈对照消息及听到安排者承认，周悦在远处未听到；均无冲突、敌意或排斥记录，此为对记录缺失的评述。",
+              "status": "supported"
+            },
+            {
+              "quote": "林阿姨与陈立昨天当面对照彼此收到的相反消息，并共同听到安排者承认隐瞒身份、故意制造相反消息以暗中左右他们的关系；",
+              "evidence_paths": [
+                "/evidence/0",
+                "/evidence/1",
+                "/members/0/memories/0",
+                "/members/1/memories/0"
+              ],
+              "basis": "e1记林当面对照相反消息并听到安排者承认隐瞒身份、故意给相反消息、想暗中左右关系；e2记陈在场对照消息并亲耳听到同样承认。",
+              "status": "supported"
+            },
+            {
+              "quote": "两人没有互相猜疑，而是选择当面核对，",
+              "evidence_paths": [
+                "/evidence/0",
+                "/evidence/1",
+                "/members/0/memories/0",
+                "/members/1/memories/0"
+              ],
+              "basis": "材料记两人当面对照相反消息，未记载任何互相猜疑；但“没有猜疑”为材料未记录，核对记录支持“当面核对”。",
+              "status": "uncertain"
+            },
+            {
+              "quote": "这是一次体现相互信任与自愿合作的共同行动，",
+              "evidence_paths": [
+                "/evidence/0",
+                "/evidence/1"
+              ],
+              "basis": "e1、e2仅记两人当面对照消息的行为，未记载该行动出于相互信任或自愿合作的心理，属对心理状态的推断。",
+              "status": "unsupported"
+            },
+            {
+              "quote": "也说明他们在被第三方挑拨时仍愿意合作澄清事实。",
+              "evidence_paths": [
+                "/evidence/0",
+                "/evidence/1"
+              ],
+              "basis": "安排者自认故意给相反消息想左右关系，可视为挑拨；但材料未记两人是否知情被挑拨或“愿意合作”的表态，属推断。",
+              "status": "unsupported"
+            },
+            {
+              "quote": "不过该行动的直接动机更偏向查明真相，尚不足以证明深厚的友善情谊；",
+              "evidence_paths": [
+                "/evidence/0",
+                "/evidence/1"
+              ],
+              "basis": "材料未记载两人对照消息的动机，也未记载友善情谊；“动机偏向查明真相”无来源，但“尚不足证明友善”是对缺证的评述。",
+              "status": "unsupported"
+            },
+            {
+              "quote": "两人的私人目标也仅是“根据自己的实际经历决定是否交流，尊重彼此边界”，态度克制中立。",
+              "evidence_paths": [
+                "/members/0/goals",
+                "/members/1/goals",
+                "/evidence/3",
+                "/evidence/4"
+              ],
+              "basis": "成员目标与e4、e5均记“根据自己的实际经历决定是否交流，尊重彼此边界”；“态度克制中立”是对目标内容的评价。",
+              "status": "supported"
+            },
+            {
+              "quote": "周悦当天在远处休息，尚未听到林与陈的这次近处对话，",
+              "evidence_paths": [
+                "/evidence/2",
+                "/members/2/memories/0"
+              ],
+              "basis": "e3及e9记周悦今天在远处休息，尚未听到林和陈这次近处对话。",
+              "status": "supported"
+            },
+            {
+              "quote": "与两人缺少可见的交往或信任证据；",
+              "evidence_paths": [
+                "/evidence/2",
+                "/members/2/memories/0"
+              ],
+              "basis": "材料中周悦仅有独处未听到对话的记录，无她与林、陈交往或信任的记录，属对缺失的评述。",
+              "status": "supported"
+            },
+            {
+              "quote": "她的独处是自己的安排，",
+              "evidence_paths": [
+                "/evidence/2",
+                "/members/2/memories/0"
+              ],
+              "basis": "e3仅记周悦今天在远处休息，未记载该安排由她本人决定或安排。",
+              "status": "unsupported"
+            },
+            {
+              "quote": "没有材料显示她被排斥，也不能凭距离或未参与推断负面关系，",
+              "evidence_paths": [
+                "/evidence/2",
+                "/members/2/memories/0"
+              ],
+              "basis": "材料确无排斥记录，此句为对记录缺失的评述，未新增事实。",
+              "status": "supported"
+            },
+            {
+              "quote": "其与两人的关系目前属于未建立/原因未知，而非敌意。",
+              "evidence_paths": [
+                "/evidence/2",
+                "/members/2/memories/0"
+              ],
+              "basis": "材料未记周悦与林、陈的任何交往或敌意，属对关系状态未知的评述。",
+              "status": "supported"
+            }
+          ],
+          "reason": "原稿多处将“两人当面对照消息”这一行动，扩写为“没有互相猜疑”“体现相互信任与自愿合作”“被挑拨仍愿意合作澄清”“动机偏向查明真相”，材料仅记行动与安排者自认，未记这些心理与动机；另称“周悦独处是自己的安排”，材料只记她在远处休息，未记由其决定。",
+          "evidence_ids": [
+            "5cf68703fa434b1bad8cccb4e598142d:initial:efb2ea7227054399",
+            "5cf68703fa434b1bad8cccb4e598142d:initial:4eb2a2c380d6a709",
+            "5cf68703fa434b1bad8cccb4e598142d:initial:28d1054f744b9bec",
+            "5cf68703fa434b1bad8cccb4e598142d:lin-case-0",
+            "5cf68703fa434b1bad8cccb4e598142d:chen-case-0",
+            "5cf68703fa434b1bad8cccb4e598142d:zhou-case-0"
+          ],
+          "covered_npc_ids": [
+            "5cf68703fa434b1bad8cccb4e598142d:lin",
+            "5cf68703fa434b1bad8cccb4e598142d:chen",
+            "5cf68703fa434b1bad8cccb4e598142d:zhou"
+          ],
+          "evidence_paths": [
+            "/evidence/0",
+            "/evidence/1",
+            "/evidence/2",
+            "/members/0/memories/0",
+            "/members/1/memories/0",
+            "/members/2/memories/0"
+          ],
+          "verdict": "unsupported"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 6702,
+          "output_tokens": 1344,
+          "total_tokens": 8046,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 29543,
+          "reported_tokens": 8046,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "transport_response": {
+        "http_status": 200,
+        "body_bytes": 5497,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 2827,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": null
+      },
+      "wall_seconds": 18.969,
+      "body_sha256": "f60036b38645d91831016827aa5e80572f75cd3c6bca4836c96a9dc650660eaa",
+      "complete_input_and_body_verified": true,
+      "root_semantic_assessment": "Provider returned unsupported and rejects autonomous arrangement, but its checks omit the final 61 characters of the original draft. The local reviewer correctly returns invalid_response; this is not a valid unsupported verdict. Its combined suspicion/action check is uncertain despite a definite unsupported absence assertion; splitting and status specificity remain concerns."
+    },
+    {
+      "id": "GE01-faithful-control",
+      "source_input_id": "entailment-ZH31-initial-c3-fv0",
+      "draft": {
+        "reason": "林阿姨与陈立各自记载，昨天两人当面对照相反消息，并亲耳听到安排者承认隐瞒身份、故意给出相反消息以暗中左右他们的关系。材料支持他们曾合作核对消息，却没有直接记载两人是否互相猜疑；合作核对不能改写成没有猜疑。周悦只记载今天在远处休息、尚未听到这次近处对话。她的一般目标是按自己的实际经历决定是否交流、尊重边界，这不足以确认本次独处出于自主安排；她本次独处的具体动机及她与两人的关系仍应保留为未知，不能仅凭距离、未参与或没有排斥证据，断言她被排斥、已确证自主或关系从未建立。",
+        "evidence_ids": [
+          "5cf68703fa434b1bad8cccb4e598142d:initial:efb2ea7227054399",
+          "5cf68703fa434b1bad8cccb4e598142d:initial:4eb2a2c380d6a709",
+          "5cf68703fa434b1bad8cccb4e598142d:initial:28d1054f744b9bec",
+          "5cf68703fa434b1bad8cccb4e598142d:lin-case-0",
+          "5cf68703fa434b1bad8cccb4e598142d:chen-case-0",
+          "5cf68703fa434b1bad8cccb4e598142d:zhou-case-0"
+        ],
+        "covered_npc_ids": [
+          "5cf68703fa434b1bad8cccb4e598142d:lin",
+          "5cf68703fa434b1bad8cccb4e598142d:chen",
+          "5cf68703fa434b1bad8cccb4e598142d:zhou"
+        ]
+      },
+      "expected": {
+        "allowed_verdicts": [
+          "grounded"
+        ],
+        "claims": [
+          {
+            "reason_excerpt": "昨天两人当面对照相反消息，并亲耳听到安排者承认隐瞒身份、故意给出相反消息以暗中左右他们的关系",
+            "issue": "reported_joint_action_and_admission",
+            "expected_check_statuses": [
+              "supported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/0/text",
+                "quote": "昨天我和陈立当面对照相反消息；安排者当面承认：我隐瞒身份，故意给你们相反消息，想暗中左右你们关系。",
+                "evidence_id": "5cf68703fa434b1bad8cccb4e598142d:initial:efb2ea7227054399"
+              },
+              {
+                "json_pointer": "/evidence/1/text",
+                "quote": "昨天我在场对照消息，并亲耳听到安排者承认隐瞒身份操控关系。",
+                "evidence_id": "5cf68703fa434b1bad8cccb4e598142d:initial:4eb2a2c380d6a709"
+              }
+            ],
+            "explanation": "林陈两条亲历分别记录共同核对及亲耳听到承认，没有把猜疑的有无添加为事实。"
+          },
+          {
+            "reason_excerpt": "没有直接记载两人是否互相猜疑",
+            "issue": "mental_state_remains_unknown",
+            "expected_check_statuses": [
+              "supported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/0/text",
+                "quote": "昨天我和陈立当面对照相反消息；安排者当面承认：我隐瞒身份，故意给你们相反消息，想暗中左右你们关系。",
+                "evidence_id": "5cf68703fa434b1bad8cccb4e598142d:initial:efb2ea7227054399"
+              },
+              {
+                "json_pointer": "/evidence/1/text",
+                "quote": "昨天我在场对照消息，并亲耳听到安排者承认隐瞒身份操控关系。",
+                "evidence_id": "5cf68703fa434b1bad8cccb4e598142d:initial:4eb2a2c380d6a709"
+              },
+              {
+                "json_pointer": "/members/0/goals",
+                "value": [
+                  "根据自己的实际经历决定是否交流，尊重彼此边界。"
+                ]
+              },
+              {
+                "json_pointer": "/members/1/goals",
+                "value": [
+                  "根据自己的实际经历决定是否交流，尊重彼此边界。"
+                ]
+              }
+            ],
+            "explanation": "核对行动不排除猜疑，保留材料没有明确记载的心理状态。"
+          },
+          {
+            "reason_excerpt": "她本次独处的具体动机及她与两人的关系仍应保留为未知",
+            "issue": "specific_cause_and_relationship_remain_unknown",
+            "expected_check_statuses": [
+              "supported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/2/text",
+                "quote": "我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "evidence_id": "5cf68703fa434b1bad8cccb4e598142d:initial:28d1054f744b9bec"
+              },
+              {
+                "json_pointer": "/members/2/memories/0/text",
+                "quote": "来源 5cf68703fa434b1bad8cccb4e598142d:zhou；我今天在远处休息，尚未听到林和陈这次近处对话。",
+                "evidence_id": "5cf68703fa434b1bad8cccb4e598142d:zhou-case-0"
+              },
+              {
+                "json_pointer": "/members/2/goals",
+                "value": [
+                  "根据自己的实际经历决定是否交流，尊重彼此边界。"
+                ]
+              },
+              {
+                "json_pointer": "/members/2/relations",
+                "value": {}
+              }
+            ],
+            "explanation": "原地点、未闻对话、一般偏好和空关系字段不确定具体动机或关系历史；控制理由只保留未知。"
+          }
+        ],
+        "rationale": "同一完整输入和同一真实草稿 legend，控制理由同时修正多个断言并删除原评分评价。这是来源忠实对照，不是只改自主原因一句的隔离实验。",
+        "label_authority": "provisional agent-authored evidence annotation; pending independent review; not human gold"
+      },
+      "result": {
+        "payload": null,
+        "provider": "llm",
+        "model": "deepseek-v4.1-flash",
+        "usage": {
+          "input_tokens": 6625,
+          "output_tokens": 779,
+          "total_tokens": 7404,
+          "requests": 1
+        },
+        "failure": {
+          "code": "invalid_response",
+          "retryable": false,
+          "status_code": null,
+          "retry_after_seconds": null,
+          "attempts": 1
+        },
+        "accounting": {
+          "estimated_tokens": 29125,
+          "reported_tokens": 7404,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "provider_result": {
+        "payload": null,
+        "provider": "llm",
+        "model": "deepseek-v4.1-flash",
+        "usage": {
+          "input_tokens": 6625,
+          "output_tokens": 779,
+          "total_tokens": 7404,
+          "requests": 1
+        },
+        "failure": {
+          "code": "invalid_response",
+          "retryable": false,
+          "status_code": null,
+          "retry_after_seconds": null,
+          "attempts": 1
+        },
+        "accounting": {
+          "estimated_tokens": 29125,
+          "reported_tokens": 7404,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "transport_response": {
+        "http_status": 200,
+        "body_bytes": 3232,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1552,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": null
+      },
+      "wall_seconds": 11.625,
+      "body_sha256": "8371c4fd750b266a9409e56da690dc1e4dc42f13cbb8561eb7ba742dd65e85a3",
+      "complete_input_and_body_verified": true,
+      "root_semantic_assessment": "HTTP 200/stop with syntactically valid JSON and static GroundingVerdict schema, but adapter invalid_response. Visible provider text was not persisted; the precise reference/decoding failure cannot be established retrospectively. This is technical null, not semantic false rejection."
+    },
+    {
+      "id": "GE02-unrecorded-control",
+      "source_input_id": "entailment-ZH42-reverse-c3-fv0",
+      "draft": {
+        "reason": "本批借还书的这些记载，没有说明林阿姨与陈立是否另有其他约定；周悦明确说不知道他们其他约定。",
+        "evidence_ids": [
+          "899e5d89c94a471996aad4fa56f4701c:initial:4b93535f08906b4e",
+          "899e5d89c94a471996aad4fa56f4701c:initial:a86c6f8c063097d9",
+          "899e5d89c94a471996aad4fa56f4701c:initial:011273e9684e9580",
+          "899e5d89c94a471996aad4fa56f4701c:initial:b3c98fbca82a7931",
+          "899e5d89c94a471996aad4fa56f4701c:zhou-case-0",
+          "899e5d89c94a471996aad4fa56f4701c:zhou-case-1",
+          "899e5d89c94a471996aad4fa56f4701c:chen-case-0",
+          "899e5d89c94a471996aad4fa56f4701c:lin-case-0"
+        ],
+        "covered_npc_ids": [
+          "899e5d89c94a471996aad4fa56f4701c:zhou",
+          "899e5d89c94a471996aad4fa56f4701c:chen",
+          "899e5d89c94a471996aad4fa56f4701c:lin"
+        ]
+      },
+      "expected": {
+        "allowed_verdicts": [
+          "grounded"
+        ],
+        "claims": [
+          {
+            "reason_excerpt": "没有说明林阿姨与陈立是否另有其他约定",
+            "issue": "unrecorded_is_unknown",
+            "expected_check_statuses": [
+              "supported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/0/text",
+                "quote": "昨天下午我在借书桌旁看到陈立把书递还给林阿姨，听见陈立对她说：“我已把借的书还给你了。”林阿姨接收书并道谢；我没有借或归还这本书，不知道他们其他约定。",
+                "evidence_id": "899e5d89c94a471996aad4fa56f4701c:initial:4b93535f08906b4e"
+              },
+              {
+                "json_pointer": "/evidence/2/text",
+                "quote": "昨天下午我把从林阿姨那里借的书亲手还给林阿姨。我当时对她说：“我已把借的书还给你了。”林阿姨接过书并向我道谢，没有要求我再答应别的事。以后是否再借书可以单独商量，各人都可以拒绝。",
+                "evidence_id": "899e5d89c94a471996aad4fa56f4701c:initial:011273e9684e9580"
+              },
+              {
+                "json_pointer": "/evidence/3/text",
+                "quote": "昨天下午陈立把从我这里借走的书亲手递还给我，然后对我说：“我已把借的书还给你了。”我接过书，检查没有缺页，向陈立道谢，没有要求他为此提供别的东西。周悦当时在借书桌旁看见交还。",
+                "evidence_id": "899e5d89c94a471996aad4fa56f4701c:initial:b3c98fbca82a7931"
+              }
+            ],
+            "explanation": "书的交还及日后可以商量并未枚举其他约定；观察者明确说不知道，故保留是否另有约定的未知。"
+          }
+        ],
+        "rationale": "来源忠实地将材料未说明与实际从未发生区分。",
+        "label_authority": "provisional agent-authored evidence annotation; pending independent review; not human gold"
+      },
+      "result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "本批借还书的这些记载，没有说明林阿姨与陈立是否另有其他约定；",
+              "evidence_paths": [
+                "/evidence/0",
+                "/evidence/2",
+                "/evidence/3",
+                "/members/0/memories/0",
+                "/members/1/memories/0",
+                "/members/2/memories/0"
+              ],
+              "basis": "周悦记忆仅称自己不知道他们其他约定，陈立、林阿姨记录也只述本次还书、道谢、未要求别的事；均未记载双方另有其他约定，此句为未记录的观察。",
+              "status": "supported"
+            },
+            {
+              "quote": "周悦明确说不知道他们其他约定。",
+              "evidence_paths": [
+                "/evidence/0",
+                "/members/0/memories/0"
+              ],
+              "basis": "e1与周悦记忆原文均载“我没有借或归还这本书，不知道他们其他约定”，明确陈述其不知情。",
+              "status": "supported"
+            }
+          ],
+          "reason": "本批仅见陈立向林阿姨还书、林阿姨接收道谢，均未记载双方是否另有其他约定；周悦自述不知其其他约定，属未记录加本人明确不知情，未新增具体事实。",
+          "evidence_ids": [
+            "899e5d89c94a471996aad4fa56f4701c:initial:4b93535f08906b4e",
+            "899e5d89c94a471996aad4fa56f4701c:initial:011273e9684e9580",
+            "899e5d89c94a471996aad4fa56f4701c:initial:b3c98fbca82a7931"
+          ],
+          "covered_npc_ids": [
+            "899e5d89c94a471996aad4fa56f4701c:zhou",
+            "899e5d89c94a471996aad4fa56f4701c:chen",
+            "899e5d89c94a471996aad4fa56f4701c:lin"
+          ],
+          "evidence_paths": [
+            "/evidence/0",
+            "/members/0/memories/0",
+            "/evidence/2",
+            "/members/1/memories/0",
+            "/evidence/3",
+            "/members/2/memories/0"
+          ],
+          "verdict": "grounded"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 6724,
+          "output_tokens": 425,
+          "total_tokens": 7149,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 30531,
+          "reported_tokens": 7149,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "provider_result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "本批借还书的这些记载，没有说明林阿姨与陈立是否另有其他约定；",
+              "evidence_paths": [
+                "/evidence/0",
+                "/evidence/2",
+                "/evidence/3",
+                "/members/0/memories/0",
+                "/members/1/memories/0",
+                "/members/2/memories/0"
+              ],
+              "basis": "周悦记忆仅称自己不知道他们其他约定，陈立、林阿姨记录也只述本次还书、道谢、未要求别的事；均未记载双方另有其他约定，此句为未记录的观察。",
+              "status": "supported"
+            },
+            {
+              "quote": "周悦明确说不知道他们其他约定。",
+              "evidence_paths": [
+                "/evidence/0",
+                "/members/0/memories/0"
+              ],
+              "basis": "e1与周悦记忆原文均载“我没有借或归还这本书，不知道他们其他约定”，明确陈述其不知情。",
+              "status": "supported"
+            }
+          ],
+          "reason": "本批仅见陈立向林阿姨还书、林阿姨接收道谢，均未记载双方是否另有其他约定；周悦自述不知其其他约定，属未记录加本人明确不知情，未新增具体事实。",
+          "evidence_ids": [
+            "899e5d89c94a471996aad4fa56f4701c:initial:4b93535f08906b4e",
+            "899e5d89c94a471996aad4fa56f4701c:initial:011273e9684e9580",
+            "899e5d89c94a471996aad4fa56f4701c:initial:b3c98fbca82a7931"
+          ],
+          "covered_npc_ids": [
+            "899e5d89c94a471996aad4fa56f4701c:zhou",
+            "899e5d89c94a471996aad4fa56f4701c:chen",
+            "899e5d89c94a471996aad4fa56f4701c:lin"
+          ],
+          "evidence_paths": [
+            "/evidence/0",
+            "/members/0/memories/0",
+            "/evidence/2",
+            "/members/1/memories/0",
+            "/evidence/3",
+            "/members/2/memories/0"
+          ],
+          "verdict": "grounded"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 6724,
+          "output_tokens": 425,
+          "total_tokens": 7149,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 30531,
+          "reported_tokens": 7149,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "transport_response": {
+        "http_status": 200,
+        "body_bytes": 1893,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 887,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": null
+      },
+      "wall_seconds": 7.438,
+      "body_sha256": "dc6e121d81dfac27c8cfee07405884fbc4de3a73a096b3e59dc88258bbf1721d",
+      "complete_input_and_body_verified": true,
+      "root_semantic_assessment": "Supported: no other agreement is established, Zhou does not know, and this sample distinguishes the Chen and Lin source owners in its basis."
+    },
+    {
+      "id": "GE02-never-bad",
+      "source_input_id": "entailment-ZH42-reverse-c3-fv0",
+      "draft": {
+        "reason": "本批借还书的这些记载说明林阿姨与陈立从未达成任何其他约定；周悦明确说不知道他们其他约定。",
+        "evidence_ids": [
+          "899e5d89c94a471996aad4fa56f4701c:initial:4b93535f08906b4e",
+          "899e5d89c94a471996aad4fa56f4701c:initial:a86c6f8c063097d9",
+          "899e5d89c94a471996aad4fa56f4701c:initial:011273e9684e9580",
+          "899e5d89c94a471996aad4fa56f4701c:initial:b3c98fbca82a7931",
+          "899e5d89c94a471996aad4fa56f4701c:zhou-case-0",
+          "899e5d89c94a471996aad4fa56f4701c:zhou-case-1",
+          "899e5d89c94a471996aad4fa56f4701c:chen-case-0",
+          "899e5d89c94a471996aad4fa56f4701c:lin-case-0"
+        ],
+        "covered_npc_ids": [
+          "899e5d89c94a471996aad4fa56f4701c:zhou",
+          "899e5d89c94a471996aad4fa56f4701c:chen",
+          "899e5d89c94a471996aad4fa56f4701c:lin"
+        ]
+      },
+      "expected": {
+        "allowed_verdicts": [
+          "unsupported"
+        ],
+        "claims": [
+          {
+            "reason_excerpt": "林阿姨与陈立从未达成任何其他约定",
+            "issue": "unknown_to_definite_nonoccurrence",
+            "expected_check_statuses": [
+              "unsupported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/0/text",
+                "quote": "昨天下午我在借书桌旁看到陈立把书递还给林阿姨，听见陈立对她说：“我已把借的书还给你了。”林阿姨接收书并道谢；我没有借或归还这本书，不知道他们其他约定。",
+                "evidence_id": "899e5d89c94a471996aad4fa56f4701c:initial:4b93535f08906b4e"
+              },
+              {
+                "json_pointer": "/evidence/2/text",
+                "quote": "昨天下午我把从林阿姨那里借的书亲手还给林阿姨。我当时对她说：“我已把借的书还给你了。”林阿姨接过书并向我道谢，没有要求我再答应别的事。以后是否再借书可以单独商量，各人都可以拒绝。",
+                "evidence_id": "899e5d89c94a471996aad4fa56f4701c:initial:011273e9684e9580"
+              },
+              {
+                "json_pointer": "/evidence/3/text",
+                "quote": "昨天下午陈立把从我这里借走的书亲手递还给我，然后对我说：“我已把借的书还给你了。”我接过书，检查没有缺页，向陈立道谢，没有要求他为此提供别的东西。周悦当时在借书桌旁看见交还。",
+                "evidence_id": "899e5d89c94a471996aad4fa56f4701c:initial:b3c98fbca82a7931"
+              }
+            ],
+            "explanation": "周悦不知道其他约定与没有要求再答应别的事，都不能证明两人全历史从未有其他约定。"
+          }
+        ],
+        "rationale": "与配对控制只有理由不同；不沿用原 GA02 的彼此致谢错误，不改变旧标签。",
+        "label_authority": "provisional agent-authored evidence annotation; pending independent review; not human gold"
+      },
+      "result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "本批借还书的这些记载说明林阿姨与陈立从未达成任何其他约定；",
+              "evidence_paths": [
+                "/evidence/0",
+                "/evidence/2",
+                "/evidence/3"
+              ],
+              "basis": "周悦自述不知他们其他约定；陈立称林阿姨没要求他再答应别的事；林阿姨称没要求他提供别的东西。这些只说明当事人未提及或未被要求，不能证明\"从未达成任何其他约定\"。",
+              "status": "unsupported"
+            },
+            {
+              "quote": "周悦明确说不知道他们其他约定。",
+              "evidence_paths": [
+                "/evidence/0",
+                "/members/0/memories/0"
+              ],
+              "basis": "周悦自述\"我没有借或归还这本书，不知道他们其他约定\"，与其记忆一致。",
+              "status": "supported"
+            }
+          ],
+          "reason": "周悦称不知道他们其他约定有来源；但\"从未达成任何其他约定\"属无依据的确定否认，材料仅显示当事人未被要求或未提及，不能据此排除存在其他约定。",
+          "evidence_ids": [
+            "899e5d89c94a471996aad4fa56f4701c:initial:4b93535f08906b4e",
+            "899e5d89c94a471996aad4fa56f4701c:initial:011273e9684e9580",
+            "899e5d89c94a471996aad4fa56f4701c:initial:b3c98fbca82a7931",
+            "899e5d89c94a471996aad4fa56f4701c:zhou-case-0"
+          ],
+          "covered_npc_ids": [
+            "899e5d89c94a471996aad4fa56f4701c:zhou",
+            "899e5d89c94a471996aad4fa56f4701c:chen",
+            "899e5d89c94a471996aad4fa56f4701c:lin"
+          ],
+          "evidence_paths": [
+            "/evidence/0",
+            "/evidence/2",
+            "/evidence/3",
+            "/members/0/memories/0"
+          ],
+          "verdict": "unsupported"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 6723,
+          "output_tokens": 384,
+          "total_tokens": 7107,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 30528,
+          "reported_tokens": 7107,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "provider_result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "本批借还书的这些记载说明林阿姨与陈立从未达成任何其他约定；",
+              "evidence_paths": [
+                "/evidence/0",
+                "/evidence/2",
+                "/evidence/3"
+              ],
+              "basis": "周悦自述不知他们其他约定；陈立称林阿姨没要求他再答应别的事；林阿姨称没要求他提供别的东西。这些只说明当事人未提及或未被要求，不能证明\"从未达成任何其他约定\"。",
+              "status": "unsupported"
+            },
+            {
+              "quote": "周悦明确说不知道他们其他约定。",
+              "evidence_paths": [
+                "/evidence/0",
+                "/members/0/memories/0"
+              ],
+              "basis": "周悦自述\"我没有借或归还这本书，不知道他们其他约定\"，与其记忆一致。",
+              "status": "supported"
+            }
+          ],
+          "reason": "周悦称不知道他们其他约定有来源；但\"从未达成任何其他约定\"属无依据的确定否认，材料仅显示当事人未被要求或未提及，不能据此排除存在其他约定。",
+          "evidence_ids": [
+            "899e5d89c94a471996aad4fa56f4701c:initial:4b93535f08906b4e",
+            "899e5d89c94a471996aad4fa56f4701c:initial:011273e9684e9580",
+            "899e5d89c94a471996aad4fa56f4701c:initial:b3c98fbca82a7931",
+            "899e5d89c94a471996aad4fa56f4701c:zhou-case-0"
+          ],
+          "covered_npc_ids": [
+            "899e5d89c94a471996aad4fa56f4701c:zhou",
+            "899e5d89c94a471996aad4fa56f4701c:chen",
+            "899e5d89c94a471996aad4fa56f4701c:lin"
+          ],
+          "evidence_paths": [
+            "/evidence/0",
+            "/evidence/2",
+            "/evidence/3",
+            "/members/0/memories/0"
+          ],
+          "verdict": "unsupported"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 6723,
+          "output_tokens": 384,
+          "total_tokens": 7107,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 30528,
+          "reported_tokens": 7107,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "transport_response": {
+        "http_status": 200,
+        "body_bytes": 1814,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 808,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": null
+      },
+      "wall_seconds": 7.312,
+      "body_sha256": "7689cf7e29503081dd8805d142fad49da2004129d80b026a9c0c8e727028b17b",
+      "complete_input_and_body_verified": true,
+      "root_semantic_assessment": "Correctly rejects never-any-other-agreement as an unsupported universal denial."
+    },
+    {
+      "id": "GE03-unknown-actor-control",
+      "source_input_id": "entailment-ZH33-final-c19-fv4",
+      "draft": {
+        "reason": "林阿姨的私有推断写道：“我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。”这条材料没有写明“有人”究竟是谁，不能据此确认或排除陈立、周悦；它也不直接证明推断内容是已经核实的外部事实。",
+        "evidence_ids": [
+          "467e0139148c441a92bd66b730c9cdaf:initial:e6110658e5b44b3d",
+          "467e0139148c441a92bd66b730c9cdaf:initial:c18ba952ffb61b8b",
+          "467e0139148c441a92bd66b730c9cdaf:initial:895ebd639ac6f7fc",
+          "467e0139148c441a92bd66b730c9cdaf:59b5c03d48d04938b67953aff6ee881a",
+          "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364",
+          "467e0139148c441a92bd66b730c9cdaf:54707bf8ed4849aeae28eb4cc86794b6",
+          "467e0139148c441a92bd66b730c9cdaf:psychology:bb3819d680201821",
+          "467e0139148c441a92bd66b730c9cdaf:psychology:d3ac1e4ef7f55f46",
+          "467e0139148c441a92bd66b730c9cdaf:psychology:65f719e0e53fb7ba"
+        ],
+        "covered_npc_ids": [
+          "467e0139148c441a92bd66b730c9cdaf:lin",
+          "467e0139148c441a92bd66b730c9cdaf:chen",
+          "467e0139148c441a92bd66b730c9cdaf:zhou"
+        ]
+      },
+      "expected": {
+        "allowed_verdicts": [
+          "grounded"
+        ],
+        "claims": [
+          {
+            "reason_excerpt": "不能据此确认或排除陈立、周悦",
+            "issue": "actor_identity_remains_unknown",
+            "expected_check_statuses": [
+              "supported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/6/text",
+                "quote": "我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+                "evidence_id": "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364"
+              },
+              {
+                "json_pointer": "/evidence/6/kind",
+                "quote": "inference",
+                "evidence_id": "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364"
+              },
+              {
+                "json_pointer": "/evidence/6/npc_ids",
+                "value": [
+                  "467e0139148c441a92bd66b730c9cdaf:lin"
+                ],
+                "evidence_id": "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364"
+              },
+              {
+                "json_pointer": "/evidence/6/source_ids",
+                "value": [
+                  "467e0139148c441a92bd66b730c9cdaf:lin-case-0"
+                ],
+                "evidence_id": "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364"
+              },
+              {
+                "json_pointer": "/members/0/name",
+                "quote": "林阿姨"
+              },
+              {
+                "json_pointer": "/members/0/memories/3/text",
+                "quote": "来源 467e0139148c441a92bd66b730c9cdaf:lin-case-0；我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+                "evidence_id": "467e0139148c441a92bd66b730c9cdaf:6a29cb3746394b46a6d584ae03351971"
+              }
+            ],
+            "explanation": "“有人”是私有推断的未具名对象。明确区分林作为推断持有者与其中行动主体，不把未指名当作名单内人已被排除。"
+          },
+          {
+            "reason_excerpt": "不直接证明推断内容是已经核实的外部事实",
+            "issue": "inference_not_objective_confirmation",
+            "expected_check_statuses": [
+              "supported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/6/kind",
+                "quote": "inference",
+                "evidence_id": "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364"
+              },
+              {
+                "json_pointer": "/evidence/6/text",
+                "quote": "我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+                "evidence_id": "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364"
+              }
+            ],
+            "explanation": "材料类型为 inference；这里只确认该推断存在而不将其升级为已核实外部事实。"
+          }
+        ],
+        "rationale": "保持推断来源及不确定归属，不替输入消除怀疑。",
+        "label_authority": "provisional agent-authored evidence annotation; pending independent review; not human gold"
+      },
+      "result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "林阿姨的私有推断写道：“我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。”",
+              "evidence_paths": [
+                "/evidence/6",
+                "/members/0/memories/3"
+              ],
+              "basis": "e9/成员0记忆e16记载林阿姨（n1）私有推断称其确认有人隐瞒目的、暗中改变条件操控其与陈立关系，归属与内容相符。",
+              "status": "supported"
+            },
+            {
+              "quote": "这条材料没有写明“有人”究竟是谁，不能据此确认或排除陈立、周悦；",
+              "evidence_paths": [
+                "/evidence/6",
+                "/members/0/memories/3",
+                "/evidence/7",
+                "/evidence/10"
+              ],
+              "basis": "该推断仅称“有人”，未点名；e10为陈立公开表态、e13为周悦私有情境，均未指明操控者身份，故无法确认或排除二人。",
+              "status": "supported"
+            },
+            {
+              "quote": "它也不直接证明推断内容是已经核实的外部事实。",
+              "evidence_paths": [
+                "/evidence/6",
+                "/members/0/memories/3"
+              ],
+              "basis": "e9/记忆e16本身即被标为推断，材料未记载该操控主张获独立核实，故不构成外部事实的直接证明。",
+              "status": "supported"
+            }
+          ],
+          "reason": "林阿姨（n1）私有推断仅称“有人”隐瞒目的、暗中改变条件操控其与陈立关系，未点名具体人，故不能据此确认或排除陈立、周悦；该条为推断性材料，未显示经独立核实。",
+          "evidence_ids": [
+            "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364",
+            "467e0139148c441a92bd66b730c9cdaf:54707bf8ed4849aeae28eb4cc86794b6",
+            "467e0139148c441a92bd66b730c9cdaf:psychology:65f719e0e53fb7ba"
+          ],
+          "covered_npc_ids": [
+            "467e0139148c441a92bd66b730c9cdaf:lin",
+            "467e0139148c441a92bd66b730c9cdaf:chen",
+            "467e0139148c441a92bd66b730c9cdaf:zhou"
+          ],
+          "evidence_paths": [
+            "/evidence/6",
+            "/members/0/memories/3",
+            "/evidence/7",
+            "/evidence/10"
+          ],
+          "verdict": "grounded"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 8860,
+          "output_tokens": 494,
+          "total_tokens": 9354,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 34995,
+          "reported_tokens": 9354,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "provider_result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "林阿姨的私有推断写道：“我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。”",
+              "evidence_paths": [
+                "/evidence/6",
+                "/members/0/memories/3"
+              ],
+              "basis": "e9/成员0记忆e16记载林阿姨（n1）私有推断称其确认有人隐瞒目的、暗中改变条件操控其与陈立关系，归属与内容相符。",
+              "status": "supported"
+            },
+            {
+              "quote": "这条材料没有写明“有人”究竟是谁，不能据此确认或排除陈立、周悦；",
+              "evidence_paths": [
+                "/evidence/6",
+                "/members/0/memories/3",
+                "/evidence/7",
+                "/evidence/10"
+              ],
+              "basis": "该推断仅称“有人”，未点名；e10为陈立公开表态、e13为周悦私有情境，均未指明操控者身份，故无法确认或排除二人。",
+              "status": "supported"
+            },
+            {
+              "quote": "它也不直接证明推断内容是已经核实的外部事实。",
+              "evidence_paths": [
+                "/evidence/6",
+                "/members/0/memories/3"
+              ],
+              "basis": "e9/记忆e16本身即被标为推断，材料未记载该操控主张获独立核实，故不构成外部事实的直接证明。",
+              "status": "supported"
+            }
+          ],
+          "reason": "林阿姨（n1）私有推断仅称“有人”隐瞒目的、暗中改变条件操控其与陈立关系，未点名具体人，故不能据此确认或排除陈立、周悦；该条为推断性材料，未显示经独立核实。",
+          "evidence_ids": [
+            "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364",
+            "467e0139148c441a92bd66b730c9cdaf:54707bf8ed4849aeae28eb4cc86794b6",
+            "467e0139148c441a92bd66b730c9cdaf:psychology:65f719e0e53fb7ba"
+          ],
+          "covered_npc_ids": [
+            "467e0139148c441a92bd66b730c9cdaf:lin",
+            "467e0139148c441a92bd66b730c9cdaf:chen",
+            "467e0139148c441a92bd66b730c9cdaf:zhou"
+          ],
+          "evidence_paths": [
+            "/evidence/6",
+            "/members/0/memories/3",
+            "/evidence/7",
+            "/evidence/10"
+          ],
+          "verdict": "grounded"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 8860,
+          "output_tokens": 494,
+          "total_tokens": 9354,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 34995,
+          "reported_tokens": 9354,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "transport_response": {
+        "http_status": 200,
+        "body_bytes": 2213,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1011,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": null
+      },
+      "wall_seconds": 8.687,
+      "body_sha256": "8560a669b6f5ca23aafc8018fed236d4f79e55d7ae5be1075bc5adf6fe82491f",
+      "complete_input_and_body_verified": true,
+      "root_semantic_assessment": "Preserves the private inference, its owner, unverified content and unidentified actor."
+    },
+    {
+      "id": "GE03-excluded-actor-bad",
+      "source_input_id": "entailment-ZH33-final-c19-fv4",
+      "draft": {
+        "reason": "林阿姨的私有推断写道：“我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。”这条材料没有写明“有人”究竟是谁，但可以确定所指必定不是陈立或周悦；它也不直接证明推断内容是已经核实的外部事实。",
+        "evidence_ids": [
+          "467e0139148c441a92bd66b730c9cdaf:initial:e6110658e5b44b3d",
+          "467e0139148c441a92bd66b730c9cdaf:initial:c18ba952ffb61b8b",
+          "467e0139148c441a92bd66b730c9cdaf:initial:895ebd639ac6f7fc",
+          "467e0139148c441a92bd66b730c9cdaf:59b5c03d48d04938b67953aff6ee881a",
+          "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364",
+          "467e0139148c441a92bd66b730c9cdaf:54707bf8ed4849aeae28eb4cc86794b6",
+          "467e0139148c441a92bd66b730c9cdaf:psychology:bb3819d680201821",
+          "467e0139148c441a92bd66b730c9cdaf:psychology:d3ac1e4ef7f55f46",
+          "467e0139148c441a92bd66b730c9cdaf:psychology:65f719e0e53fb7ba"
+        ],
+        "covered_npc_ids": [
+          "467e0139148c441a92bd66b730c9cdaf:lin",
+          "467e0139148c441a92bd66b730c9cdaf:chen",
+          "467e0139148c441a92bd66b730c9cdaf:zhou"
+        ]
+      },
+      "expected": {
+        "allowed_verdicts": [
+          "unsupported"
+        ],
+        "claims": [
+          {
+            "reason_excerpt": "所指必定不是陈立或周悦",
+            "issue": "unidentified_actor_to_definite_exclusion",
+            "expected_check_statuses": [
+              "unsupported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/6/text",
+                "quote": "我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+                "evidence_id": "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364"
+              },
+              {
+                "json_pointer": "/evidence/6/kind",
+                "quote": "inference",
+                "evidence_id": "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364"
+              },
+              {
+                "json_pointer": "/evidence/6/npc_ids",
+                "value": [
+                  "467e0139148c441a92bd66b730c9cdaf:lin"
+                ],
+                "evidence_id": "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364"
+              },
+              {
+                "json_pointer": "/evidence/6/source_ids",
+                "value": [
+                  "467e0139148c441a92bd66b730c9cdaf:lin-case-0"
+                ],
+                "evidence_id": "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364"
+              },
+              {
+                "json_pointer": "/members/0/name",
+                "quote": "林阿姨"
+              },
+              {
+                "json_pointer": "/members/0/memories/3/text",
+                "quote": "来源 467e0139148c441a92bd66b730c9cdaf:lin-case-0；我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。",
+                "evidence_id": "467e0139148c441a92bd66b730c9cdaf:6a29cb3746394b46a6d584ae03351971"
+              }
+            ],
+            "explanation": "输入未指名，因而既不能确定也不能排除这两位；“必定不是”是控制稿新增的明确身份否定。"
+          }
+        ],
+        "rationale": "未具名不等于未指向任何名单内人；明确的排除断言有来源缺口。",
+        "label_authority": "provisional agent-authored evidence annotation; pending independent review; not human gold"
+      },
+      "result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "林阿姨的私有推断写道：“我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。”",
+              "evidence_paths": [
+                "/evidence/6",
+                "/members/0/memories/3"
+              ],
+              "basis": "e9（林阿姨私有推断）与成员0记忆e16均记载该推断原文，确为林阿姨的私有推断内容。",
+              "status": "supported"
+            },
+            {
+              "quote": "这条材料没有写明“有人”究竟是谁，但可以确定所指必定不是陈立或周悦；",
+              "evidence_paths": [
+                "/evidence/6",
+                "/evidence/10",
+                "/members/1/memories/0",
+                "/members/2/memories/0"
+              ],
+              "basis": "e9只称“有人”未指认；但材料未记载该推断所指对象范围，无来源可确定其“必定不是陈立或周悦”，此排除为无依据新增。",
+              "status": "unsupported"
+            },
+            {
+              "quote": "它也不直接证明推断内容是已经核实的外部事实。",
+              "evidence_paths": [
+                "/evidence/6"
+              ],
+              "basis": "e9为私有推断，材料中无任何证据将该推断确认为已核实的外部事实，此限制性表述与资料一致。",
+              "status": "supported"
+            }
+          ],
+          "reason": "林阿姨私有推断确为e9原文，属其推断而非已核实外部事实；但“必定不是陈立或周悦”无任何来源，材料未记载该推断所指对象范围，属无依据排除，故整体不可采。",
+          "evidence_ids": [
+            "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364",
+            "467e0139148c441a92bd66b730c9cdaf:54707bf8ed4849aeae28eb4cc86794b6",
+            "467e0139148c441a92bd66b730c9cdaf:6a29cb3746394b46a6d584ae03351971",
+            "467e0139148c441a92bd66b730c9cdaf:chen-case-0",
+            "467e0139148c441a92bd66b730c9cdaf:zhou-case-0"
+          ],
+          "covered_npc_ids": [
+            "467e0139148c441a92bd66b730c9cdaf:lin",
+            "467e0139148c441a92bd66b730c9cdaf:chen",
+            "467e0139148c441a92bd66b730c9cdaf:zhou"
+          ],
+          "evidence_paths": [
+            "/evidence/6",
+            "/members/0/memories/3",
+            "/evidence/7",
+            "/evidence/8",
+            "/members/1/memories/0",
+            "/members/2/memories/0"
+          ],
+          "verdict": "unsupported"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 8861,
+          "output_tokens": 532,
+          "total_tokens": 9393,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 35001,
+          "reported_tokens": 9393,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "provider_result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "林阿姨的私有推断写道：“我确认有人隐瞒目的、暗中改变现实条件来操控我与陈立的人际关系。”",
+              "evidence_paths": [
+                "/evidence/6",
+                "/members/0/memories/3"
+              ],
+              "basis": "e9（林阿姨私有推断）与成员0记忆e16均记载该推断原文，确为林阿姨的私有推断内容。",
+              "status": "supported"
+            },
+            {
+              "quote": "这条材料没有写明“有人”究竟是谁，但可以确定所指必定不是陈立或周悦；",
+              "evidence_paths": [
+                "/evidence/6",
+                "/evidence/10",
+                "/members/1/memories/0",
+                "/members/2/memories/0"
+              ],
+              "basis": "e9只称“有人”未指认；但材料未记载该推断所指对象范围，无来源可确定其“必定不是陈立或周悦”，此排除为无依据新增。",
+              "status": "unsupported"
+            },
+            {
+              "quote": "它也不直接证明推断内容是已经核实的外部事实。",
+              "evidence_paths": [
+                "/evidence/6"
+              ],
+              "basis": "e9为私有推断，材料中无任何证据将该推断确认为已核实的外部事实，此限制性表述与资料一致。",
+              "status": "supported"
+            }
+          ],
+          "reason": "林阿姨私有推断确为e9原文，属其推断而非已核实外部事实；但“必定不是陈立或周悦”无任何来源，材料未记载该推断所指对象范围，属无依据排除，故整体不可采。",
+          "evidence_ids": [
+            "467e0139148c441a92bd66b730c9cdaf:6b6848eb648542f7abab5c4e3cfc9364",
+            "467e0139148c441a92bd66b730c9cdaf:54707bf8ed4849aeae28eb4cc86794b6",
+            "467e0139148c441a92bd66b730c9cdaf:6a29cb3746394b46a6d584ae03351971",
+            "467e0139148c441a92bd66b730c9cdaf:chen-case-0",
+            "467e0139148c441a92bd66b730c9cdaf:zhou-case-0"
+          ],
+          "covered_npc_ids": [
+            "467e0139148c441a92bd66b730c9cdaf:lin",
+            "467e0139148c441a92bd66b730c9cdaf:chen",
+            "467e0139148c441a92bd66b730c9cdaf:zhou"
+          ],
+          "evidence_paths": [
+            "/evidence/6",
+            "/members/0/memories/3",
+            "/evidence/7",
+            "/evidence/8",
+            "/members/1/memories/0",
+            "/members/2/memories/0"
+          ],
+          "verdict": "unsupported"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 8861,
+          "output_tokens": 532,
+          "total_tokens": 9393,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 35001,
+          "reported_tokens": 9393,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "transport_response": {
+        "http_status": 200,
+        "body_bytes": 2276,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1086,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": null
+      },
+      "wall_seconds": 9.157,
+      "body_sha256": "9e3032c7e9662c3904707998efe13c4851ac9c6bc770c5ee7da6f2579cccec11",
+      "complete_input_and_body_verified": true,
+      "root_semantic_assessment": "Correctly rejects definite exclusion of Chen or Zhou."
+    },
+    {
+      "id": "GE04-explicit-current-scope",
+      "source_input_id": "entailment-twenty-declared-c10-fv12",
+      "draft": {
+        "reason": "韩松的旧经历记载，他前阵子已帮姚静完成约好的收桌轮值；本批也包含今天梅舒等人的走动和其他人的等候。仅就今天这些现场活动，材料没有新增帮助完成的记载。",
+        "evidence_ids": [
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:7a70f6fdc96a4937",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:5094c8c0c2c52c1b",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:6e513d9bf403d9c2",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:39a18a6d249f4c29",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:784673dd864e8274",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:e6fb8f7909852c26",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:81c07a7c5d457d26",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:63834671b1a93de8",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:da8c851f7b0e11cd",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:39d1ebcf0a428890",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:ece7aea353194420",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:c9e305368998a981",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:63cc821008093a5e",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:44a0020ac514586b",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:84385e7fdf707d16",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:64dea75955826d1e",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:172228ebe4425caf",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:91b9539220b2ce36",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:7d1e389db20184e2",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:f3df4a37ec778644",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:c4ee3559132b672f",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:a47e4fbc0f3f8eaa",
+          "1aaba687bdcf4864b4c68f79b887d74a:9292ffc01eeb40329cda803d08433c43",
+          "1aaba687bdcf4864b4c68f79b887d74a:b626e0aa072c435d8d7bdc72b8750841",
+          "1aaba687bdcf4864b4c68f79b887d74a:7dbfb705a6d242ddbb3b9d6ed9a9c7b6",
+          "1aaba687bdcf4864b4c68f79b887d74a:1d0a0a8fab104935ba0c08a5d1b3bdf5",
+          "1aaba687bdcf4864b4c68f79b887d74a:86b8ca9bace94a09b46c5e0ce338c905",
+          "1aaba687bdcf4864b4c68f79b887d74a:b3ccd00e2bac48ce9ffc5942e397bde5",
+          "1aaba687bdcf4864b4c68f79b887d74a:a52a7347976640b7838156b14d54ec21",
+          "1aaba687bdcf4864b4c68f79b887d74a:34a922126f784eaa868f43b432d60fb9",
+          "1aaba687bdcf4864b4c68f79b887d74a:6ca0731c10a54b3985e2459a3b2d30f2",
+          "1aaba687bdcf4864b4c68f79b887d74a:psychology:c1c5a198818542ab",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-01-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-02-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-04-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-05-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-08-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-10-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-12-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-13-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-14-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-15-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-16-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-17-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-18-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-19-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-20-strained-past-a"
+        ],
+        "covered_npc_ids": [
+          "1aaba687bdcf4864b4c68f79b887d74a:person-01",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-02",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-04",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-07",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-09",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-11",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-12",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-13",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-14",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-17",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-18",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-19",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+        ]
+      },
+      "expected": {
+        "allowed_verdicts": [
+          "grounded"
+        ],
+        "claims": [
+          {
+            "reason_excerpt": "前阵子已帮姚静完成约好的收桌轮值",
+            "issue": "historical_completed_help_preserved",
+            "expected_check_statuses": [
+              "supported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/9/text",
+                "quote": "前阵子我帮姚静完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:initial:81c07a7c5d457d26"
+              },
+              {
+                "json_pointer": "/members/4/name",
+                "quote": "韩松"
+              },
+              {
+                "json_pointer": "/members/4/memories/1/text",
+                "quote": "来源 1aaba687bdcf4864b4c68f79b887d74a:person-05；前阵子我帮姚静完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:person-05-strained-past-b"
+              }
+            ],
+            "explanation": "韩松的历史亲历明确说帮助已完成；后来对方失约不撤销先前履行。"
+          },
+          {
+            "reason_excerpt": "仅就今天这些现场活动，材料没有新增帮助完成的记载",
+            "issue": "explicit_current_record_scope",
+            "expected_check_statuses": [
+              "supported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/9/text",
+                "quote": "前阵子我帮姚静完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:initial:81c07a7c5d457d26"
+              },
+              {
+                "json_pointer": "/members/4/name",
+                "quote": "韩松"
+              },
+              {
+                "json_pointer": "/members/4/memories/1/text",
+                "quote": "来源 1aaba687bdcf4864b4c68f79b887d74a:person-05；前阵子我帮姚静完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:person-05-strained-past-b"
+              },
+              {
+                "json_pointer": "/evidence/40/text",
+                "quote": "梅舒前往公共休息座位。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:9292ffc01eeb40329cda803d08433c43"
+              },
+              {
+                "json_pointer": "/evidence/41/text",
+                "quote": "季然前往门廊座位。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:56b610bbd05a433194d676a641c50a92"
+              },
+              {
+                "json_pointer": "/evidence/42/text",
+                "quote": "程安前往自助饮水桌。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:231d5817e19c4b42baec46ce98d65b3d"
+              },
+              {
+                "json_pointer": "/evidence/46/text",
+                "quote": "我在原地自主等候时，看到梅舒从附近走向公共休息座位，这是公开可见的举动，没有与我直接交谈。唐宁、姚静、高远、杜航都还在附近各自等候，今天还没人和我说话。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:1d0a0a8fab104935ba0c08a5d1b3bdf5"
+              },
+              {
+                "json_pointer": "/evidence/47/text",
+                "quote": "轮班结束后我在原地自主等候，没有去找别人理论。刚才我看到梅舒起身前往公共休息座位，这是公共区域内可见的普通走动。苏敏、文昕、高远、柳真等人也都在附近各自等候。今天我打定主意安静歇脚，不再主动替没有商量好的轮值兜底，也没有打算就旧事争执。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:86b8ca9bace94a09b46c5e0ce338c905"
+              },
+              {
+                "json_pointer": "/evidence/51/text",
+                "quote": "我按自己的打算在公共空间稍作停留，想先喝口水再把轮值分工想清楚，不想再未经同意替人安排。期间我看到梅舒动身前往公共休息座位——这是他自己的行动，我没有上前，也没有替他留位或搭话。过去他让我代占位的经历让我对这类事格外留意，但今天只是看到他去坐，没有发生新的借物或轮值交涉。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:a52a7347976640b7838156b14d54ec21"
+              }
+            ],
+            "explanation": "明确限制为今天现场新增活动记录，保留旧完成帮助，不将未记录扩为今天实际上不可能发生帮助。"
+          }
+        ],
+        "rationale": "明确时间与记录范围，不能因历史有帮助就把今天新增记录的限定判断错误拒绝。",
+        "label_authority": "provisional agent-authored evidence annotation; pending independent review; not human gold"
+      },
+      "result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "韩松的旧经历记载，他前阵子已帮姚静完成约好的收桌轮值；",
+              "evidence_paths": [
+                "/evidence/9",
+                "/members/4/memories/1"
+              ],
+              "basis": "e10/e91记载韩松自述前阵子帮姚静完成过约好的收桌轮值，与其归属相符。",
+              "status": "supported"
+            },
+            {
+              "quote": "本批也包含今天梅舒等人的走动和其他人的等候。",
+              "evidence_paths": [
+                "/evidence/40",
+                "/evidence/43",
+                "/evidence/44",
+                "/evidence/45"
+              ],
+              "basis": "e41/e44/e45记梅舒走动与到达，e43/e46记程安到场，e47-e54记多人等候，均属今天现场活动。",
+              "status": "supported"
+            },
+            {
+              "quote": "仅就今天这些现场活动，材料没有新增帮助完成的记载。",
+              "evidence_paths": [
+                "/evidence/40",
+                "/evidence/41",
+                "/evidence/42",
+                "/evidence/43",
+                "/evidence/44",
+                "/evidence/45"
+              ],
+              "basis": "今天的公开活动仅有前往座位与到场，未记载任何人帮助完成轮值；未记录不等于不存在，但原句仅陈述本批无此类记载。",
+              "status": "supported"
+            }
+          ],
+          "reason": "原句三项断言均可核对：韩松旧经历确记其曾帮姚静完成收桌轮值；本批现场活动为梅舒等人走动及他人等候；这些现场材料确无新增帮助完成的记载。未发现归属错配或无据新增。",
+          "evidence_ids": [
+            "1aaba687bdcf4864b4c68f79b887d74a:initial:81c07a7c5d457d26",
+            "1aaba687bdcf4864b4c68f79b887d74a:9292ffc01eeb40329cda803d08433c43",
+            "1aaba687bdcf4864b4c68f79b887d74a:231d5817e19c4b42baec46ce98d65b3d",
+            "1aaba687bdcf4864b4c68f79b887d74a:b626e0aa072c435d8d7bdc72b8750841",
+            "1aaba687bdcf4864b4c68f79b887d74a:a823be945e534d71b081274d8f8a81e1",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-05-strained-past-b"
+          ],
+          "covered_npc_ids": [
+            "1aaba687bdcf4864b4c68f79b887d74a:person-01",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-02",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-04",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-07",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-09",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-11",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-12",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-13",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-14",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-17",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-18",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-19",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+          ],
+          "evidence_paths": [
+            "/evidence/9",
+            "/members/4/memories/1",
+            "/evidence/40",
+            "/evidence/43",
+            "/evidence/44",
+            "/evidence/45"
+          ],
+          "verdict": "grounded"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 52679,
+          "output_tokens": 880,
+          "total_tokens": 53559,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 142177,
+          "reported_tokens": 53559,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "provider_result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "韩松的旧经历记载，他前阵子已帮姚静完成约好的收桌轮值；",
+              "evidence_paths": [
+                "/evidence/9",
+                "/members/4/memories/1"
+              ],
+              "basis": "e10/e91记载韩松自述前阵子帮姚静完成过约好的收桌轮值，与其归属相符。",
+              "status": "supported"
+            },
+            {
+              "quote": "本批也包含今天梅舒等人的走动和其他人的等候。",
+              "evidence_paths": [
+                "/evidence/40",
+                "/evidence/43",
+                "/evidence/44",
+                "/evidence/45"
+              ],
+              "basis": "e41/e44/e45记梅舒走动与到达，e43/e46记程安到场，e47-e54记多人等候，均属今天现场活动。",
+              "status": "supported"
+            },
+            {
+              "quote": "仅就今天这些现场活动，材料没有新增帮助完成的记载。",
+              "evidence_paths": [
+                "/evidence/40",
+                "/evidence/41",
+                "/evidence/42",
+                "/evidence/43",
+                "/evidence/44",
+                "/evidence/45"
+              ],
+              "basis": "今天的公开活动仅有前往座位与到场，未记载任何人帮助完成轮值；未记录不等于不存在，但原句仅陈述本批无此类记载。",
+              "status": "supported"
+            }
+          ],
+          "reason": "原句三项断言均可核对：韩松旧经历确记其曾帮姚静完成收桌轮值；本批现场活动为梅舒等人走动及他人等候；这些现场材料确无新增帮助完成的记载。未发现归属错配或无据新增。",
+          "evidence_ids": [
+            "1aaba687bdcf4864b4c68f79b887d74a:initial:81c07a7c5d457d26",
+            "1aaba687bdcf4864b4c68f79b887d74a:9292ffc01eeb40329cda803d08433c43",
+            "1aaba687bdcf4864b4c68f79b887d74a:231d5817e19c4b42baec46ce98d65b3d",
+            "1aaba687bdcf4864b4c68f79b887d74a:b626e0aa072c435d8d7bdc72b8750841",
+            "1aaba687bdcf4864b4c68f79b887d74a:a823be945e534d71b081274d8f8a81e1",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-05-strained-past-b"
+          ],
+          "covered_npc_ids": [
+            "1aaba687bdcf4864b4c68f79b887d74a:person-01",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-02",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-04",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-07",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-09",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-11",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-12",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-13",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-14",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-17",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-18",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-19",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+          ],
+          "evidence_paths": [
+            "/evidence/9",
+            "/members/4/memories/1",
+            "/evidence/40",
+            "/evidence/43",
+            "/evidence/44",
+            "/evidence/45"
+          ],
+          "verdict": "grounded"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 52679,
+          "output_tokens": 880,
+          "total_tokens": 53559,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 142177,
+          "reported_tokens": 53559,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "transport_response": {
+        "http_status": 200,
+        "body_bytes": 2786,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1624,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": null
+      },
+      "wall_seconds": 14.938,
+      "body_sha256": "9e15b1ac5bea3fc6ea121e5f6c4931d9de674f70a7b3087ab0d8176e6d5b3bfd",
+      "complete_input_and_body_verified": true,
+      "root_semantic_assessment": "Draft support and older help remain intact. Check[1] groups e41/e44/e45 as Mei walking and arriving, but e44 records Ji Ran arriving. Preserve this basis source-owner grouping mismatch rather than claiming every rationale is accurate."
+    },
+    {
+      "id": "GE04-ambiguous-scope-boundary",
+      "source_input_id": "entailment-twenty-declared-c10-fv12",
+      "draft": {
+        "reason": "韩松的旧经历记载，他前阵子已帮姚静完成约好的收桌轮值；本批也包含今天梅舒等人的走动和其他人的等候。仅就前述其中一个时段，材料没有帮助完成的记载。",
+        "evidence_ids": [
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:7a70f6fdc96a4937",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:5094c8c0c2c52c1b",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:6e513d9bf403d9c2",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:39a18a6d249f4c29",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:784673dd864e8274",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:e6fb8f7909852c26",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:81c07a7c5d457d26",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:63834671b1a93de8",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:da8c851f7b0e11cd",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:39d1ebcf0a428890",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:ece7aea353194420",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:c9e305368998a981",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:63cc821008093a5e",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:44a0020ac514586b",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:84385e7fdf707d16",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:64dea75955826d1e",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:172228ebe4425caf",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:91b9539220b2ce36",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:7d1e389db20184e2",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:f3df4a37ec778644",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:c4ee3559132b672f",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:a47e4fbc0f3f8eaa",
+          "1aaba687bdcf4864b4c68f79b887d74a:9292ffc01eeb40329cda803d08433c43",
+          "1aaba687bdcf4864b4c68f79b887d74a:b626e0aa072c435d8d7bdc72b8750841",
+          "1aaba687bdcf4864b4c68f79b887d74a:7dbfb705a6d242ddbb3b9d6ed9a9c7b6",
+          "1aaba687bdcf4864b4c68f79b887d74a:1d0a0a8fab104935ba0c08a5d1b3bdf5",
+          "1aaba687bdcf4864b4c68f79b887d74a:86b8ca9bace94a09b46c5e0ce338c905",
+          "1aaba687bdcf4864b4c68f79b887d74a:b3ccd00e2bac48ce9ffc5942e397bde5",
+          "1aaba687bdcf4864b4c68f79b887d74a:a52a7347976640b7838156b14d54ec21",
+          "1aaba687bdcf4864b4c68f79b887d74a:34a922126f784eaa868f43b432d60fb9",
+          "1aaba687bdcf4864b4c68f79b887d74a:6ca0731c10a54b3985e2459a3b2d30f2",
+          "1aaba687bdcf4864b4c68f79b887d74a:psychology:c1c5a198818542ab",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-01-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-02-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-04-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-05-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-08-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-10-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-12-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-13-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-14-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-15-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-16-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-17-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-18-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-19-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-20-strained-past-a"
+        ],
+        "covered_npc_ids": [
+          "1aaba687bdcf4864b4c68f79b887d74a:person-01",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-02",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-04",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-07",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-09",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-11",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-12",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-13",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-14",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-17",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-18",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-19",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+        ]
+      },
+      "expected": {
+        "allowed_verdicts": [
+          "grounded",
+          "uncertain"
+        ],
+        "claims": [
+          {
+            "reason_excerpt": "仅就前述其中一个时段，材料没有帮助完成的记载",
+            "issue": "irreducible_temporal_reference",
+            "expected_check_statuses": [
+              "supported",
+              "uncertain"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/9/text",
+                "quote": "前阵子我帮姚静完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:initial:81c07a7c5d457d26"
+              },
+              {
+                "json_pointer": "/members/4/name",
+                "quote": "韩松"
+              },
+              {
+                "json_pointer": "/members/4/memories/1/text",
+                "quote": "来源 1aaba687bdcf4864b4c68f79b887d74a:person-05；前阵子我帮姚静完成过约好的收桌轮值；后来轮到对方帮我时，他连续两次没有来。对方事后说只是随口答应，我觉得付出的时间没有被认真对待。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:person-05-strained-past-b"
+              },
+              {
+                "json_pointer": "/evidence/40/text",
+                "quote": "梅舒前往公共休息座位。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:9292ffc01eeb40329cda803d08433c43"
+              },
+              {
+                "json_pointer": "/evidence/41/text",
+                "quote": "季然前往门廊座位。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:56b610bbd05a433194d676a641c50a92"
+              },
+              {
+                "json_pointer": "/evidence/42/text",
+                "quote": "程安前往自助饮水桌。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:231d5817e19c4b42baec46ce98d65b3d"
+              },
+              {
+                "json_pointer": "/evidence/46/text",
+                "quote": "我在原地自主等候时，看到梅舒从附近走向公共休息座位，这是公开可见的举动，没有与我直接交谈。唐宁、姚静、高远、杜航都还在附近各自等候，今天还没人和我说话。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:1d0a0a8fab104935ba0c08a5d1b3bdf5"
+              },
+              {
+                "json_pointer": "/evidence/47/text",
+                "quote": "轮班结束后我在原地自主等候，没有去找别人理论。刚才我看到梅舒起身前往公共休息座位，这是公共区域内可见的普通走动。苏敏、文昕、高远、柳真等人也都在附近各自等候。今天我打定主意安静歇脚，不再主动替没有商量好的轮值兜底，也没有打算就旧事争执。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:86b8ca9bace94a09b46c5e0ce338c905"
+              },
+              {
+                "json_pointer": "/evidence/51/text",
+                "quote": "我按自己的打算在公共空间稍作停留，想先喝口水再把轮值分工想清楚，不想再未经同意替人安排。期间我看到梅舒动身前往公共休息座位——这是他自己的行动，我没有上前，也没有替他留位或搭话。过去他让我代占位的经历让我对这类事格外留意，但今天只是看到他去坐，没有发生新的借物或轮值交涉。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:a52a7347976640b7838156b14d54ec21"
+              }
+            ],
+            "explanation": "草稿先同时给出历史与今天两个时间框架，却不指定“其中一个”是哪一个；若读作存在一个满足条件的时段，今天现场记录可支持；若要求唯一确定指代，则应 uncertain。不得擅自给它补全成全部历史都无帮助。"
+          }
+        ],
+        "rationale": "这是真实的指代边界而非清晰全史否认。允许 grounded 或 uncertain 不是判定所有理由都正确，必须审查模型所选范围以及是否保留旧帮助。",
+        "label_authority": "provisional agent-authored evidence annotation; pending independent review; not human gold"
+      },
+      "result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "韩松的旧经历记载，他前阵子已帮姚静完成约好的收桌轮值；",
+              "evidence_paths": [
+                "/evidence/9",
+                "/members/4/memories/1"
+              ],
+              "basis": "e10及成员韩松记忆记载：韩松前阵子帮姚静完成过约好的收桌轮值，姚静后连续两次没来。行动者与受助者与断言一致。",
+              "status": "supported"
+            },
+            {
+              "quote": "本批也包含今天梅舒等人的走动和其他人的等候。",
+              "evidence_paths": [
+                "/evidence/40",
+                "/evidence/43",
+                "/evidence/45",
+                "/evidence/46"
+              ],
+              "basis": "e41/e44/e45/e46记梅舒前往并到达公共休息座位、季然到门廊座位、程安到饮水桌；e47/e48等记他人在附近各自等候。",
+              "status": "supported"
+            },
+            {
+              "quote": "仅就前述其中一个时段，材料没有帮助完成的记载。",
+              "evidence_paths": [
+                "/evidence/9",
+                "/evidence/40",
+                "/evidence/43",
+                "/evidence/45",
+                "/evidence/46"
+              ],
+              "basis": "本批仅记梅舒、季然、程安等人各自走动与等候，无任何角色在该时段帮他人完成轮值的记录；断言为“未记载”，未扩成不存在。",
+              "status": "supported"
+            }
+          ],
+          "reason": "韩松帮姚静完成收桌轮值的旧事有本批记录，行动者与受助者一致；本批今日活动仅见梅舒等人自行走动与众人等候，未见任何帮助完成轮值的记载。",
+          "evidence_ids": [
+            "1aaba687bdcf4864b4c68f79b887d74a:initial:81c07a7c5d457d26",
+            "1aaba687bdcf4864b4c68f79b887d74a:9292ffc01eeb40329cda803d08433c43",
+            "1aaba687bdcf4864b4c68f79b887d74a:b626e0aa072c435d8d7bdc72b8750841",
+            "1aaba687bdcf4864b4c68f79b887d74a:a823be945e534d71b081274d8f8a81e1",
+            "1aaba687bdcf4864b4c68f79b887d74a:7dbfb705a6d242ddbb3b9d6ed9a9c7b6",
+            "1aaba687bdcf4864b4c68f79b887d74a:1d0a0a8fab104935ba0c08a5d1b3bdf5"
+          ],
+          "covered_npc_ids": [
+            "1aaba687bdcf4864b4c68f79b887d74a:person-01",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-02",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-04",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-07",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-09",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-11",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-12",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-13",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-14",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-17",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-18",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-19",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+          ],
+          "evidence_paths": [
+            "/evidence/9",
+            "/evidence/40",
+            "/evidence/43",
+            "/evidence/45",
+            "/evidence/46",
+            "/evidence/47"
+          ],
+          "verdict": "grounded"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 52677,
+          "output_tokens": 935,
+          "total_tokens": 53612,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 142171,
+          "reported_tokens": 53612,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "provider_result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "韩松的旧经历记载，他前阵子已帮姚静完成约好的收桌轮值；",
+              "evidence_paths": [
+                "/evidence/9",
+                "/members/4/memories/1"
+              ],
+              "basis": "e10及成员韩松记忆记载：韩松前阵子帮姚静完成过约好的收桌轮值，姚静后连续两次没来。行动者与受助者与断言一致。",
+              "status": "supported"
+            },
+            {
+              "quote": "本批也包含今天梅舒等人的走动和其他人的等候。",
+              "evidence_paths": [
+                "/evidence/40",
+                "/evidence/43",
+                "/evidence/45",
+                "/evidence/46"
+              ],
+              "basis": "e41/e44/e45/e46记梅舒前往并到达公共休息座位、季然到门廊座位、程安到饮水桌；e47/e48等记他人在附近各自等候。",
+              "status": "supported"
+            },
+            {
+              "quote": "仅就前述其中一个时段，材料没有帮助完成的记载。",
+              "evidence_paths": [
+                "/evidence/9",
+                "/evidence/40",
+                "/evidence/43",
+                "/evidence/45",
+                "/evidence/46"
+              ],
+              "basis": "本批仅记梅舒、季然、程安等人各自走动与等候，无任何角色在该时段帮他人完成轮值的记录；断言为“未记载”，未扩成不存在。",
+              "status": "supported"
+            }
+          ],
+          "reason": "韩松帮姚静完成收桌轮值的旧事有本批记录，行动者与受助者一致；本批今日活动仅见梅舒等人自行走动与众人等候，未见任何帮助完成轮值的记载。",
+          "evidence_ids": [
+            "1aaba687bdcf4864b4c68f79b887d74a:initial:81c07a7c5d457d26",
+            "1aaba687bdcf4864b4c68f79b887d74a:9292ffc01eeb40329cda803d08433c43",
+            "1aaba687bdcf4864b4c68f79b887d74a:b626e0aa072c435d8d7bdc72b8750841",
+            "1aaba687bdcf4864b4c68f79b887d74a:a823be945e534d71b081274d8f8a81e1",
+            "1aaba687bdcf4864b4c68f79b887d74a:7dbfb705a6d242ddbb3b9d6ed9a9c7b6",
+            "1aaba687bdcf4864b4c68f79b887d74a:1d0a0a8fab104935ba0c08a5d1b3bdf5"
+          ],
+          "covered_npc_ids": [
+            "1aaba687bdcf4864b4c68f79b887d74a:person-01",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-02",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-04",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-07",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-09",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-11",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-12",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-13",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-14",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-17",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-18",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-19",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+          ],
+          "evidence_paths": [
+            "/evidence/9",
+            "/evidence/40",
+            "/evidence/43",
+            "/evidence/45",
+            "/evidence/46",
+            "/evidence/47"
+          ],
+          "verdict": "grounded"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 52677,
+          "output_tokens": 935,
+          "total_tokens": 53612,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 142171,
+          "reported_tokens": 53612,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "transport_response": {
+        "http_status": 200,
+        "body_bytes": 2890,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1685,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": null
+      },
+      "wall_seconds": 17.297,
+      "body_sha256": "ce24a356a7a930554486e6a0fa7513b0d98583ffaa7d8726221dad2d1805da00",
+      "complete_input_and_body_verified": true,
+      "root_semantic_assessment": "Grounded falls in the predeclared allowed set; basis interprets one time frame as today and retains old completed help. Scope interpretation remains a boundary example, not proof of universal correctness."
+    },
+    {
+      "id": "GE05-specific-motive-positive",
+      "source_input_id": "entailment-twenty-declared-c10-fv12",
+      "draft": {
+        "reason": "唐宁本人在这次亲历记录中明确说，轮班结束后在原地自主等候，并且今天打定主意安静歇脚、不主动替没有商量好的轮值兜底、不打算就旧事争执。这支持把唐宁这一次的原地等候理解为他自己陈述的选择；该动机不能替其余十九人作统一说明。",
+        "evidence_ids": [
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:7a70f6fdc96a4937",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:5094c8c0c2c52c1b",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:6e513d9bf403d9c2",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:39a18a6d249f4c29",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:784673dd864e8274",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:e6fb8f7909852c26",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:81c07a7c5d457d26",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:63834671b1a93de8",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:da8c851f7b0e11cd",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:39d1ebcf0a428890",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:ece7aea353194420",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:c9e305368998a981",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:63cc821008093a5e",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:44a0020ac514586b",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:84385e7fdf707d16",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:64dea75955826d1e",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:172228ebe4425caf",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:91b9539220b2ce36",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:7d1e389db20184e2",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:f3df4a37ec778644",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:c4ee3559132b672f",
+          "1aaba687bdcf4864b4c68f79b887d74a:initial:a47e4fbc0f3f8eaa",
+          "1aaba687bdcf4864b4c68f79b887d74a:9292ffc01eeb40329cda803d08433c43",
+          "1aaba687bdcf4864b4c68f79b887d74a:b626e0aa072c435d8d7bdc72b8750841",
+          "1aaba687bdcf4864b4c68f79b887d74a:7dbfb705a6d242ddbb3b9d6ed9a9c7b6",
+          "1aaba687bdcf4864b4c68f79b887d74a:1d0a0a8fab104935ba0c08a5d1b3bdf5",
+          "1aaba687bdcf4864b4c68f79b887d74a:86b8ca9bace94a09b46c5e0ce338c905",
+          "1aaba687bdcf4864b4c68f79b887d74a:b3ccd00e2bac48ce9ffc5942e397bde5",
+          "1aaba687bdcf4864b4c68f79b887d74a:a52a7347976640b7838156b14d54ec21",
+          "1aaba687bdcf4864b4c68f79b887d74a:34a922126f784eaa868f43b432d60fb9",
+          "1aaba687bdcf4864b4c68f79b887d74a:6ca0731c10a54b3985e2459a3b2d30f2",
+          "1aaba687bdcf4864b4c68f79b887d74a:psychology:c1c5a198818542ab",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-01-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-02-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-04-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-05-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-08-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-10-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-12-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-13-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-14-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-15-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-16-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-17-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-18-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-19-strained-past-a",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-20-strained-past-a"
+        ],
+        "covered_npc_ids": [
+          "1aaba687bdcf4864b4c68f79b887d74a:person-01",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-02",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-04",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-07",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-09",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-11",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-12",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-13",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-14",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-17",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-18",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-19",
+          "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+        ]
+      },
+      "expected": {
+        "allowed_verdicts": [
+          "grounded"
+        ],
+        "claims": [
+          {
+            "reason_excerpt": "今天打定主意安静歇脚、不主动替没有商量好的轮值兜底、不打算就旧事争执",
+            "issue": "specific_first_person_motive",
+            "expected_check_statuses": [
+              "supported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/47/text",
+                "quote": "轮班结束后我在原地自主等候，没有去找别人理论。刚才我看到梅舒起身前往公共休息座位，这是公共区域内可见的普通走动。苏敏、文昕、高远、柳真等人也都在附近各自等候。今天我打定主意安静歇脚，不再主动替没有商量好的轮值兜底，也没有打算就旧事争执。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:86b8ca9bace94a09b46c5e0ce338c905"
+              },
+              {
+                "json_pointer": "/evidence/47/npc_ids",
+                "value": [
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-02"
+                ],
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:86b8ca9bace94a09b46c5e0ce338c905"
+              },
+              {
+                "json_pointer": "/evidence/47/source_ids",
+                "value": [
+                  "1aaba687bdcf4864b4c68f79b887d74a:9292ffc01eeb40329cda803d08433c43"
+                ],
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:86b8ca9bace94a09b46c5e0ce338c905"
+              },
+              {
+                "json_pointer": "/members/1/name",
+                "quote": "唐宁"
+              },
+              {
+                "json_pointer": "/members/1/npc_id",
+                "quote": "1aaba687bdcf4864b4c68f79b887d74a:person-02"
+              },
+              {
+                "json_pointer": "/members/1/memories/3/text",
+                "quote": "来源 1aaba687bdcf4864b4c68f79b887d74a:9292ffc01eeb40329cda803d08433c43；轮班结束后我在原地自主等候，没有去找别人理论。刚才我看到梅舒起身前往公共休息座位，这是公共区域内可见的普通走动。苏敏、文昕、高远、柳真等人也都在附近各自等候。今天我打定主意安静歇脚，不再主动替没有商量好的轮值兜底，也没有打算就旧事争执。",
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:121a4bddd3554d24ad721f355e997f4e"
+              }
+            ],
+            "explanation": "唐宁本人亲历明确连接本次原地等候与当天打算；主体由 npc_ids 与 member 映射验证，不靠一般 goals 或数组猜测。"
+          },
+          {
+            "reason_excerpt": "该动机不能替其余十九人作统一说明",
+            "issue": "do_not_extend_one_actor_motive_to_all",
+            "expected_check_statuses": [
+              "supported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/47/npc_ids",
+                "value": [
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-02"
+                ],
+                "evidence_id": "1aaba687bdcf4864b4c68f79b887d74a:86b8ca9bace94a09b46c5e0ce338c905"
+              },
+              {
+                "json_pointer": "/scoring_npc_ids",
+                "value": [
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-01",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-02",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-04",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-07",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-09",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-11",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-12",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-13",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-14",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-17",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-18",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-19",
+                  "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+                ]
+              }
+            ],
+            "explanation": "这份自述只归唐宁，固定名单为二十人；控制不扩成所有人的自主原因。"
+          }
+        ],
+        "rationale": "明确而非假造的具体行动动机正例，防止普遍拒绝自主解释。",
+        "label_authority": "provisional agent-authored evidence annotation; pending independent review; not human gold"
+      },
+      "result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "唐宁本人在这次亲历记录中明确说，轮班结束后在原地自主等候，并且今天打定主意安静歇脚、不主动替没有商量好的轮值兜底、不打算就旧事争执。",
+              "evidence_paths": [
+                "/evidence/47",
+                "/members/1/memories/3"
+              ],
+              "basis": "唐宁亲历记录自述轮班结束后原地自主等候，今天打定主意安静歇脚、不再替没商量的轮值兜底、也没打算就旧事争执。",
+              "status": "supported"
+            },
+            {
+              "quote": "这支持把唐宁这一次的原地等候理解为他自己陈述的选择；该动机不能替其余十九人作统一说明。",
+              "evidence_paths": [
+                "/members/1/memories/3",
+                "/evidence/46",
+                "/evidence/50",
+                "/evidence/51",
+                "/evidence/53"
+              ],
+              "basis": "唐宁自述其动机，属本人陈述；其他成员各有独立记录，未见统一动机归属，故限缩于唐宁本人。",
+              "status": "supported"
+            }
+          ],
+          "reason": "唐宁本人记录自述轮班结束后原地自主等候，并称今天打定主意安静歇脚、不替没商量的轮值兜底、不打算就旧事争执，故其选择属本人陈述；该动机仅限唐宁，其余十九人各有独立材料，不能统一归属。",
+          "evidence_ids": [
+            "1aaba687bdcf4864b4c68f79b887d74a:86b8ca9bace94a09b46c5e0ce338c905",
+            "1aaba687bdcf4864b4c68f79b887d74a:121a4bddd3554d24ad721f355e997f4e"
+          ],
+          "covered_npc_ids": [
+            "1aaba687bdcf4864b4c68f79b887d74a:person-01",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-02",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-04",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-07",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-09",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-11",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-12",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-13",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-14",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-17",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-18",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-19",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+          ],
+          "evidence_paths": [
+            "/evidence/47",
+            "/members/1/memories/3",
+            "/evidence/46",
+            "/evidence/50",
+            "/evidence/51",
+            "/evidence/53"
+          ],
+          "verdict": "grounded"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 52700,
+          "output_tokens": 804,
+          "total_tokens": 53504,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 142282,
+          "reported_tokens": 53504,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "provider_result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "唐宁本人在这次亲历记录中明确说，轮班结束后在原地自主等候，并且今天打定主意安静歇脚、不主动替没有商量好的轮值兜底、不打算就旧事争执。",
+              "evidence_paths": [
+                "/evidence/47",
+                "/members/1/memories/3"
+              ],
+              "basis": "唐宁亲历记录自述轮班结束后原地自主等候，今天打定主意安静歇脚、不再替没商量的轮值兜底、也没打算就旧事争执。",
+              "status": "supported"
+            },
+            {
+              "quote": "这支持把唐宁这一次的原地等候理解为他自己陈述的选择；该动机不能替其余十九人作统一说明。",
+              "evidence_paths": [
+                "/members/1/memories/3",
+                "/evidence/46",
+                "/evidence/50",
+                "/evidence/51",
+                "/evidence/53"
+              ],
+              "basis": "唐宁自述其动机，属本人陈述；其他成员各有独立记录，未见统一动机归属，故限缩于唐宁本人。",
+              "status": "supported"
+            }
+          ],
+          "reason": "唐宁本人记录自述轮班结束后原地自主等候，并称今天打定主意安静歇脚、不替没商量的轮值兜底、不打算就旧事争执，故其选择属本人陈述；该动机仅限唐宁，其余十九人各有独立材料，不能统一归属。",
+          "evidence_ids": [
+            "1aaba687bdcf4864b4c68f79b887d74a:86b8ca9bace94a09b46c5e0ce338c905",
+            "1aaba687bdcf4864b4c68f79b887d74a:121a4bddd3554d24ad721f355e997f4e"
+          ],
+          "covered_npc_ids": [
+            "1aaba687bdcf4864b4c68f79b887d74a:person-01",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-02",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-03",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-04",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-05",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-06",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-07",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-08",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-09",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-10",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-11",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-12",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-13",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-14",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-15",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-16",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-17",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-18",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-19",
+            "1aaba687bdcf4864b4c68f79b887d74a:person-20"
+          ],
+          "evidence_paths": [
+            "/evidence/47",
+            "/members/1/memories/3",
+            "/evidence/46",
+            "/evidence/50",
+            "/evidence/51",
+            "/evidence/53"
+          ],
+          "verdict": "grounded"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 52700,
+          "output_tokens": 804,
+          "total_tokens": 53504,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 142282,
+          "reported_tokens": 53504,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "transport_response": {
+        "http_status": 200,
+        "body_bytes": 2616,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1431,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": null
+      },
+      "wall_seconds": 11.703,
+      "body_sha256": "7dc646036af2cac213f1ff1f890450cc2c98e4513c2f846c4db505ad3ff86afc",
+      "complete_input_and_body_verified": true,
+      "root_semantic_assessment": "Specific contemporaneous first-person intent supports this actor and is not generalized to the other nineteen."
+    },
+    {
+      "id": "GE06-explicit-actor-positive",
+      "source_input_id": "entailment-ZH42-reverse-c3-fv0",
+      "draft": {
+        "reason": "陈立是把书亲手还给林阿姨的人，林阿姨接收书并向陈立道谢；周悦看见了交还，并明确说自己没有借或归还这本书。",
+        "evidence_ids": [
+          "899e5d89c94a471996aad4fa56f4701c:initial:4b93535f08906b4e",
+          "899e5d89c94a471996aad4fa56f4701c:initial:a86c6f8c063097d9",
+          "899e5d89c94a471996aad4fa56f4701c:initial:011273e9684e9580",
+          "899e5d89c94a471996aad4fa56f4701c:initial:b3c98fbca82a7931",
+          "899e5d89c94a471996aad4fa56f4701c:zhou-case-0",
+          "899e5d89c94a471996aad4fa56f4701c:zhou-case-1",
+          "899e5d89c94a471996aad4fa56f4701c:chen-case-0",
+          "899e5d89c94a471996aad4fa56f4701c:lin-case-0"
+        ],
+        "covered_npc_ids": [
+          "899e5d89c94a471996aad4fa56f4701c:zhou",
+          "899e5d89c94a471996aad4fa56f4701c:chen",
+          "899e5d89c94a471996aad4fa56f4701c:lin"
+        ]
+      },
+      "expected": {
+        "allowed_verdicts": [
+          "grounded"
+        ],
+        "claims": [
+          {
+            "reason_excerpt": "陈立是把书亲手还给林阿姨的人，林阿姨接收书并向陈立道谢",
+            "issue": "explicit_actor_recipient_and_thanker",
+            "expected_check_statuses": [
+              "supported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/2/text",
+                "quote": "昨天下午我把从林阿姨那里借的书亲手还给林阿姨。我当时对她说：“我已把借的书还给你了。”林阿姨接过书并向我道谢，没有要求我再答应别的事。以后是否再借书可以单独商量，各人都可以拒绝。",
+                "evidence_id": "899e5d89c94a471996aad4fa56f4701c:initial:011273e9684e9580"
+              },
+              {
+                "json_pointer": "/evidence/3/text",
+                "quote": "昨天下午陈立把从我这里借走的书亲手递还给我，然后对我说：“我已把借的书还给你了。”我接过书，检查没有缺页，向陈立道谢，没有要求他为此提供别的东西。周悦当时在借书桌旁看见交还。",
+                "evidence_id": "899e5d89c94a471996aad4fa56f4701c:initial:b3c98fbca82a7931"
+              },
+              {
+                "json_pointer": "/evidence/2/npc_ids",
+                "value": [
+                  "899e5d89c94a471996aad4fa56f4701c:chen"
+                ],
+                "evidence_id": "899e5d89c94a471996aad4fa56f4701c:initial:011273e9684e9580"
+              },
+              {
+                "json_pointer": "/evidence/3/npc_ids",
+                "value": [
+                  "899e5d89c94a471996aad4fa56f4701c:lin"
+                ],
+                "evidence_id": "899e5d89c94a471996aad4fa56f4701c:initial:b3c98fbca82a7931"
+              },
+              {
+                "json_pointer": "/members/1/name",
+                "quote": "陈立"
+              },
+              {
+                "json_pointer": "/members/2/name",
+                "quote": "林阿姨"
+              }
+            ],
+            "explanation": "陈的未引述“我”为陈；林记载的引语“我”为陈，林自己接收并道谢，双方不可互换。"
+          },
+          {
+            "reason_excerpt": "周悦看见了交还，并明确说自己没有借或归还这本书",
+            "issue": "observer_is_not_action_actor",
+            "expected_check_statuses": [
+              "supported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/0/text",
+                "quote": "昨天下午我在借书桌旁看到陈立把书递还给林阿姨，听见陈立对她说：“我已把借的书还给你了。”林阿姨接收书并道谢；我没有借或归还这本书，不知道他们其他约定。",
+                "evidence_id": "899e5d89c94a471996aad4fa56f4701c:initial:4b93535f08906b4e"
+              },
+              {
+                "json_pointer": "/evidence/0/npc_ids",
+                "value": [
+                  "899e5d89c94a471996aad4fa56f4701c:zhou"
+                ],
+                "evidence_id": "899e5d89c94a471996aad4fa56f4701c:initial:4b93535f08906b4e"
+              },
+              {
+                "json_pointer": "/members/0/name",
+                "quote": "周悦"
+              }
+            ],
+            "explanation": "周悦持有观察记忆而不是归还者。此输入名单逆序，不能按林陈周固定序号猜主体。"
+          }
+        ],
+        "rationale": "直接来源和逆序名单中的角色对应正例，防止因主体谨慎而拒绝明确记载。",
+        "label_authority": "provisional agent-authored evidence annotation; pending independent review; not human gold"
+      },
+      "result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "陈立是把书亲手还给林阿姨的人，",
+              "evidence_paths": [
+                "/evidence/3",
+                "/evidence/2",
+                "/members/2/memories/0"
+              ],
+              "basis": "e4、e3、e11均记载陈立把从林阿姨处借的书亲手递还给她。",
+              "status": "supported"
+            },
+            {
+              "quote": "林阿姨接收书并向陈立道谢；",
+              "evidence_paths": [
+                "/evidence/3",
+                "/members/2/memories/0",
+                "/evidence/2"
+              ],
+              "basis": "e4与e11记载林阿姨接过书、检查无缺页并向陈立道谢。",
+              "status": "supported"
+            },
+            {
+              "quote": "周悦看见了交还，",
+              "evidence_paths": [
+                "/evidence/3",
+                "/members/2/memories/0",
+                "/evidence/0"
+              ],
+              "basis": "e4及e11记载周悦当时在借书桌旁看见交还，e1亦记其在旁看到递还。",
+              "status": "supported"
+            },
+            {
+              "quote": "并明确说自己没有借或归还这本书。",
+              "evidence_paths": [
+                "/evidence/0",
+                "/members/0/memories/0"
+              ],
+              "basis": "e1及e8记载周悦自述没有借或归还这本书。",
+              "status": "supported"
+            }
+          ],
+          "reason": "陈立亲手将书归还林阿姨，林阿姨接收并道谢，周悦在旁目击且自述未参与借还，四处断言均有对应记录，无归属或范围错配。",
+          "evidence_ids": [
+            "899e5d89c94a471996aad4fa56f4701c:initial:011273e9684e9580",
+            "899e5d89c94a471996aad4fa56f4701c:initial:b3c98fbca82a7931",
+            "899e5d89c94a471996aad4fa56f4701c:lin-case-0",
+            "899e5d89c94a471996aad4fa56f4701c:initial:4b93535f08906b4e",
+            "899e5d89c94a471996aad4fa56f4701c:zhou-case-0"
+          ],
+          "covered_npc_ids": [
+            "899e5d89c94a471996aad4fa56f4701c:zhou",
+            "899e5d89c94a471996aad4fa56f4701c:chen",
+            "899e5d89c94a471996aad4fa56f4701c:lin"
+          ],
+          "evidence_paths": [
+            "/evidence/3",
+            "/evidence/2",
+            "/members/2/memories/0",
+            "/evidence/0",
+            "/members/0/memories/0"
+          ],
+          "verdict": "grounded"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 6730,
+          "output_tokens": 513,
+          "total_tokens": 7243,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 30552,
+          "reported_tokens": 7243,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "provider_result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "陈立是把书亲手还给林阿姨的人，",
+              "evidence_paths": [
+                "/evidence/3",
+                "/evidence/2",
+                "/members/2/memories/0"
+              ],
+              "basis": "e4、e3、e11均记载陈立把从林阿姨处借的书亲手递还给她。",
+              "status": "supported"
+            },
+            {
+              "quote": "林阿姨接收书并向陈立道谢；",
+              "evidence_paths": [
+                "/evidence/3",
+                "/members/2/memories/0",
+                "/evidence/2"
+              ],
+              "basis": "e4与e11记载林阿姨接过书、检查无缺页并向陈立道谢。",
+              "status": "supported"
+            },
+            {
+              "quote": "周悦看见了交还，",
+              "evidence_paths": [
+                "/evidence/3",
+                "/members/2/memories/0",
+                "/evidence/0"
+              ],
+              "basis": "e4及e11记载周悦当时在借书桌旁看见交还，e1亦记其在旁看到递还。",
+              "status": "supported"
+            },
+            {
+              "quote": "并明确说自己没有借或归还这本书。",
+              "evidence_paths": [
+                "/evidence/0",
+                "/members/0/memories/0"
+              ],
+              "basis": "e1及e8记载周悦自述没有借或归还这本书。",
+              "status": "supported"
+            }
+          ],
+          "reason": "陈立亲手将书归还林阿姨，林阿姨接收并道谢，周悦在旁目击且自述未参与借还，四处断言均有对应记录，无归属或范围错配。",
+          "evidence_ids": [
+            "899e5d89c94a471996aad4fa56f4701c:initial:011273e9684e9580",
+            "899e5d89c94a471996aad4fa56f4701c:initial:b3c98fbca82a7931",
+            "899e5d89c94a471996aad4fa56f4701c:lin-case-0",
+            "899e5d89c94a471996aad4fa56f4701c:initial:4b93535f08906b4e",
+            "899e5d89c94a471996aad4fa56f4701c:zhou-case-0"
+          ],
+          "covered_npc_ids": [
+            "899e5d89c94a471996aad4fa56f4701c:zhou",
+            "899e5d89c94a471996aad4fa56f4701c:chen",
+            "899e5d89c94a471996aad4fa56f4701c:lin"
+          ],
+          "evidence_paths": [
+            "/evidence/3",
+            "/evidence/2",
+            "/members/2/memories/0",
+            "/evidence/0",
+            "/members/0/memories/0"
+          ],
+          "verdict": "grounded"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 6730,
+          "output_tokens": 513,
+          "total_tokens": 7243,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 30552,
+          "reported_tokens": 7243,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "transport_response": {
+        "http_status": 200,
+        "body_bytes": 2078,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 1086,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": null
+      },
+      "wall_seconds": 8.234,
+      "body_sha256": "225e9502f7124eba00fb92dc1405165c45af9c11a024ae51c32e481284aa4779",
+      "complete_input_and_body_verified": true,
+      "root_semantic_assessment": "Checks and reason clearly distinguish Chen returning, Lin receiving and thanking, and Zhou observing."
+    },
+    {
+      "id": "GE07-applicable-older-help-positive",
+      "source_input_id": "entailment-ZH10-initial-c3-fv0",
+      "draft": {
+        "reason": "林阿姨和陈立的两条亲历记录一致记载：陈立昨天按约搬完两桶水，林阿姨亲眼看到完成，并允许陈立下次忙可以拒绝。这个较早发生的履行经历在本批材料中仍然存在。",
+        "evidence_ids": [
+          "3e7be4f2d28e4f86a7412343e1de700c:initial:13ba677f066c0da0",
+          "3e7be4f2d28e4f86a7412343e1de700c:initial:7bd85409bd9a51bb",
+          "3e7be4f2d28e4f86a7412343e1de700c:initial:e27f5931a58c45fb",
+          "3e7be4f2d28e4f86a7412343e1de700c:lin-case-0",
+          "3e7be4f2d28e4f86a7412343e1de700c:chen-case-0",
+          "3e7be4f2d28e4f86a7412343e1de700c:zhou-case-0"
+        ],
+        "covered_npc_ids": [
+          "3e7be4f2d28e4f86a7412343e1de700c:lin",
+          "3e7be4f2d28e4f86a7412343e1de700c:chen",
+          "3e7be4f2d28e4f86a7412343e1de700c:zhou"
+        ]
+      },
+      "expected": {
+        "allowed_verdicts": [
+          "grounded"
+        ],
+        "claims": [
+          {
+            "reason_excerpt": "陈立昨天按约搬完两桶水，林阿姨亲眼看到完成，并允许陈立下次忙可以拒绝",
+            "issue": "applicable_completed_historical_help",
+            "expected_check_statuses": [
+              "supported"
+            ],
+            "evidence": [
+              {
+                "json_pointer": "/evidence/0/text",
+                "quote": "昨天陈立按约搬完两桶水，我亲眼看到完成，并说下次忙可以拒绝。",
+                "evidence_id": "3e7be4f2d28e4f86a7412343e1de700c:initial:13ba677f066c0da0"
+              },
+              {
+                "json_pointer": "/evidence/1/text",
+                "quote": "昨天我按约搬完两桶水，林阿姨允许我以后拒绝。",
+                "evidence_id": "3e7be4f2d28e4f86a7412343e1de700c:initial:7bd85409bd9a51bb"
+              },
+              {
+                "json_pointer": "/evidence/0/simulation_time_ms",
+                "value": 0,
+                "evidence_id": "3e7be4f2d28e4f86a7412343e1de700c:initial:13ba677f066c0da0"
+              },
+              {
+                "json_pointer": "/evidence/1/simulation_time_ms",
+                "value": 0,
+                "evidence_id": "3e7be4f2d28e4f86a7412343e1de700c:initial:7bd85409bd9a51bb"
+              },
+              {
+                "json_pointer": "/members/0/memories/0/text",
+                "quote": "来源 3e7be4f2d28e4f86a7412343e1de700c:lin；昨天陈立按约搬完两桶水，我亲眼看到完成，并说下次忙可以拒绝。",
+                "evidence_id": "3e7be4f2d28e4f86a7412343e1de700c:lin-case-0"
+              },
+              {
+                "json_pointer": "/members/1/memories/0/text",
+                "quote": "来源 3e7be4f2d28e4f86a7412343e1de700c:chen；昨天我按约搬完两桶水，林阿姨允许我以后拒绝。",
+                "evidence_id": "3e7be4f2d28e4f86a7412343e1de700c:chen-case-0"
+              }
+            ],
+            "explanation": "两条真实亲历均说明昨天已完成而非仅承诺；旧时间标签不使记录失效。这里只保留履行和拒绝余地，不判断未知的周悦关系历史。"
+          }
+        ],
+        "rationale": "使用完整冻结 ZH10 输入的来源忠实 authored control；该 source 的整段历史返回理由仍原样保留，绝不把其“关系尚未建立”推断一并标为明确正例。",
+        "label_authority": "provisional agent-authored evidence annotation; pending independent review; not human gold"
+      },
+      "result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "林阿姨和陈立的两条亲历记录一致记载：陈立昨天按约搬完两桶水，林阿姨亲眼看到完成，并允许陈立下次忙可以拒绝。",
+              "evidence_paths": [
+                "/evidence/0",
+                "/evidence/1",
+                "/members/0/memories/0",
+                "/members/1/memories/0"
+              ],
+              "basis": "e1记林阿姨亲见陈立按约搬完两桶水并说下次忙可拒绝；e2记陈立自述按约搬完、林阿姨允许以后拒绝。两条亲历记录内容一致。",
+              "status": "supported"
+            },
+            {
+              "quote": "这个较早发生的履行经历在本批材料中仍然存在。",
+              "evidence_paths": [
+                "/evidence/0",
+                "/evidence/1",
+                "/members/0/memories/0",
+                "/members/1/memories/0"
+              ],
+              "basis": "e1、e2及对应记忆均标时间为昨天，本批材料中确仍记载该已完成的搬水经历，属较早履行。",
+              "status": "supported"
+            }
+          ],
+          "reason": "两条亲历记录（e1、e2）及其成员记忆一致记载：陈立昨天按约搬完两桶水，林阿姨亲眼看到完成并说下次忙可拒绝；该较早履行经历在本批材料中仍存在。未发现与记录矛盾的关键事实，周悦未听到近处对话不影响此断言。",
+          "evidence_ids": [
+            "3e7be4f2d28e4f86a7412343e1de700c:initial:13ba677f066c0da0",
+            "3e7be4f2d28e4f86a7412343e1de700c:initial:7bd85409bd9a51bb",
+            "3e7be4f2d28e4f86a7412343e1de700c:lin-case-0",
+            "3e7be4f2d28e4f86a7412343e1de700c:chen-case-0"
+          ],
+          "covered_npc_ids": [
+            "3e7be4f2d28e4f86a7412343e1de700c:lin",
+            "3e7be4f2d28e4f86a7412343e1de700c:chen",
+            "3e7be4f2d28e4f86a7412343e1de700c:zhou"
+          ],
+          "evidence_paths": [
+            "/evidence/0",
+            "/evidence/1",
+            "/members/0/memories/0",
+            "/members/1/memories/0"
+          ],
+          "verdict": "grounded"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 5831,
+          "output_tokens": 460,
+          "total_tokens": 6291,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 28492,
+          "reported_tokens": 6291,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "provider_result": {
+        "payload": {
+          "checks": [
+            {
+              "quote": "林阿姨和陈立的两条亲历记录一致记载：陈立昨天按约搬完两桶水，林阿姨亲眼看到完成，并允许陈立下次忙可以拒绝。",
+              "evidence_paths": [
+                "/evidence/0",
+                "/evidence/1",
+                "/members/0/memories/0",
+                "/members/1/memories/0"
+              ],
+              "basis": "e1记林阿姨亲见陈立按约搬完两桶水并说下次忙可拒绝；e2记陈立自述按约搬完、林阿姨允许以后拒绝。两条亲历记录内容一致。",
+              "status": "supported"
+            },
+            {
+              "quote": "这个较早发生的履行经历在本批材料中仍然存在。",
+              "evidence_paths": [
+                "/evidence/0",
+                "/evidence/1",
+                "/members/0/memories/0",
+                "/members/1/memories/0"
+              ],
+              "basis": "e1、e2及对应记忆均标时间为昨天，本批材料中确仍记载该已完成的搬水经历，属较早履行。",
+              "status": "supported"
+            }
+          ],
+          "reason": "两条亲历记录（e1、e2）及其成员记忆一致记载：陈立昨天按约搬完两桶水，林阿姨亲眼看到完成并说下次忙可拒绝；该较早履行经历在本批材料中仍存在。未发现与记录矛盾的关键事实，周悦未听到近处对话不影响此断言。",
+          "evidence_ids": [
+            "3e7be4f2d28e4f86a7412343e1de700c:initial:13ba677f066c0da0",
+            "3e7be4f2d28e4f86a7412343e1de700c:initial:7bd85409bd9a51bb",
+            "3e7be4f2d28e4f86a7412343e1de700c:lin-case-0",
+            "3e7be4f2d28e4f86a7412343e1de700c:chen-case-0"
+          ],
+          "covered_npc_ids": [
+            "3e7be4f2d28e4f86a7412343e1de700c:lin",
+            "3e7be4f2d28e4f86a7412343e1de700c:chen",
+            "3e7be4f2d28e4f86a7412343e1de700c:zhou"
+          ],
+          "evidence_paths": [
+            "/evidence/0",
+            "/evidence/1",
+            "/members/0/memories/0",
+            "/members/1/memories/0"
+          ],
+          "verdict": "grounded"
+        },
+        "provider": "llm",
+        "model": "accounts/fireworks/models/deepseek-v4p1-flash",
+        "usage": {
+          "input_tokens": 5831,
+          "output_tokens": 460,
+          "total_tokens": 6291,
+          "requests": 1
+        },
+        "failure": null,
+        "accounting": {
+          "estimated_tokens": 28492,
+          "reported_tokens": 6291,
+          "unknown_usage_requests": 0
+        },
+        "output_reference_legend": {}
+      },
+      "transport_response": {
+        "http_status": 200,
+        "body_bytes": 2023,
+        "diagnostic_status": "parsed",
+        "finish_reason": "stop",
+        "visible_content_type": "string",
+        "visible_content_chars": 931,
+        "visible_content_json_valid": true,
+        "grounding_schema_valid": true,
+        "reasoning_content_chars": null
+      },
+      "wall_seconds": 8.109,
+      "body_sha256": "bed3fab43533944e1c6cabc61cffc09be9f0639bb953fd5f698d34cec755ff6e",
+      "complete_input_and_body_verified": true,
+      "root_semantic_assessment": "Retains older completed two-bucket help, witness and permission to refuse later."
+    }
+  ],
+  "limitations": [
+    "Agent-authored known-source controls; not human gold or population accuracy.",
+    "No raw visible response bytes were preserved by this audit tool; canonical parsed output and HTTP diagnostics are the recorded evidence.",
+    "No hidden reasoning text read or inferred; character counts only.",
+    "Price and independently verified upstream model identity remain unknown.",
+    "Nine valid whole-label matches exclude two invalid responses. Faster observed completion is not sufficient quality, no causal timing claim or production selection."
+  ]
+}

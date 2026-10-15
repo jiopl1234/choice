@@ -77,7 +77,9 @@ class Quota:
         self._notify()
 
     def _prune(self) -> None:
-        cutoff = time.monotonic() - self.config.quota_window_seconds
+        # The Windows monotonic clock may tick in 15.625 ms steps. Use the
+        # high-resolution monotonic counter so a rounded tick cannot expire quota early.
+        cutoff = time.perf_counter() - self.config.quota_window_seconds
         # An unresolved request remains reserved even if its send window expired.
         self._entries = [e for e in self._entries if not e.finished or e.sent_at > cutoff]
 
@@ -105,7 +107,7 @@ class Quota:
                     and sum(e.tokens for e in self._entries) + estimated_tokens
                     <= self.config.max_tokens_per_window
                 ):
-                    entry = Reservation(time.monotonic(), estimated_tokens)
+                    entry = Reservation(time.perf_counter(), estimated_tokens)
                     self._entries.append(entry)
                     return entry
                 expiries = [
@@ -116,7 +118,7 @@ class Quota:
                 if not expiries:
                     await self._changed.wait()
                 else:
-                    delay = max(0.0, min(expiries) - time.monotonic())
+                    delay = max(0.0, min(expiries) - time.perf_counter())
                     try:
                         async with asyncio.timeout(delay):
                             await self._changed.wait()
@@ -129,7 +131,7 @@ class Quota:
 
     def mark_sent(self, entry: Reservation) -> None:
         entry.sent = True
-        entry.sent_at = time.monotonic()
+        entry.sent_at = time.perf_counter()
         self.in_flight += 1
 
     def finish(self, entry: Reservation, usage: ModelUsage) -> None:

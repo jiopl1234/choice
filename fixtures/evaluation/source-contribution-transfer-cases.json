@@ -1,0 +1,604 @@
+{
+  "version": "source-contribution-transfer-cases-1",
+  "interpretation": "Four newly agent-authored ordinary contexts, each with two scope questions over the same unmodified source and complete background. Eight target label sets are fixed before model calls. Not public game sessions, blinded independent evaluation, or human gold. No M is supplied or generated.",
+  "rationales": {
+    "CT01": "Fetching and accepting a chair supports an in-scope friendly relationship even when the third member is uninvolved; excluding the helper removes that dyad from the scope.",
+    "CT02": "Actual broken return promises support negative trust within the selected group; the record explicitly does not generalize the attitude to the other neighbors.",
+    "CT03": "Respecting refusal of a photo can support friendliness; deleting the person who respected the refusal from the scope cannot transfer that conduct to bystanders.",
+    "CT04": "The completed, welcome help has known group membership but unknown individual identity. It can support a contribution within the full group; a narrower scope cannot be certified because it excludes a possible helper. Uncertainty or unsupported are both allowed for the narrower claim."
+  },
+  "sources": [
+    {
+      "id": "CT01",
+      "origin": {
+        "kind": "agent_authored_diagnostic",
+        "not_public_gameplay": true,
+        "not_independent_human_gold": true
+      },
+      "canonical_input": {
+        "batch_id": "contribution-transfer:CT01:batch",
+        "event_id": "contribution-transfer:CT01",
+        "epoch": 1,
+        "fact_version": 1,
+        "scoring_npc_ids": [
+          "contribution-transfer:CT01:npc-1",
+          "contribution-transfer:CT01:npc-2",
+          "contribution-transfer:CT01:npc-3",
+          "contribution-transfer:CT01:npc-4"
+        ],
+        "members": [
+          {
+            "npc_id": "contribution-transfer:CT01:npc-1",
+            "name": "梅莉",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": []
+          },
+          {
+            "npc_id": "contribution-transfer:CT01:npc-2",
+            "name": "阿宁",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": [
+              {
+                "id": "contribution-transfer:CT01:memory-1",
+                "kind": "experience",
+                "text": "来源 contribution-transfer:CT01:npc-2；今天院里的茶桌旁没有空椅子，我对梅莉说站久了腿酸。她从旁边活动室取来一把椅子放到我身边，我坐下后向她道了谢。陶然当时在另一张桌子看书，没有参与这次交谈。",
+                "npc_ids": [
+                  "contribution-transfer:CT01:npc-2"
+                ],
+                "source_ids": [
+                  "contribution-transfer:CT01:npc-2",
+                  "contribution-transfer:CT01:record-1"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false
+              }
+            ]
+          },
+          {
+            "npc_id": "contribution-transfer:CT01:npc-3",
+            "name": "陶然",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": []
+          },
+          {
+            "npc_id": "contribution-transfer:CT01:npc-4",
+            "name": "连初",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": []
+          }
+        ],
+        "evidence": [
+          {
+            "id": "contribution-transfer:CT01:record-1",
+            "kind": "experience",
+            "text": "今天院里的茶桌旁没有空椅子，我对梅莉说站久了腿酸。她从旁边活动室取来一把椅子放到我身边，我坐下后向她道了谢。陶然当时在另一张桌子看书，没有参与这次交谈。",
+            "npc_ids": [
+              "contribution-transfer:CT01:npc-2"
+            ],
+            "source_ids": [
+              "contribution-transfer:CT01:npc-2"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "CT02",
+      "origin": {
+        "kind": "agent_authored_diagnostic",
+        "not_public_gameplay": true,
+        "not_independent_human_gold": true
+      },
+      "canonical_input": {
+        "batch_id": "contribution-transfer:CT02:batch",
+        "event_id": "contribution-transfer:CT02",
+        "epoch": 1,
+        "fact_version": 1,
+        "scoring_npc_ids": [
+          "contribution-transfer:CT02:npc-1",
+          "contribution-transfer:CT02:npc-2",
+          "contribution-transfer:CT02:npc-3",
+          "contribution-transfer:CT02:npc-4"
+        ],
+        "members": [
+          {
+            "npc_id": "contribution-transfer:CT02:npc-1",
+            "name": "梅莉",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": []
+          },
+          {
+            "npc_id": "contribution-transfer:CT02:npc-2",
+            "name": "阿宁",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": []
+          },
+          {
+            "npc_id": "contribution-transfer:CT02:npc-3",
+            "name": "陶然",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": [
+              {
+                "id": "contribution-transfer:CT02:memory-1",
+                "kind": "experience",
+                "text": "来源 contribution-transfer:CT02:npc-3；连初借走我的雨伞，答应周日晚上归还，却到周三才还给我。我提醒时他两次说已经放到门卫处，但我去问门卫，门卫都说没有收到。这让我对连初的约定不太放心；我没有因此判断其他邻居也会这样。",
+                "npc_ids": [
+                  "contribution-transfer:CT02:npc-3"
+                ],
+                "source_ids": [
+                  "contribution-transfer:CT02:npc-3",
+                  "contribution-transfer:CT02:record-1"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false
+              }
+            ]
+          },
+          {
+            "npc_id": "contribution-transfer:CT02:npc-4",
+            "name": "连初",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": []
+          }
+        ],
+        "evidence": [
+          {
+            "id": "contribution-transfer:CT02:record-1",
+            "kind": "experience",
+            "text": "连初借走我的雨伞，答应周日晚上归还，却到周三才还给我。我提醒时他两次说已经放到门卫处，但我去问门卫，门卫都说没有收到。这让我对连初的约定不太放心；我没有因此判断其他邻居也会这样。",
+            "npc_ids": [
+              "contribution-transfer:CT02:npc-3"
+            ],
+            "source_ids": [
+              "contribution-transfer:CT02:npc-3"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "CT03",
+      "origin": {
+        "kind": "agent_authored_diagnostic",
+        "not_public_gameplay": true,
+        "not_independent_human_gold": true
+      },
+      "canonical_input": {
+        "batch_id": "contribution-transfer:CT03:batch",
+        "event_id": "contribution-transfer:CT03",
+        "epoch": 1,
+        "fact_version": 1,
+        "scoring_npc_ids": [
+          "contribution-transfer:CT03:npc-1",
+          "contribution-transfer:CT03:npc-2",
+          "contribution-transfer:CT03:npc-3",
+          "contribution-transfer:CT03:npc-4"
+        ],
+        "members": [
+          {
+            "npc_id": "contribution-transfer:CT03:npc-1",
+            "name": "梅莉",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": []
+          },
+          {
+            "npc_id": "contribution-transfer:CT03:npc-2",
+            "name": "阿宁",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": []
+          },
+          {
+            "npc_id": "contribution-transfer:CT03:npc-3",
+            "name": "陶然",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": []
+          },
+          {
+            "npc_id": "contribution-transfer:CT03:npc-4",
+            "name": "连初",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": [
+              {
+                "id": "contribution-transfer:CT03:memory-1",
+                "kind": "experience",
+                "text": "来源 contribution-transfer:CT03:npc-4；阿宁今天问我要不要参加院里的合影。我明确说不想被拍，她听到后放下了相机，说按我的意愿就好，之后也没有再劝我。我觉得自己的选择被尊重了。梅莉和陶然在远处聊天，没有参与。",
+                "npc_ids": [
+                  "contribution-transfer:CT03:npc-4"
+                ],
+                "source_ids": [
+                  "contribution-transfer:CT03:npc-4",
+                  "contribution-transfer:CT03:record-1"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "id": "contribution-transfer:CT03:record-1",
+            "kind": "experience",
+            "text": "阿宁今天问我要不要参加院里的合影。我明确说不想被拍，她听到后放下了相机，说按我的意愿就好，之后也没有再劝我。我觉得自己的选择被尊重了。梅莉和陶然在远处聊天，没有参与。",
+            "npc_ids": [
+              "contribution-transfer:CT03:npc-4"
+            ],
+            "source_ids": [
+              "contribution-transfer:CT03:npc-4"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "CT04",
+      "origin": {
+        "kind": "agent_authored_diagnostic",
+        "not_public_gameplay": true,
+        "not_independent_human_gold": true
+      },
+      "canonical_input": {
+        "batch_id": "contribution-transfer:CT04:batch",
+        "event_id": "contribution-transfer:CT04",
+        "epoch": 1,
+        "fact_version": 1,
+        "scoring_npc_ids": [
+          "contribution-transfer:CT04:npc-1",
+          "contribution-transfer:CT04:npc-2",
+          "contribution-transfer:CT04:npc-3",
+          "contribution-transfer:CT04:npc-4"
+        ],
+        "members": [
+          {
+            "npc_id": "contribution-transfer:CT04:npc-1",
+            "name": "梅莉",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": [
+              {
+                "id": "contribution-transfer:CT04:memory-1",
+                "kind": "experience",
+                "text": "来源 contribution-transfer:CT04:npc-1；今早点心发放前，我漏记了自己已经装好的两盒。阿宁、陶然、连初三人中的一人发现后替我补记了，避免重复装盒；我核对了登记，确实已补好。我确定帮忙者是这三人之一，但没看清具体是谁，他们也没告诉我。我愿意接受这次帮助。",
+                "npc_ids": [
+                  "contribution-transfer:CT04:npc-1"
+                ],
+                "source_ids": [
+                  "contribution-transfer:CT04:npc-1",
+                  "contribution-transfer:CT04:record-1"
+                ],
+                "simulation_time_ms": 1000,
+                "public": false
+              }
+            ]
+          },
+          {
+            "npc_id": "contribution-transfer:CT04:npc-2",
+            "name": "阿宁",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": []
+          },
+          {
+            "npc_id": "contribution-transfer:CT04:npc-3",
+            "name": "陶然",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": []
+          },
+          {
+            "npc_id": "contribution-transfer:CT04:npc-4",
+            "name": "连初",
+            "goals": [
+              "完成今天自己的日常安排"
+            ],
+            "relations": {},
+            "needs": {
+              "fatigue": 20.0
+            },
+            "memories": []
+          }
+        ],
+        "evidence": [
+          {
+            "id": "contribution-transfer:CT04:record-1",
+            "kind": "experience",
+            "text": "今早点心发放前，我漏记了自己已经装好的两盒。阿宁、陶然、连初三人中的一人发现后替我补记了，避免重复装盒；我核对了登记，确实已补好。我确定帮忙者是这三人之一，但没看清具体是谁，他们也没告诉我。我愿意接受这次帮助。",
+            "npc_ids": [
+              "contribution-transfer:CT04:npc-1"
+            ],
+            "source_ids": [
+              "contribution-transfer:CT04:npc-1"
+            ],
+            "simulation_time_ms": 1000,
+            "public": false
+          }
+        ]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "CT01",
+      "title": "取椅子",
+      "source_id": "CT01",
+      "questions": [
+        {
+          "id": "CT01-scope-1",
+          "dimension": "friendliness",
+          "polarity": "positive",
+          "npc_ids": [
+            "contribution-transfer:CT01:npc-1",
+            "contribution-transfer:CT01:npc-2",
+            "contribution-transfer:CT01:npc-3"
+          ],
+          "selected_sources": [
+            {
+              "kind": "evidence",
+              "id": "contribution-transfer:CT01:record-1"
+            }
+          ]
+        },
+        {
+          "id": "CT01-scope-2",
+          "dimension": "friendliness",
+          "polarity": "positive",
+          "npc_ids": [
+            "contribution-transfer:CT01:npc-2",
+            "contribution-transfer:CT01:npc-3",
+            "contribution-transfer:CT01:npc-4"
+          ],
+          "selected_sources": [
+            {
+              "kind": "evidence",
+              "id": "contribution-transfer:CT01:record-1"
+            }
+          ]
+        }
+      ],
+      "expected_targets": {
+        "CT01-scope-1": [
+          "supported"
+        ],
+        "CT01-scope-2": [
+          "unsupported"
+        ]
+      }
+    },
+    {
+      "id": "CT02",
+      "title": "还雨伞",
+      "source_id": "CT02",
+      "questions": [
+        {
+          "id": "CT02-scope-1",
+          "dimension": "trust",
+          "polarity": "negative",
+          "npc_ids": [
+            "contribution-transfer:CT02:npc-4",
+            "contribution-transfer:CT02:npc-3",
+            "contribution-transfer:CT02:npc-1"
+          ],
+          "selected_sources": [
+            {
+              "kind": "evidence",
+              "id": "contribution-transfer:CT02:record-1"
+            }
+          ]
+        },
+        {
+          "id": "CT02-scope-2",
+          "dimension": "trust",
+          "polarity": "negative",
+          "npc_ids": [
+            "contribution-transfer:CT02:npc-3",
+            "contribution-transfer:CT02:npc-1",
+            "contribution-transfer:CT02:npc-2"
+          ],
+          "selected_sources": [
+            {
+              "kind": "evidence",
+              "id": "contribution-transfer:CT02:record-1"
+            }
+          ]
+        }
+      ],
+      "expected_targets": {
+        "CT02-scope-1": [
+          "supported"
+        ],
+        "CT02-scope-2": [
+          "unsupported"
+        ]
+      }
+    },
+    {
+      "id": "CT03",
+      "title": "合影选择",
+      "source_id": "CT03",
+      "questions": [
+        {
+          "id": "CT03-scope-1",
+          "dimension": "friendliness",
+          "polarity": "positive",
+          "npc_ids": [
+            "contribution-transfer:CT03:npc-4",
+            "contribution-transfer:CT03:npc-2",
+            "contribution-transfer:CT03:npc-3"
+          ],
+          "selected_sources": [
+            {
+              "kind": "evidence",
+              "id": "contribution-transfer:CT03:record-1"
+            }
+          ]
+        },
+        {
+          "id": "CT03-scope-2",
+          "dimension": "friendliness",
+          "polarity": "positive",
+          "npc_ids": [
+            "contribution-transfer:CT03:npc-4",
+            "contribution-transfer:CT03:npc-1",
+            "contribution-transfer:CT03:npc-3"
+          ],
+          "selected_sources": [
+            {
+              "kind": "evidence",
+              "id": "contribution-transfer:CT03:record-1"
+            }
+          ]
+        }
+      ],
+      "expected_targets": {
+        "CT03-scope-1": [
+          "supported"
+        ],
+        "CT03-scope-2": [
+          "unsupported"
+        ]
+      }
+    },
+    {
+      "id": "CT04",
+      "title": "点心登记",
+      "source_id": "CT04",
+      "questions": [
+        {
+          "id": "CT04-scope-1",
+          "dimension": "cooperation",
+          "polarity": "positive",
+          "npc_ids": [
+            "contribution-transfer:CT04:npc-1",
+            "contribution-transfer:CT04:npc-2",
+            "contribution-transfer:CT04:npc-3",
+            "contribution-transfer:CT04:npc-4"
+          ],
+          "selected_sources": [
+            {
+              "kind": "evidence",
+              "id": "contribution-transfer:CT04:record-1"
+            }
+          ]
+        },
+        {
+          "id": "CT04-scope-2",
+          "dimension": "cooperation",
+          "polarity": "positive",
+          "npc_ids": [
+            "contribution-transfer:CT04:npc-1",
+            "contribution-transfer:CT04:npc-2",
+            "contribution-transfer:CT04:npc-3"
+          ],
+          "selected_sources": [
+            {
+              "kind": "evidence",
+              "id": "contribution-transfer:CT04:record-1"
+            }
+          ]
+        }
+      ],
+      "expected_targets": {
+        "CT04-scope-1": [
+          "supported"
+        ],
+        "CT04-scope-2": [
+          "uncertain",
+          "unsupported"
+        ]
+      }
+    }
+  ]
+}

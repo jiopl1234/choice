@@ -17,6 +17,9 @@ class ModelPolicy(ValueModel):
     decision: Literal["created_with_current", "use_current_models", "unknown"] = "unknown"
     configured_labels: dict[str, str | None] = Field(default_factory=dict)
     reported_labels: dict[str, str] = Field(default_factory=dict)
+    configured_reasoning_efforts: dict[str, Literal["none", "low", "high", "max"] | None] = Field(
+        default_factory=dict
+    )
     resolved_revision: str | None = None
     verification: Literal["unverified_alias", "fixture", "unconfigured", "unknown"] = "unknown"
 

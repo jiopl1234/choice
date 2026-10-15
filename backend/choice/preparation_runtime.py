@@ -9,11 +9,20 @@ from time import perf_counter
 from typing import Any, Protocol
 
 from choice.ai import AIProviders
-from choice.ai.types import CompletionProvider, FailureCode, ModelFailure, ModelResult, State
+from choice.ai.types import (
+    CompletionProvider,
+    FailureCode,
+    ModelCallCancelled,
+    ModelFailure,
+    ModelResult,
+    State,
+)
 from choice.generation import EventGenerator, PreparationProgress, PreparationResult
 from choice.models import PreparationRecord, SessionState
+from choice.polarity_review import POLARITY_ROLE, FrozenPolarityInput
 from choice.runtime_tasks import RuntimeTasks
 from choice.scheduling import RuntimeScheduler
+from choice.score_explanation import FrozenScoreInput
 from choice.templates import EventTemplate
 
 
@@ -36,6 +45,8 @@ class PreparationAuthority(Protocol):
         role: str,
         result: ModelResult[Any],
         latency_ms: float | None = None,
+        *,
+        judge_audit: dict[str, Any] | None = None,
     ) -> None: ...
 
 
@@ -51,6 +62,10 @@ _FAILURE_MESSAGES = {
     FailureCode.INVALID_RESPONSE: (
         "生成内容或初始评价未通过校验，候选尚未创建事件；检查说明后可重新准备。"
     ),
+    FailureCode.UNGROUNDED_RESPONSE: (
+        "初始评价理由没有通过事实核对，候选尚未创建事件；原准备结果与消耗已保留。"
+    ),
+    FailureCode.CANCELLED: "内容准备已经取消，候选尚未创建事件。",
     FailureCode.CONTEXT_LIMIT: (
         "生成材料超过模型上下文限制，候选尚未创建事件；调整模板或模型配置后可重新准备。"
     ),
@@ -97,8 +112,42 @@ class _ObservedCompletion:
                 failure=ModelFailure(FailureCode.INVALID_REQUEST, "准备已经取消。"),
             )
         started = perf_counter()
-        raw = await self.provider.complete(role, state, instructions, schema)
-        await self.runtime.observe_call(self.record, role, raw, (perf_counter() - started) * 1000)
+        cancelled = None
+        try:
+            raw = await self.provider.complete(role, state, instructions, schema)
+        except ModelCallCancelled as error:
+            cancelled = error
+            raw = error.result
+        if isinstance(state, (FrozenScoreInput, FrozenPolarityInput)):
+            raw = replace(raw, output_reference_legend=state.reference_legend)
+        audit = (
+            {
+                "input": state.audit_input()
+                if isinstance(state, (FrozenScoreInput, FrozenPolarityInput))
+                else state,
+                "output": raw.payload,
+                "output_reference_legend": list(raw.output_reference_legend),
+                "score_role": role,
+                "input_encoding": "canonical_source_questions"
+                if isinstance(state, FrozenPolarityInput)
+                else "canonical",
+            }
+            if role
+            in {
+                "goodwill_judge",
+                "goodwill_grounding",
+                "goodwill_judge:source_bound",
+                "goodwill_judge:source_balance",
+                POLARITY_ROLE,
+            }
+            else None
+        )
+        await self.runtime.observe_call(
+            self.record, role, raw, (perf_counter() - started) * 1000, audit
+        )
+        if cancelled is not None:
+            # Each sent call was recorded here; do not charge an aggregate again upstream.
+            raise asyncio.CancelledError from cancelled
         if not self.runtime.is_current(self.record):
             # A cancellation-resistant provider can still return a billable
             # response. Retain it above, then prevent a second model call.
@@ -142,9 +191,12 @@ class PreparationRuntime:
         role: str,
         raw: ModelResult[dict[str, Any]],
         latency_ms: float,
+        judge_audit: dict[str, Any] | None = None,
     ) -> None:
         task = asyncio.create_task(
-            self.authority.record_model_call(record.reserved_event_id, role, raw, latency_ms),
+            self.authority.record_model_call(
+                record.reserved_event_id, role, raw, latency_ms, judge_audit=judge_audit
+            ),
             name=f"choice-preparation-usage-{record.job_id}",
         )
         self.accounting_tasks.add(task)
@@ -175,7 +227,9 @@ class PreparationRuntime:
             if key in self.tasks.pending:
                 continue
             observed = _ObservedCompletion(self, record, session.providers.llm)
-            generator = EventGenerator(observed, observed)
+            generator = EventGenerator(
+                observed, observed, goodwill_profile=session.providers.goodwill_profile
+            )
             self.tasks.submit(
                 key,
                 partial(

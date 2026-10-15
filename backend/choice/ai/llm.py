@@ -1,12 +1,15 @@
 """Stateless structured completions from an explicitly configured endpoint."""
 
+import hashlib
 import json
 from collections.abc import Mapping
+from dataclasses import dataclass, replace
 from typing import Any
 
 import httpx
 from jsonschema import SchemaError, ValidationError
 
+from choice.grounding_wire import GroundingWire, encode_grounding, uses_grounding_wire
 from choice.judge_wire import (
     CANONICAL_MAX_BYTES,
     JudgeWire,
@@ -24,7 +27,57 @@ from ._validation import (
     validate_output,
 )
 from .config import ProviderConfig
-from .types import FailureCode, ModelFailure, ModelResult, ModelUsage, ProviderLimitsSnapshot, State
+from .types import (
+    FailureCode,
+    ModelCallCancelled,
+    ModelFailure,
+    ModelResult,
+    ModelUsage,
+    ProviderLimitsSnapshot,
+    State,
+)
+
+
+@dataclass(frozen=True)
+class PreparedCompletion:
+    """A bounded canonical snapshot and its exact request object, before any send."""
+
+    body: dict[str, Any]
+    canonical_schema: Mapping[str, Any]
+    transport_schema: Mapping[str, Any]
+    wire: JudgeWire | GroundingWire | None
+    output_limit: int
+    canonical_instructions: str
+
+    def audit_manifest(self) -> dict[str, Any]:
+        """Reconstruct the exact request object without endpoint, credentials or send claims."""
+        if self.wire is None:
+            raise ValueError("The request has no wire profile.")
+
+        def digest(value: object) -> str:
+            return hashlib.sha256(
+                json.dumps(
+                    value, ensure_ascii=False, allow_nan=False, separators=(",", ":")
+                ).encode("utf-8")
+            ).hexdigest()
+
+        instructions = json.loads(self.body["messages"][0]["content"])["instructions"]
+        return {
+            **self.wire.audit_manifest(),
+            "request_parameters": {
+                key: value for key, value in self.body.items() if key != "messages"
+            },
+            "body_key_order": list(self.body),
+            "instructions": instructions,
+            "canonical_prompt_sha256": hashlib.sha256(
+                self.canonical_instructions.encode("utf-8")
+            ).hexdigest(),
+            "wire_prompt_sha256": hashlib.sha256(instructions.encode("utf-8")).hexdigest(),
+            "canonical_schema_sha256": digest(self.canonical_schema),
+            "transport_schema_sha256": digest(self.transport_schema),
+            "wire_body_sha256": digest(self.body),
+            "body_hash_representation": "compact_utf8_json_request_object",
+        }
 
 
 class LLMProvider:
@@ -48,60 +101,53 @@ class LLMProvider:
             else None
         )
 
-    async def complete(
+    def prepare_completion(
         self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
-    ) -> ModelResult[dict[str, Any]]:
-        if self._client is None:
-            return failed(
-                "llm",
-                self.config.model,
-                ModelFailure(FailureCode.UNCONFIGURED, "LLM provider is not configured."),
-            )
-        try:
-            if not role.strip() or not instructions.strip():
-                raise ValueError("A role and instructions are required.")
-            use_judge_wire = uses_goodwill_wire(role, state)
-            request = snapshot_json(
-                {
-                    "role": role,
-                    "state": dict(state) if not isinstance(state, str) else state,
-                    "instructions": instructions,
-                    "schema": dict(schema),
-                },
-                secret=self.config.api_key,
-                # Validate the complete canonical JSON and credentials before any
-                # rewriting. Only goodwill wire batches have a separate bounded
-                # canonical ceiling; the final wire body keeps the configured cap.
-                max_bytes=CANONICAL_MAX_BYTES if use_judge_wire else self.config.max_context_bytes,
-            )
-            schema = request["schema"]
+    ) -> PreparedCompletion:
+        """Prepare locally for transport/audit; no reservation, attempt or network activity."""
+        if not role.strip() or not instructions.strip():
+            raise ValueError("A role and instructions are required.")
+        use_judge_wire = uses_goodwill_wire(role, state)
+        use_grounding_wire = uses_grounding_wire(role, state)
+        request = snapshot_json(
+            {
+                "role": role,
+                "state": dict(state) if not isinstance(state, str) else state,
+                "instructions": instructions,
+                "schema": dict(schema),
+            },
+            secret=self.config.api_key,
+            # Both codecs check the full canonical input before rewriting. The
+            # final complete HTTP body still obeys the configured context ceiling.
+            max_bytes=CANONICAL_MAX_BYTES
+            if use_judge_wire or use_grounding_wire
+            else self.config.max_context_bytes,
+        )
+        canonical_schema = request["schema"]
+        canonical_instructions = request["instructions"]
+        check_schema(canonical_schema)
+        wire: JudgeWire | GroundingWire | None = None
+        if use_judge_wire:
+            wire = encode_goodwill(request["state"])
+            request["instructions"] = wire_prompt(request["instructions"])
+        elif use_grounding_wire:
+            wire = encode_grounding(request["state"])
+        schema = (
+            wire.response_schema(canonical_schema)
+            if isinstance(wire, GroundingWire)
+            else canonical_schema
+        )
+        if isinstance(wire, GroundingWire):
             check_schema(schema)
-            wire: JudgeWire | None = encode_goodwill(request["state"]) if use_judge_wire else None
-            if wire is not None:
-                request["state"] = wire.wire_json
-                request["instructions"] = wire_prompt(request["instructions"])
-        except ContextLimitError:
-            return failed(
-                "llm",
-                self.config.model,
-                ModelFailure(
-                    FailureCode.CONTEXT_LIMIT, "The complete model context exceeds its limit."
-                ),
-            )
-        except (ValueError, TypeError, KeyError, SchemaError, RecursionError, OverflowError):
-            return failed(
-                "llm",
-                self.config.model,
-                ModelFailure(
-                    FailureCode.INVALID_REQUEST,
-                    "Invalid role, state, instructions or strict response schema.",
-                ),
-            )
+            request["instructions"] = wire.prompt(request["instructions"], schema)
+        if wire is not None:
+            request["state"] = wire.wire_json
         role, state, instructions = request["role"], request["state"], request["instructions"]
         role_kind = role.split(":", 1)[0]
         output_tokens = (
             self.config.max_output_tokens
             if role_kind == "event_generator"
+            or role in {"goodwill_judge:source_balance", "goodwill_grounding:polarity_batch_probe"}
             else max(2048, self.config.default_output_tokens)
             if role_kind == "goodwill_judge"
             else self.config.default_output_tokens
@@ -133,7 +179,26 @@ class LLMProvider:
                 },
             },
         }
+        if role_kind == "goodwill_grounding" and self.config.grounding_reasoning_effort is not None:
+            body["reasoning_effort"] = self.config.grounding_reasoning_effort
+        if role_kind == "goodwill_judge" and self.config.scoring_reasoning_effort is not None:
+            body["reasoning_effort"] = self.config.scoring_reasoning_effort
+        return PreparedCompletion(
+            body, canonical_schema, schema, wire, output_limit, canonical_instructions
+        )
+
+    async def complete(
+        self, role: str, state: State, instructions: str, schema: Mapping[str, Any]
+    ) -> ModelResult[dict[str, Any]]:
+        if self._client is None:
+            return failed(
+                "llm",
+                self.config.model,
+                ModelFailure(FailureCode.UNCONFIGURED, "LLM provider is not configured."),
+            )
         try:
+            prepared = self.prepare_completion(role, state, instructions, schema)
+            body = prepared.body
             snapshot_json(body, secret=self.config.api_key, max_bytes=self.config.max_context_bytes)
         except ContextLimitError:
             return failed(
@@ -143,23 +208,41 @@ class LLMProvider:
                     FailureCode.CONTEXT_LIMIT, "The complete model context exceeds its limit."
                 ),
             )
-        except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
+        except (ValueError, TypeError, KeyError, SchemaError, RecursionError, OverflowError):
             return failed(
                 "llm",
                 self.config.model,
                 ModelFailure(FailureCode.INVALID_REQUEST, "Invalid complete model context."),
             )
-        return await self._calls.run(
-            lambda: self._complete_once(body, schema, wire),
-            provider="llm",
-            model=self.config.model,
-            role=role,
-            estimated_tokens=len(json.dumps(body, ensure_ascii=False).encode("utf-8"))
-            + output_limit,
-        )
+        # Only draft aliases explain free-text output. Grounding's independent
+        # transport map must never replace that namespace (even on cancellation).
+        wire = prepared.wire
+        legend = tuple(wire.alias_to_id.items()) if isinstance(wire, JudgeWire) else ()
+        role_kind = role.split(":", 1)[0]
+        try:
+            result = await self._calls.run(
+                lambda: self._complete_once(
+                    body, prepared.transport_schema, wire, prepared.canonical_schema
+                ),
+                provider="llm",
+                model=self.config.model,
+                role=role,
+                estimated_tokens=len(json.dumps(body, ensure_ascii=False).encode("utf-8"))
+                + prepared.output_limit,
+                attempt_limit=1 if role_kind in {"goodwill_judge", "goodwill_grounding"} else None,
+            )
+        except ModelCallCancelled as cancelled:
+            raise ModelCallCancelled(
+                replace(cancelled.result, output_reference_legend=legend), role=cancelled.role
+            ) from None
+        return replace(result, output_reference_legend=legend)
 
     async def _complete_once(
-        self, body: dict[str, Any], schema: Mapping[str, Any], wire: JudgeWire | None = None
+        self,
+        body: dict[str, Any],
+        schema: Mapping[str, Any],
+        wire: JudgeWire | GroundingWire | None = None,
+        canonical_schema: Mapping[str, Any] | None = None,
     ) -> ModelResult[dict[str, Any]]:
         assert self._client is not None
         try:
@@ -178,7 +261,14 @@ class LLMProvider:
             )
         if not response.is_success:
             return failed(
-                "llm", self.config.model, http_failure(response.status_code, response.headers)
+                "llm",
+                self.config.model,
+                http_failure(
+                    response.status_code,
+                    response.headers,
+                    response.content,
+                    secret=self.config.api_key,
+                ),
             )
         model_usage = ModelUsage(requests=1)
         try:
@@ -235,7 +325,9 @@ class LLMProvider:
             validate_output(schema, payload)
             if wire is not None:
                 payload = wire.restore_response(payload)
-                validate_output(schema, payload)
+                validate_output(
+                    canonical_schema if canonical_schema is not None else schema, payload
+                )
         except (ValueError, TypeError, KeyError, IndexError, ValidationError, RecursionError):
             return failed(
                 "llm",

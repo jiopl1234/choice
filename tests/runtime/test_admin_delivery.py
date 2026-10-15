@@ -438,6 +438,9 @@ async def test_unexpected_provider_error_becomes_a_safe_technical_failure() -> N
     assert "技术故障" in result.failure.message and "可改为" in result.failure.message
     assert result.payload is None and "private diagnostic" not in repr(result)
     assert "admin-test-key" not in repr(result)
+    assert result.usage.requests == result.failure.attempts == 1
+    assert result.accounting.unknown_usage_requests == 1
+    assert result.accounting.reported_tokens is None
 
 
 @pytest.mark.asyncio
@@ -891,6 +894,15 @@ def test_public_request_survives_unexpected_external_error_and_explains_failure(
         assert after["supply_sources"] == before["supply_sources"] and after["deliveries"] == []
         assert after["facts"] == before["facts"]
 
+        usage = [
+            call
+            for call in client.get("/v1/usage", headers=AUTH).json()["calls"]
+            if call["role"] == "administrator"
+        ]
+        assert len(usage) == 1 and usage[0]["requests"] == 1
+        assert usage[0]["unknown_usage_requests"] == 1
+        assert usage[0]["reported_tokens"] is None
+
 
 @pytest.mark.parametrize("interruption", ["none", "pause", "cancel"])
 def test_queued_request_is_fast_and_late_response_obeys_time_and_lifecycle(
@@ -1147,8 +1159,22 @@ def test_real_npc_conversation_during_planning_does_not_invalidate_unchanged_log
             release_admin.set()
             executing = wait_for_request(client, event_id, "talk-and-deliver", "executing")
             assert len(executing["deliveries"]) == 1
-            clock.advance(2)
-            completed = wait_for_request(client, event_id, "talk-and-deliver", "completed")
+            # A concurrent scoring batch may briefly freeze shipping. Keep
+            # advancing ordinary time after it settles instead of spending the
+            # entire travel interval inside that hold and then stopping time.
+            completed = executing
+            for _ in range(50):
+                expected_ms = completed["simulation_time_ms"] + 100
+                clock.advance(0.1)
+                completed = wait_for_world_time(client, event_id, expected_ms)
+                if any(
+                    item["request_id"] == "talk-and-deliver" and item["status"] == "completed"
+                    for item in completed["interventions"]
+                ):
+                    break
+            else:
+                raise AssertionError(f"Concurrent delivery did not complete: {completed}")
+            assert completed["deliveries"][0]["status"] == "delivered"
             assert completed["supply_sources"][0]["inventory"]["tea"] == 2
             assert len(admin_contexts) == 1
         finally:

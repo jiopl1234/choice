@@ -16,22 +16,40 @@ from typing import Any, Literal
 import httpx
 import httpx2
 from fastapi.testclient import TestClient
+from jsonschema import SchemaError
 from pydantic import Field, model_validator
 
 from choice.ai import AIConfig, AIProviders, JevDecisionProvider, LLMProvider, ProviderConfig
+from choice.ai.config import GoodwillProfile
 from choice.ai.types import ModelCallCancelled, ModelResult, State
 from choice.app import create_app
+from choice.grounding_wire import uses_grounding_wire
 from choice.judge_wire import encode_goodwill, uses_goodwill_wire, wire_prompt
+from choice.polarity_review import POLARITY_ROLE, FrozenPolarityInput
+from choice.pricing import PriceBook, estimate_cost
+from choice.score_explanation import SCORE_ROLE, FrozenScoreInput
+from choice.source_balance import BALANCE_ROLE
 from choice.templates import load_templates
 from choice.values import ValueModel
 
-EVALUATION_VERSION = "chinese-public-replay-5"
-RUNNER_VERSION = "construct-then-drain-1"
+EVALUATION_VERSION = "chinese-public-replay-10"
+RUNNER_VERSION = "profile-aware-bounded-admission-drain-6"
 SCRIPT_VERSION = "authored-experience-transport-2"
 TOKEN = "evaluation-local-fixture-credential"
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
 SEEDS = ("lin", "chen", "zhou")
-JUDGE_ROLES = {"goodwill_judge", "detection_verifier"}
+SCORE_ROLES = {"goodwill_judge", "goodwill_grounding", SCORE_ROLE, BALANCE_ROLE, POLARITY_ROLE}
+JUDGE_ROLES = SCORE_ROLES | {"detection_verifier"}
+
+
+def result_record(result: ModelResult[Any]) -> dict[str, Any]:
+    """Keep in-memory and saved reports identical, including tuple alias legends."""
+    parsed = json.loads(json.dumps(asdict(result), ensure_ascii=False))
+    assert isinstance(parsed, dict)
+    if parsed.get("failure"):
+        # Provider diagnostics belong to operational logs, not portable quality reports.
+        parsed["failure"].pop("detail", None)
+    return dict(parsed)
 
 
 class Annotation(ValueModel):
@@ -351,7 +369,9 @@ class ReplayBoundary:
         role = json.loads(body["messages"][0]["content"])["role"]
         state = json.loads(body["messages"][1]["content"])
         output: dict[str, Any]
-        if role == "goodwill_judge":
+        if role in {"goodwill_judge", SCORE_ROLE, BALANCE_ROLE}:
+            if role in {SCORE_ROLE, BALANCE_ROLE}:
+                state = state["canonical_input"]
             if self.case.scenario == "late" and self.started and self.late_epoch is None:
                 self.late_epoch = state["epoch"]
                 self.late_started.set()
@@ -381,6 +401,54 @@ class ReplayBoundary:
             }
             if self.case.scenario == "late" and state["epoch"] == self.late_epoch:
                 output["value"] = 95.0
+            if role in {SCORE_ROLE, BALANCE_ROLE}:
+                output = {
+                    "value": output["value"],
+                    "assessments": [
+                        {
+                            "dimension": dimension,
+                            "evaluation": "unknown",
+                            "npc_ids": state["scoring_npc_ids"],
+                            "evidence_ids": [memories[0]["id"]],
+                        }
+                        for dimension in ("friendliness", "trust", "cooperation")
+                    ],
+                    "covered_npc_ids": state["scoring_npc_ids"],
+                }
+                if role == BALANCE_ROLE:
+                    for assessment in output["assessments"]:
+                        assessment["evaluation"] = "positive"
+                        assessment["positive_source_refs"] = assessment.pop("evidence_ids")
+                        assessment["negative_source_refs"] = []
+                        assessment["context_source_refs"] = []
+        elif role == POLARITY_ROLE:
+            output = {
+                "checks": {
+                    question["id"]: {
+                        "status": "supported",
+                        "basis_kind": "direct_relationship_action",
+                        "basis_refs": question["claim"]["selected_source_refs"],
+                    }
+                    for question in state["questions"]
+                }
+            }
+        elif role == "goodwill_grounding":
+            canonical = state["canonical_input"]
+            output = {
+                "verdict": "grounded",
+                "reason": "固定核对回复只验证管线，不证明语义正确。",
+                "evidence_ids": [canonical["evidence"][0]["id"]],
+                "covered_npc_ids": canonical["scoring_npc_ids"],
+                "evidence_paths": [],
+                "checks": [
+                    {
+                        "quote": state["draft"]["reason"],
+                        "evidence_paths": ["/evidence/0"],
+                        "basis": "固定核对回复：只验证回放管线，不代表真实语义依据。",
+                        "status": "supported",
+                    }
+                ],
+            }
         elif role == "detection_verifier":
             if self.case.scenario == "tie" and not self.reverse:
                 await asyncio.sleep(0.04)
@@ -496,7 +564,7 @@ class ReplayBoundary:
         started = monotonic()
         result = await self.decision.choose(state, question, options)
         record.update(
-            asdict(result),
+            result_record(result),
             output=result.payload,
             status="returned",
             elapsed_seconds=monotonic() - started,
@@ -509,8 +577,14 @@ class ReplayBoundary:
     ) -> ModelResult[dict[str, Any]]:
         record: dict[str, Any] = {
             "role": role,
-            "input": state,
-            "input_representation": "canonical_provider_argument",
+            "input": state.audit_input()
+            if isinstance(state, (FrozenScoreInput, FrozenPolarityInput))
+            else state,
+            "input_representation": "canonical_source_questions"
+            if isinstance(state, FrozenPolarityInput)
+            else "canonical_from_frozen_score_input"
+            if isinstance(state, FrozenScoreInput)
+            else "canonical_provider_argument",
             "instructions": instructions,
             "instructions_representation": "canonical_provider_argument",
             "prompt_hash": fingerprint(instructions),
@@ -524,6 +598,22 @@ class ReplayBoundary:
         with self.lock:
             self.calls.append(record)
         provider = self.live if self.live is not None and role in JUDGE_ROLES else self.scripted
+        if isinstance(state, FrozenPolarityInput):
+            record["polarity_wire"] = {
+                "alias_to_id": dict(state.reference_legend),
+                "canonical_sha256": fingerprint(state.audit_input()),
+                "wire_sha256": fingerprint(dict(state)),
+                "input": dict(state),
+                "status": "prepared_representation_not_transport_confirmation",
+            }
+        if isinstance(state, FrozenScoreInput):
+            record["score_wire"] = {
+                "alias_to_id": dict(state.reference_legend),
+                "canonical_sha256": fingerprint(state.audit_input()),
+                "wire_sha256": fingerprint(dict(state)),
+                "input_reconstruction": "canonical_input: encode_goodwill(input).wire_json",
+                "status": "prepared_representation_not_transport_confirmation",
+            }
         if (
             isinstance(provider, LLMProvider)
             and uses_goodwill_wire(role, state)
@@ -543,6 +633,19 @@ class ReplayBoundary:
                 # Audit reconstruction cannot preempt the adapter's budget,
                 # credential checks or typed result, even for oversized inputs.
                 record["wire_audit_status"] = "unavailable"
+        if isinstance(provider, LLMProvider) and uses_grounding_wire(role, state):
+            try:
+                prepared = provider.prepare_completion(role, state, instructions, schema)
+                record["grounding_wire"] = {
+                    **prepared.audit_manifest(),
+                    "input_reconstruction": "encode_grounding(input).wire_json",
+                    "status": "prepared_representation_not_transport_confirmation",
+                }
+                record["grounding_wire_audit_status"] = "prepared"
+            except (ValueError, TypeError, KeyError, SchemaError, RecursionError, OverflowError):
+                # Local preparation is an audit, never a send or an alternative
+                # decision about credentials, context limits or quota admission.
+                record["grounding_wire_audit_status"] = "unavailable"
         started = monotonic()
         try:
             result = await provider.complete(role, state, instructions, schema)
@@ -550,23 +653,27 @@ class ReplayBoundary:
             record["transport_status"] = (
                 "transport_attempted" if error.result.usage.requests else "not_sent"
             )
-            if "wire" in record:
-                record["wire"].update(
-                    status="transport_attempted" if error.result.usage.requests else "not_sent",
-                    request_attempts=error.result.usage.requests,
-                )
+            for profile in ("wire", "grounding_wire", "score_wire", "polarity_wire"):
+                if profile in record:
+                    record[profile].update(
+                        status="transport_attempted" if error.result.usage.requests else "not_sent",
+                        request_attempts=error.result.usage.requests,
+                    )
             record.update(
-                asdict(error.result), status="cancelled", elapsed_seconds=monotonic() - started
+                result_record(error.result),
+                status="cancelled",
+                elapsed_seconds=monotonic() - started,
             )
             raise
         record["transport_status"] = "transport_attempted" if result.usage.requests else "not_sent"
-        if "wire" in record:
-            record["wire"].update(
-                status="transport_attempted" if result.usage.requests else "not_sent",
-                request_attempts=result.usage.requests,
-            )
+        for profile in ("wire", "grounding_wire", "score_wire", "polarity_wire"):
+            if profile in record:
+                record[profile].update(
+                    status="transport_attempted" if result.usage.requests else "not_sent",
+                    request_attempts=result.usage.requests,
+                )
         record.update(
-            asdict(result),
+            result_record(result),
             output=result.payload,
             status="returned",
             elapsed_seconds=monotonic() - started,
@@ -633,9 +740,21 @@ def evidence_chain(snap: dict[str, Any], calls: list[dict[str, Any]]) -> dict[st
                 for other in snap["npcs"]
             ):
                 errors.append("NPC received another person's private memory ID.")
-        if call["role"] == "goodwill_judge":
+        if call["role"] in {"goodwill_judge", SCORE_ROLE, BALANCE_ROLE}:
             if set(state["scoring_npc_ids"]) != {npc["id"] for npc in snap["npcs"]}:
                 errors.append("A fixed scoring member was omitted.")
+        if call["role"] == "goodwill_grounding":
+            canonical = state["canonical_input"]
+            if set(canonical["scoring_npc_ids"]) != {npc["id"] for npc in snap["npcs"]}:
+                errors.append("A factual review omitted a fixed member.")
+            if "value" in state["draft"] or "m" in canonical:
+                errors.append("A factual reviewer received the score.")
+        if call["role"] == POLARITY_ROLE:
+            canonical = state["canonical_input"]
+            if set(canonical["scoring_npc_ids"]) != {npc["id"] for npc in snap["npcs"]}:
+                errors.append("A source review omitted a fixed member.")
+            if "value" in state or "m" in canonical or "draft" in state:
+                errors.append("A source reviewer received the score.")
         if call["role"] == "detection_verifier":
             if not set(state["candidate"]["evidence_ids"]) <= {
                 item["id"] for item in state["evidence"]
@@ -679,11 +798,34 @@ def replay_case(
     live_config: ProviderConfig | None = None,
     live_transport: httpx.AsyncBaseTransport | None = None,
     phase_timeout_seconds: float | None = None,
+    goodwill_profile: GoodwillProfile = "grounded_text",
 ) -> dict[str, Any]:
+    if goodwill_profile not in ("grounded_text", "source_bound", "source_reviewed"):
+        raise ValueError("Unsupported goodwill profile.")
+    scoring_stages = (
+        [BALANCE_ROLE, POLARITY_ROLE]
+        if goodwill_profile == "source_reviewed"
+        else [SCORE_ROLE]
+        if goodwill_profile == "source_bound"
+        else ["goodwill_judge", "goodwill_grounding"]
+    )
     phase_limit = 90.0 if live_config else 5.0
-    phase_timeout = phase_limit if phase_timeout_seconds is None else phase_timeout_seconds
-    if not math.isfinite(phase_timeout) or not 0 < phase_timeout <= phase_limit:
+    if phase_timeout_seconds is not None and (
+        not math.isfinite(phase_timeout_seconds) or not 0 < phase_timeout_seconds <= phase_limit
+    ):
         raise ValueError("Replay phase timeout must be positive and within the default limit.")
+    initial_timeout = max(60.0, 2 * live_config.timeout_seconds + 5) if live_config else 3.0
+    # Both later phases may observe a sequential draft and grounding request.
+    # This finite observation budget does not guarantee all world actions or a
+    # technical recovery. Drain has one bounded scoring-admission observation
+    # before fixing the external simulation clock for outstanding replies.
+    default_phase_timeout = (
+        max(phase_limit, 2 * live_config.timeout_seconds + 5) if live_config else phase_limit
+    )
+    phase_timeout = (
+        default_phase_timeout if phase_timeout_seconds is None else phase_timeout_seconds
+    )
+    drain_timeout = phase_timeout
     directory.mkdir(parents=True, exist_ok=True)
     template = directory / "template.json"
     write_template(case, template, reverse=reverse)
@@ -697,6 +839,7 @@ def replay_case(
         "adaptation": case.adaptation,
         "status": "failed",
         "order": "reverse" if reverse else "declared",
+        "goodwill_profile": goodwill_profile,
         "construction": (
             "真实裁判、脚本构造经历" if boundary.live_is_real else "裁判接口HTTP替身、脚本构造经历"
         )
@@ -709,10 +852,17 @@ def replay_case(
         "template_hash": fingerprint(json.loads(template.read_text(encoding="utf-8"))),
         "replay_protocol": {
             "version": RUNNER_VERSION,
+            "initial_timeout_seconds": initial_timeout,
             "construction_timeout_seconds": phase_timeout,
-            "drain_timeout_seconds": phase_timeout,
-            "clock_during_drain": "fixed_external_replay_clock",
+            "drain_timeout_seconds": drain_timeout,
+            "scoring_stages": scoring_stages,
+            "clock_during_drain": "bounded_scoring_admission_then_fixed_external_replay_clock",
             "drain_started": False,
+            "admission_limit_simulation_ms": 5000,
+            "admission_advanced_simulation_ms": 0,
+            "admission_status": "not_started",
+            "admission_steps": [],
+            "clock_frozen": False,
         },
         "snapshot_sampling": {
             "version": "observed-semantic-transitions-1",
@@ -732,7 +882,10 @@ def replay_case(
             template_path=template,
             session_token=TOKEN,
             providers=AIProviders(
-                ReplayDecision(boundary), boundary, "live" if live_config else "fixture"
+                ReplayDecision(boundary),
+                boundary,
+                "live" if live_config else "fixture",
+                goodwill_profile,
             ),
             clock=clock,
             tick_interval_seconds=0.005,
@@ -758,14 +911,20 @@ def replay_case(
         )
         report["snapshots"].append({"stage": "admitted", "snapshot": initial})
         # Get an initial real judgment before activating scripted ordinary actions.
-        deadline = monotonic() + (60 if live_config else 3)
+        deadline = monotonic() + initial_timeout
         current = initial
         while monotonic() < deadline:
             client.post("/v1/session/heartbeat", headers=AUTH).raise_for_status()
             clock.advance(0.1)
             sleep(0.01)
             current = snapshot(client, identity)
-            if not current["m"]["pending"]:
+            jobs = client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+            if not current["m"]["pending"] or any(
+                job["role"] == "goodwill_judge"
+                and job.get("failure")
+                and job["status"] in {"discarded", "failed"}
+                for job in jobs
+            ):
                 break
         report["snapshots"].append({"stage": "initial_judgment", "snapshot": current})
         boundary.started = True
@@ -788,13 +947,44 @@ def replay_case(
         previous_progress_key: str | None = None
         late_cancelled = False
         draining = False
+        admission_clock_start: float | None = None
         deadline = monotonic() + phase_timeout
         while monotonic() < deadline:
             client.post("/v1/session/heartbeat", headers=AUTH).raise_for_status()
+            admission_step_ms = 0
             if not draining:
                 clock.advance(0.5)
+            elif not report["replay_protocol"]["clock_frozen"]:
+                protocol = report["replay_protocol"]
+                admission_step_ms = min(
+                    500,
+                    protocol["admission_limit_simulation_ms"]
+                    - protocol["admission_advanced_simulation_ms"],
+                )
+                if admission_step_ms:
+                    clock.advance(admission_step_ms / 1000)
+                    assert admission_clock_start is not None
+                    protocol["admission_advanced_simulation_ms"] = round(
+                        (clock() - admission_clock_start) * 1000
+                    )
             sleep(0.015)
             current = snapshot(client, identity)
+            if admission_step_ms:
+                report["replay_protocol"]["admission_steps"].append(
+                    {
+                        "requested_simulation_ms": admission_step_ms,
+                        "advanced_total_simulation_ms": report["replay_protocol"][
+                            "admission_advanced_simulation_ms"
+                        ],
+                        "elapsed_seconds": monotonic() - started,
+                        "simulation_time_ms": current["simulation_time_ms"],
+                        "epoch": current["epoch"],
+                        "fact_version": current["fact_version"],
+                    }
+                )
+                report["snapshots"].append(
+                    {"stage": "scoring_admission_progress", "snapshot": current}
+                )
             if (
                 case.scenario == "late"
                 and live_config is None
@@ -809,26 +999,95 @@ def replay_case(
                         {"path": "/v1/session/pause", "body": command, "response": response.json()}
                     )
                 report["superseded_epoch"] = boundary.late_epoch
+                command = {
+                    "request_id": "evaluation-explicit-policy",
+                    "decision": "use_current_models",
+                }
+                response = client.post(
+                    f"/v1/events/{identity}/version-policy", headers=AUTH, json=command
+                )
+                response.raise_for_status()
+                report["commands"].append(
+                    {"path": "/version-policy", "body": command, "response": response.json()}
+                )
                 boundary.late_release.set()
                 late_cancelled = True
             archive_batch_id = (current["archive"] or {}).get("batch_id")
-            judged = any(
-                call["role"] == "goodwill_judge"
-                and call.get("status") == "returned"
+            usage_calls = client.get("/v1/usage", headers=AUTH).json()["calls"]
+            jobs = client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+            current_grade_jobs = {
+                call.get("job_id")
+                for call in usage_calls
+                if call["role"] in SCORE_ROLES
+                and call.get("fact_version") == current["fact_version"]
                 and (
-                    call["input"]["epoch"] == current["epoch"]
-                    or call["input"]["batch_id"] == archive_batch_id
+                    call.get("evaluation_epoch") == current["epoch"]
+                    or call.get("batch_id") == archive_batch_id
                 )
-                and call["input"]["fact_version"] >= current["fact_version"]
-                for call in boundary.calls
+            }
+            current_grade_call = next(
+                (
+                    call
+                    for call in boundary.calls
+                    if call["role"] in SCORE_ROLES
+                    and call["input"].get("canonical_input", call["input"])["fact_version"]
+                    == current["fact_version"]
+                    and (
+                        call["input"].get("canonical_input", call["input"])["epoch"]
+                        == current["epoch"]
+                        or call["input"].get("canonical_input", call["input"])["batch_id"]
+                        == archive_batch_id
+                    )
+                ),
+                None,
             )
-            settled = not current["m"]["pending"] or any(
+            current_grade_job = next(
+                (
+                    job
+                    for job in jobs
+                    if job["job_id"] in current_grade_jobs
+                    and job["status"] in {"active", "adopted", "discarded", "failed"}
+                ),
+                None,
+            )
+            workflow_failed = any(
+                job["job_id"] in current_grade_jobs
+                and job.get("failure")
+                and job["status"] in {"discarded", "failed"}
+                for job in jobs
+            )
+            raw_failure = any(
                 call["role"] in JUDGE_ROLES
                 and call.get("failure")
-                and call["input"]["epoch"] == current["epoch"]
-                and call["input"]["fact_version"] == current["fact_version"]
+                and call["input"].get("canonical_input", call["input"])["epoch"] == current["epoch"]
+                and call["input"].get("canonical_input", call["input"])["fact_version"]
+                == current["fact_version"]
                 for call in boundary.calls
             )
+            workflow_failed = workflow_failed or (
+                raw_failure
+                and any(
+                    job["job_id"] in current_grade_jobs and job["status"] in {"discarded", "failed"}
+                    for job in jobs
+                )
+            )
+            judged = (
+                any(
+                    call["role"] == scoring_stages[-1]
+                    and call.get("status") == "returned"
+                    and (
+                        call["input"].get("canonical_input", call["input"])["epoch"]
+                        == current["epoch"]
+                        or call["input"].get("canonical_input", call["input"])["batch_id"]
+                        == archive_batch_id
+                    )
+                    and call["input"].get("canonical_input", call["input"])["fact_version"]
+                    >= current["fact_version"]
+                    for call in boundary.calls
+                )
+                or workflow_failed
+            )
+            settled = not current["m"]["pending"] or workflow_failed
             candidate_done = case.candidate_seed is None or any(
                 call["role"] == "detection_verifier" and call.get("status") == "returned"
                 for call in boundary.calls
@@ -894,18 +1153,60 @@ def replay_case(
                     "lifecycle",
                 )
             ):
-                # This freezes only the evaluator's external clock. The public
-                # session stays active, keeps its epoch, and drains real replies.
+                # Observe admission using ordinary time steps only if this
+                # current evidence has not started scoring. This allowance is
+                # shared across all subsequent fact versions, never refilled.
                 draining = True
-                deadline = monotonic() + phase_timeout
+                admission_clock_start = clock()
+                deadline = monotonic() + drain_timeout
                 report["replay_protocol"].update(
                     drain_started=True,
+                    admission_status="waiting_for_current_scoring",
                     drain_started_elapsed_seconds=monotonic() - started,
                     drain_simulation_time_ms=current["simulation_time_ms"],
                     drain_epoch=current["epoch"],
                     drain_fact_version=current["fact_version"],
                 )
                 report["snapshots"].append({"stage": "construction_completed", "snapshot": current})
+            if draining and not report["replay_protocol"]["clock_frozen"]:
+                protocol = report["replay_protocol"]
+                scoring_started = current_grade_call is not None or current_grade_job is not None
+                admission_exhausted = (
+                    protocol["admission_advanced_simulation_ms"]
+                    >= protocol["admission_limit_simulation_ms"]
+                )
+                if (
+                    scoring_started
+                    or admission_exhausted
+                    or current["simulation_mode"] == "stopped"
+                ):
+                    protocol.update(
+                        clock_frozen=True,
+                        clock_frozen_elapsed_seconds=monotonic() - started,
+                        clock_frozen_simulation_time_ms=current["simulation_time_ms"],
+                        clock_frozen_epoch=current["epoch"],
+                        clock_frozen_fact_version=current["fact_version"],
+                        admission_status="current_scoring_observed"
+                        if scoring_started
+                        else "simulation_budget_exhausted"
+                        if admission_exhausted
+                        else "event_stopped",
+                    )
+                    if scoring_started:
+                        protocol["scoring_observation"] = {
+                            "source": "provider_boundary"
+                            if current_grade_call is not None
+                            else "public_diagnostics",
+                            "role": current_grade_call["role"]
+                            if current_grade_call is not None
+                            else current_grade_job["role"]
+                            if current_grade_job
+                            else None,
+                            "job_id": current_grade_job["job_id"] if current_grade_job else None,
+                            "epoch": current["epoch"],
+                            "fact_version": current["fact_version"],
+                        }
+                    report["snapshots"].append({"stage": "drain_clock_frozen", "snapshot": current})
             report["missing_checkpoints"] = [
                 name
                 for name, completed in report["construction_checkpoints"].items()
@@ -922,6 +1223,8 @@ def replay_case(
             report["status"] = "incomplete"
             report["incomplete_reason"] = "deadline_exceeded"
             report["incomplete_phase"] = "drain" if draining else "construction"
+            if draining and not report["replay_protocol"]["clock_frozen"]:
+                report["replay_protocol"]["admission_status"] = "wall_deadline_exceeded"
         report["snapshots"].append({"stage": "final", "snapshot": current})
         boundary.late_release.set()
         client.post(
@@ -930,6 +1233,11 @@ def replay_case(
             json={"paused": True, "request_id": "evaluation-stop"},
         ).raise_for_status()
         report["usage"] = client.get("/v1/usage", headers=AUTH).json()
+        report["judgment_workflows"] = [
+            job
+            for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]
+            if job["role"] == "goodwill_judge"
+        ]
         report["evidence_chain"] = evidence_chain(current, boundary.calls)
         if not report["evidence_chain"]["valid"]:
             report["status"] = "failed"
@@ -941,7 +1249,10 @@ def replay_case(
         if call.get("failure")
     ]
     report["judge_return_order"] = [
-        {"role": call["role"], "batch_id": call["input"]["batch_id"]}
+        {
+            "role": call["role"],
+            "batch_id": call["input"].get("canonical_input", call["input"])["batch_id"],
+        }
         for call in sorted(
             boundary.calls, key=lambda item: item.get("returned_at_monotonic_seconds", float("inf"))
         )
@@ -962,6 +1273,10 @@ def replay_case(
         "independent_verification_exercised": any(
             call["role"] == "detection_verifier" for call in boundary.calls
         ),
+        "independent_grounding_exercised": any(
+            call["role"] == "goodwill_grounding" for call in boundary.calls
+        ),
+        "source_review_exercised": any(call["role"] == POLARITY_ROLE for call in boundary.calls),
     }
     report["usage_summary"] = {
         role: {
@@ -1063,7 +1378,11 @@ def run_evaluation(
     environ: Mapping[str, str] | None = None,
     live_transport: httpx.AsyncBaseTransport | None = None,
     phase_timeout_seconds: float | None = None,
+    goodwill_profile: GoodwillProfile | None = None,
+    prices: PriceBook | None = None,
 ) -> dict[str, Any]:
+    if goodwill_profile not in (None, "grounded_text", "source_bound", "source_reviewed"):
+        raise ValueError("Unsupported goodwill profile.")
     if not 1 <= repeat <= 20 or not orders or not set(orders) <= {"declared", "reverse"}:
         raise ValueError("Repeat must be 1..20 and order must be declared/reverse.")
     if phase_timeout_seconds is not None and (
@@ -1106,11 +1425,13 @@ def run_evaluation(
         },
     }
     config: ProviderConfig | None = None
+    selected_profile: GoodwillProfile = goodwill_profile or "grounded_text"
     if live:
         try:
             ai = AIConfig.from_env(environ)
             if ai.mode == "live" and ai.llm.configured:
                 config = ai.llm
+                selected_profile = goodwill_profile or ai.goodwill_profile
         except ValueError:
             pass
         if config is None:
@@ -1125,6 +1446,7 @@ def run_evaluation(
         report["quality_status"] = (
             "not_assessed_fixture" if live_transport is not None else "requires_human_review"
         )
+    report["goodwill_profile"] = selected_profile
     for case in selected:
         for order in orders:
             for index in range(repeat):
@@ -1139,6 +1461,7 @@ def run_evaluation(
                         live_config=config,
                         live_transport=live_transport,
                         phase_timeout_seconds=phase_timeout_seconds,
+                        goodwill_profile=selected_profile,
                     )
                 except Exception as error:
                     run = {
@@ -1181,6 +1504,13 @@ def run_evaluation(
                     else "not_assessed_fixture",
                 }
             )
+    if prices is not None:
+        report["cost"] = estimate_cost(
+            [call for run in report["runs"] for call in run.get("calls", [])],
+            prices,
+            real_usage=live and live_transport is None,
+        )
+        report["cost_status"] = report["cost"]["status"]
     (output_dir / "report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )

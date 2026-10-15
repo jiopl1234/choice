@@ -223,6 +223,10 @@ class Goodwill(ValueModel):
         return self
 
 
+class GoodwillSnapshot(Goodwill):
+    explanation: dict[str, Any] | None = Field(default=None, exclude_if=lambda value: value is None)
+
+
 class AIStatus(ValueModel):
     mode: Literal["unconfigured", "live", "fixture"]
     status: Literal["waiting", "ready", "unavailable"]
@@ -238,6 +242,21 @@ class RuntimeStatus(ValueModel):
     last_semantic_update_ms: int = Field(default=0, ge=0)
     lag_ms: int = Field(default=0, ge=0)
     message: Text = "人物按前台节奏等待自己的合法决定。"
+
+
+class EvaluationGate(ValueModel):
+    """Private technical retry budget, never part of NPC or judge evidence."""
+
+    fact_version: int = Field(ge=0)
+    policy_revision: int = Field(ge=1)
+    epoch: int = Field(ge=1)
+    attempts: int = Field(ge=1, le=2)
+    status: Literal["active", "retry", "closed"]
+    next_attempt_ms: int = Field(default=0, ge=0)
+    retry_not_before_unix_ms: int = Field(default=0, ge=0)
+    draft_call_id: str | None = None
+    failure_code: str | None = None
+    recovery_kind: Literal["grade", "verification", "both"] | None = None
 
 
 class EventState(ValueModel):
@@ -270,6 +289,9 @@ class EventState(ValueModel):
     detection_claims: list[DetectionClaim] = Field(default_factory=list)
     settlement_policy: Literal["detection_first"] = "detection_first"
     judgment_reason: str | None = None
+    judgment_explanation: dict[str, Any] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     archive: OutcomeRecord | None = None
     success_record: OutcomeRecord | None = None
     last_semantic_update_ms: int = Field(default=0, ge=0)
@@ -281,6 +303,9 @@ class EventState(ValueModel):
     life: LifeState | None = None
     traffic: TrafficState | None = None
     social: SocialState = Field(default_factory=SocialState)
+    evaluation_gate: "EvaluationGate | None" = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
 
     def supports(self, capability: str) -> bool:
         declared = self.content_config.get("capabilities")
@@ -425,7 +450,7 @@ class EventSnapshot(ValueModel):
     revision: int
     session_revision: int
     focus_event_id: Identifier | None
-    m: Goodwill
+    m: GoodwillSnapshot
     npcs: list[NPCState | LimitedNPC]
     props: list[Prop]
     dialogue: list[str]

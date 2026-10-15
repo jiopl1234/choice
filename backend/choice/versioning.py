@@ -20,16 +20,18 @@ from choice.archive_types import (
     PolicyRevision,
 )
 from choice.content_configuration import MODULE_DEPENDENCIES
+from choice.grounding_wire import wire_prompt as grounding_wire_prompt
 from choice.judge_wire import wire_prompt
 from choice.models import EventState, PreparationRecord, SessionState
 
 FORMAT_VERSION = 2
-RUNTIME_VERSION = "choice-runtime-v2"
+RUNTIME_VERSION = "choice-runtime-v3"
 
 
 def current_policy(
     providers: AIProviders, event: EventState, *, request_id: str | None = None
 ) -> PolicyRevision:
+    from choice.grounding import GROUNDING_INSTRUCTIONS
     from choice.judging import DETECTION_INSTRUCTIONS, GOODWILL_INSTRUCTIONS
     from choice.npc_language import REFLECTION_INSTRUCTIONS, SPEECH_INSTRUCTIONS
 
@@ -38,10 +40,29 @@ def current_policy(
         "administrator": (Path(__file__).parent / "admin.py").read_text(encoding="utf-8")
         + (Path(__file__).parent / "social_admin.py").read_text(encoding="utf-8"),
         "goodwill_judge": wire_prompt(GOODWILL_INSTRUCTIONS),
+        "goodwill_grounding": grounding_wire_prompt(GROUNDING_INSTRUCTIONS),
         "detection_verifier": DETECTION_INSTRUCTIONS,
         "npc_dialogue": SPEECH_INSTRUCTIONS,
         "npc_reflection": REFLECTION_INSTRUCTIONS,
     }
+    evaluation_version = "goodwill-evidence-v3"
+    if providers.goodwill_profile == "source_bound":
+        from choice.score_explanation import EXPLANATION_VERSION, SCORE_INSTRUCTIONS, SCORE_ROLE
+
+        del prompts["goodwill_judge"]
+        del prompts["goodwill_grounding"]
+        prompts[SCORE_ROLE] = SCORE_INSTRUCTIONS
+        evaluation_version = EXPLANATION_VERSION
+    elif providers.goodwill_profile == "source_reviewed":
+        from choice.polarity_review import POLARITY_INSTRUCTIONS, POLARITY_ROLE
+        from choice.reviewed_score import REVIEWED_VERSION
+        from choice.source_balance import BALANCE_INSTRUCTIONS, BALANCE_ROLE
+
+        del prompts["goodwill_judge"]
+        del prompts["goodwill_grounding"]
+        prompts[BALANCE_ROLE] = BALANCE_INSTRUCTIONS
+        prompts[POLARITY_ROLE] = POLARITY_INSTRUCTIONS
+        evaluation_version = REVIEWED_VERSION
     package = Path(__file__).parent
     implementation = hashlib.sha256()
     # Cover every installed runtime, prompt and adapter; a manual allowlist can
@@ -52,6 +73,14 @@ def current_policy(
         implementation.update(source.relative_to(package).as_posix().encode() + b"\0")
         implementation.update(source.read_text(encoding="utf-8").encode() + b"\0")
     mode = providers.mode
+    efforts = (
+        {
+            "goodwill_judge": providers.llm.config.scoring_reasoning_effort,
+            "goodwill_grounding": providers.llm.config.grounding_reasoning_effort,
+        }
+        if isinstance(providers.llm, LLMProvider)
+        else {}
+    )
     return PolicyRevision(
         revision=len(event.provenance.policies) + 1 if event.provenance else 1,
         policy=ModelPolicy(
@@ -64,6 +93,11 @@ def current_policy(
                 if isinstance(providers.llm, LLMProvider)
                 else None,
             },
+            configured_reasoning_efforts={
+                role: efforts[role.split(":", 1)[0]]
+                for role in prompts
+                if role.split(":", 1)[0] in efforts
+            },
             verification="unverified_alias" if mode == "live" else mode,
         ),
         implementation_digest=implementation.hexdigest(),
@@ -71,7 +105,7 @@ def current_policy(
             role: role + "-" + hashlib.sha256(prompt.encode()).hexdigest()[:16]
             for role, prompt in prompts.items()
         },
-        evaluation_version="goodwill-evidence-v2",
+        evaluation_version=evaluation_version,
         request_id=request_id,
         simulation_time_ms=event.simulation_time_ms,
         event_epoch=event.epoch + int(request_id is not None),
@@ -79,11 +113,17 @@ def current_policy(
 
 
 def new_provenance(event: EventState, providers: AIProviders) -> ArchiveProvenance:
+    from choice.judging import score_role
+
     record = legacy_provenance(event, [])
     policy = current_policy(providers, event)
     prepared_calls = {
-        role: call
-        for role, key in (("event_generator", "generator_call"), ("goodwill_judge", "judge_call"))
+        call.get("role", role): call
+        for role, key in (
+            ("event_generator", "generator_call"),
+            (score_role(providers.goodwill_profile), "judge_call"),
+            ("goodwill_grounding", "grounding_call"),
+        )
         if isinstance(call := event.preparation_metadata.get(key), dict)
     }
     reported = {role: call["model"] for role, call in prepared_calls.items() if call.get("model")}
@@ -131,6 +171,7 @@ def recovered_event(event: EventState, providers: AIProviders) -> EventState:
         or latest.prompt_versions != now.prompt_versions
         or latest.evaluation_version != now.evaluation_version
         or latest.policy.configured_labels != now.policy.configured_labels
+        or latest.policy.configured_reasoning_efforts != now.policy.configured_reasoning_efforts
         or latest.policy.verification != now.policy.verification
         or latest.policy.verification == "unverified_alias"
     ):

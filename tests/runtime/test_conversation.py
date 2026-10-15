@@ -22,6 +22,8 @@ from choice.app import create_app
 from fastapi.testclient import TestClient
 from test_npc_actions import AUTH, TOKEN, Clock, await_snapshot, tiny_template
 
+from tests.support.grounding_fixture import grounded_payload
+
 
 class ConversationModels:
     def __init__(self) -> None:
@@ -467,6 +469,8 @@ class ChainedEvidenceModels(ConversationModels):
                 "reason": PRIVATE_VERDICT,
                 "evidence_ids": list(state["candidate"]["evidence_ids"]),
             }
+        elif role == "goodwill_grounding":
+            output = grounded_payload(state)
         else:
             return await super().complete(role, state, instructions, schema)
         self.requests.append(

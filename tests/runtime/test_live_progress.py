@@ -14,6 +14,8 @@ from choice.scheduling import SchedulerConfig
 from fastapi.testclient import TestClient
 from test_npc_actions import AUTH, TOKEN, Clock, await_snapshot, tiny_template
 
+from tests.support.grounding_fixture import grounded_payload
+
 
 class SlowFailedReflections:
     def __init__(self) -> None:
@@ -49,6 +51,8 @@ class SlowFailedReflections:
         schema: Mapping[str, Any],
     ) -> ModelResult[dict[str, Any]]:
         assert isinstance(state, Mapping)
+        if role == "goodwill_grounding":
+            return ModelResult(grounded_payload(state), "fixture", "live-progress-fixture")
         if role == "npc_dialogue":
             return ModelResult({"text": "邻居们下午好。"}, "fixture", "live-progress-fixture")
         if role == "npc_reflection":
