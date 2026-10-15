@@ -1,0 +1,723 @@
+{
+  "recorded_on": "2026-10-15",
+  "purpose": "10-minute operational pilot before deciding on one-hour load; not calibration",
+  "sources": {
+    "plan.json": {
+      "path": "artifacts/runtime/capacity-pilot-20261015-01/plan.json",
+      "sha256": "108b2de17aa8ac01108b28913ffa03e0cf6a476e551d64fd89fb30aaddf312af",
+      "bytes": 7479
+    },
+    "report.json": {
+      "path": "artifacts/runtime/capacity-pilot-20261015-01/report.json",
+      "sha256": "aa23e694674514287f51facf5cdc34ca2711a4f41b31159933b2d4807c5f33e4",
+      "bytes": 6066485
+    },
+    "full-snapshots.jsonl": {
+      "path": "artifacts/runtime/capacity-pilot-20261015-01/full-snapshots.jsonl",
+      "sha256": "ab59081afaac788a2bb7ff4cbe647d41bd7770cccce90ebcc1e19eb90f1b46a1",
+      "bytes": 2659170
+    },
+    "world.sqlite3": {
+      "path": "artifacts/runtime/capacity-pilot-20261015-01/world.sqlite3",
+      "sha256": "e2bba4cce76cf13ce19dd9983addd606916efd297b96e4996a6030a424675aaa",
+      "bytes": 4513792
+    },
+    "progress.jsonl": {
+      "path": "artifacts/runtime/capacity-pilot-20261015-01/progress.jsonl",
+      "sha256": "9816d3507d343fbf98c8138c1b7d0b9de95bb8e9d0bd0d9459ea061a58fb3808",
+      "bytes": 10104
+    }
+  },
+  "code": {
+    "commit": "2fb6ce0e660542b7b5c9985d4a8e59cc8a605127",
+    "dirty": false
+  },
+  "provider_config": {
+    "jev": {
+      "model": "jev-1.13.0",
+      "timeout_seconds": 90.0,
+      "max_concurrency": 4,
+      "max_attempts": 3,
+      "max_queue_size": 32,
+      "quota_window_seconds": 60.0,
+      "max_requests_per_window": 180,
+      "max_tokens_per_window": 600000,
+      "max_context_bytes": 64000,
+      "max_output_tokens": 8192,
+      "default_output_tokens": 1024
+    },
+    "llm": {
+      "model": "deepseek-v4.1-flash",
+      "timeout_seconds": 90.0,
+      "max_concurrency": 4,
+      "max_attempts": 3,
+      "max_queue_size": 32,
+      "quota_window_seconds": 60.0,
+      "max_requests_per_window": 180,
+      "max_tokens_per_window": 2000000,
+      "max_context_bytes": 1500000,
+      "max_output_tokens": 8192,
+      "default_output_tokens": 4096
+    }
+  },
+  "status": "completed",
+  "duration_seconds": 600.0,
+  "hardware": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+    "logical_cpu_count": 16,
+    "physical_memory_bytes": 34232713216
+  },
+  "cleanup": {
+    "paused": true,
+    "saved": true,
+    "active_calls_at_final_sample": 0
+  },
+  "controls": {
+    "access_denials": [],
+    "source_fingerprints_unchanged": true,
+    "env_unchanged": true,
+    "observational_snapshots": "full-snapshots.jsonl",
+    "raw_provider_diagnostics": "local log only; never embedded in portable report"
+  },
+  "metrics": {
+    "all_calls": {
+      "call_records": 781,
+      "requests": 773,
+      "latency_ms": {
+        "count": 779,
+        "p50": 313.0000000819564,
+        "p95": 18937.99999996554,
+        "max": 64858.99999993853
+      },
+      "latency_missing_records": 2,
+      "queue_wait_ms": {
+        "count": 781,
+        "p50": 952.9999999795109,
+        "p95": 27875.0,
+        "max": 60047.00000002049
+      },
+      "queue_wait_missing_records": 0,
+      "failures": {
+        "invalid_response": 8,
+        "provider_error": 1,
+        "cancelled": 8
+      },
+      "adopted": 728,
+      "discarded": 53,
+      "adoption_pending": 0,
+      "discard_reasons": {
+        "discarded": 45,
+        "cancelled": 8
+      }
+    },
+    "by_role": {
+      "goodwill_grounding": {
+        "call_records": 8,
+        "requests": 8,
+        "latency_ms": {
+          "count": 7,
+          "p50": 57750.0,
+          "p95": 64858.99999993853,
+          "max": 64858.99999993853
+        },
+        "latency_missing_records": 1,
+        "queue_wait_ms": {
+          "count": 8,
+          "p50": 0.0,
+          "p95": 5593.999999924563,
+          "max": 5593.999999924563
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {
+          "invalid_response": 8
+        },
+        "adopted": 0,
+        "discarded": 8,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 8
+        }
+      },
+      "goodwill_judge": {
+        "call_records": 8,
+        "requests": 8,
+        "latency_ms": {
+          "count": 7,
+          "p50": 57750.0,
+          "p95": 64858.99999993853,
+          "max": 64858.99999993853
+        },
+        "latency_missing_records": 1,
+        "queue_wait_ms": {
+          "count": 8,
+          "p50": 0.0,
+          "p95": 5593.999999924563,
+          "max": 5593.999999924563
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {},
+        "adopted": 0,
+        "discarded": 8,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 8
+        }
+      },
+      "npc_decision": {
+        "call_records": 681,
+        "requests": 673,
+        "latency_ms": {
+          "count": 681,
+          "p50": 296.9999999040738,
+          "p95": 11952.99999997951,
+          "max": 19702.99999997951
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 681,
+          "p50": 1047.000000020489,
+          "p95": 28844.00000004098,
+          "max": 60047.00000002049
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {
+          "provider_error": 1,
+          "cancelled": 8
+        },
+        "adopted": 666,
+        "discarded": 15,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 7,
+          "cancelled": 8
+        }
+      },
+      "npc_dialogue": {
+        "call_records": 9,
+        "requests": 9,
+        "latency_ms": {
+          "count": 9,
+          "p50": 11422.00000002049,
+          "p95": 15704.000000027008,
+          "max": 15704.000000027008
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 9,
+          "p50": 265.00000001396984,
+          "p95": 7780.999999959022,
+          "max": 7780.999999959022
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {},
+        "adopted": 7,
+        "discarded": 2,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 2
+        }
+      },
+      "npc_reflection": {
+        "call_records": 75,
+        "requests": 75,
+        "latency_ms": {
+          "count": 75,
+          "p50": 17609.99999998603,
+          "p95": 23170.99999997299,
+          "max": 26655.99999995902
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 75,
+          "p50": 5734.000000054948,
+          "p95": 22547.00000002049,
+          "max": 25077.99999997951
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {},
+        "adopted": 55,
+        "discarded": 20,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 20
+        }
+      }
+    },
+    "by_event": {
+      "35fd97a2967d435d830d89a0aedd9c1e": {
+        "call_records": 320,
+        "requests": 314,
+        "latency_ms": {
+          "count": 320,
+          "p50": 952.9999999795109,
+          "p95": 21640.00000001397,
+          "max": 64858.99999993853
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 320,
+          "p50": 4844.000000040978,
+          "p95": 26530.99999995902,
+          "max": 37844.00000004098
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {
+          "invalid_response": 4,
+          "cancelled": 6
+        },
+        "adopted": 278,
+        "discarded": 42,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 36,
+          "cancelled": 6
+        }
+      },
+      "2c0525d178fe4fb2b639f068c0955c23": {
+        "call_records": 129,
+        "requests": 128,
+        "latency_ms": {
+          "count": 129,
+          "p50": 265.00000001396984,
+          "p95": 11796.999999904074,
+          "max": 61719.00000004098
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 129,
+          "p50": 16.00000006146729,
+          "p95": 20687.00000003446,
+          "max": 41484.99999998603
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {
+          "invalid_response": 1,
+          "cancelled": 1
+        },
+        "adopted": 126,
+        "discarded": 3,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 2,
+          "cancelled": 1
+        }
+      },
+      "0194eba8da2e4a45829bcb08354e90f6": {
+        "call_records": 199,
+        "requests": 198,
+        "latency_ms": {
+          "count": 199,
+          "p50": 265.99999994505197,
+          "p95": 14015.00000001397,
+          "max": 57750.0
+        },
+        "latency_missing_records": 0,
+        "queue_wait_ms": {
+          "count": 199,
+          "p50": 77.9999999795109,
+          "p95": 32702.99999997951,
+          "max": 60047.00000002049
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {
+          "invalid_response": 1,
+          "provider_error": 1,
+          "cancelled": 1
+        },
+        "adopted": 195,
+        "discarded": 4,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 3,
+          "cancelled": 1
+        }
+      },
+      "2930f9269aeb4f1885a65abdccd1d8ba": {
+        "call_records": 133,
+        "requests": 133,
+        "latency_ms": {
+          "count": 131,
+          "p50": 359.99999998603016,
+          "p95": 16734.000000054948,
+          "max": 44500.0
+        },
+        "latency_missing_records": 2,
+        "queue_wait_ms": {
+          "count": 133,
+          "p50": 125.0,
+          "p95": 27391.000000061467,
+          "max": 48407.00000000652
+        },
+        "queue_wait_missing_records": 0,
+        "failures": {
+          "invalid_response": 2
+        },
+        "adopted": 129,
+        "discarded": 4,
+        "adoption_pending": 0,
+        "discard_reasons": {
+          "discarded": 4
+        }
+      }
+    },
+    "model_ids_observed": [
+      "accounts/fireworks/models/deepseek-v4p1-flash",
+      "deepseek-v4.1-flash",
+      "jev-1.13.0"
+    ],
+    "tokens": {
+      "input_tokens": {
+        "known_subtotal": 5093872,
+        "known_records": 772,
+        "unknown_records": 9
+      },
+      "output_tokens": {
+        "known_subtotal": 274029,
+        "known_records": 772,
+        "unknown_records": 9
+      },
+      "total_tokens": {
+        "known_subtotal": 5367901,
+        "known_records": 772,
+        "unknown_records": 9
+      },
+      "reported_tokens": {
+        "known_subtotal": 5367901,
+        "known_records": 772,
+        "unknown_records": 9
+      }
+    },
+    "unknown_usage_requests": 1,
+    "estimated_tokens": 10235972,
+    "cost": {
+      "status": "partial_estimate",
+      "currency": "USD",
+      "basis": "public_reference",
+      "prices": {
+        "version": 1,
+        "currency": "USD",
+        "verified_on": "2026-10-15",
+        "basis": "public_reference",
+        "prices": [
+          {
+            "provider": "jev",
+            "models": [
+              "jev-1.13.0"
+            ],
+            "input_per_million": "0.042",
+            "cached_input_per_million": "0.042",
+            "output_per_million": "0",
+            "source": "https://docs.typesafe.ai/models",
+            "note": "TypeSafe Jev 1.13 public price; input only, output free. Account discounts are not inferred."
+          },
+          {
+            "provider": "llm",
+            "models": [
+              "deepseek-v4.1-flash",
+              "accounts/fireworks/models/deepseek-v4p1-flash"
+            ],
+            "input_per_million": "0.30",
+            "cached_input_per_million": "0.006",
+            "output_per_million": "1.20",
+            "source": "https://docs.fireworks.ai/serverless/pricing",
+            "note": "Fireworks Standard public reference, not proof of intermediary billing. Without cache counts use a range; excludes discounts, markup, tax and unknown usage."
+          }
+        ]
+      },
+      "amount_min": null,
+      "amount_max": null,
+      "known_subtotal_min": 0.316378788,
+      "known_subtotal_max": 0.638911782,
+      "actual_billed_amount": null,
+      "unpriced_calls": 0,
+      "incomplete_usage_calls": 1,
+      "unknown_usage_requests": 1,
+      "cache_unknown_calls": 100,
+      "excluded_fixture_calls": 0,
+      "missing_ledgers": 0
+    },
+    "sampled_queue_peak": 25,
+    "sampled_active_peak": 8,
+    "observed_job_failures": {
+      "invalid_response": 7,
+      "provider_error": 1,
+      "cancelled": 8
+    }
+  },
+  "workload": [
+    {
+      "event_id": "35fd97a2967d435d830d89a0aedd9c1e",
+      "template_id": "street-tea-break",
+      "template_version": "1.2",
+      "content_schema_version": 1,
+      "npc_count": 20,
+      "expected_mode": "foreground",
+      "simulated_ms": 599890,
+      "actual_mode": "foreground",
+      "paused": true,
+      "sampled_peak_lag_ms": 64469,
+      "sampled_peak_backlog": 20,
+      "final_lag_ms": 0,
+      "final_semantic_gap_ms": 812
+    },
+    {
+      "event_id": "2c0525d178fe4fb2b639f068c0955c23",
+      "template_id": "ordinary-afternoon",
+      "template_version": "1.1",
+      "content_schema_version": 1,
+      "npc_count": 3,
+      "expected_mode": "background",
+      "simulated_ms": 599890,
+      "actual_mode": "background",
+      "paused": true,
+      "sampled_peak_lag_ms": 61828,
+      "sampled_peak_backlog": 3,
+      "final_lag_ms": 0,
+      "final_semantic_gap_ms": 9453
+    },
+    {
+      "event_id": "0194eba8da2e4a45829bcb08354e90f6",
+      "template_id": "neighborhood-reading",
+      "template_version": "1.1",
+      "content_schema_version": 1,
+      "npc_count": 6,
+      "expected_mode": "background",
+      "simulated_ms": 599890,
+      "actual_mode": "background",
+      "paused": true,
+      "sampled_peak_lag_ms": 75359,
+      "sampled_peak_backlog": 6,
+      "final_lag_ms": 0,
+      "final_semantic_gap_ms": 10000
+    },
+    {
+      "event_id": "2930f9269aeb4f1885a65abdccd1d8ba",
+      "template_id": "park-evening",
+      "template_version": "1.1",
+      "content_schema_version": 1,
+      "npc_count": 4,
+      "expected_mode": "background",
+      "simulated_ms": 599890,
+      "actual_mode": "background",
+      "paused": true,
+      "sampled_peak_lag_ms": 57563,
+      "sampled_peak_backlog": 4,
+      "final_lag_ms": 0,
+      "final_semantic_gap_ms": 7812
+    }
+  ],
+  "events": [
+    {
+      "event_id": "35fd97a2967d435d830d89a0aedd9c1e",
+      "template_id": "street-tea-break",
+      "npc_count": 20,
+      "outcome": "challenge",
+      "m": {
+        "value": 51.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": true,
+        "reason": "关系评估暂不可用；当前仍为初始值，等待评估。"
+      },
+      "action_commits": 230,
+      "npcs_with_committed_actions": null,
+      "dialogue_turns": 5,
+      "last_dialogue_simulation_ms": 424406
+    },
+    {
+      "event_id": "2c0525d178fe4fb2b639f068c0955c23",
+      "template_id": "ordinary-afternoon",
+      "npc_count": 3,
+      "outcome": "challenge",
+      "m": {
+        "value": 50.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": true,
+        "reason": "关系评估暂不可用；当前仍为初始值，等待评估。"
+      },
+      "action_commits": 126,
+      "npcs_with_committed_actions": null,
+      "dialogue_turns": 0,
+      "last_dialogue_simulation_ms": null
+    },
+    {
+      "event_id": "0194eba8da2e4a45829bcb08354e90f6",
+      "template_id": "neighborhood-reading",
+      "npc_count": 6,
+      "outcome": "challenge",
+      "m": {
+        "value": 48.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": true,
+        "reason": "关系评估暂不可用；当前仍为初始值，等待评估。"
+      },
+      "action_commits": 189,
+      "npcs_with_committed_actions": null,
+      "dialogue_turns": 2,
+      "last_dialogue_simulation_ms": 23984
+    },
+    {
+      "event_id": "2930f9269aeb4f1885a65abdccd1d8ba",
+      "template_id": "park-evening",
+      "npc_count": 4,
+      "outcome": "challenge",
+      "m": {
+        "value": 46.0,
+        "win_threshold": 80.0,
+        "loss_threshold": 20.0,
+        "pending": true,
+        "reason": "关系评估暂不可用；当前仍为初始值，等待评估。"
+      },
+      "action_commits": 121,
+      "npcs_with_committed_actions": null,
+      "dialogue_turns": 0,
+      "last_dialogue_simulation_ms": null
+    }
+  ],
+  "grounding_outputs": [
+    {
+      "event_id": "2c0525d178fe4fb2b639f068c0955c23",
+      "model": "deepseek-v4.1-flash",
+      "requests": 1,
+      "input_tokens": 7234,
+      "output_tokens": 4096,
+      "failure": "invalid_response",
+      "adopted": false
+    },
+    {
+      "event_id": "2930f9269aeb4f1885a65abdccd1d8ba",
+      "model": "deepseek-v4.1-flash",
+      "requests": 1,
+      "input_tokens": 16841,
+      "output_tokens": 4096,
+      "failure": "invalid_response",
+      "adopted": false
+    },
+    {
+      "event_id": "0194eba8da2e4a45829bcb08354e90f6",
+      "model": "deepseek-v4.1-flash",
+      "requests": 1,
+      "input_tokens": 15707,
+      "output_tokens": 4096,
+      "failure": "invalid_response",
+      "adopted": false
+    },
+    {
+      "event_id": "35fd97a2967d435d830d89a0aedd9c1e",
+      "model": "deepseek-v4.1-flash",
+      "requests": 1,
+      "input_tokens": 61093,
+      "output_tokens": 4096,
+      "failure": "invalid_response",
+      "adopted": false
+    },
+    {
+      "event_id": "2930f9269aeb4f1885a65abdccd1d8ba",
+      "model": "deepseek-v4.1-flash",
+      "requests": 1,
+      "input_tokens": 18182,
+      "output_tokens": 4096,
+      "failure": "invalid_response",
+      "adopted": false
+    },
+    {
+      "event_id": "35fd97a2967d435d830d89a0aedd9c1e",
+      "model": "deepseek-v4.1-flash",
+      "requests": 1,
+      "input_tokens": 72464,
+      "output_tokens": 4096,
+      "failure": "invalid_response",
+      "adopted": false
+    },
+    {
+      "event_id": "35fd97a2967d435d830d89a0aedd9c1e",
+      "model": "deepseek-v4.1-flash",
+      "requests": 1,
+      "input_tokens": 91564,
+      "output_tokens": 4096,
+      "failure": "invalid_response",
+      "adopted": false
+    },
+    {
+      "event_id": "35fd97a2967d435d830d89a0aedd9c1e",
+      "model": "deepseek-v4.1-flash",
+      "requests": 1,
+      "input_tokens": 100294,
+      "output_tokens": 4096,
+      "failure": "invalid_response",
+      "adopted": false
+    }
+  ],
+  "hour_decision": {
+    "started": false,
+    "numeric_operational_gates": "No access denial; saved; all events advanced and had adopted decisions; sent non-cancelled failure 9/773, unknown usage 1/773, final background semantic gaps <=10s",
+    "representativeness": "8/8 grounding calls invalid, zero adopted M, all four scores remain initial/pending. Healthy decision throughput hides a completely unavailable settlement role.",
+    "reason": "Do not extend an incomplete settlement workload into an hour or extrapolate old single-stage throughput. Preserve this pilot; no automatic parameter/prompt experiment."
+  },
+  "limitations": [
+    "Pilot uses public HTTP authority and real models, no real Godot UI; Godot integration regression uses fixture AI.",
+    "32-case offline material construction overlapped the early pilot; this is not an isolated final capacity benchmark.",
+    "Eight grounding outputs report exactly 4096 tokens and no parsed output. Durable accounting lacks HTTP finish_reason; truncation is a hypothesis, not established cause.",
+    "One Jev provider_error has unknown usage; no access-denial log occurred; do not infer a 451 or zero charge.",
+    "Samples do not cover every scheduler transient; two final role latencies are unavailable.",
+    "Usage and npc_action_committed logs do not preserve npc_id; per-event totals do not establish that every individual NPC acted.",
+    "No player intervention, success/revisit, ordinary failure or detection archive was exercised in this pilot; ticket 23 remains open."
+  ],
+  "historical_hour_cost_at_current_public_prices": {
+    "source_report_sha256": "f8d1d8566b8df9975689d08a31342064c868e428125b8fc2cdfd7e34fa202eac",
+    "pricing_sha256": "3b97018054ff0a927bd60520741e5a0a3b6f88c4505af3985f8d4f7567ac56f5",
+    "network_requests": 0,
+    "cost": {
+      "status": "estimated",
+      "currency": "USD",
+      "basis": "public_reference",
+      "prices": {
+        "version": 1,
+        "currency": "USD",
+        "verified_on": "2026-10-15",
+        "basis": "public_reference",
+        "prices": [
+          {
+            "provider": "jev",
+            "models": [
+              "jev-1.13.0"
+            ],
+            "input_per_million": "0.042",
+            "cached_input_per_million": "0.042",
+            "output_per_million": "0",
+            "source": "https://docs.typesafe.ai/models",
+            "note": "TypeSafe Jev 1.13 public price; input only, output free. Account discounts are not inferred."
+          },
+          {
+            "provider": "llm",
+            "models": [
+              "deepseek-v4.1-flash",
+              "accounts/fireworks/models/deepseek-v4p1-flash"
+            ],
+            "input_per_million": "0.30",
+            "cached_input_per_million": "0.006",
+            "output_per_million": "1.20",
+            "source": "https://docs.fireworks.ai/serverless/pricing",
+            "note": "Fireworks Standard public reference, not proof of intermediary billing. Without cache counts use a range; excludes discounts, markup, tax and unknown usage."
+          }
+        ]
+      },
+      "amount_min": 1.477348806,
+      "amount_max": 1.629556722,
+      "known_subtotal_min": 1.477348806,
+      "known_subtotal_max": 1.629556722,
+      "actual_billed_amount": null,
+      "unpriced_calls": 0,
+      "incomplete_usage_calls": 0,
+      "unknown_usage_requests": 0,
+      "cache_unknown_calls": 83,
+      "excluded_fixture_calls": 0,
+      "missing_ledgers": 0
+    }
+  }
+}

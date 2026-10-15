@@ -24,3 +24,5 @@
 ```
 
 只接受原始 capacity、quality 或 study 报告，保留原报告与价格文件 SHA-256。不要同时累加原始报告与其摘要/副本；历史价格不明时这是当前价参考，不是历史实际账单。
+
+2026-10-15 已实际回算旧 `capacity-live-hour-20261011T112438Z.json`：按当前公开价 USD **$1.477348806–$1.629556722**，83 条 LLM 缓存计数未知导致区间，0 条未知用量/未定价模型。输出为 `artifacts/runtime/integration-20261015/historical-hour-cost.json`，哈希及估算副本收录于 `fixtures/evaluation/live-main-pilot-summary.json`，不修改原报告。该数值只覆盖这一次旧容量运行，不是全部历史实验总额。
