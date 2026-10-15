@@ -8,6 +8,7 @@ from typing import Literal
 from uuid import uuid4
 
 from choice.evaluation_cases import run_evaluation
+from choice.pricing import load_prices
 
 
 def main() -> int:
@@ -22,6 +23,7 @@ def main() -> int:
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--order", choices=("declared", "reverse", "both"), default="declared")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--prices", type=Path, default=root / "config/pricing.json")
     parser.add_argument(
         "--goodwill-profile", choices=("grounded_text", "source_bound", "source_reviewed")
     )
@@ -48,6 +50,7 @@ def main() -> int:
             orders=orders,
             live=arguments.live,
             goodwill_profile=arguments.goodwill_profile,
+            prices=load_prices(arguments.prices),
         )
     except (ValueError, OSError):
         # Never echo raw configuration, credentials, URLs or remote diagnostics.

@@ -26,6 +26,7 @@ from choice.app import create_app
 from choice.grounding_wire import uses_grounding_wire
 from choice.judge_wire import encode_goodwill, uses_goodwill_wire, wire_prompt
 from choice.polarity_review import POLARITY_ROLE, FrozenPolarityInput
+from choice.pricing import PriceBook, estimate_cost
 from choice.score_explanation import SCORE_ROLE, FrozenScoreInput
 from choice.source_balance import BALANCE_ROLE
 from choice.templates import load_templates
@@ -1378,6 +1379,7 @@ def run_evaluation(
     live_transport: httpx.AsyncBaseTransport | None = None,
     phase_timeout_seconds: float | None = None,
     goodwill_profile: GoodwillProfile | None = None,
+    prices: PriceBook | None = None,
 ) -> dict[str, Any]:
     if goodwill_profile not in (None, "grounded_text", "source_bound", "source_reviewed"):
         raise ValueError("Unsupported goodwill profile.")
@@ -1502,6 +1504,13 @@ def run_evaluation(
                     else "not_assessed_fixture",
                 }
             )
+    if prices is not None:
+        report["cost"] = estimate_cost(
+            [call for run in report["runs"] for call in run.get("calls", [])],
+            prices,
+            real_usage=live and live_transport is None,
+        )
+        report["cost_status"] = report["cost"]["status"]
     (output_dir / "report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )

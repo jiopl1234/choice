@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "currency": "USD",
+  "verified_on": "2026-10-15",
+  "basis": "public_reference",
+  "prices": [
+    {
+      "provider": "jev",
+      "models": ["jev-1.13.0"],
+      "input_per_million": "0.042",
+      "cached_input_per_million": "0.042",
+      "output_per_million": "0",
+      "source": "https://docs.typesafe.ai/models",
+      "note": "TypeSafe Jev 1.13 public price; input only, output free. Account discounts are not inferred."
+    },
+    {
+      "provider": "llm",
+      "models": ["deepseek-v4.1-flash", "accounts/fireworks/models/deepseek-v4p1-flash"],
+      "input_per_million": "0.30",
+      "cached_input_per_million": "0.006",
+      "output_per_million": "1.20",
+      "source": "https://docs.fireworks.ai/serverless/pricing",
+      "note": "Fireworks Standard public reference, not proof of intermediary billing. Without cache counts use a range; excludes discounts, markup, tax and unknown usage."
+    }
+  ]
+}

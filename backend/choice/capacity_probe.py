@@ -24,6 +24,7 @@ from fastapi.testclient import TestClient
 
 from choice.ai import AIConfig, AIProviders, JevDecisionProvider, LLMProvider, ProviderConfig
 from choice.app import create_app
+from choice.pricing import PriceBook, estimate_cost
 
 FOREGROUND = "street-tea-break"
 BACKGROUNDS = ("ordinary-afternoon", "neighborhood-reading", "park-evening")
@@ -400,6 +401,7 @@ def run_probe(
     *,
     environ: Mapping[str, str] | None = None,
     stop_event: Event | None = None,
+    prices: PriceBook | None = None,
 ) -> dict[str, Any]:
     """A fresh public session; fixture mode never consults live provider configuration."""
     report: dict[str, Any] = {
@@ -609,6 +611,10 @@ def run_probe(
         report["metrics"] = _metrics(observations)
         report["samples"] = observations.samples
         report["calls"] = list(observations.calls.values())
+        if prices is not None:
+            report["metrics"]["cost"] = estimate_cost(
+                report["calls"], prices, real_usage=options.live
+            )
         report["sampled_jobs"] = list(observations.jobs.values())
         first, last = observations.samples[0], observations.samples[-1]
         for workload in report["workload"]:

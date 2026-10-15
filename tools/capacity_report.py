@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
 from choice.capacity_probe import FixturePolicy, ProbeOptions, run_probe  # noqa: E402
+from choice.pricing import load_prices  # noqa: E402
 
 
 def render_markdown(report: dict[str, Any]) -> str:
@@ -90,10 +91,11 @@ def render_markdown(report: dict[str, Any]) -> str:
                 f"| {name} | {display(data['known_subtotal'])} | {data['known_records']} | "
                 f"{data['unknown_records']} |"
             )
+        cost = metrics["cost"]
         lines.extend(
             [
                 "",
-                "费用与单价均为未知；不把未知费用写成零。",
+                "费用估算（非账单）：" + json.dumps(cost, ensure_ascii=False),
                 "fixture 的 usage 字段为合成 HTTP 响应，不能换算真实账单。",
             ]
         )
@@ -144,9 +146,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--fixture-failure-every", type=int, default=0)
     parser.add_argument("--timeout", type=float, default=None)
     parser.add_argument("--output", type=Path, default=None)
+    parser.add_argument("--prices", type=Path, default=ROOT / "config/pricing.json")
     args = parser.parse_args(argv)
     duration = args.duration if args.duration is not None else (3600.0 if args.live else 10.0)
     try:
+        prices = load_prices(args.prices)
         options = ProbeOptions(
             duration_seconds=duration,
             sample_interval_seconds=args.sample_interval,
@@ -155,14 +159,14 @@ def main(argv: list[str] | None = None) -> int:
             fixture=FixturePolicy(args.fixture_delay_ms / 1000, args.fixture_failure_every),
             timeout_seconds=args.timeout,
         )
-    except ValueError as error:
+    except (ValueError, OSError) as error:
         parser.error(str(error))
     output = args.output or ROOT / "artifacts" / "runtime" / (
         "capacity-live.json" if args.live else "capacity-fixture.json"
     )
     output.parent.mkdir(parents=True, exist_ok=True)
     database = output.parent / f"{output.stem}-{uuid4().hex}.sqlite3"
-    report = run_probe(options, database)
+    report = run_probe(options, database, prices=prices)
     markdown = write_report(report, output)
     print(f"{report['mode']} {report['status']}: {output.resolve()}")
     print(f"报告：{markdown.resolve()}；真实容量未评定，质量/费用未获实测结论。")

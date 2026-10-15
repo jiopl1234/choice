@@ -209,7 +209,9 @@ def test_default_cli_writes_json_markdown_and_preserves_its_fresh_saved_session(
     assert Path(report["database"]).exists()
     assert report["cleanup"]["saved"] is True
     markdown = output.with_suffix(".md").read_text(encoding="utf-8")
-    assert "真实模型容量未评定" in markdown and "费用与单价均为未知" in markdown
+    assert "真实模型容量未评定" in markdown and "费用估算（非账单）" in markdown
+    assert report["metrics"]["cost"]["status"] == "not_billable_fixture"
+    assert report["metrics"]["cost"]["amount_max"] is None
     assert "offline-key" not in output.read_text(encoding="utf-8")
 
 
