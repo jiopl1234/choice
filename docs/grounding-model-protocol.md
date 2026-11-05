@@ -42,7 +42,7 @@
 
 **有界复核输入。** `FactGroundingReviewer` 按 `CHOICE_LLM_GROUNDING_MAX_SOURCES`（默认 256，范围 1–1000000，只读 LLM 前缀）限制一次复核收到的来源条数。来源指 `/evidence` 和各成员 `memories` 中的记录；成员本身及其 goals、relations、needs 不删减。超过上限时按确定规则选择：
 
-1. 必留：初稿引用的全部记录（同一 ID 的所有位置），以及这些记录经 `source_ids` 可达的记录（传递闭包）；每个评分成员的 `private_context` 记录。必留来源本身超过上限时全部保留，其余全部省略。
+1. 必留：初稿 `evidence_ids` 引用的全部记录，以及理由正文按 wire 别名或原 ID 点名的记录（`restore_response` 只改写 ID 字段，理由里仍是别名；同一 ID 的所有位置），再加这些记录经 `source_ids` 可达的记录（传递闭包）；每个评分成员的 `private_context` 记录。必留来源本身超过上限时全部保留，其余全部省略。
 2. 余下名额按 `simulation_time_ms` 从新到旧补足，同时间时取列表中较后的记录。
 3. 保留记录维持原列表顺序；`source_reference_index` 按有界输入重建，`member_reference_index`、draft 与 legend 不变。
 

@@ -1,7 +1,8 @@
 """A factual gate for a frozen judge reason; it never sees or changes M."""
 
 import json
-from collections.abc import Mapping
+import re
+from collections.abc import Iterable, Mapping
 from copy import deepcopy
 from dataclasses import dataclass, replace
 from itertools import count
@@ -148,13 +149,29 @@ GROUNDING_INSTRUCTIONS = (
 )
 
 
+def _mentioned_ids(draft: GroundingDraft, ids: Iterable[str]) -> list[str]:
+    """Record IDs the reason names, by wire alias or verbatim.
+
+    restore_response rewrites only the ID fields, so the reason text keeps the
+    aliases the judge wrote; a source named only there must survive the bound.
+    """
+
+    def named(token: str) -> bool:
+        return re.search(rf"(?<![\w.]){re.escape(token)}(?![\w])", draft.reason) is not None
+
+    found = [identity for alias, identity in draft.output_reference_legend if named(alias)]
+    found.extend(identity for identity in ids if named(identity))
+    return found
+
+
 def _bound_sources(
     canonical: dict[str, Any], draft: GroundingDraft, max_sources: int
 ) -> dict[str, int] | None:
     """Trim `canonical` in place to a deterministic source budget; None if under it.
 
     Required sources are always kept, even above the budget: every record the
-    draft cites, the records those cite through source_ids (transitively), and
+    draft cites in evidence_ids or names in its reason (by alias or ID), the
+    records those cite through source_ids (transitively), and
     each scoring member's private context. Remaining places go to the most recent
     other records (simulation time, then later list position). Kept records keep
     their original list order; members, their goals, relations and needs are
@@ -170,7 +187,7 @@ def _bound_sources(
     for position, record in enumerate(records):
         positions.setdefault(record["id"], []).append(position)
     required: set[int] = set()
-    pending = list(draft.evidence_ids)
+    pending = [*draft.evidence_ids, *_mentioned_ids(draft, positions)]
     seen: set[str] = set()
     while pending:
         identity = pending.pop()
@@ -179,7 +196,7 @@ def _bound_sources(
         seen.add(identity)
         for position in positions.get(identity, ()):
             required.add(position)
-            pending.extend(records[position]["source_ids"])
+            pending.extend(records[position].get("source_ids", ()))
     scoring = set(canonical["scoring_npc_ids"])
     required.update(
         position
@@ -188,7 +205,7 @@ def _bound_sources(
     )
     recent = sorted(
         (position for position in range(len(records)) if position not in required),
-        key=lambda position: (records[position]["simulation_time_ms"], position),
+        key=lambda position: (records[position].get("simulation_time_ms", 0), position),
         reverse=True,
     )
     kept = required | set(recent[: max(0, max_sources - len(required))])

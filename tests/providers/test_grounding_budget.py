@@ -330,3 +330,21 @@ def test_usage_ledger_records_omitted_sources_from_the_recorded_review_input(tmp
         store.close()
     assert calls["bounded"]["omitted_sources"] == 11
     assert "omitted_sources" not in calls["complete"]
+
+
+def test_bound_keeps_sources_the_reason_names_by_alias_or_id() -> None:
+    # The judge's reason keeps wire aliases (restore_response only rewrites the ID
+    # fields), so a source named only in the text must survive the bound too.
+    draft = GroundingDraft(
+        "人物1记得第0件事，见 X.e1；npc2:memory1 也相关，e10 不是别名。",
+        ("npc1:memory0",),
+        ("npc0", "npc1", "npc2"),
+        (("X.e1", "fact1"), ("e10", "fact5"), ("person1", "npc1")),
+    )
+    state = grounding_input(history(), draft, max_sources=3)
+    evidence, memories = kept_ids(state)
+    # fact1 (alias X.e1) and npc2:memory1 (raw ID) join the required set;
+    # fact5 is named by alias e10 and is kept as well; X.e10 is not in the text.
+    assert "fact1" in evidence and "fact5" in evidence
+    assert memories[2] == ["npc2:memory1"]
+    assert state["source_bound"]["kept_sources"] == len(evidence) + sum(map(len, memories))
