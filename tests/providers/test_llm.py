@@ -403,3 +403,49 @@ async def test_retry_after_beyond_deadline_does_not_trigger_an_early_retry() -> 
     assert requests == 1
     assert result.failure is not None and result.failure.code == FailureCode.RATE_LIMIT
     assert result.failure.retry_after_seconds == 100
+
+
+def test_json_nesting_bound_is_explicit_rather_than_the_platform_c_stack() -> None:
+    # CPython 3.12 parses about 10000 nested arrays on Linux but only 3000 on
+    # Windows; the adapter must reach the same verdict on both.
+    from choice.ai._validation import JSON_MAX_DEPTH, check_json_depth, decode_json
+
+    accepted = "[" * JSON_MAX_DEPTH + "]" * JSON_MAX_DEPTH
+    assert decode_json(accepted) is not None
+    check_json_depth(json.loads(accepted))
+    for depth in (JSON_MAX_DEPTH + 1, 4000, 20_000):
+        nested = "[" * depth + "0" + "]" * depth
+        with pytest.raises(ValueError, match="nesting"):
+            decode_json(nested)
+    with pytest.raises(ValueError, match="nesting"):
+        check_json_depth({"a": [{"b": [[]]}]}, limit=4)
+    check_json_depth({"a": [{"b": []}]}, limit=4)
+
+
+@pytest.mark.asyncio
+async def test_deeply_nested_visible_content_is_an_invalid_response_on_every_platform() -> None:
+    async def respond(request: httpx.Request) -> httpx.Response:
+        content = '{"text":' + "[" * 4000 + "]" * 4000 + "}"
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"finish_reason": "stop", "message": {"content": content}}],
+                "usage": {"prompt_tokens": 3, "completion_tokens": 2, "total_tokens": 5},
+            },
+        )
+
+    provider = LLMProvider(
+        ProviderConfig(
+            api_key="llm-test-secret",
+            base_url="https://llm.invalid/v1",
+            model="configured-model-v1",
+            max_attempts=1,
+        ),
+        transport=httpx.MockTransport(respond),
+    )
+    try:
+        result = await provider.complete("npc_dialogue", {"npc_id": "lin"}, "Speak.", SCHEMA)
+    finally:
+        await provider.aclose()
+    assert result.failure is not None and result.failure.code == FailureCode.INVALID_RESPONSE
+    assert result.usage.total_tokens == 5
