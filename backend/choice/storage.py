@@ -320,6 +320,8 @@ class WorldStore:
         receipt: RequestReceipt | None = None,
         session: SessionState | None = None,
         preparations: list[PreparationRecord] | None = None,
+        *,
+        npc_id: str | None = None,
     ) -> None:
         self.connection.execute("BEGIN IMMEDIATE")
         try:
@@ -342,7 +344,17 @@ class WorldStore:
                     raise ValueError("候选已绑定另一个事件，不能复制重试。")
                 self.connection.execute(
                     "INSERT INTO event_log(event_id, revision, kind, details) VALUES (?, ?, ?, ?)",
-                    (state.event_id, state.revision, kind, json.dumps({"epoch": state.epoch})),
+                    (
+                        state.event_id,
+                        state.revision,
+                        kind,
+                        # npc_id is additive JSON, so archives need no schema migration.
+                        json.dumps(
+                            {"epoch": state.epoch}
+                            if npc_id is None
+                            else {"epoch": state.epoch, "npc_id": npc_id}
+                        ),
+                    ),
                 )
             if receipt is not None:
                 self.connection.execute(

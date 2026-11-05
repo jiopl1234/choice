@@ -395,6 +395,24 @@ def _metrics(observations: PublicSamples) -> dict[str, Any]:
     }
 
 
+def summarize_npc_actions(
+    npc_ids: Sequence[str], calls: Sequence[dict[str, Any]]
+) -> dict[str, Any]:
+    """Which NPCs had at least one adopted decision, from durable public usage records."""
+    adopted = [
+        call for call in calls if call["role"] == "npc_decision" and call.get("adopted") is True
+    ]
+    acted = {call["npc_id"] for call in adopted if call.get("npc_id")}
+    return {
+        "npc_count": len(npc_ids),
+        "adopted_action_npc_count": len(acted & set(npc_ids)),
+        "npcs_without_adopted_action": [item for item in npc_ids if item not in acted],
+        "adopted_actions": len(adopted),
+        # Records written before npc_id was preserved cannot be attributed to anyone.
+        "actions_without_npc_id": sum(not call.get("npc_id") for call in adopted),
+    }
+
+
 def run_probe(
     options: ProbeOptions,
     db_path: Path,
@@ -525,6 +543,7 @@ def run_probe(
                                 "content_schema_version"
                             ],
                             "npc_count": len(response.json()["npcs"]),
+                            "npc_ids": [item["id"] for item in response.json()["npcs"]],
                             "expected_mode": "foreground" if index == 0 else "background",
                         }
                     )
@@ -638,6 +657,10 @@ def run_probe(
                 final_lag_ms=end["runtime"]["lag_ms"],
                 final_semantic_gap_ms=max(
                     0, end["simulation_time_ms"] - end["runtime"]["last_semantic_update_ms"]
+                ),
+                npc_actions=summarize_npc_actions(
+                    workload["npc_ids"],
+                    [call for call in report["calls"] if call["event_id"] == identity],
                 ),
             )
     return report

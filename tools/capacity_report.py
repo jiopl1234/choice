@@ -50,6 +50,22 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"{display(event.get('sampled_peak_backlog'))} | "
             f"{display(event.get('sampled_peak_lag_ms'))} |"
         )
+    attributed = [event for event in report.get("workload", []) if "npc_actions" in event]
+    if attributed:
+        lines.extend(
+            ["", "逐 NPC 行动归属（来自 /v1/usage 中带 npc_id 的 npc_decision 记录）：", ""]
+        )
+        for event in attributed:
+            acting = event["npc_actions"]
+            idle = acting["npcs_without_adopted_action"]
+            lines.append(
+                f"- {event['template_id']}：{acting['npc_count']} 人中至少一次被采用的行动 "
+                f"{acting['adopted_action_npc_count']} 人（被采用行动共 "
+                f"{acting['adopted_actions']} 次，无 npc_id 的 "
+                f"{acting['actions_without_npc_id']} 次）；"
+                f"无被采用行动的 NPC：{', '.join(idle) if idle else '无'}。"
+            )
+        lines.append("观测时段内无被采用行动不等于该 NPC 故障，也不代表它长期不行动。")
     metrics = report.get("metrics")
     if metrics:
         lines.extend(

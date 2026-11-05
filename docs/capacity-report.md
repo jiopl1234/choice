@@ -59,6 +59,8 @@
 | 后台滞后 | 各事件实际 runtime lag、采样 backlog、最终 semantic gap；低频后台语义更新间隔不等同于永久饥饿 |
 | token/费用 | provider 已报告 input/output/total 小计、已知/未知记录及 unknown_usage_requests；准入估计单列，不替代实耗。CLI 按 `config/pricing.json` 的公开参考价输出 USD 估算；缓存数缺失给区间，用量缺失只给已知小计，实际账单仍未知。详见 [费用说明](provider-pricing.md) |
 
+逐 NPC 归属（新增，**尚未在真实运行中检验**）：此前 `model_usage` 与 `npc_action_committed` 提交日志不保留 `npc_id`，因此 10 月 15 日试点只能给出按事件的行动总数。现在 NPC 决策、对话、反思三类调用的 usage 记录在 `details` JSON 内带 `npc_id`（事件级角色如裁判、管理员不带），`/v1/usage` 原样返回；`npc_action_committed`、`npc_dialogue_committed`、`npc_reflection_committed` 的 `event_log.details` 也带 `npc_id`。这是加性 JSON 字段，不改表结构，v1→v2 迁移不受影响；改动前写入的旧记录没有该字段，报告把它们计为“无 npc_id 的被采用行动”，不会猜测归属。报告的每个 workload 事件新增 `npc_ids` 与 `npc_actions`（`npc_count`、`adopted_action_npc_count`、`npcs_without_adopted_action`、`adopted_actions`、`actions_without_npc_id`），Markdown 另有一节列出每个事件“N 人中至少一次被采用的行动 M 人”及无被采用行动的 NPC。统计口径只含被采用的 `npc_decision`；观测时段内没有被采用行动不等于该 NPC 故障。游戏退出后，也可用 `tools/npc_action_audit.py <存档.sqlite3>` 只读审计任意存档（真实 Godot 会话同样适用，无需服务凭证）：它按事件列出至少一次被采用行动的 NPC 数、提交日志中出现 `npc_action_committed` 的 NPC 数及无行动者名单。读取 WAL 存档可能在其旁留下 `-shm`/`-wal` 文件，建议对存档副本运行。该功能目前只由离线 fixture 回归验证，尚未用真实模型运行；在做过真实运行之前，不能据此声称“每个 NPC 都行动过”。
+
 `/v1/diagnostics.jobs` 每次最多 100 条。本工具按 job_id 合并各次窗口，并保留原始连续采样；没有出现的短任务或更早窗口仍可能丢失，报告不声称拥有完整队列历史。持久 `/v1/usage` 没有这一 100 条窗口限制，可补全实际记录过的调用，但不能补造未采样任务的最终延迟。暂停/关闭前已经发生但供应商未报告 token 的请求仍记未知量。
 
 真实模式需要显式启用：

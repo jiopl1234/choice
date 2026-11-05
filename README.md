@@ -16,6 +16,8 @@
 .\scripts\start.ps1 -Godot 'C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe'
 ```
 
+逐步的启动、20 人事件演示、关闭与模式切换见 [Windows 启动与演示](docs/windows-demo.md)；V01–V15 的真实客户端检查表见 [验证清单](docs/validation-walkthrough.md)。
+
 启动器创建只在本机监听的会话服务和临时访问凭证，再启动 Godot。保存默认位于 `data/choice.sqlite3`，日志位于 `artifacts/runtime/backend.log`。这些文件不进入 Git。正常使用“保存并退出”；客户端异常退出时由服务的存活检测暂停世界。重新启动不补算现实中经过的时间。
 
 首次读取受支持的旧格式存档时，服务先保存同目录的 `.pre-v2.sqlite3` 备份，再升级原记录。旧事件或无法核实的模型别名需要继续选择时，界面会显示“采用当前模型继续”；这只决定今后的调用，原人物、事实、M 和结局保持原记录。失败档案始终只读。升级范围、依赖缺失提示与恢复入口见 [版本与档案](docs/versioned-archives.md)。
