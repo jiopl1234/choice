@@ -9,6 +9,7 @@ import os
 import platform
 import secrets
 import subprocess
+import sys
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -212,7 +213,7 @@ def _hardware() -> dict[str, Any]:
         ]
 
     physical: int | None = None
-    if os.name == "nt":
+    if sys.platform == "win32":
         status = MemoryStatus()
         status.length = ctypes.sizeof(status)
         if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
