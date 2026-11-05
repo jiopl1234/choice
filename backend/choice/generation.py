@@ -15,7 +15,7 @@ from uuid import uuid4
 
 from pydantic import Field, ValidationError
 
-from choice.ai.config import GoodwillProfile
+from choice.ai.config import GROUNDING_MAX_SOURCES, GoodwillProfile
 from choice.ai.types import CompletionProvider, FailureCode, ModelFailure, ModelResult, State
 from choice.content_configuration import GenerationPolicy
 from choice.grounding import GROUNDING_INSTRUCTIONS, GROUNDING_ROLE
@@ -428,10 +428,12 @@ class EventGenerator:
         judge_provider: CompletionProvider,
         *,
         goodwill_profile: GoodwillProfile = "grounded_text",
+        grounding_max_sources: int = GROUNDING_MAX_SOURCES,
     ) -> None:
         self.generator_provider = generator_provider
         self.judge_provider = judge_provider
         self.goodwill_profile = goodwill_profile
+        self.grounding_max_sources = grounding_max_sources
 
     async def prepare(
         self,
@@ -556,7 +558,9 @@ class EventGenerator:
             evidence_version = REVIEWED_VERSION
             grounding_prompt = POLARITY_PROMPT_VERSION
             grounding_role = POLARITY_ROLE
-        result = await create_judge(recording, self.goodwill_profile).evaluate(batch)
+        result = await create_judge(
+            recording, self.goodwill_profile, grounding_max_sources=self.grounding_max_sources
+        ).evaluate(batch)
         metadata = metadata.model_copy(
             update={
                 "judge_call": _call_metadata(

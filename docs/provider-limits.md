@@ -27,7 +27,7 @@ LLM 按 `role` 的冒号前缀申请输出：`event_generator` 使用 MAX_OUTPUT
 
 `finish_reason` 不是 `stop`（或可见内容不是字符串）时仍为 `invalid_response`，失败码、重试与恢复规则、玩家文案都不变；`ModelFailure.detail` 另记本地组成的技术事实，例如 `incomplete_completion finish_reason=length output_tokens=4096 output_limit=4096`。finish_reason 只取 stop/length/content_filter/tool_calls/function_call，缺失记 `missing`，其他远端值记 `other`，不回显原文；未报告的输出数记 `unknown`。持久用量账目只为 `invalid_response` 保存这类本地 `failure_detail`，`/v1/usage` 与容量报告的逐调用记录因此能区分截断与格式错误；HTTP 错误体摘要仍只留在内存结果和日志中。可移植的质量报告（评价回放的 usage、裁判质量与事实复核审计记录）不包含任何 detail。端点需要支持所选输出参数和现有严格 JSON schema；未知 usage 不能证明实际生成 token 没有越额。Jev 只做有限选项选择，官方 SDK 没有在此路径设置生成输出 token 上限，其输出配置用于预约估算。
 
-完整上下文超过限制时返回 `context_limit`，不发送、不截断、不省略裁判成员或证据。一个完整请求的预约本身超过 token 窗口时返回 `rate_limit`，也不发送。队列满返回 `queue_full`。暂时没有窗口额度的调用会等待，整个调用截止时间到了返回不自动重试的 `timeout`。这些失败消息不含模型内容、原始服务器错误、URL 或凭证。
+完整上下文超过限制时返回 `context_limit`，不发送、不截断、不省略裁判成员或证据。唯一的例外在适配器之外：事实复核按 `CHOICE_LLM_GROUNDING_MAX_SOURCES` 在发送前确定地选择来源，并记录省略数，见 [有界复核输入](grounding-model-protocol.md#输出预算与有界输入)；关系裁判仍收到完整输入。一个完整请求的预约本身超过 token 窗口时返回 `rate_limit`，也不发送。队列满返回 `queue_full`。暂时没有窗口额度的调用会等待，整个调用截止时间到了返回不自动重试的 `timeout`。这些失败消息不含模型内容、原始服务器错误、URL 或凭证。
 
 ## 预约、发送与实际用量
 
@@ -69,6 +69,7 @@ SDK 重试固定为 0，常规供应商调用由 `Calls` 管理有限重试。42
 | estimated_tokens | 该逻辑调用全部已发送尝试最初预约的估算总和；不是实际计费 |
 | reported_tokens | 已知 total_tokens 的实际小计；完全未知时为 None |
 | unknown_usage_requests | 终结后 total_tokens 仍未知的尝试数；说明实际小计是否完整 |
+| omitted_sources | 有界事实复核没有发送的来源条数；完整输入为 0。持久用量只在大于 0 时写入 |
 
 真实适配器提供 `limits_snapshot()`，返回不可变 `ProviderLimitsSnapshot`。`AIProviders.limits_snapshot()` 返回按 `jev`/`llm` 标记的安全汇总；unconfigured、fixture 和自定义替身没有实际适配器账目，返回空映射。
 

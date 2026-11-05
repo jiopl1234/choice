@@ -3,11 +3,13 @@
 import json
 from collections.abc import Mapping
 from copy import deepcopy
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from itertools import count
 from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
+from choice.ai.config import GROUNDING_MAX_SOURCES
 from choice.ai.types import CompletionProvider, FailureCode, ModelFailure, ModelResult
 
 GROUNDING_ROLE = "goodwill_grounding"
@@ -146,8 +148,63 @@ GROUNDING_INSTRUCTIONS = (
 )
 
 
-def grounding_input(canonical_input: Mapping[str, Any], draft: GroundingDraft) -> dict[str, Any]:
+def _bound_sources(
+    canonical: dict[str, Any], draft: GroundingDraft, max_sources: int
+) -> dict[str, int] | None:
+    """Trim `canonical` in place to a deterministic source budget; None if under it.
+
+    Required sources are always kept, even above the budget: every record the
+    draft cites, the records those cite through source_ids (transitively), and
+    each scoring member's private context. Remaining places go to the most recent
+    other records (simulation time, then later list position). Kept records keep
+    their original list order; members, their goals, relations and needs are
+    never trimmed.
+    """
+    records = [
+        *canonical["evidence"],
+        *(record for member in canonical["members"] for record in member["memories"]),
+    ]
+    if len(records) <= max_sources:
+        return None
+    positions: dict[str, list[int]] = {}
+    for position, record in enumerate(records):
+        positions.setdefault(record["id"], []).append(position)
+    required: set[int] = set()
+    pending = list(draft.evidence_ids)
+    seen: set[str] = set()
+    while pending:
+        identity = pending.pop()
+        if identity in seen:
+            continue
+        seen.add(identity)
+        for position in positions.get(identity, ()):
+            required.add(position)
+            pending.extend(records[position]["source_ids"])
+    scoring = set(canonical["scoring_npc_ids"])
+    required.update(
+        position
+        for position, record in enumerate(records)
+        if record["kind"] == "private_context" and scoring & set(record["npc_ids"])
+    )
+    recent = sorted(
+        (position for position in range(len(records)) if position not in required),
+        key=lambda position: (records[position]["simulation_time_ms"], position),
+        reverse=True,
+    )
+    kept = required | set(recent[: max(0, max_sources - len(required))])
+    order = count()
+    canonical["evidence"] = [record for record in canonical["evidence"] if next(order) in kept]
+    for member in canonical["members"]:
+        member["memories"] = [record for record in member["memories"] if next(order) in kept]
+    return {"kept_sources": len(kept), "omitted_sources": len(records) - len(kept)}
+
+
+def grounding_input(
+    canonical_input: Mapping[str, Any], draft: GroundingDraft, *, max_sources: int | None = None
+) -> dict[str, Any]:
+    """The review request; with `max_sources`, a bounded copy marked by `source_bound`."""
     canonical = deepcopy(dict(canonical_input))
+    bound = None if max_sources is None else _bound_sources(canonical, draft, max_sources)
     legend = dict(draft.output_reference_legend)
     source_index: dict[str, list[str]] = {}
     for index, record in enumerate(canonical["evidence"]):
@@ -157,7 +214,7 @@ def grounding_input(canonical_input: Mapping[str, Any], draft: GroundingDraft) -
             source_index.setdefault(record["id"], []).append(
                 f"/members/{member_index}/memories/{memory_index}"
             )
-    return {
+    state = {
         "canonical_input": canonical,
         "draft": {
             "reason": draft.reason,
@@ -177,6 +234,16 @@ def grounding_input(canonical_input: Mapping[str, Any], draft: GroundingDraft) -
         ],
         "source_reference_index": source_index,
     }
+    if bound is not None:
+        state["source_bound"] = bound
+    return state
+
+
+def omitted_sources(state: object) -> int:
+    """How many sources a recorded review input left out; 0 for a complete input."""
+    bound = state.get("source_bound") if isinstance(state, Mapping) else None
+    omitted = bound.get("omitted_sources") if isinstance(bound, Mapping) else None
+    return omitted if type(omitted) is int and omitted > 0 else 0
 
 
 def _pointer_exists(document: Mapping[str, Any], pointer: str) -> bool:
@@ -219,16 +286,20 @@ def _valid_checks(
 
 
 class FactGroundingReviewer:
-    def __init__(self, provider: CompletionProvider) -> None:
+    def __init__(
+        self, provider: CompletionProvider, *, max_sources: int = GROUNDING_MAX_SOURCES
+    ) -> None:
         self.provider = provider
+        self.max_sources = max_sources
 
     async def review(
         self, canonical_input: Mapping[str, Any], draft: GroundingDraft
     ) -> ModelResult[GroundingVerdict]:
         try:
+            state = grounding_input(canonical_input, draft, max_sources=self.max_sources)
             raw = await self.provider.complete(
                 GROUNDING_ROLE,
-                grounding_input(canonical_input, draft),
+                state,
                 GROUNDING_INSTRUCTIONS,
                 GroundingVerdict.model_json_schema(),
             )
@@ -248,25 +319,25 @@ class FactGroundingReviewer:
                     FailureCode.PROVIDER_ERROR, "理由核对暂不可用；保留最近有效 M。"
                 ),
             )
+        # Every reference must resolve in the snapshot actually sent, which may be bounded.
+        sent = state["canonical_input"]
         failure = raw.failure
         output = None
         if failure is None:
             try:
                 output = GroundingVerdict.model_validate(raw.payload)
-                available = {item["id"] for item in canonical_input["evidence"]} | {
-                    item["id"]
-                    for member in canonical_input["members"]
-                    for item in member["memories"]
+                available = {item["id"] for item in sent["evidence"]} | {
+                    item["id"] for member in sent["members"] for item in member["memories"]
                 }
                 if (
                     len(set(output.evidence_ids)) != len(output.evidence_ids)
                     or not set(output.evidence_ids) <= available
                     or len(set(output.covered_npc_ids)) != len(output.covered_npc_ids)
-                    or set(output.covered_npc_ids) != set(canonical_input["scoring_npc_ids"])
+                    or set(output.covered_npc_ids) != set(sent["scoring_npc_ids"])
                     or len(set(output.evidence_paths)) != len(output.evidence_paths)
-                    or not all(_pointer_exists(canonical_input, p) for p in output.evidence_paths)
+                    or not all(_pointer_exists(sent, p) for p in output.evidence_paths)
                     or not (output.evidence_ids or output.evidence_paths)
-                    or not _valid_checks(canonical_input, draft.reason, output)
+                    or not _valid_checks(sent, draft.reason, output)
                 ):
                     raise ValueError("Invalid factual review references.")
             except (ValidationError, ValueError):
@@ -280,6 +351,6 @@ class FactGroundingReviewer:
             raw.model,
             raw.usage,
             failure,
-            raw.accounting,
+            replace(raw.accounting, omitted_sources=omitted_sources(state)),
             raw.output_reference_legend,
         )

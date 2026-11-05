@@ -684,6 +684,46 @@ def test_grounding_rejection_keeps_old_m_and_stops_same_evidence_rerolls(
         assert all(call["adopted"] is False for call in calls)
 
 
+def test_bounded_grounding_review_is_adopted_and_its_omissions_are_recorded(
+    tmp_path: Path,
+) -> None:
+    clock = ManualClock()
+    llm = JudgingFixture(62.0)
+    app = create_app(
+        db_path=tmp_path / "world.sqlite3",
+        session_token=TOKEN,
+        providers=AIProviders(WaitingDecisionFixture(), llm, "fixture", grounding_max_sources=1),
+        clock=clock,
+        tick_interval_seconds=0.005,
+        heartbeat_timeout_seconds=300.0,
+    )
+    with TestClient(app) as client:
+        event_id = enter(client)["event_id"]
+        adopted = wait_snapshot(
+            client,
+            event_id,
+            lambda item: (
+                any(r["role"] == "goodwill_grounding" for r in llm.requests)
+                and not item["m"]["pending"]
+            ),
+        )
+        assert adopted["m"]["value"] == 62.0
+        judged = next(r["state"] for r in llm.requests if r["role"] == "goodwill_judge")
+        review = next(r["state"] for r in llm.requests if r["role"] == "goodwill_grounding")
+        total = len(judged["evidence"]) + sum(len(m["memories"]) for m in judged["members"])
+        bound = review["source_bound"]
+        assert bound["omitted_sources"] > 0
+        assert bound["kept_sources"] + bound["omitted_sources"] == total
+        usage = client.get("/v1/usage", headers=AUTH).json()["calls"]
+        reviews = [call for call in usage if call["role"] == "goodwill_grounding"]
+        assert reviews and all(
+            call["omitted_sources"] == bound["omitted_sources"] for call in reviews
+        )
+        assert all(
+            "omitted_sources" not in call for call in usage if call["role"] != "goodwill_grounding"
+        )
+
+
 class TransientGroundingFixture(JudgingFixture):
     def __init__(self, recovery_succeeds: bool = True) -> None:
         super().__init__(63.0)

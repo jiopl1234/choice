@@ -63,6 +63,8 @@ class ModelAccounting:
     estimated_tokens: int = 0
     reported_tokens: int | None = None
     unknown_usage_requests: int = 0
+    # Sources a bounded fact-grounding review did not send; 0 for complete inputs.
+    omitted_sources: int = 0
 
 
 @dataclass(frozen=True)
