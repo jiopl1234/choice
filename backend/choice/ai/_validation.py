@@ -47,6 +47,11 @@ _SCHEMA_KEYWORDS = (
     }
 )
 _DIALECT = "https://json-schema.org/draft/2020-12/schema"
+# Explicit container nesting bound. CPython's C decoder otherwise stops at its
+# per-platform C recursion limit (3.12: about 10000 on Linux, 3000 on Windows),
+# so the same response would decode on one machine and not on another. This
+# is far below every such limit and above the 64 levels snapshot_json accepts.
+JSON_MAX_DEPTH = 128
 
 
 def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -62,8 +67,28 @@ def _invalid_constant(value: str) -> None:
     raise ValueError("Non-finite JSON number.")
 
 
+def check_json_depth(value: Any, limit: int = JSON_MAX_DEPTH) -> None:
+    """Reject decoded JSON whose container nesting exceeds `limit`, iteratively."""
+    stack: list[tuple[Any, int]] = [(value, 1)]
+    while stack:
+        item, depth = stack.pop()
+        if not isinstance(item, dict | list):
+            continue
+        if depth > limit:
+            raise ValueError("JSON nesting is too deep.")
+        children = item.values() if isinstance(item, dict) else item
+        stack.extend((child, depth + 1) for child in children)
+
+
 def decode_json(content: str | bytes) -> Any:
-    return json.loads(content, object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
+    try:
+        value = json.loads(
+            content, object_pairs_hook=_unique_object, parse_constant=_invalid_constant
+        )
+    except RecursionError:
+        raise ValueError("JSON nesting is too deep.") from None
+    check_json_depth(value)
+    return value
 
 
 class ContextLimitError(ValueError):

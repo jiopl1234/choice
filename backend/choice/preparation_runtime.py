@@ -228,7 +228,10 @@ class PreparationRuntime:
                 continue
             observed = _ObservedCompletion(self, record, session.providers.llm)
             generator = EventGenerator(
-                observed, observed, goodwill_profile=session.providers.goodwill_profile
+                observed,
+                observed,
+                goodwill_profile=session.providers.goodwill_profile,
+                grounding_max_sources=session.providers.grounding_max_sources,
             )
             self.tasks.submit(
                 key,

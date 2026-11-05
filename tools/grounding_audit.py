@@ -18,6 +18,7 @@ from typing import Any
 from uuid import uuid4
 
 import httpx
+from choice.ai._validation import check_json_depth
 from choice.ai.config import AIConfig, ProviderConfig
 from choice.ai.llm import LLMProvider
 from choice.ai.types import CompletionProvider, ModelCallCancelled, ModelResult, State
@@ -369,6 +370,16 @@ def _contract_metadata(payload: dict[str, Any], state: Mapping[str, Any]) -> dic
     return result
 
 
+def _bounded_json(content: str | bytes) -> Any:
+    """Parse with the adapter's explicit nesting bound, never the platform C stack limit."""
+    try:
+        value = json.loads(content)
+    except RecursionError:
+        raise ValueError("JSON nesting is too deep.") from None
+    check_json_depth(value)
+    return value
+
+
 def _response_metadata(
     response: httpx.Response,
     state: Mapping[str, Any] | None = None,
@@ -392,8 +403,8 @@ def _response_metadata(
     if len(response.content) > 2_000_000:
         return result
     try:
-        decoded = json.loads(response.content)
-    except (ValueError, UnicodeError, RecursionError):
+        decoded = _bounded_json(response.content)
+    except (ValueError, UnicodeError):
         result["diagnostic_status"] = "invalid_envelope_json"
         return result
     if not isinstance(decoded, dict) or not isinstance(decoded.get("choices"), list):
@@ -435,8 +446,8 @@ def _response_metadata(
         result["visible_content_json_valid"] = False
         result["grounding_schema_valid"] = False
         try:
-            payload = json.loads(content)
-        except (ValueError, UnicodeError, RecursionError):
+            payload = _bounded_json(content)
+        except (ValueError, UnicodeError):
             return result
         result["visible_content_json_valid"] = True
         if requested_schema is not None:

@@ -52,6 +52,17 @@ def result_record(result: ModelResult[Any]) -> dict[str, Any]:
     return dict(parsed)
 
 
+def portable_usage(usage: dict[str, Any]) -> dict[str, Any]:
+    """The public usage ledger for a portable report, without provider diagnostics."""
+    return {
+        **usage,
+        "calls": [
+            {key: value for key, value in call.items() if key != "failure_detail"}
+            for call in usage["calls"]
+        ],
+    }
+
+
 class Annotation(ValueModel):
     relationship: str = Field(min_length=1, max_length=2000)
     detection: Literal["not_supported", "supported", "pending", "invalid", "locked", "stale"]
@@ -1232,7 +1243,7 @@ def replay_case(
             headers=AUTH,
             json={"paused": True, "request_id": "evaluation-stop"},
         ).raise_for_status()
-        report["usage"] = client.get("/v1/usage", headers=AUTH).json()
+        report["usage"] = portable_usage(client.get("/v1/usage", headers=AUTH).json())
         report["judgment_workflows"] = [
             job
             for job in client.get("/v1/diagnostics", headers=AUTH).json()["jobs"]

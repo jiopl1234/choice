@@ -8,7 +8,7 @@ import httpx
 import httpx2
 
 from ._calls import failed
-from .config import AIConfig, AIMode, GoodwillProfile
+from .config import GROUNDING_MAX_SOURCES, AIConfig, AIMode, GoodwillProfile
 from .jev import JevDecisionProvider
 from .llm import LLMProvider
 from .scripted import ScriptedDecisionProvider, ScriptedLLMProvider
@@ -51,6 +51,7 @@ class AIProviders:
     llm: CompletionProvider
     mode: AIMode
     goodwill_profile: GoodwillProfile = "grounded_text"
+    grounding_max_sources: int = GROUNDING_MAX_SOURCES
 
     def __post_init__(self) -> None:
         if self.goodwill_profile not in ("grounded_text", "source_bound", "source_reviewed"):
@@ -88,4 +89,10 @@ def create_providers(
             llm = LLMProvider(config.llm, transport=llm_transport)
     elif config.mode == "fixture":
         decision, llm = ScriptedDecisionProvider(), ScriptedLLMProvider()
-    return AIProviders(decision, llm, config.ai_mode, config.goodwill_profile)
+    return AIProviders(
+        decision,
+        llm,
+        config.ai_mode,
+        config.goodwill_profile,
+        grounding_max_sources=config.llm.grounding_max_sources,
+    )

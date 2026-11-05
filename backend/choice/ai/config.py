@@ -11,6 +11,9 @@ AIMode = Literal["unconfigured", "live", "fixture"]
 GoodwillProfile = Literal["grounded_text", "source_bound", "source_reviewed"]
 OutputTokenParameter = Literal["max_tokens", "max_completion_tokens"]
 ReasoningEffort = Literal["none", "low", "high", "max"]
+# Sources (evidence and memory records) one fact-grounding review may receive.
+# Above every frozen grounding audit input (at most 208), so those stay complete.
+GROUNDING_MAX_SOURCES = 256
 
 
 @dataclass(frozen=True)
@@ -31,6 +34,7 @@ class ProviderConfig:
     output_token_parameter: OutputTokenParameter = "max_tokens"
     grounding_reasoning_effort: ReasoningEffort | None = None
     scoring_reasoning_effort: ReasoningEffort | None = None
+    grounding_max_sources: int = GROUNDING_MAX_SOURCES
 
     def __post_init__(self) -> None:
         if not math.isfinite(self.timeout_seconds) or not 0 < self.timeout_seconds <= 300:
@@ -67,6 +71,11 @@ class ProviderConfig:
             raise ValueError("Grounding reasoning effort must be none, low, high or max.")
         if self.scoring_reasoning_effort not in (None, "none", "low", "high", "max"):
             raise ValueError("Scoring reasoning effort must be none, low, high or max.")
+        if (
+            type(self.grounding_max_sources) is not int
+            or not 1 <= self.grounding_max_sources <= 1_000_000
+        ):
+            raise ValueError("Grounding source limit must be between 1 and 1000000.")
         if self.api_key and (
             not self.api_key.isascii() or not self.api_key.isprintable() or " " in self.api_key
         ):
@@ -139,6 +148,13 @@ class AIConfig:
             except ValueError:
                 raise ValueError(f"Invalid numeric AI {name} configuration.") from None
 
+        def llm_integer(name: str, default: int) -> int:
+            # LLM-only settings have no shared CHOICE_AI_ fallback.
+            try:
+                return int(value(f"CHOICE_LLM_{name}", str(default)))
+            except ValueError:
+                raise ValueError(f"Invalid numeric AI {name} configuration.") from None
+
         def provider(prefix: str, base_url: str = "", model: str = "") -> ProviderConfig:
             return ProviderConfig(
                 api_key=value(f"CHOICE_{prefix}_API_KEY"),
@@ -169,6 +185,9 @@ class AIConfig:
                     if prefix == "LLM"
                     else None,
                 ),
+                grounding_max_sources=llm_integer("GROUNDING_MAX_SOURCES", GROUNDING_MAX_SOURCES)
+                if prefix == "LLM"
+                else GROUNDING_MAX_SOURCES,
             )
 
         jev = provider("JEV", "https://api.typesafe.ai", "jev-1.13.0")

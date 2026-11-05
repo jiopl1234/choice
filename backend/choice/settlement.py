@@ -402,7 +402,11 @@ def evaluation_batch(event: EventState) -> EvaluationBatch:
 class SettlementRuntime:
     def __init__(self, authority: "GameSession") -> None:
         self.authority = authority
-        self.judge = create_judge(authority.providers.llm, authority.providers.goodwill_profile)
+        self.judge = create_judge(
+            authority.providers.llm,
+            authority.providers.goodwill_profile,
+            grounding_max_sources=authority.providers.grounding_max_sources,
+        )
         self.tasks = RuntimeTasks(authority.scheduler)
         self.pending: dict[str, EvaluationBatch] = {}
         self.collections: dict[str, BatchCollection] = {}
@@ -728,7 +732,9 @@ class SettlementRuntime:
     ) -> ModelResult[GoodwillJudgment] | _DeferredWork:
         try:
             return await create_judge(
-                _ObservedJudgeProvider(self, collection), self.authority.providers.goodwill_profile
+                _ObservedJudgeProvider(self, collection),
+                self.authority.providers.goodwill_profile,
+                grounding_max_sources=self.authority.providers.grounding_max_sources,
             ).evaluate(collection.batch, draft_result=collection.draft_result)
         except _StageDeferred:
             return _DEFERRED

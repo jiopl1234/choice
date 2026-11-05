@@ -9,7 +9,12 @@ from typing import Any
 import httpx
 from jsonschema import SchemaError, ValidationError
 
-from choice.grounding_wire import GroundingWire, encode_grounding, uses_grounding_wire
+from choice.grounding_wire import (
+    GroundingWire,
+    encode_grounding,
+    review_output_estimate,
+    uses_grounding_wire,
+)
 from choice.judge_wire import (
     CANONICAL_MAX_BYTES,
     JudgeWire,
@@ -36,6 +41,24 @@ from .types import (
     ProviderLimitsSnapshot,
     State,
 )
+
+_FINISH_REASONS = frozenset({"stop", "length", "content_filter", "tool_calls", "function_call"})
+
+
+def _incomplete_detail(finish: object, output_tokens: int | None, output_limit: int) -> str:
+    """Locally composed truncation facts: an enumerated finish reason and counts only."""
+    label = (
+        "missing"
+        if finish is None
+        else finish
+        if isinstance(finish, str) and finish in _FINISH_REASONS
+        else "other"
+    )
+    reported = "unknown" if output_tokens is None else str(output_tokens)
+    return (
+        f"incomplete_completion finish_reason={label} "
+        f"output_tokens={reported} output_limit={output_limit}"
+    )
 
 
 @dataclass(frozen=True)
@@ -109,6 +132,7 @@ class LLMProvider:
             raise ValueError("A role and instructions are required.")
         use_judge_wire = uses_goodwill_wire(role, state)
         use_grounding_wire = uses_grounding_wire(role, state)
+        review_role = role == "goodwill_grounding" and use_grounding_wire
         request = snapshot_json(
             {
                 "role": role,
@@ -126,6 +150,8 @@ class LLMProvider:
         canonical_schema = request["schema"]
         canonical_instructions = request["instructions"]
         check_schema(canonical_schema)
+        # The review cites sources clause by clause, so its output grows with the draft.
+        review_output = review_output_estimate(request["state"]) if review_role else 0
         wire: JudgeWire | GroundingWire | None = None
         if use_judge_wire:
             wire = encode_goodwill(request["state"])
@@ -150,7 +176,7 @@ class LLMProvider:
             or role in {"goodwill_judge:source_balance", "goodwill_grounding:polarity_batch_probe"}
             else max(2048, self.config.default_output_tokens)
             if role_kind == "goodwill_judge"
-            else self.config.default_output_tokens
+            else max(self.config.default_output_tokens, review_output)
         )
         output_limit = min(output_tokens, self.config.max_output_tokens)
         body = {
@@ -316,8 +342,20 @@ class LLMProvider:
                     ModelFailure(FailureCode.REFUSED, "The provider declined the completion."),
                     model_usage,
                 )
-            if choice.get("finish_reason") != "stop" or not isinstance(message.get("content"), str):
-                raise ValueError("The completion was not complete.")
+            finish = choice.get("finish_reason")
+            if finish != "stop" or not isinstance(message.get("content"), str):
+                return failed(
+                    "llm",
+                    self.config.model,
+                    ModelFailure(
+                        FailureCode.INVALID_RESPONSE,
+                        "The provider output did not match the response schema.",
+                        detail=_incomplete_detail(
+                            finish, output_tokens, body[self.config.output_token_parameter]
+                        ),
+                    ),
+                    model_usage,
+                )
             payload = decode_json(message["content"])
             if not isinstance(payload, dict):
                 raise ValueError("Expected an object.")

@@ -7,7 +7,7 @@ from typing import Annotated, Any
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
-from choice.ai.config import GoodwillProfile
+from choice.ai.config import GROUNDING_MAX_SOURCES, GoodwillProfile
 from choice.ai.types import (
     CompletionProvider,
     FailureCode,
@@ -300,6 +300,7 @@ def _workflow_result[T](
             draft.accounting.estimated_tokens + review.accounting.estimated_tokens,
             sum(reported) if reported else None,
             draft.accounting.unknown_usage_requests + review.accounting.unknown_usage_requests,
+            draft.accounting.omitted_sources + review.accounting.omitted_sources,
         ),
         draft.output_reference_legend,
     )
@@ -311,7 +312,12 @@ def score_role(profile: GoodwillProfile) -> str:
     return "goodwill_judge:source_bound" if profile == "source_bound" else GOODWILL_ROLE
 
 
-def create_judge(provider: CompletionProvider, profile: GoodwillProfile) -> "Judge":
+def create_judge(
+    provider: CompletionProvider,
+    profile: GoodwillProfile,
+    *,
+    grounding_max_sources: int = GROUNDING_MAX_SOURCES,
+) -> "Judge":
     if profile == "source_reviewed":
         from choice.reviewed_score import SourceReviewedJudge
 
@@ -320,12 +326,18 @@ def create_judge(provider: CompletionProvider, profile: GoodwillProfile) -> "Jud
         from choice.score_explanation import SourceBoundJudge
 
         return SourceBoundJudge(provider)
-    return Judge(provider)
+    return Judge(provider, grounding_max_sources=grounding_max_sources)
 
 
 class Judge:
-    def __init__(self, provider: CompletionProvider) -> None:
+    def __init__(
+        self,
+        provider: CompletionProvider,
+        *,
+        grounding_max_sources: int = GROUNDING_MAX_SOURCES,
+    ) -> None:
         self.provider = provider
+        self.grounding_max_sources = grounding_max_sources
 
     async def _complete(
         self, role: str, state: Mapping[str, Any], instructions: str, schema: Mapping[str, Any]
@@ -384,7 +396,9 @@ class Judge:
         )
         from choice.grounding import FactGroundingReviewer, GroundingDraft
 
-        review = await FactGroundingReviewer(self.provider).review(
+        review = await FactGroundingReviewer(
+            self.provider, max_sources=self.grounding_max_sources
+        ).review(
             evaluation_input(batch),
             GroundingDraft(
                 judgment.reason,

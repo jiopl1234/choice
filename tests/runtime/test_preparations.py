@@ -164,14 +164,21 @@ class PreparationBoundary:
 
 @asynccontextmanager
 async def runtime_client(
-    database: Path, boundary: CompletionProvider | None, *, clock: ManualClock | None = None
+    database: Path,
+    boundary: CompletionProvider | None,
+    *,
+    clock: ManualClock | None = None,
+    grounding_max_sources: int | None = None,
 ) -> AsyncIterator[httpx.AsyncClient]:
+    bound = (
+        {} if grounding_max_sources is None else {"grounding_max_sources": grounding_max_sources}
+    )
     app = create_app(
         db_path=database,
         session_token=TOKEN,
         clock=clock or ManualClock(),
         providers=(
-            AIProviders(UnconfiguredDecisionProvider(), boundary, "fixture")
+            AIProviders(UnconfiguredDecisionProvider(), boundary, "fixture", **bound)
             if boundary is not None
             else None
         ),
@@ -257,6 +264,31 @@ async def test_player_prepares_one_candidate_and_concurrent_requests_share_the_j
         ]
         assert len(preparation_usage) == 3
         assert all(call["total_tokens"] == 200 for call in preparation_usage)
+
+
+async def test_preparation_review_uses_the_configured_source_bound(tmp_path: Path) -> None:
+    boundary = PreparationBoundary()
+    boundary.generator_gate.set()
+    boundary.judge_gate.set()
+    async with runtime_client(
+        tmp_path / "world.sqlite3", boundary, grounding_max_sources=1
+    ) as client:
+        response = await client.post(
+            "/v1/events", json={"template_id": CANDIDATE, "request_id": "prepare-bounded"}
+        )
+        assert response.status_code == 202
+        ready = await wait_for_status(client, "prepare-bounded", "ready")
+        snapshot = (await client.get(f"/v1/events/{ready['event_id']}/snapshot?view=full")).json()
+        assert snapshot["m"]["value"] == 56.0 and snapshot["m"]["pending"] is False
+        judged = next(state for role, state in boundary.calls if role == "goodwill_judge")
+        review = next(state for role, state in boundary.calls if role == "goodwill_grounding")
+        total = len(judged["evidence"]) + sum(len(m["memories"]) for m in judged["members"])
+        bound = review["source_bound"]
+        assert bound["omitted_sources"] > 0
+        assert bound["kept_sources"] + bound["omitted_sources"] == total
+        calls = (await client.get("/v1/usage")).json()["calls"]
+        review_call = next(call for call in calls if call["role"] == "goodwill_grounding")
+        assert review_call["omitted_sources"] == bound["omitted_sources"]
 
 
 @pytest.mark.parametrize("verdict", ["unsupported", "uncertain"])

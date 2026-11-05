@@ -122,6 +122,32 @@ def _coverage_index(reason: str) -> list[str]:
     ]
 
 
+# Visible-output allowances, in tokens, derived from the response contract rather
+# than measured: the summary (reason of at most 200 characters, at most six IDs and
+# paths, verdict); one check (at most six paths, a basis of at most 80 characters,
+# status; its quote is counted with the draft); and one covered_npc_ids entry. The
+# quotes copy the whole draft, counted as one token per character.
+_REVIEW_OUTPUT_TOKENS = 512
+_CHECK_OUTPUT_TOKENS = 256
+_MEMBER_OUTPUT_TOKENS = 8
+_MAX_CHECKS = 128  # GroundingVerdict.checks max_length
+
+
+def review_output_estimate(state: Mapping[str, Any]) -> int:
+    """Estimate one complete review's visible output from its draft and fixed roster."""
+    reason = state["draft"]["reason"]
+    # Claims are reviewed clause by clause, so count sentence and clause pieces.
+    pieces = [part for part in re.split(r"[。！？；;!?\n，,]+", reason) if part.strip()]
+    checks = min(_MAX_CHECKS, max(1, len(pieces)))
+    members = len(state["canonical_input"]["scoring_npc_ids"])
+    return (
+        _REVIEW_OUTPUT_TOKENS
+        + checks * _CHECK_OUTPUT_TOKENS
+        + len(reason)
+        + members * _MEMBER_OUTPUT_TOKENS
+    )
+
+
 @dataclass(frozen=True)
 class GroundingWire:
     canonical_json: str
