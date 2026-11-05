@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, BinaryIO
 
-from choice.ai import ModelResult
+from choice.ai import FailureCode, ModelResult
 from choice.models import EventState, PreparationRecord, SessionState
 from choice.scheduling import ScheduledJob, current_job
 from choice.versioning import upgrade
@@ -157,6 +157,12 @@ class WorldStore:
             "adopted": None,
             "discarded": None,
         }
+        failure = result.failure
+        if failure is not None and failure.code == FailureCode.INVALID_RESPONSE and failure.detail:
+            # Only the adapter's own facts about a received response (for example
+            # finish_reason and token counts) are durable; remote HTTP error bodies
+            # stay in logs and in-memory results.
+            details["failure_detail"] = failure.detail
         job = current_job.get()
         if job is not None:
             details.update(

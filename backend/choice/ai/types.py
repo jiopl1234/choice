@@ -75,6 +75,8 @@ class ModelFailure:
     attempts: int = 0
     # Redacted, bounded provider diagnostics (request id, error body excerpt) for
     # technical records only. Player-facing text must keep using `message`.
+    # An INVALID_RESPONSE detail is composed locally from enumerated values and
+    # counts (e.g. finish_reason and token limits) and is kept in the usage ledger.
     detail: str | None = None
 
 

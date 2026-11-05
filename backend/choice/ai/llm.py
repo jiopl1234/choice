@@ -37,6 +37,24 @@ from .types import (
     State,
 )
 
+_FINISH_REASONS = frozenset({"stop", "length", "content_filter", "tool_calls", "function_call"})
+
+
+def _incomplete_detail(finish: object, output_tokens: int | None, output_limit: int) -> str:
+    """Locally composed truncation facts: an enumerated finish reason and counts only."""
+    label = (
+        "missing"
+        if finish is None
+        else finish
+        if isinstance(finish, str) and finish in _FINISH_REASONS
+        else "other"
+    )
+    reported = "unknown" if output_tokens is None else str(output_tokens)
+    return (
+        f"incomplete_completion finish_reason={label} "
+        f"output_tokens={reported} output_limit={output_limit}"
+    )
+
 
 @dataclass(frozen=True)
 class PreparedCompletion:
@@ -316,8 +334,20 @@ class LLMProvider:
                     ModelFailure(FailureCode.REFUSED, "The provider declined the completion."),
                     model_usage,
                 )
-            if choice.get("finish_reason") != "stop" or not isinstance(message.get("content"), str):
-                raise ValueError("The completion was not complete.")
+            finish = choice.get("finish_reason")
+            if finish != "stop" or not isinstance(message.get("content"), str):
+                return failed(
+                    "llm",
+                    self.config.model,
+                    ModelFailure(
+                        FailureCode.INVALID_RESPONSE,
+                        "The provider output did not match the response schema.",
+                        detail=_incomplete_detail(
+                            finish, output_tokens, body[self.config.output_token_parameter]
+                        ),
+                    ),
+                    model_usage,
+                )
             payload = decode_json(message["content"])
             if not isinstance(payload, dict):
                 raise ValueError("Expected an object.")
