@@ -21,7 +21,7 @@
 | MAX_OUTPUT_TOKENS | 8192 | 1–100000；LLM 输出硬配置上限 |
 | DEFAULT_OUTPUT_TOKENS | 1024 | 1–100000；普通角色输出申请，Jev 的输出预约估算 |
 
-LLM 按 `role` 的冒号前缀申请输出：`event_generator` 使用 MAX_OUTPUT_TOKENS；`goodwill_judge` 使用 2048 与 DEFAULT_OUTPUT_TOKENS 中的较大值；其余角色使用 DEFAULT_OUTPUT_TOKENS。所有申请都夹在 MAX_OUTPUT_TOKENS 上限内。`CHOICE_LLM_OUTPUT_TOKEN_PARAMETER` 只允许 `max_tokens`（第三方兼容默认）或 `max_completion_tokens`，每次只发送所选参数，不通过额外生成试探兼容性。OpenAI 已弃用 max_tokens，o-series 需要 max_completion_tokens，该新参数包括可见输出和 reasoning tokens。[官方 Chat Completions 文档](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
+LLM 按 `role` 的冒号前缀申请输出：`event_generator` 使用 MAX_OUTPUT_TOKENS；`goodwill_judge` 使用 2048 与 DEFAULT_OUTPUT_TOKENS 中的较大值；完整事实复核 `goodwill_grounding`（不含冒号后缀的审计角色）使用 DEFAULT_OUTPUT_TOKENS 与按本次工作量估算的可见输出中的较大值，见 [事实复核的输出与推理参数](grounding-model-protocol.md#输出预算与有界输入)；其余角色使用 DEFAULT_OUTPUT_TOKENS。所有申请都夹在 MAX_OUTPUT_TOKENS 上限内。`CHOICE_LLM_OUTPUT_TOKEN_PARAMETER` 只允许 `max_tokens`（第三方兼容默认）或 `max_completion_tokens`，每次只发送所选参数，不通过额外生成试探兼容性。OpenAI 已弃用 max_tokens，o-series 需要 max_completion_tokens，该新参数包括可见输出和 reasoning tokens。[官方 Chat Completions 文档](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
 
 模型报告超过申请的 completion_tokens，或报告小于 input/output 已知部分之和的 total_tokens，都会得到 `invalid_response`；有效但因长度停止的 JSON 同样不能成为裁判结果。
 

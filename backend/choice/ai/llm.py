@@ -9,7 +9,12 @@ from typing import Any
 import httpx
 from jsonschema import SchemaError, ValidationError
 
-from choice.grounding_wire import GroundingWire, encode_grounding, uses_grounding_wire
+from choice.grounding_wire import (
+    GroundingWire,
+    encode_grounding,
+    review_output_estimate,
+    uses_grounding_wire,
+)
 from choice.judge_wire import (
     CANONICAL_MAX_BYTES,
     JudgeWire,
@@ -127,6 +132,7 @@ class LLMProvider:
             raise ValueError("A role and instructions are required.")
         use_judge_wire = uses_goodwill_wire(role, state)
         use_grounding_wire = uses_grounding_wire(role, state)
+        review_role = role == "goodwill_grounding" and use_grounding_wire
         request = snapshot_json(
             {
                 "role": role,
@@ -144,6 +150,8 @@ class LLMProvider:
         canonical_schema = request["schema"]
         canonical_instructions = request["instructions"]
         check_schema(canonical_schema)
+        # The review cites sources clause by clause, so its output grows with the draft.
+        review_output = review_output_estimate(request["state"]) if review_role else 0
         wire: JudgeWire | GroundingWire | None = None
         if use_judge_wire:
             wire = encode_goodwill(request["state"])
@@ -168,7 +176,7 @@ class LLMProvider:
             or role in {"goodwill_judge:source_balance", "goodwill_grounding:polarity_batch_probe"}
             else max(2048, self.config.default_output_tokens)
             if role_kind == "goodwill_judge"
-            else self.config.default_output_tokens
+            else max(self.config.default_output_tokens, review_output)
         )
         output_limit = min(output_tokens, self.config.max_output_tokens)
         body = {
