@@ -1,6 +1,7 @@
 """Public sessions and real adapters; all external responses are explicit fixtures."""
 
 import json
+import sqlite3
 from pathlib import Path
 from threading import Event
 from time import monotonic, sleep
@@ -10,7 +11,7 @@ from choice.app import create_app
 from choice.capacity_probe import FixturePolicy, OfflineModels, ProbeOptions, run_probe
 from fastapi.testclient import TestClient
 
-from tools.capacity_report import main
+from tools.capacity_report import main, render_markdown
 
 
 def test_public_twenty_npc_foreground_and_three_distinct_backgrounds_ignore_live_env(
@@ -90,7 +91,24 @@ def test_public_twenty_npc_foreground_and_three_distinct_backgrounds_ignore_live
             "background",
         ]
         assert all(call["cost_status"] == "unknown" for call in calls)
+        foreground_npcs = {item["id"] for item in snapshots[0]["npcs"]}
+        decisions = [call for call in calls if call["role"] == "npc_decision"]
+        # Every NPC-owned model record names its actor; event-level roles never invent one.
+        assert decisions and all(call.get("npc_id") for call in decisions)
+        assert {call["npc_id"] for call in decisions if call["event_id"] == identities[0]} <= (
+            foreground_npcs
+        )
+        npc_roles = {"npc_decision", "npc_dialogue", "npc_reflection"}
+        assert all(call.get("npc_id") for call in calls if call["role"] in npc_roles)
+        assert all("npc_id" not in call for call in calls if call["role"] not in npc_roles)
         assert client.post("/v1/session/shutdown", headers=auth).json() == {"saved": True}
+    committed = [
+        json.loads(details)
+        for (details,) in sqlite3.connect(tmp_path / "capacity.sqlite3").execute(
+            "SELECT details FROM event_log WHERE kind='npc_action_committed'"
+        )
+    ]
+    assert committed and all(item["npc_id"] and "epoch" in item for item in committed)
 
 
 def test_probe_report_contains_public_measurements_and_keeps_real_capacity_unknown(
@@ -137,6 +155,15 @@ def test_probe_report_contains_public_measurements_and_keeps_real_capacity_unkno
         "capacity-fixture-completion",
     }
     assert all(event["requests"] > 0 for event in metrics["by_event"].values())
+    foreground = report["workload"][0]
+    per_npc = foreground["npc_actions"]
+    assert per_npc["npc_count"] == 20
+    assert per_npc["adopted_action_npc_count"] + len(per_npc["npcs_without_adopted_action"]) == 20
+    assert set(per_npc["npcs_without_adopted_action"]) <= set(foreground["npc_ids"])
+    assert per_npc["adopted_action_npc_count"] > 0
+    assert per_npc["actions_without_npc_id"] == 0
+    markdown = render_markdown(report)
+    assert "20 人中至少一次被采用的行动" in markdown
     assert len(report["samples"]) >= 3 and report["sampled_jobs"]
 
 
@@ -213,6 +240,21 @@ def test_default_cli_writes_json_markdown_and_preserves_its_fresh_saved_session(
     assert report["metrics"]["cost"]["status"] == "not_billable_fixture"
     assert report["metrics"]["cost"]["amount_max"] is None
     assert "offline-key" not in output.read_text(encoding="utf-8")
+
+
+def test_legacy_usage_without_npc_id_is_counted_as_unattributed_not_as_acting() -> None:
+    from choice.capacity_probe import summarize_npc_actions
+
+    calls = [
+        {"role": "npc_decision", "adopted": True, "npc_id": "a"},
+        {"role": "npc_decision", "adopted": True},
+        {"role": "npc_decision", "adopted": False, "npc_id": "b"},
+        {"role": "npc_dialogue", "adopted": True, "npc_id": "c"},
+    ]
+    result = summarize_npc_actions(["a", "b", "c"], calls)
+    assert result["adopted_action_npc_count"] == 1
+    assert result["npcs_without_adopted_action"] == ["b", "c"]
+    assert result["adopted_actions"] == 2 and result["actions_without_npc_id"] == 1
 
 
 def test_live_cli_without_configuration_writes_not_run_report(tmp_path: Path) -> None:

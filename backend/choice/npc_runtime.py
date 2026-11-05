@@ -230,7 +230,11 @@ class NPCRuntime:
         session = self.authority
         async with session.lock:
             if not session.record_model_result(
-                request.stamp.event_id, "npc_decision", result, request.stamp.epoch
+                request.stamp.event_id,
+                "npc_decision",
+                result,
+                request.stamp.epoch,
+                npc_id=request.stamp.npc_id,
             ):
                 return False
             event = session.events.get(request.stamp.event_id)
@@ -267,7 +271,7 @@ class NPCRuntime:
             except ValueError:
                 session.set_ai_message("行动目标已改变；保持已有意图并等待下一次决策。")
                 return False
-            session.commit([candidate], "npc_action_committed")
+            session.commit([candidate], "npc_action_committed", npc_id=npc.id)
             return True
 
     def submit_language(self, task_key: str, role: str, request: LanguageRequest) -> None:
@@ -360,7 +364,11 @@ class NPCRuntime:
         session = self.authority
         async with session.lock:
             if not session.record_model_result(
-                request.stamp.event_id, role, result, request.stamp.epoch
+                request.stamp.event_id,
+                role,
+                result,
+                request.stamp.epoch,
+                npc_id=request.stamp.npc_id,
             ):
                 return False
             current = self.current(request.stamp)
@@ -400,7 +408,7 @@ class NPCRuntime:
             except (ValueError, ValidationError):
                 session.set_ai_message("人物语言格式、轮次或来源无效；保留已有事实并等待。")
                 return False
-            session.commit([candidate], f"{role}_committed")
+            session.commit([candidate], f"{role}_committed", npc_id=npc.id)
             return True
 
     async def aclose(self) -> None:

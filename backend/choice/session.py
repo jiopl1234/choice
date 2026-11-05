@@ -160,6 +160,7 @@ class GameSession:
         state: SessionState | None = None,
         receipt: RequestReceipt | None = None,
         preparations: list[PreparationRecord] | None = None,
+        npc_id: str | None = None,
     ) -> None:
         # There is no await between validation, durable commit, and publication.
         # Every future causal capability must use this same boundary under self.lock.
@@ -200,7 +201,7 @@ class GameSession:
                 "sequence": self.state.sequence + 1,
             }
         )
-        self.store.commit(events, kind, receipt, next_state, preparations)
+        self.store.commit(events, kind, receipt, next_state, preparations, npc_id=npc_id)
         for event in events:
             previous = self.events.get(event.event_id)
             if previous is not None and (
@@ -487,6 +488,7 @@ class GameSession:
         call_id: str | None = None,
         latency_ms: float | None = None,
         judge_audit: dict[str, Any] | None = None,
+        npc_id: str | None = None,
     ) -> bool:
         """Record consumption even when the historical model policy rejects adoption."""
         event = self.events.get(event_id)
@@ -511,6 +513,8 @@ class GameSession:
             else "unknown",
             "version_status": "recorded",
         }
+        if npc_id is not None:
+            context["npc_id"] = npc_id
         current = (
             event is not None
             and epoch == event.epoch
